@@ -1,36 +1,58 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
 
+type
+    LayerUtil* = ref object of JObject
 
+proc newLayerUtil*(): LayerUtil
+proc toString*(t: typedesc[LayerUtil], hashtable: ABHashtable, x: int32, y: int32, z: int32): string {.discardable.}
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/math/PositionStrings as PositionStringsModule
+export PositionStringsModule
 
-class LayerUtil:
-    HASHTABLE: str = "Hashtable: "
-    
+var LayerUtil_HASHTABLEValue: string
+var LayerUtil_HASHTABLESet = false
+proc HASHTABLE*(t: typedesc[LayerUtil]): string =
+    if not LayerUtil_HASHTABLESet:
+        LayerUtil_HASHTABLESet = true
+        LayerUtil_HASHTABLEValue = "Hashtable: "
+    LayerUtil_HASHTABLEValue
 
-    @staticmethod
-    def toString(hashtable: ABHashtable[object, object], x: int, y: int, z: int) -> str:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.math.PositionStrings import PositionStrings
-        from org.allbinary.util.ABHashtable import ABHashtable
-        commonSeps: CommonSeps = CommonSeps.getInstance()
-        positionStrings: PositionStrings = PositionStrings.getInstance()
-        stringBuffer: StringMaker = StringMaker()
+proc initLayerUtil*(this: LayerUtil) =
+    discard
+
+proc newLayerUtil*(): LayerUtil =
+    result = LayerUtil()
+    initLayerUtil(result)
+
+proc toString*(t: typedesc[LayerUtil], hashtable: ABHashtable, x: int32, y: int32, z: int32): string {.discardable.} =
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
+        let positionStrings: PositionStrings = PositionStrings.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(LayerUtil.HASHTABLE)
         stringBuffer.append(StringUtil.getInstance().toString(hashtable))
         stringBuffer.append(commonSeps.SPACE)
@@ -42,11 +64,5 @@ class LayerUtil:
         stringBuffer.append(commonSeps.SPACE)
         stringBuffer.append(positionStrings.Z_LABEL)
         stringBuffer.appendint(z)
-        return str(stringBuffer)
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.math.PositionStrings import PositionStrings
-# from org.allbinary.util.ABHashtable import ABHashtable
-
+        return stringBuffer.toString()
 

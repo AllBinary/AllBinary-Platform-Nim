@@ -1,41 +1,52 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LayerCaptionResources* = ref object of JObject
+        RESOURCE*: string
 
+proc newLayerCaptionResources*(): LayerCaptionResources
+proc initLayerCaptionResources*(this: LayerCaptionResources)
+proc getInstance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources {.discardable.}
 
-class LayerCaptionResources:
-    instance: LayerCaptionResources = None
+var LayerCaptionResources_instanceValue: LayerCaptionResources
+var LayerCaptionResources_instanceSet = false
+proc instance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources =
+    if not LayerCaptionResources_instanceSet:
+        LayerCaptionResources_instanceSet = true
+        LayerCaptionResources_instanceValue = newLayerCaptionResources()
+    LayerCaptionResources_instanceValue
 
-    def _init_fields(self) -> None:
-        self.RESOURCE: str = "/unit_message_bubbled_box.png"
-    
+# Java field initializers run after the base initializer
+proc initFieldsLayerCaptionResources(this: LayerCaptionResources) =
+    this.RESOURCE = "/unit_message_bubbled_box.png"
+    discard
 
-    @staticmethod
-    def getInstance() -> LayerCaptionResources:
+proc getInstance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources {.discardable.} =
         return LayerCaptionResources.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initLayerCaptionResources*(this: LayerCaptionResources) =
+        this.initFieldsLayerCaptionResources()
+        discard
 
-
-def _LayerCaptionResources_instance() -> object:
-    return LayerCaptionResources()
-
-lazy_static(LayerCaptionResources, "instance", _LayerCaptionResources_instance)
+proc newLayerCaptionResources*(): LayerCaptionResources =
+    result = LayerCaptionResources()
+    initLayerCaptionResources(result)
 

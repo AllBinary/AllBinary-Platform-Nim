@@ -1,175 +1,167 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/game/layer/WaypointBehaviorBase as WaypointBehaviorBaseModule
+export WaypointBehaviorBaseModule
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
+export CollidableDestroyableDamageableLayerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/waypoint/WaypointLogHelper as WaypointLogHelperModule
+export WaypointLogHelperModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
+type
+    WaypointSelectedLogHelper* = ref object of WaypointLogHelper
+        logUtil*: LogUtil
+        commonSeps*: CommonSeps
+        stringUtil*: StringUtil
 
+proc newWaypointSelectedLogHelper*(): WaypointSelectedLogHelper
+proc getInstance*(t: typedesc[WaypointSelectedLogHelper]): WaypointSelectedLogHelper {.discardable.}
+method onWaypointEvent*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface)
+method addWaypointFromBuilding*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface)
+method addWaypointFromBuildingList*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface, list: BasicArrayList)
+method insertWaypoint*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string)
+method insertWaypointList*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string, list: BasicArrayList)
+method setRandomGeographicMapCellHistoryList*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList)
+method moveAwayFromBuilding*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface)
+method needToMove*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior: WaypointBehaviorBase)
+method setRandomGeographicMapCellHistory*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface)
+method setCurrentPathGeographicMapCellPosition*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition, currentPathGeographicMapCellPosition: GeographicMapCellPosition)
+method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition)
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
-class WaypointSelectedLogHelper(WaypointLogHelper):
-    instanceC: WaypointSelectedLogHelper = None
+var WaypointSelectedLogHelper_instanceCValue: WaypointSelectedLogHelper
+var WaypointSelectedLogHelper_instanceCSet = false
+proc instanceC*(t: typedesc[WaypointSelectedLogHelper]): WaypointSelectedLogHelper =
+    if not WaypointSelectedLogHelper_instanceCSet:
+        WaypointSelectedLogHelper_instanceCSet = true
+        WaypointSelectedLogHelper_instanceCValue = newWaypointSelectedLogHelper()
+    WaypointSelectedLogHelper_instanceCValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.stringUtil: StringUtil = StringUtil.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsWaypointSelectedLogHelper(this: WaypointSelectedLogHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.stringUtil = StringUtil.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initWaypointSelectedLogHelper*(this: WaypointSelectedLogHelper) =
+    initWaypointLogHelper(this)
+    this.initFieldsWaypointSelectedLogHelper()
 
-    @staticmethod
-    def getInstance() -> WaypointSelectedLogHelper:
+proc newWaypointSelectedLogHelper*(): WaypointSelectedLogHelper =
+    result = WaypointSelectedLogHelper()
+    initWaypointSelectedLogHelper(result)
+
+proc getInstance*(t: typedesc[WaypointSelectedLogHelper]): WaypointSelectedLogHelper {.discardable.} =
         return WaypointSelectedLogHelper.instanceC
-    
 
-    def onWaypointEvent(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method onWaypointEvent*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" onWaypointEvent: ")
         stringBuffer.append(advancedRTSGameLayer.getName())
-        if advancedRTSGameLayer.getParentLayer() is not None:
+        if (not jIsNil(advancedRTSGameLayer.getParentLayer())):
             stringBuffer.append(" With Parent: ")
             stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName())
-        self.logUtil.putF(str(stringBuffer), self, "onWaypointEvent")
-    
+        this.logUtil.putF(stringBuffer.toString(), this, "onWaypointEvent")
 
-    def addWaypointFromBuilding(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method addWaypointFromBuilding*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" Adding Waypoint: ")
         stringBuffer.append(advancedRTSGameLayer.getName())
-        if advancedRTSGameLayer.getParentLayer() is not None:
+        if (not jIsNil(advancedRTSGameLayer.getParentLayer())):
             stringBuffer.append(" With Parent: ")
             stringBuffer.append(advancedRTSGameLayer.getParentLayer().getName())
-        self.logUtil.putF(str(stringBuffer), self, "selected: onWaypointEvent")
-    
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent")
 
-    def addWaypointFromBuildingList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface, list_: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringBuffer: StringMaker = StringMaker()
+method addWaypointFromBuildingList*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface, list: BasicArrayList) =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
         stringBuffer.append(" Waypoints: ")
-        stringBuffer.append(self.stringUtil.toString(list_))
-        self.logUtil.putF(str(stringBuffer), self, "selected: onWaypointEvent")
-    
+        stringBuffer.append(this.stringUtil.toString(list))
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: onWaypointEvent")
 
-    def insertWaypoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: str) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method insertWaypoint*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string) =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
+        stringBuffer.append(this.commonSeps.SPACE)
         stringBuffer.append(waypointName)
         stringBuffer.append(" Insert: ")
         stringBuffer.append(rtsLayer.getName())
         stringBuffer.append(" for Waypoint: ")
-        self.logUtil.putF(str(stringBuffer), self, "selected: insertWaypoint")
-    
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint")
 
-    def insertWaypointList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: str, list_: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        stringBuffer: StringMaker = StringMaker()
+method insertWaypointList*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string, list: BasicArrayList) =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
+        stringBuffer.append(this.commonSeps.SPACE)
         stringBuffer.append(waypointName)
         stringBuffer.append(" Insert: ")
         stringBuffer.append(rtsLayer.getName())
         stringBuffer.append(" Waypoints: ")
-        stringBuffer.append(self.stringUtil.toString(list_))
-        self.logUtil.putF(str(stringBuffer), self, "selected: insertWaypoint")
-    
+        stringBuffer.append(this.stringUtil.toString(list))
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: insertWaypoint")
 
-    def setRandomGeographicMapCellHistoryList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.string.CommonLabels import CommonLabels
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        size: int = pathsList.size()
-        stringBuffer: StringMaker = StringMaker()
+method setRandomGeographicMapCellHistoryList*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) =
+        let size: int32 = pathsList.size()
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(associatedAdvancedRTSGameLayer.getName())
-        stringBuffer.append(self.commonSeps.SPACE)
+        stringBuffer.append(this.commonSeps.SPACE)
         stringBuffer.append(CommonLabels.getInstance().START)
         stringBuffer.appendint(size)
         stringBuffer.append(" -> ")
-        stringBuffer.append(self.stringUtil.toString(pathsList))
-        self.logUtil.putF(str(stringBuffer), self, "selected: setRandomGeographicMapCellHistory")
-    
+        stringBuffer.append(this.stringUtil.toString(pathsList))
+        this.logUtil.putF(stringBuffer.toString(), this, "selected: setRandomGeographicMapCellHistory")
 
-    def moveAwayFromBuilding(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building")), self, "selected: moveAwayFromBuilding")
-    
+method moveAwayFromBuilding*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) =
+        this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" Trying to move away from building").toString(), this, "selected: moveAwayFromBuilding")
 
-    def needToMove(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior: WaypointBehaviorBase) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString())), self, "needToMove")
-    
+method needToMove*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior: WaypointBehaviorBase) =
+        this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(unitWaypointBehavior.getMovementLogicAsString()).toString(), this, "needToMove")
 
-    def setRandomGeographicMapCellHistory(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null")), self, "setRandomGeographicMapCellHistory")
-    
+method setRandomGeographicMapCellHistory*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) =
+        this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" pathsList is null").toString(), this, "setRandomGeographicMapCellHistory")
 
-    def setCurrentPathGeographicMapCellPosition(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition, currentPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        if existingCurrentPathGeographicMapCellPosition is None:
-            self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(self.stringUtil.toString(currentPathGeographicMapCellPosition))), self, "setCurrentPathGeographicMapCellPosition")
-    
+method setCurrentPathGeographicMapCellPosition*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition, currentPathGeographicMapCellPosition: GeographicMapCellPosition) =
+        if (jIsNil(existingCurrentPathGeographicMapCellPosition)):
+            this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" currentPathGeographicMapCellPosition: ").append(this.stringUtil.toString(currentPathGeographicMapCellPosition)).toString(), this, "setCurrentPathGeographicMapCellPosition")
 
-    def setNextUnvisitedPathGeographicMapCellPosition(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition) =
         if existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition:
-            self.logUtil.putF(str(StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(self.stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition))), self, "setNextUnvisitedPathGeographicMapCellPosition")
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+            this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" nextUnvisitedPathGeographicMapCellPosition: ").append(this.stringUtil.toString(nextUnvisitedPathGeographicMapCellPosition)).toString(), this, "setNextUnvisitedPathGeographicMapCellPosition")
 
-
-def _WaypointSelectedLogHelper_instanceC() -> object:
-    return WaypointSelectedLogHelper()
-
-lazy_static(WaypointSelectedLogHelper, "instanceC", _WaypointSelectedLogHelper_instanceC)
+when declared(newWaypointSelectedLogHelperHook0):
+    newWaypointSelectedLogHelperHook0 = proc (): WaypointLogHelper = newWaypointSelectedLogHelper()
 

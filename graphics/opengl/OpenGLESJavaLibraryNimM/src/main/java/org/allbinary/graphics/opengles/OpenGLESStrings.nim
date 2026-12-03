@@ -1,83 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+
+type
+    OpenGLESStrings* = ref object of JObject
+
+proc newOpenGLESStrings*(): OpenGLESStrings
+method set*(this: OpenGLESStrings, gl: GL10) {.base.}
+method initFont*(this: OpenGLESStrings, gl: GL10, width: int32, height: int32) {.base.}
+method update*(this: OpenGLESStrings, gl: GL10, width: int32, height: int32) {.base.}
+method drawChar*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, character: uint16, x: int32, y: int32, anchor: int32) {.base.}
+method drawChars*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, data: JArray[uint16], offset: int32, length: int32, x: int32, y: int32, anchor: int32) {.base.}
+method drawString*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, string: string, x: int32, y: int32, anchor: int32) {.base.}
+method drawSubstring*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, string: string, offset: int32, len: int32, x: int32, y: int32, anchor: int32) {.base.}
+method charWidth*(this: OpenGLESStrings, ch: uint16): int32 {.base, discardable.}
+method charsWidth*(this: OpenGLESStrings, ch: JArray[uint16], offset: int32, length: int32): int32 {.base, discardable.}
+method stringWidth*(this: OpenGLESStrings, string: string): int32 {.base, discardable.}
+method stringWidth*(this: OpenGLESStrings, string: string, offset: int32, len: int32): int32 {.base, discardable.}
 
 
+proc initOpenGLESStrings*(this: OpenGLESStrings) =
+    discard
 
-class OpenGLESStrings:
-    
+proc newOpenGLESStrings*(): OpenGLESStrings =
+    result = OpenGLESStrings()
+    initOpenGLESStrings(result)
 
-    # throws Exception
-    def set(self, gl: GL10) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+method set*(this: OpenGLESStrings, gl: GL10) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    def initFont(self, gl: GL10, width: int, height: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+method initFont*(this: OpenGLESStrings, gl: GL10, width: int32, height: int32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def update(self, gl: GL10, width: int, height: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+method update*(this: OpenGLESStrings, gl: GL10, width: int32, height: int32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    def drawChar(self, gl: GL10, graphics: Graphics, character: str, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
+method drawChar*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, character: uint16, x: int32, y: int32, anchor: int32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    def drawChars(self, gl: GL10, graphics: Graphics, data: list[str], offset: int, length: int, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
+method drawChars*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, data: JArray[uint16], offset: int32, length: int32, x: int32, y: int32, anchor: int32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    def drawString(self, gl: GL10, graphics: Graphics, string: str, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
+method drawString*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, string: string, x: int32, y: int32, anchor: int32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    def drawSubstring(self, gl: GL10, graphics: Graphics, string: str, offset: int, len_: int, x: int, y: int, anchor: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Graphics import Graphics
-        raise RuntimeError()
-    
+method drawSubstring*(this: OpenGLESStrings, gl: GL10, graphics: Graphics, string: string, offset: int32, len: int32, x: int32, y: int32, anchor: int32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    def charWidth(self, ch: str) -> int:
-        raise RuntimeError()
-    
+method charWidth*(this: OpenGLESStrings, ch: uint16): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def charsWidth(self, ch: list[str], offset: int, length: int) -> int:
-        raise RuntimeError()
-    
+method charsWidth*(this: OpenGLESStrings, ch: JArray[uint16], offset: int32, length: int32): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def stringWidth(self, string: str) -> int:
-        raise RuntimeError()
-    
+method stringWidth*(this: OpenGLESStrings, string: string): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # Java overloaded method: Python keeps the last definition
-    def stringWidth(self, string: str, offset: int, len_: int) -> int:
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-
+method stringWidth*(this: OpenGLESStrings, string: string, offset: int32, len: int32): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

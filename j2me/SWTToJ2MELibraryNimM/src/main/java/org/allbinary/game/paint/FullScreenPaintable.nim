@@ -1,71 +1,91 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
 
-from __future__ import annotations
-
-from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
-from org.allbinary.graphics.paint.Paintable import Paintable
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
+import org/allbinary/graphics/font/MyFontProcessor as MyFontProcessorModule
+export MyFontProcessorModule
+import org/allbinary/graphics/font/UpdateMyFontInterface as UpdateMyFontInterfaceModule
+export UpdateMyFontInterfaceModule
+import org/allbinary/graphics/paint/Paintable as PaintableModule
+export PaintableModule
 
 #SwtToJ2ME
-class FullScreenPaintable(Paintable, UpdateMyFontInterface):
+type
+    FullScreenPaintable* = ref object of Paintable
+        displayInfo*: DisplayInfoSingleton
+        myFontProcessor*: MyFontProcessor
+        FULLSCREEN_TEXT*: string
+        anchor*: int32
+        Y*: int32
+        beginWidth*: int32
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.Anchor import Anchor
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-        self.displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.myFontProcessor: MyFontProcessor = UpdateMyFontProcessor(self)
-        self.FULLSCREEN_TEXT: str = "F11 - Toggle Fullscreen"
-        self.anchor: int = Anchor.TOP_LEFT
-        self.Y: int = 0
-        self.beginWidth: int = 0
-    
+converter jAsUpdateMyFontInterface*(value: FullScreenPaintable): UpdateMyFontInterface = cast[UpdateMyFontInterface](value)
+proc newFullScreenPaintable*(): FullScreenPaintable
+proc initFullScreenPaintable*(this: FullScreenPaintable)
+proc getInstance*(t: typedesc[FullScreenPaintable]): FullScreenPaintable {.discardable.}
+method updateMeasurement*(this: FullScreenPaintable, graphics: Graphics)
+method paint*(this: FullScreenPaintable, graphics: Graphics)
+import javax/microedition/lcdui/Font as FontModule
+export FontModule
+import org/allbinary/graphics/Anchor as AnchorModule
+export AnchorModule
+import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
+export UpdateMyFontProcessorModule
 
-    @staticmethod
-    def getInstance() -> FullScreenPaintable:
-        return FullScreenPaintable()
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+# Java field initializers run after the base initializer
+proc initFieldsFullScreenPaintable(this: FullScreenPaintable) =
+    this.displayInfo = DisplayInfoSingleton.getInstance()
+    this.myFontProcessor = newUpdateMyFontProcessor(this)
+    this.FULLSCREEN_TEXT = "F11 - Toggle Fullscreen"
+    this.anchor = Anchor.TOP_LEFT
+    this.Y = 0
+    this.beginWidth = 0
+    discard
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        font: Font = graphics.getFont()
-        self.Y = 4 * font.getHeight()
-        self.beginWidth = (font.stringWidth(self.FULLSCREEN_TEXT) >> 1)
-        self.myFontProcessor = MyFontProcessor.getInstance()
-    
+proc getInstance*(t: typedesc[FullScreenPaintable]): FullScreenPaintable {.discardable.} =
+        return newFullScreenPaintable()
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.myFontProcessor.process(graphics)
-        halfWidth: int = self.displayInfo.getLastHalfWidth()
-        height: int = self.displayInfo.getLastHeight()
-        graphics.drawString(self.FULLSCREEN_TEXT, halfWidth - self.beginWidth, height - self.Y, self.anchor)
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.Anchor import Anchor
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
+proc initFullScreenPaintable*(this: FullScreenPaintable) =
+        initPaintable(this)
+        this.initFieldsFullScreenPaintable()
+        discard
 
+proc newFullScreenPaintable*(): FullScreenPaintable =
+    result = FullScreenPaintable()
+    initFullScreenPaintable(result)
+
+method updateMeasurement*(this: FullScreenPaintable, graphics: Graphics) =
+        let font: Font = graphics.getFont()
+        this.Y = 4 *% font.getHeight()
+        this.beginWidth = (ashr(font.stringWidth(this.FULLSCREEN_TEXT), 1))
+        this.myFontProcessor = MyFontProcessor.getInstance()
+
+method paint*(this: FullScreenPaintable, graphics: Graphics) =
+        this.myFontProcessor.process(graphics)
+        let halfWidth: int32 = this.displayInfo.getLastHalfWidth()
+        let height: int32 = this.displayInfo.getLastHeight()
+        graphics.drawString(this.FULLSCREEN_TEXT, halfWidth -% this.beginWidth, height -% this.Y, this.anchor)
+
+when declared(newFullScreenPaintableHook0):
+    newFullScreenPaintableHook0 = proc (): Paintable = newFullScreenPaintable()
 

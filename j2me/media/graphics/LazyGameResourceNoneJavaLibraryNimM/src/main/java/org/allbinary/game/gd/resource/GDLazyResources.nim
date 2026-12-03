@@ -1,42 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.gd.resource
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GDLazyResources* = ref object of JObject
+        imageResourceWidthArray*: JArray[int32]
+        imageResourceHeightArray*: JArray[int32]
+        requiredResourcesBeforeLoadingArray*: JArray[string]
 
+proc newGDLazyResources*(): GDLazyResources
+proc getInstance*(t: typedesc[GDLazyResources]): GDLazyResources {.discardable.}
 
-class GDLazyResources:
-    instance: GDLazyResources = None
+var GDLazyResources_instanceValue: GDLazyResources
+var GDLazyResources_instanceSet = false
+proc instance*(t: typedesc[GDLazyResources]): GDLazyResources =
+    if not GDLazyResources_instanceSet:
+        GDLazyResources_instanceSet = true
+        GDLazyResources_instanceValue = newGDLazyResources()
+    GDLazyResources_instanceValue
 
-    def _init_fields(self) -> None:
-        self.imageResourceWidthArray: list[int] = []
-        self.imageResourceHeightArray: list[int] = []
-        self.requiredResourcesBeforeLoadingArray: list[str] = []
+# Java field initializers run after the base initializer
+proc initFieldsGDLazyResources(this: GDLazyResources) =
+    this.imageResourceWidthArray = newJArrayFrom[int32]([])
+    this.imageResourceHeightArray = newJArrayFrom[int32]([])
+    this.requiredResourcesBeforeLoadingArray = newJArrayFrom[string]([])
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initGDLazyResources*(this: GDLazyResources) =
+    this.initFieldsGDLazyResources()
 
-    @staticmethod
-    def getInstance() -> GDLazyResources:
+proc newGDLazyResources*(): GDLazyResources =
+    result = GDLazyResources()
+    initGDLazyResources(result)
+
+proc getInstance*(t: typedesc[GDLazyResources]): GDLazyResources {.discardable.} =
         return GDLazyResources.instance
-
-
-def _GDLazyResources_instance() -> object:
-    return GDLazyResources()
-
-lazy_static(GDLazyResources, "instance", _GDLazyResources_instance)
 

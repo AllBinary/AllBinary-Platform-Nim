@@ -1,41 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/audio/CompositeSound as CompositeSoundModule
+export CompositeSoundModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.CompositeSound import CompositeSound
+type
+    SelectBuildingSound* = ref object of CompositeSound
 
+proc newSelectBuildingSound*(): SelectBuildingSound
+proc initSelectBuildingSound*(this: SelectBuildingSound)
+proc getInstance*(t: typedesc[SelectBuildingSound]): Sound {.discardable.}
 
-class SelectBuildingSound(CompositeSound):
-    soundInterface: Sound = None
-    
+var SelectBuildingSound_soundInterfaceValue: Sound
+var SelectBuildingSound_soundInterfaceSet = false
+proc soundInterface*(t: typedesc[SelectBuildingSound]): Sound =
+    if not SelectBuildingSound_soundInterfaceSet:
+        SelectBuildingSound_soundInterfaceSet = true
+        SelectBuildingSound_soundInterfaceValue = newSelectBuildingSound()
+    SelectBuildingSound_soundInterfaceValue
+proc `soundInterface=`*(t: typedesc[SelectBuildingSound], value: Sound) =
+    SelectBuildingSound_soundInterfaceSet = true
+    SelectBuildingSound_soundInterfaceValue = value
 
-    def __init__(self) -> None:
-        super().__init__("resource:/wav/select_building.wav")
-    
+proc initSelectBuildingSound*(this: SelectBuildingSound) =
+        initCompositeSound(this, "resource:/wav/select_building.wav")
 
-    @staticmethod
-    def getInstance() -> Sound:
-        from org.allbinary.media.audio.Sound import Sound
+proc newSelectBuildingSound*(): SelectBuildingSound =
+    result = SelectBuildingSound()
+    initSelectBuildingSound(result)
+
+proc getInstance*(t: typedesc[SelectBuildingSound]): Sound {.discardable.} =
         return SelectBuildingSound.soundInterface
-# from org.allbinary.media.audio.Sound import Sound
 
-
-def _SelectBuildingSound_soundInterface() -> object:
-    from org.allbinary.media.audio.Sound import Sound
-    return SelectBuildingSound()
-
-lazy_static(SelectBuildingSound, "soundInterface", _SelectBuildingSound_soundInterface)
+when declared(newSelectBuildingSoundHook0):
+    newSelectBuildingSoundHook0 = proc (): CompositeSound = newSelectBuildingSound()
 

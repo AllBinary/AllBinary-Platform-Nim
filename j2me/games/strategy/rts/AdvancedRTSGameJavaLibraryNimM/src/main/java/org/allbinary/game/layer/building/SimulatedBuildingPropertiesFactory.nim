@@ -1,75 +1,87 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.building
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/combat/damage/DamageFloaters as DamageFloatersModule
+export DamageFloatersModule
+import org/allbinary/game/tracking/TrackingEvent as TrackingEventModule
+export TrackingEventModule
+import org/allbinary/graphics/paint/Paintable as PaintableModule
+export PaintableModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/game/layer/building/BuildingPropertiesFactory as BuildingPropertiesFactoryModule
+export BuildingPropertiesFactoryModule
+import org/allbinary/game/layer/building/BuildingLayer as BuildingLayerModule
+export BuildingLayerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.building.BuildingPropertiesFactory import BuildingPropertiesFactory
+type
+    SimulatedBuildingPropertiesFactory* = ref object of BuildingPropertiesFactory
 
+proc newSimulatedBuildingPropertiesFactory*(): SimulatedBuildingPropertiesFactory
+proc getInstance*(t: typedesc[SimulatedBuildingPropertiesFactory]): SimulatedBuildingPropertiesFactory {.discardable.}
+method getEfficiencyPerLevel*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): int32 {.discardable.}
+method getDamageFloaters*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): DamageFloaters {.discardable.}
+method getHealthBar*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): Paintable {.discardable.}
+method getHashtable*(this: SimulatedBuildingPropertiesFactory): ABHashtable {.discardable.}
+method getTrackingEvent*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): TrackingEvent {.discardable.}
+import org/allbinary/game/tracking/TrackingEventHandler as TrackingEventHandlerModule
+export TrackingEventHandlerModule
+import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
+export NullPaintableModule
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
 
-class SimulatedBuildingPropertiesFactory(BuildingPropertiesFactory):
-    instanceC: SimulatedBuildingPropertiesFactory = None
+var SimulatedBuildingPropertiesFactory_instanceCValue: SimulatedBuildingPropertiesFactory
+var SimulatedBuildingPropertiesFactory_instanceCSet = false
+proc instanceC*(t: typedesc[SimulatedBuildingPropertiesFactory]): SimulatedBuildingPropertiesFactory =
+    if not SimulatedBuildingPropertiesFactory_instanceCSet:
+        SimulatedBuildingPropertiesFactory_instanceCSet = true
+        SimulatedBuildingPropertiesFactory_instanceCValue = newSimulatedBuildingPropertiesFactory()
+    SimulatedBuildingPropertiesFactory_instanceCValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initSimulatedBuildingPropertiesFactory*(this: SimulatedBuildingPropertiesFactory) =
+    initBuildingPropertiesFactory(this)
 
-    @staticmethod
-    def getInstance() -> SimulatedBuildingPropertiesFactory:
+proc newSimulatedBuildingPropertiesFactory*(): SimulatedBuildingPropertiesFactory =
+    result = SimulatedBuildingPropertiesFactory()
+    initSimulatedBuildingPropertiesFactory(result)
+
+proc getInstance*(t: typedesc[SimulatedBuildingPropertiesFactory]): SimulatedBuildingPropertiesFactory {.discardable.} =
         return SimulatedBuildingPropertiesFactory.instanceC
-    
 
-    def getEfficiencyPerLevel(self, buildingLayer: BuildingLayer) -> int:
+method getEfficiencyPerLevel*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): int32 {.discardable.} =
         return 0
-    
 
-    def getDamageFloaters(self, buildingLayer: BuildingLayer) -> DamageFloaters:
-        from org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
-        damageFloaters: DamageFloaters = DamageFloaters.getInstance()
-        self.damageFloatersPaintableInterface = damageFloaters
+method getDamageFloaters*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): DamageFloaters {.discardable.} =
+        let damageFloaters: DamageFloaters = DamageFloaters.getInstance()
+        this.damageFloatersPaintableInterface = damageFloaters
         return damageFloaters
-    
 
-    # throws Exception
-    def getHealthBar(self, buildingLayer: BuildingLayer) -> Paintable:
-        from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-        from org.allbinary.graphics.paint.Paintable import Paintable
+method getHealthBar*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): Paintable {.discardable.} =
         return NullPaintable.getInstance()
-    
 
-    def getHashtable(self) -> ABHashtable[object, object]:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
+method getHashtable*(this: SimulatedBuildingPropertiesFactory): ABHashtable {.discardable.} =
         return StdUtil.getInstance().NULL_TABLE
-    
 
-    def getTrackingEvent(self, buildingLayer: BuildingLayer) -> TrackingEvent:
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-        from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-        return TrackingEvent(TrackingEventHandler.getInstance())
-# from org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
-# from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-# from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-# from org.allbinary.graphics.paint.Paintable import Paintable
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.util.ABHashtable import ABHashtable
+method getTrackingEvent*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): TrackingEvent {.discardable.} =
+        return newTrackingEvent(TrackingEventHandler.getInstance())
 
-
-def _SimulatedBuildingPropertiesFactory_instanceC() -> object:
-    return SimulatedBuildingPropertiesFactory()
-
-lazy_static(SimulatedBuildingPropertiesFactory, "instanceC", _SimulatedBuildingPropertiesFactory_instanceC)
+when declared(newSimulatedBuildingPropertiesFactoryHook0):
+    newSimulatedBuildingPropertiesFactoryHook0 = proc (): BuildingPropertiesFactory = newSimulatedBuildingPropertiesFactory()
 

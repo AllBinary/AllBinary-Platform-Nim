@@ -1,49 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory as RaceTrackGeographicMapCellTypeFactoryModule
+export RaceTrackGeographicMapCellTypeFactoryModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
+type
+    EmptyRaceRaceTrackGeographicMapCellTypeFactory* = ref object of RaceTrackGeographicMapCellTypeFactory
 
+proc newEmptyRaceRaceTrackGeographicMapCellTypeFactory*(): EmptyRaceRaceTrackGeographicMapCellTypeFactory
+proc initEmptyRaceRaceTrackGeographicMapCellTypeFactory*(this: EmptyRaceRaceTrackGeographicMapCellTypeFactory)
+proc getInstance*(t: typedesc[EmptyRaceRaceTrackGeographicMapCellTypeFactory]): EmptyRaceRaceTrackGeographicMapCellTypeFactory {.discardable.}
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData as PathFindingNodeCostInfoDataModule
+export PathFindingNodeCostInfoDataModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType as RaceTrackGeographicMapCellTypeModule
+export RaceTrackGeographicMapCellTypeModule
 
-class EmptyRaceRaceTrackGeographicMapCellTypeFactory(RaceTrackGeographicMapCellTypeFactory):
-    instanceC: EmptyRaceRaceTrackGeographicMapCellTypeFactory = None
-    
+var EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue: EmptyRaceRaceTrackGeographicMapCellTypeFactory
+var EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet = false
+proc instanceC*(t: typedesc[EmptyRaceRaceTrackGeographicMapCellTypeFactory]): EmptyRaceRaceTrackGeographicMapCellTypeFactory =
+    if not EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet:
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet = true
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+    EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
-    @staticmethod
-    def getInstance() -> EmptyRaceRaceTrackGeographicMapCellTypeFactory:
+proc getInstance*(t: typedesc[EmptyRaceRaceTrackGeographicMapCellTypeFactory]): EmptyRaceRaceTrackGeographicMapCellTypeFactory {.discardable.} =
         return EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData import PathFindingNodeCostInfoData
-        super().__init__()
-        commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.EMPTY_CELL_TYPE = RaceTrackGeographicMapCellType(commonStrings.EMPTY, 0, PathFindingNodeCostInfoData.getInstance().MAX_NODE_COST, 1)
-        self.EASY_CELL_TYPE = RaceTrackGeographicMapCellType("Easy", 19, 1, 0)
-        self.FINISH_LINE_ROAD_CELL_TYPE = self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData import PathFindingNodeCostInfoData
+proc initEmptyRaceRaceTrackGeographicMapCellTypeFactory*(this: EmptyRaceRaceTrackGeographicMapCellTypeFactory) =
+        initRaceTrackGeographicMapCellTypeFactory(this)
+        let commonStrings: CommonStrings = CommonStrings.getInstance()
+        this.EMPTY_CELL_TYPE = newRaceTrackGeographicMapCellType(commonStrings.EMPTY, 0, PathFindingNodeCostInfoData.getInstance().MAX_NODE_COST, 1)
+        this.EASY_CELL_TYPE = newRaceTrackGeographicMapCellType("Easy", 19, 1, 0)
+        this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
 
+proc newEmptyRaceRaceTrackGeographicMapCellTypeFactory*(): EmptyRaceRaceTrackGeographicMapCellTypeFactory =
+    result = EmptyRaceRaceTrackGeographicMapCellTypeFactory()
+    initEmptyRaceRaceTrackGeographicMapCellTypeFactory(result)
 
-def _EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceC() -> object:
-    return EmptyRaceRaceTrackGeographicMapCellTypeFactory()
-
-lazy_static(EmptyRaceRaceTrackGeographicMapCellTypeFactory, "instanceC", _EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceC)
+when declared(newEmptyRaceRaceTrackGeographicMapCellTypeFactoryHook0):
+    newEmptyRaceRaceTrackGeographicMapCellTypeFactoryHook0 = proc (): RaceTrackGeographicMapCellTypeFactory = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
 

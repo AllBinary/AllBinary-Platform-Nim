@@ -1,175 +1,161 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule
+export CollidableCompositeLayerModule
+import org/allbinary/game/layer/CollidableRTSBehavior as CollidableRTSBehaviorModule
+export CollidableRTSBehaviorModule
+import org/allbinary/game/layer/geographic/map/LayerPartialCellPositionsUtil as LayerPartialCellPositionsUtilModule
+export LayerPartialCellPositionsUtilModule
+import org/allbinary/game/layer/unit/SimpleSteeringVisitor as SimpleSteeringVisitorModule
+export SimpleSteeringVisitorModule
+import org/allbinary/game/layer/unit/UnitLayer as UnitLayerModule
+export UnitLayerModule
 
-from org.allbinary.game.layer.SteeringVisitor import SteeringVisitor
-from org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
+type
+    CollidableUnitBehavior* = ref object of CollidableRTSBehavior
+        layerPartialCellPositionsUtil*: LayerPartialCellPositionsUtil
+        simpleSteeringVisitor*: SimpleSteeringVisitor
+
+proc newCollidableUnitBehavior*(collidable: bool): CollidableUnitBehavior
+proc initCollidableUnitBehavior*(this: CollidableUnitBehavior, collidable: bool)
+method collideNone*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer)
+method steer*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): bool {.base, discardable.}
+method chase*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) {.base.}
+method collideUnit*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, unitLayer: UnitLayer) {.base.}
+import javax/microedition/lcdui/Canvas as CanvasModule
+export CanvasModule
+import org/allbinary/game/layer/SteeringVisitor as SteeringVisitorModule
+export SteeringVisitorModule
+import org/allbinary/game/layer/AdvancedRTSGameLayer as AdvancedRTSGameLayerModule
+export AdvancedRTSGameLayerModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/input/event/GameKeyEventFactory as GameKeyEventFactoryModule
+export GameKeyEventFactoryModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/game/layer/TiledLayerUtil as TiledLayerUtilModule
+export TiledLayerUtilModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface as GeographicMapCompositeInterfaceModule
+export GeographicMapCompositeInterfaceModule
+import org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory as DropCellPositionHistoryModule
+export DropCellPositionHistoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
 
-class CollidableUnitBehavior(CollidableRTSBehavior):
-    class SimpleSteeringVisitor(SteeringVisitor):
+# Java field initializers run after the base initializer
+proc initFieldsCollidableUnitBehavior(this: CollidableUnitBehavior) =
+    this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
+    this.simpleSteeringVisitor = newSimpleSteeringVisitor()
+    discard
 
-        def __init__(self) -> None:
-            super().__init__()
-        
+proc initCollidableUnitBehavior*(this: CollidableUnitBehavior, collidable: bool) =
+        initCollidableRTSBehavior(this, collidable)
+        this.initFieldsCollidableUnitBehavior()
 
-        def visit(self, anyType: object) -> object:
-            from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-            from org.allbinary.logic.NullUtil import NullUtil
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            try:
-                ownerLayer: CollidableCompositeLayer = anyType
-                if self.getList().size() > 0:
-                    allbinaryLayer: CollidableCompositeLayer = self.getList().get(0)
-                    clear: bool = self.steer(ownerLayer, allbinaryLayer)
-                    if clear:
-                        self.getList().clear()
-                        return NullUtil.getInstance().NULL_OBJECT
-                    return BooleanFactory.getInstance().TRUE
-                return NullUtil.getInstance().NULL_OBJECT
-            except Exception as e:
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, self, "visit", e)
-                return NullUtil.getInstance().NULL_OBJECT
+proc newCollidableUnitBehavior*(collidable: bool): CollidableUnitBehavior =
+    result = CollidableUnitBehavior()
+    initCollidableUnitBehavior(result, collidable)
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil import LayerPartialCellPositionsUtil
-        self.layerPartialCellPositionsUtil: LayerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
-        self.simpleSteeringVisitor: SimpleSteeringVisitor = SimpleSteeringVisitor()
-    
-
-    def __init__(self, collidable: bool) -> None:
-        super().__init__(collidable)
-        self._init_fields()
-    
-
-    # throws Exception
-    def collideNone(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        self.chase(ownerLayer, collidableInterfaceCompositeInterface)
-        rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface
+method collideNone*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =
+        this.chase(ownerLayer, collidableInterfaceCompositeInterface)
+        let rtsLayer: AdvancedRTSGameLayer = AdvancedRTSGameLayer(JObject(collidableInterfaceCompositeInterface))
         if rtsLayer.getType() == UnitLayer.getStaticType():
-            self.collideUnit(ownerLayer, rtsLayer)
-    
+            this.collideUnit(ownerLayer, UnitLayer(JObject(rtsLayer)))
 
-    # throws Exception
-    def steer(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> bool:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.game.input.event.GameKeyEventFactory import GameKeyEventFactory
-        from org.allbinary.math.AngleInfo import AngleInfo
-        ownerUnitLayer: UnitLayer = ownerLayer
-        unitLayer: UnitLayer = collidableInterfaceCompositeInterface
-        angleInfo2: AngleInfo = unitLayer.getRotationAnimationInterface().getAngleInfoP()
-        angleInfo: AngleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP()
-        angle: int = angleInfo.getAngle() - angleInfo2.getAngle()
+method steer*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): bool {.base, discardable.} =
+        let ownerUnitLayer: UnitLayer = UnitLayer(JObject(ownerLayer))
+        let unitLayer: UnitLayer = UnitLayer(JObject(collidableInterfaceCompositeInterface))
+        let angleInfo2: AngleInfo = unitLayer.getRotationAnimationInterface().getAngleInfoP()
+        let angleInfo: AngleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP()
+        let angle: int32 = angleInfo.getAngle() - angleInfo2.getAngle()
         if angle < 90 or angle > 270:
-            return True
+            return true
         elif angle >= 90 or angle <= 270:
             ownerUnitLayer.getGameKeyEventList().add(GameKeyEventFactory.getInstance().getInstanceForKey(ownerUnitLayer, Canvas.RIGHT))
-            return False
-        raise Exception("Error")
-    
+            return false
+        raise newJException("Exception", "Error")
 
-    # throws Exception
-    def chase(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        rtsLayer: AdvancedRTSGameLayer = collidableInterfaceCompositeInterface
+method chase*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) {.base.} =
+        let rtsLayer: AdvancedRTSGameLayer = AdvancedRTSGameLayer(JObject(collidableInterfaceCompositeInterface))
         if rtsLayer.getType() == UnitLayer.getStaticType():
-            if not self.simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface):
-                self.simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface)
-            ownerUnitLayer: UnitLayer = ownerLayer
-            list_: BasicArrayList = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList()
-            if not list_.contains(self.simpleSteeringVisitor):
-                list_.add(self.simpleSteeringVisitor)
-    
+            if (not this.simpleSteeringVisitor.getList().contains(collidableInterfaceCompositeInterface)):
+                this.simpleSteeringVisitor.getList().add(collidableInterfaceCompositeInterface)
+            let ownerUnitLayer: UnitLayer = UnitLayer(JObject(ownerLayer))
+            let list: BasicArrayList = ownerUnitLayer.getUnitWaypointBehavior().getSteeringVisitorList()
+            if (not list.contains(this.simpleSteeringVisitor)):
+                list.add(this.simpleSteeringVisitor)
 
-    # throws Exception
-    def collideUnit(self, ownerLayer: CollidableCompositeLayer, unitLayer: UnitLayer) -> None:
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.game.layer.TiledLayerUtil import TiledLayerUtil
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        ownerUnitLayer: UnitLayer = ownerLayer
-        partialPositionList: BasicArrayList = UnitLayer.getPartialpositionlist()
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = ownerUnitLayer.allBinaryGameLayerManagerP
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        basicGeographicMap: BasicGeographicMap = geographicMapInterface
-        dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()
-        tiledLayerUtil: TiledLayerUtil = TiledLayerUtil.getInstance()
-        tiledLayer: AllBinaryTiledLayer = basicGeographicMap.getAllBinaryTiledLayer()
+method collideUnit*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, unitLayer: UnitLayer) {.base.} =
+        let ownerUnitLayer: UnitLayer = UnitLayer(JObject(ownerLayer))
+        let partialPositionList: BasicArrayList = UnitLayer.getPartialpositionlist()
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(ownerUnitLayer.allBinaryGameLayerManagerP))
+        let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
+        let basicGeographicMap: BasicGeographicMap = geographicMapInterface
+        let dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()
+        let tiledLayerUtil: TiledLayerUtil = TiledLayerUtil.getInstance()
+        let tiledLayer: AllBinaryTiledLayer = basicGeographicMap.getAllBinaryTiledLayer()
         if ownerLayer.getXP() < unitLayer.getXP() and ownerLayer.getX2() > unitLayer.getXP():
-            diff: int = ownerLayer.getWidth() + 1
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = unitLayer.getXP() - diff
-                y: int = ownerLayer.getYP()
+            let diff: int32 = ownerLayer.getWidth() +% 1
+            this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, -diff, 0, partialPositionList)
+            if (not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
+                var x: int32 = unitLayer.getXP() -% diff
+                var y: int32 = ownerLayer.getYP()
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
                 ownerLayer.setPosition(x, y, ownerLayer.getZP())
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = unitLayer.getXP() + diff
-                y: int = unitLayer.getYP()
+            this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
+            if (not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
+                var x: int32 = unitLayer.getXP() +% diff
+                var y: int32 = unitLayer.getYP()
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight())
                 unitLayer.setPosition(x, y, unitLayer.getZP())
         if ownerLayer.getYP() < unitLayer.getYP() and ownerLayer.getY2() > unitLayer.getYP():
-            diff: int = ownerLayer.getHeight() + 1
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = ownerLayer.getXP()
-                y: int = unitLayer.getYP() - diff
+            var diff: int32 = ownerLayer.getHeight() +% 1
+            this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, ownerLayer, 0, -diff, partialPositionList)
+            if (not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
+                var x: int32 = ownerLayer.getXP()
+                var y: int32 = unitLayer.getYP() -% diff
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, ownerLayer.getWidth())
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, ownerLayer.getHeight())
                 ownerLayer.setPosition(x, y, ownerLayer.getZP())
-            self.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
-            if not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList):
-                x: int = unitLayer.getXP()
-                y: int = unitLayer.getYP() + diff
+            this.layerPartialCellPositionsUtil.getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
+            if (not dropCellPositionHistory.anyCellPositionWithDrop(partialPositionList)):
+                var x: int32 = unitLayer.getXP()
+                var y: int32 = unitLayer.getYP() +% diff
                 x = tiledLayerUtil.keepOnMapX(tiledLayer, x, unitLayer.getWidth())
                 y = tiledLayerUtil.keepOnMapY(tiledLayer, y, unitLayer.getHeight())
                 unitLayer.setPosition(x, y, unitLayer.getZP())
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-# from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.game.input.event.GameKeyEventFactory import GameKeyEventFactory
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.layer.TiledLayerUtil import TiledLayerUtil
-# from org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil import LayerPartialCellPositionsUtil
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when declared(newCollidableUnitBehaviorHook1):
+    newCollidableUnitBehaviorHook1 = proc (collidable: bool): CollidableRTSBehavior = newCollidableUnitBehavior(collidable)
 

@@ -1,91 +1,114 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
+import org/allbinary/math/LayerDistanceUtil as LayerDistanceUtilModule
+export LayerDistanceUtilModule
+import org/allbinary/thread/PriorityRunnable as PriorityRunnableModule
+export PriorityRunnableModule
+import org/allbinary/thread/RunnableInterface as RunnableInterfaceModule
+export RunnableInterfaceModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
 
-import threading
-from org.allbinary.thread.PriorityRunnable import PriorityRunnable
-from org.allbinary.thread.RunnableInterface import RunnableInterface
+type
+    WaypointPathRunnableBase* = ref object of RunnableInterface
+        layerDistanceUtil*: LayerDistanceUtil
+        pathFindingLayer*: PathFindingLayerInterface
+        targetPathFindingLayer*: PathFindingLayerInterface
+        priorityP*: int32
+        runningP*: bool
+
+converter jAsPriorityRunnable*(value: WaypointPathRunnableBase): PriorityRunnable = cast[PriorityRunnable](value)
+proc newWaypointPathRunnableBase*(): WaypointPathRunnableBase
+method isRunning*(this: WaypointPathRunnableBase): bool {.discardable.}
+method setRunning*(this: WaypointPathRunnableBase, isRunning: bool)
+method setThread*(this: WaypointPathRunnableBase, thread: JThread)
+method setTargetLayer*(this: WaypointPathRunnableBase, waypointLayer: PathFindingLayerInterface) {.base.}
+method setPriority*(this: WaypointPathRunnableBase) {.base.}
+method getTargetLayer*(this: WaypointPathRunnableBase): PathFindingLayerInterface {.base, discardable.}
+method setUnitLayer*(this: WaypointPathRunnableBase, unitLayer: PathFindingLayerInterface) {.base.}
+method getPriority*(this: WaypointPathRunnableBase): int32 {.discardable.}
+method isDone*(this: WaypointPathRunnableBase): bool {.discardable.}
+method run*(this: WaypointPathRunnableBase)
+method reset*(this: WaypointPathRunnableBase)
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
 
 
-class WaypointPathRunnableBase(RunnableInterface, PriorityRunnable):
+# Java field initializers run after the base initializer
+proc initFieldsWaypointPathRunnableBase(this: WaypointPathRunnableBase) =
+    this.layerDistanceUtil = LayerDistanceUtil.getInstance()
+    this.pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
+    this.targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
+    this.priorityP = Integer.MAX_VALUE
+    this.runningP = false
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.math.LayerDistanceUtil import LayerDistanceUtil
-        self.layerDistanceUtil: LayerDistanceUtil = LayerDistanceUtil.getInstance()
-        self.pathFindingLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-        self.targetPathFindingLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-        self.priorityP: int = 2147483647
-        self.runningP: bool = False
+proc initWaypointPathRunnableBase*(this: WaypointPathRunnableBase) =
+    this.initFieldsWaypointPathRunnableBase()
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc newWaypointPathRunnableBase*(): WaypointPathRunnableBase =
+    result = WaypointPathRunnableBase()
+    initWaypointPathRunnableBase(result)
 
-    def isRunning(self) -> bool:
-        return self.runningP
-    
+method isRunning*(this: WaypointPathRunnableBase): bool {.discardable.} =
+        return this.runningP
 
-    def setRunning(self, isRunning: bool) -> None:
-        self.runningP = isRunning
-    
+method setRunning*(this: WaypointPathRunnableBase, isRunning: bool) =
+        this.runningP = isRunning
 
-    # throws Exception
-    def setThread(self, thread: threading.Thread) -> None:
-        pass
-    
+method setThread*(this: WaypointPathRunnableBase, thread: JThread) =
+        discard
 
-    def setTargetLayer(self, waypointLayer: PathFindingLayerInterface) -> None:
-        self.targetPathFindingLayer = waypointLayer
-        self.setPriority()
-    
+method setTargetLayer*(this: WaypointPathRunnableBase, waypointLayer: PathFindingLayerInterface) {.base.} =
+        this.targetPathFindingLayer = waypointLayer
+        this.setPriority()
 
-    def setPriority(self) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        pathFindingLayer: AllBinaryLayer = self.pathFindingLayer
-        targetLayer: AllBinaryLayer = self.targetPathFindingLayer
-        if targetLayer is not None:
-            distance: int = self.layerDistanceUtil.getDistance(targetLayer, pathFindingLayer)
-            distanceCategory: int = int(distance / 70)
-            self.priorityP = distanceCategory
-    
+method setPriority*(this: WaypointPathRunnableBase) {.base.} =
+        let pathFindingLayer: AllBinaryLayer = AllBinaryLayer(JObject(this.pathFindingLayer))
+        let targetLayer: AllBinaryLayer = AllBinaryLayer(JObject(this.targetPathFindingLayer))
+        if (not jIsNil(targetLayer)):
+            let distance: int32 = this.layerDistanceUtil.getDistance(targetLayer, pathFindingLayer)
+            let distanceCategory: int32 = distance div 70
+            this.priorityP = distanceCategory
 
-    def getTargetLayer(self) -> PathFindingLayerInterface:
-        return self.targetPathFindingLayer
-    
+method getTargetLayer*(this: WaypointPathRunnableBase): PathFindingLayerInterface {.base, discardable.} =
+        return this.targetPathFindingLayer
 
-    def setUnitLayer(self, unitLayer: PathFindingLayerInterface) -> None:
-        self.pathFindingLayer = unitLayer
-    
+method setUnitLayer*(this: WaypointPathRunnableBase, unitLayer: PathFindingLayerInterface) {.base.} =
+        this.pathFindingLayer = unitLayer
 
-    def getPriority(self) -> int:
-        return self.priorityP
-    
+method getPriority*(this: WaypointPathRunnableBase): int32 {.discardable.} =
+        return this.priorityP
 
-    def isDone(self) -> bool:
-        return True
-    
+method isDone*(this: WaypointPathRunnableBase): bool {.discardable.} =
+        return true
 
-    def run(self) -> None:
-        pass
-    
+method run*(this: WaypointPathRunnableBase) =
+        discard
 
-    def reset(self) -> None:
-        pass
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.math.LayerDistanceUtil import LayerDistanceUtil
-from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-
+method reset*(this: WaypointPathRunnableBase) =
+        discard
 

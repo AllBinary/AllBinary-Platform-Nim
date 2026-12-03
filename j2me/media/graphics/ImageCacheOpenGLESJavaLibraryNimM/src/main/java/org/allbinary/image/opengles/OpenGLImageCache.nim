@@ -1,124 +1,141 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
-
-import threading
-from org.allbinary.image.ImageCache import ImageCache
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3 as AllBinaryRendererBase3Module
+export AllBinaryRendererBase3Module
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/image/ImageCache as ImageCacheModule
+export ImageCacheModule
+import org/allbinary/image/PreResourceImageUtil as PreResourceImageUtilModule
+export PreResourceImageUtilModule
+import org/allbinary/thread/SynchObject as SynchObjectModule
+export SynchObjectModule
 
 #ImageCacheOpenGLESJavaLibrary
-class OpenGLImageCache(ImageCache):
-    _lock = threading.RLock()
+type
+    OpenGLImageCache* = ref object of ImageCache
+        imageCache*: ImageCache
+        preResourceImageUtil*: PreResourceImageUtil
+        gl*: GL10
+        lockOfOpenGLImageCache*: SynchObject
+        list*: BasicArrayList
+        renderer*: AllBinaryRendererBase3
 
-    def _init_fields(self) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.device.NullGL10 import NullGL10
-        from org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3 import AllBinaryRendererBase3
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        from org.allbinary.thread.SynchObject import SynchObject
-        self.imageCache: ImageCache = ImageCacheFactory.getInstance()
-        self.preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-        self.gl: GL10 = NullGL10.NULL_GL10
-        self.lock: SynchObject = SynchObject()
-        self.list_: BasicArrayList = BasicArrayListD()
-        self.renderer: AllBinaryRendererBase3 = AllBinaryRendererBase3()
-    
+proc newOpenGLImageCache*(): OpenGLImageCache
+proc initOpenGLImageCache*(this: OpenGLImageCache)
+method addListener*(this: OpenGLImageCache, renderer: JObject)
+method update*(this: OpenGLImageCache, gl: GL10) {.base.}
+method createImage*(this: OpenGLImageCache, caller: string, width: int32, height: int32): Image {.discardable.}
+method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputStream: InputStream): Image {.discardable.}
+method getGlP*(this: OpenGLImageCache): GL10 {.base, discardable.}
+method init*(this: OpenGLImageCache, image: Image)
+import javax/microedition/lcdui/NullImage as NullImageModule
+export NullImageModule
+import org/allbinary/device/NullGL10 as NullGL10Module
+export NullGL10Module
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
+export ImageCacheFactoryModule
+import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
+export OpenGLESImageModule
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
 
-    def addListener(self, renderer: object) -> None:
-        from org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3 import AllBinaryRendererBase3
-        self.renderer = renderer
-    
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLImageCache(this: OpenGLImageCache) =
+    this.imageCache = ImageCacheFactory.getInstance()
+    this.preResourceImageUtil = PreResourceImageUtil.getInstance()
+    this.gl = NullGL10.NULL_GL10Static
+    this.lockOfOpenGLImageCache = newSynchObject()
+    this.list = newBasicArrayListD()
+    this.renderer = newAllBinaryRendererBase3()
+    discard
 
-    # throws Exception
-    def update(self, gl: GL10) -> None:
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        self.gl = gl
-        with self._lock:  # synchronized (self.lock)
-            for index in range(self.list_.size() - 1, 0 - 1, -1):
-                openGLESImage: OpenGLESImage = (self.list_.objectArray[index])
-                if openGLESImage != OpenGLESImage.NULL_OPENGL_IMAGE:
-                    openGLESImage.set(gl)
-    
+proc initOpenGLImageCache*(this: OpenGLImageCache) =
+        initImageCache(this)
+        this.initFieldsOpenGLImageCache()
+        discard
 
-    # throws Exception
-    def createImage(self, caller: str, width: int, height: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        textureSize: int = width
+proc newOpenGLImageCache*(): OpenGLImageCache =
+    result = OpenGLImageCache()
+    initOpenGLImageCache(result)
+
+method addListener*(this: OpenGLImageCache, renderer: JObject) =
+        this.renderer = AllBinaryRendererBase3(JObject(renderer))
+
+method update*(this: OpenGLImageCache, gl: GL10) {.base.} =
+        this.gl = gl
+        block:
+            block:
+                var index: int32 = this.list.size() -% 1
+                while index >= 0:
+                    defer: index = index -% 1
+                    var openGLESImage: OpenGLESImage = (OpenGLESImage(JObject(this.list.objectArray[index])))
+                    if (not jSame(openGLESImage, OpenGLESImage.NULL_OPENGL_IMAGE)):
+                        openGLESImage.set(gl)
+
+method createImage*(this: OpenGLImageCache, caller: string, width: int32, height: int32): Image {.discardable.} =
+        var width = width
+        var height = height
+        var textureSize: int32 = width
         if height > width:
             textureSize = height
-        while (textureSize % 4) != 0:
-            textureSize += 1
+        while (textureSize mod 4) != 0:
+            textureSize = textureSize +% 1
         width = textureSize
         height = textureSize
-        image2: Image = self.imageCache.get(caller, width, height)
-        image: Image = self.preResourceImageUtil.encapsulate(image2)
-        with self._lock:  # synchronized (self.lock)
-            if image != NullImage.NULL_IMAGE:
-                self.list_.add(image)
+        let image2: Image = this.imageCache.get(caller, width, height)
+        let image: Image = this.preResourceImageUtil.encapsulate(image2)
+        block:
+            if (not jSame(image, NullImage.NULL_IMAGEStatic)):
+                this.list.add(image)
         return image
-    
 
-    # throws Exception
-    def createImageFromInputStream(self, key: object, inputStream: InputStream) -> Image:
-        from java.io.InputStream import InputStream
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        cachedImage: Image = self.imageCache.getWithKey(key)
-        image: Image = self.preResourceImageUtil.encapsulate(cachedImage)
-        with self._lock:  # synchronized (self.lock)
-            if image != NullImage.NULL_IMAGE:
-                self.list_.add(image)
+method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputStream: InputStream): Image {.discardable.} =
+        let cachedImage: Image = this.imageCache.getWithKey(key)
+        let image: Image = this.preResourceImageUtil.encapsulate(cachedImage)
+        block:
+            if (not jSame(image, NullImage.NULL_IMAGEStatic)):
+                this.list.add(image)
         return image
-    
 
-    def getGlP(self) -> GL10:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        return self.gl
-    
+method getGlP*(this: OpenGLImageCache): GL10 {.base, discardable.} =
+        return this.gl
 
-    def init(self, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
+method init*(this: OpenGLImageCache, image: Image) =
         try:
-            with self._lock:  # synchronized (self.lock)
-                if self.list_.contains(image):
-                    raise RuntimeError()
-                self.list_.add(image)
-            self.renderer.add(image)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-# from java.io.InputStream import InputStream
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from org.allbinary.device.NullGL10 import NullGL10
-# from org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3 import AllBinaryRendererBase3
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-# from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-# from org.allbinary.thread.SynchObject import SynchObject
+            block:
+                if this.list.contains(image):
+                    raise newJException("RuntimeException", "")
+                this.list.add(image)
+            this.renderer.add(image)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.INIT, e)
 
+when declared(newOpenGLImageCacheHook0):
+    newOpenGLImageCacheHook0 = proc (): ImageCache = newOpenGLImageCache()
 

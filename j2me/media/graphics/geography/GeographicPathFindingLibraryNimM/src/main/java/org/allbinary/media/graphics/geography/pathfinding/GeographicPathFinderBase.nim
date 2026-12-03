@@ -1,50 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/media/graphics/geography/pathfinding/MultipassState as MultipassStateModule
+export MultipassStateModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GeographicPathFinderBase* = ref object of JObject
+        commonStrings*: CommonStrings
 
+proc newGeographicPathFinderBase*(): GeographicPathFinderBase
+method searchTotalPath*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32): BasicArrayList {.base, discardable.}
+method searchTotalPathN*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.base, discardable.}
 
-class GeographicPathFinderBase:
-    NULL_GEOGRAPHIC_PATH_FINDER_BASE: GeographicPathFinderBase = None
+var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue: GeographicPathFinderBase
+var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet = false
+proc NULL_GEOGRAPHIC_PATH_FINDER_BASE*(t: typedesc[GeographicPathFinderBase]): GeographicPathFinderBase =
+    if not GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet:
+        GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet = true
+        GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue = newGeographicPathFinderBase()
+    GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsGeographicPathFinderBase(this: GeographicPathFinderBase) =
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initGeographicPathFinderBase*(this: GeographicPathFinderBase) =
+    this.initFieldsGeographicPathFinderBase()
 
-    # throws Exception
-    def searchTotalPath(self, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+proc newGeographicPathFinderBase*(): GeographicPathFinderBase =
+    result = GeographicPathFinderBase()
+    initGeographicPathFinderBase(result)
 
-    # throws Exception
-    def searchTotalPathN(self, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int, multipassState: MultipassState) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method searchTotalPath*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32): BasicArrayList {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-
-def _GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE() -> object:
-    return GeographicPathFinderBase()
-
-lazy_static(GeographicPathFinderBase, "NULL_GEOGRAPHIC_PATH_FINDER_BASE", _GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE)
+method searchTotalPathN*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

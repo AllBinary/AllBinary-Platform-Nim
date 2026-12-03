@@ -1,49 +1,56 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FixedPoint* = ref object of JObject
+        ONE*: int32
 
+proc newFixedPoint*(): FixedPoint
+proc getInstance*(t: typedesc[FixedPoint]): FixedPoint {.discardable.}
+method toFixed*(this: FixedPoint, val: float64): int32 {.base, discardable.}
+method toFixed*(this: FixedPoint, val: float32): int32 {.base, discardable.}
+method mul*(this: FixedPoint, a: int32, b: int32): int32 {.base, discardable.}
+method `div`*(this: FixedPoint, a: int32, b: int32): int32 {.base, discardable.}
+method toInt*(this: FixedPoint, fixed: int32): int32 {.base, discardable.}
 
-class FixedPoint:
-    instance: FixedPoint = None
+var FixedPoint_instanceValue: FixedPoint
+var FixedPoint_instanceSet = false
+proc instance*(t: typedesc[FixedPoint]): FixedPoint =
+    if not FixedPoint_instanceSet:
+        FixedPoint_instanceSet = true
+        FixedPoint_instanceValue = newFixedPoint()
+    FixedPoint_instanceValue
 
-    def _init_fields(self) -> None:
-        self.ONE: int = 1 << 16
+# Java field initializers run after the base initializer
+proc initFieldsFixedPoint(this: FixedPoint) =
+    this.ONE = 1 shl 16
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initFixedPoint*(this: FixedPoint) =
+    this.initFieldsFixedPoint()
 
-    @staticmethod
-    def getInstance() -> FixedPoint:
+proc newFixedPoint*(): FixedPoint =
+    result = FixedPoint()
+    initFixedPoint(result)
+
+proc getInstance*(t: typedesc[FixedPoint]): FixedPoint {.discardable.} =
         return FixedPoint.instance
-    
 
-    def toFixed(self, val: float) -> int:
-        return int((val * 65536.0))
-    
+method toFixed*(this: FixedPoint, val: float64): int32 {.base, discardable.} =
+        return jToInt32(float64((val * 65536.0)))
 
-    # Java overloaded method: Python keeps the last definition
-    def toFixed(self, val: float) -> int:
-        return int((val * 65536.0))
-    
+method toFixed*(this: FixedPoint, val: float32): int32 {.base, discardable.} =
+        return jToInt32(float64((val * 65536.0'f32)))
 
-    def mul(self, a: int, b: int) -> int:
-        return ((a * b) >> 16)
-    
+method mul*(this: FixedPoint, a: int32, b: int32): int32 {.base, discardable.} =
+        return jToInt32((ashr((int64(a) *% int64(b)), 16)))
 
-    def div(self, a: int, b: int) -> int:
-        return (int(((a) << 16) / b))
-    
+method `div`*(this: FixedPoint, a: int32, b: int32): int32 {.base, discardable.} =
+        return jToInt32((((int64(a)) shl 16) div int64(b)))
 
-    def toInt(self, fixed: int) -> int:
-        return fixed >> 16
-
-
-def _FixedPoint_instance() -> object:
-    return FixedPoint()
-
-lazy_static(FixedPoint, "instance", _FixedPoint_instance)
+method toInt*(this: FixedPoint, fixed: int32): int32 {.base, discardable.} =
+        return ashr(fixed, 16)
 

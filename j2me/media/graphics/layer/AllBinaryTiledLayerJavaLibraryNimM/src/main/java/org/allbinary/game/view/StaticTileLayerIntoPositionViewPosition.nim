@@ -1,65 +1,83 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/layer/Layer as LayerModule
+export LayerModule
+import org/allbinary/view/ViewPosition as ViewPositionModule
+export ViewPositionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.view.ViewPosition import ViewPosition
+type
+    StaticTileLayerIntoPositionViewPosition* = ref object of ViewPosition
 
+proc newStaticTileLayerIntoPositionViewPosition*(): StaticTileLayerIntoPositionViewPosition
+proc initStaticTileLayerIntoPositionViewPosition*(this: StaticTileLayerIntoPositionViewPosition)
+method getX*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.}
+method getY*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.}
+method getZ*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.}
+proc setTiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition], tiledLayer: AllBinaryTiledLayer)
+import org/allbinary/layer/NullLayer as NullLayerModule
+export NullLayerModule
 
-class StaticTileLayerIntoPositionViewPosition(ViewPosition):
-    tiledLayer: Layer = None
-    layer: AllBinaryLayer = None
-    
+var StaticTileLayerIntoPositionViewPosition_tiledLayerValue: Layer
+var StaticTileLayerIntoPositionViewPosition_tiledLayerSet = false
+proc tiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition]): Layer =
+    if not StaticTileLayerIntoPositionViewPosition_tiledLayerSet:
+        StaticTileLayerIntoPositionViewPosition_tiledLayerSet = true
+        StaticTileLayerIntoPositionViewPosition_tiledLayerValue = NullLayer.getInstance()
+    StaticTileLayerIntoPositionViewPosition_tiledLayerValue
+proc `tiledLayer=`*(t: typedesc[StaticTileLayerIntoPositionViewPosition], value: Layer) =
+    StaticTileLayerIntoPositionViewPosition_tiledLayerSet = true
+    StaticTileLayerIntoPositionViewPosition_tiledLayerValue = value
+var StaticTileLayerIntoPositionViewPosition_layerValue: AllBinaryLayer
+var StaticTileLayerIntoPositionViewPosition_layerSet = false
+proc layer*(t: typedesc[StaticTileLayerIntoPositionViewPosition]): AllBinaryLayer =
+    if not StaticTileLayerIntoPositionViewPosition_layerSet:
+        StaticTileLayerIntoPositionViewPosition_layerSet = true
+        StaticTileLayerIntoPositionViewPosition_layerValue = AllBinaryLayer.NULL_ALLBINARY_LAYER
+    StaticTileLayerIntoPositionViewPosition_layerValue
+proc `layer=`*(t: typedesc[StaticTileLayerIntoPositionViewPosition], value: AllBinaryLayer) =
+    StaticTileLayerIntoPositionViewPosition_layerSet = true
+    StaticTileLayerIntoPositionViewPosition_layerValue = value
 
-    def __init__(self) -> None:
-        super().__init__(0, 0, 0)
-    
+proc initStaticTileLayerIntoPositionViewPosition*(this: StaticTileLayerIntoPositionViewPosition) =
+        initViewPosition(this, 0, 0, 0)
 
-    def getX(self) -> int:
-        return super().getX() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP()
-    
+proc newStaticTileLayerIntoPositionViewPosition*(): StaticTileLayerIntoPositionViewPosition =
+    result = StaticTileLayerIntoPositionViewPosition()
+    initStaticTileLayerIntoPositionViewPosition(result)
 
-    def getY(self) -> int:
-        return super().getY() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP()
-    
+method getX*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
+        return procCall ViewPosition(this).getX() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP()
 
-    def getZ(self) -> int:
-        return super().getZ() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP()
-    
+method getY*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
+        return procCall ViewPosition(this).getY() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP()
 
-    @staticmethod
-    def setTiledLayer(tiledLayer: AllBinaryTiledLayer) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+method getZ*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
+        return procCall ViewPosition(this).getZ() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP()
+
+proc setTiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition], tiledLayer: AllBinaryTiledLayer) =
         StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.layer.NullLayer import NullLayer
 
-
-def _StaticTileLayerIntoPositionViewPosition_tiledLayer() -> object:
-    from org.allbinary.layer.Layer import Layer
-    from org.allbinary.layer.NullLayer import NullLayer
-    return NullLayer.getInstance()
-
-lazy_static(StaticTileLayerIntoPositionViewPosition, "tiledLayer", _StaticTileLayerIntoPositionViewPosition_tiledLayer)
-
-def _StaticTileLayerIntoPositionViewPosition_layer() -> object:
-    from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-    return AllBinaryLayer.NULL_ALLBINARY_LAYER
-
-lazy_static(StaticTileLayerIntoPositionViewPosition, "layer", _StaticTileLayerIntoPositionViewPosition_layer)
+when declared(newStaticTileLayerIntoPositionViewPositionHook0):
+    newStaticTileLayerIntoPositionViewPositionHook0 = proc (): ViewPosition = newStaticTileLayerIntoPositionViewPosition()
 

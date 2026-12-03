@@ -1,53 +1,57 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/identification/Group as GroupModule
+export GroupModule
+import org/allbinary/game/layer/waypoint/event/WaypointEventHandler as WaypointEventHandlerModule
+export WaypointEventHandlerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    WaypointEventHandlerFactory* = ref object of JObject
 
+proc newWaypointEventHandlerFactory*(): WaypointEventHandlerFactory
+proc getInstance*(t: typedesc[WaypointEventHandlerFactory], groupInterface: Group): WaypointEventHandler {.discardable.}
+proc removeAll*(t: typedesc[WaypointEventHandlerFactory])
 
-class WaypointEventHandlerFactory:
-    eventHandlerArray: list[WaypointEventHandler] = None
-    
+var WaypointEventHandlerFactory_eventHandlerArrayValue: JArray[WaypointEventHandler]
+var WaypointEventHandlerFactory_eventHandlerArraySet = false
+proc eventHandlerArray*(t: typedesc[WaypointEventHandlerFactory]): JArray[WaypointEventHandler] =
+    if not WaypointEventHandlerFactory_eventHandlerArraySet:
+        WaypointEventHandlerFactory_eventHandlerArraySet = true
+        WaypointEventHandlerFactory_eventHandlerArrayValue = newJArrayFromRefs[WaypointEventHandler](newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler())
+    WaypointEventHandlerFactory_eventHandlerArrayValue
 
-    @staticmethod
-    def getInstance(groupInterface: Group) -> WaypointEventHandler:
-        from org.allbinary.game.identification.Group import Group
-        groupId: int = int(groupInterface.getGroupId())
+proc initWaypointEventHandlerFactory*(this: WaypointEventHandlerFactory) =
+    discard
+
+proc newWaypointEventHandlerFactory*(): WaypointEventHandlerFactory =
+    result = WaypointEventHandlerFactory()
+    initWaypointEventHandlerFactory(result)
+
+proc getInstance*(t: typedesc[WaypointEventHandlerFactory], groupInterface: Group): WaypointEventHandler {.discardable.} =
+        let groupId: int32 = int32(groupInterface.getGroupId())
         return WaypointEventHandlerFactory.eventHandlerArray[groupId]
-    
 
-    @staticmethod
-    def removeAll() -> None:
-        for index in range(len(WaypointEventHandlerFactory.eventHandlerArray) - 1, 0 - 1, -1):
-            WaypointEventHandlerFactory.eventHandlerArray[index].removeAllListeners()
-# from org.allbinary.game.identification.Group import Group
-
-
-def _WaypointEventHandlerFactory_eventHandlerArray() -> object:
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    from org.allbinary.game.layer.waypoint.event.WaypointEventHandler import WaypointEventHandler
-    return [WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler(), WaypointEventHandler()]
-
-lazy_static(WaypointEventHandlerFactory, "eventHandlerArray", _WaypointEventHandlerFactory_eventHandlerArray)
+proc removeAll*(t: typedesc[WaypointEventHandlerFactory]) =
+        block:
+            var index: int32 = WaypointEventHandlerFactory.eventHandlerArray.length -% 1
+            while index >= 0:
+                defer: index = index -% 1
+                WaypointEventHandlerFactory.eventHandlerArray[index].removeAllListeners()
 

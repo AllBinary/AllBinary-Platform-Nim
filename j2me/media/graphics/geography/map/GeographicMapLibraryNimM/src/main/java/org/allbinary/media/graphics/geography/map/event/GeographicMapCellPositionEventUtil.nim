@@ -1,50 +1,61 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking as GeographicMapCellPositionTrackingModule
+export GeographicMapCellPositionTrackingModule
+import org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent as GeographicMapCellPositionEventModule
+export GeographicMapCellPositionEventModule
+import org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler as GeographicMapCellPositionEventHandlerModule
+export GeographicMapCellPositionEventHandlerModule
+
+type
+    GeographicMapCellPositionEventUtil* = ref object of JObject
+        geographicMapCellPositionEvent*: GeographicMapCellPositionEvent
+        geographicMapCellPositionEventHandler*: GeographicMapCellPositionEventHandler
+
+proc newGeographicMapCellPositionEventUtil*(anyType: JObject): GeographicMapCellPositionEventUtil
+proc initGeographicMapCellPositionEventUtil*(this: GeographicMapCellPositionEventUtil, anyType: JObject)
+method update*(this: GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) {.base.}
+method remove*(this: GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) {.base.}
+import org/allbinary/graphics/CellPositionFactory as CellPositionFactoryModule
+export CellPositionFactoryModule
 
 
-
-class GeographicMapCellPositionEventUtil:
-
-    def _init_fields(self) -> None:
-        self.geographicMapCellPositionEvent: GeographicMapCellPositionEvent = None
-        self.geographicMapCellPositionEventHandler: GeographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellPositionEventUtil(this: GeographicMapCellPositionEventUtil) =
     
+    this.geographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler.getInstance()
+    discard
 
-    def __init__(self, anyType: object) -> None:
-        from org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent import GeographicMapCellPositionEvent
-        from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-        self._init_fields()
-        self.geographicMapCellPositionEvent = GeographicMapCellPositionEvent(anyType, CellPositionFactory.getInstance().NONE)
-    
+proc initGeographicMapCellPositionEventUtil*(this: GeographicMapCellPositionEventUtil, anyType: JObject) =
+        this.initFieldsGeographicMapCellPositionEventUtil()
+        this.geographicMapCellPositionEvent = newGeographicMapCellPositionEvent(anyType, CellPositionFactory.getInstance().NONE)
 
-    # throws Exception
-    def update(self, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-        self.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
-        self.geographicMapCellPositionEventHandler.fireEvent(self.geographicMapCellPositionEvent)
-    
+proc newGeographicMapCellPositionEventUtil*(anyType: JObject): GeographicMapCellPositionEventUtil =
+    result = GeographicMapCellPositionEventUtil()
+    initGeographicMapCellPositionEventUtil(result, anyType)
 
-    # throws Exception
-    def remove(self, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-        self.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
-        self.geographicMapCellPositionEventHandler.fireRemoveEvent(self.geographicMapCellPositionEvent)
-# from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-from org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler import GeographicMapCellPositionEventHandler
+method update*(this: GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) {.base.} =
+        this.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
+        this.geographicMapCellPositionEventHandler.fireEvent(this.geographicMapCellPositionEvent)
 
+method remove*(this: GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) {.base.} =
+        this.geographicMapCellPositionEvent.setGeographicMapCellPosition(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition())
+        this.geographicMapCellPositionEventHandler.fireRemoveEvent(this.geographicMapCellPositionEvent)
 

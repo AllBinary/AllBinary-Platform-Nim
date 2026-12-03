@@ -1,98 +1,118 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.topview
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    BasicTopViewGeographicMapCellType* = ref object of JObject
+        logUtil*: LogUtil
+        name*: string
+        cost*: int32
+        types*: JArray[int32]
+
+proc newBasicTopViewGeographicMapCellType*(name: string, types: BasicArrayList, cost: int32): BasicTopViewGeographicMapCellType
+proc initBasicTopViewGeographicMapCellType*(this: BasicTopViewGeographicMapCellType, name: string, types: BasicArrayList, cost: int32)
+proc createType*(t: typedesc[BasicTopViewGeographicMapCellType], name: string, `type`: int32, cost: int32): BasicTopViewGeographicMapCellType {.discardable.}
+method isType*(this: BasicTopViewGeographicMapCellType, `type`: GeographicMapCellType): bool {.base, discardable.}
+method hasType*(this: BasicTopViewGeographicMapCellType, `type`: int32): bool {.base, discardable.}
+method getTypes*(this: BasicTopViewGeographicMapCellType): JArray[int32] {.base, discardable.}
+method toString*(this: BasicTopViewGeographicMapCellType): string {.discardable.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType as RaceTrackGeographicMapCellTypeModule
+export RaceTrackGeographicMapCellTypeModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
+export BasicArrayListSModule
 
 
-
-class BasicTopViewGeographicMapCellType:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.name: str = None
-        self.cost: int = None
-        self.types: list[int] = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicTopViewGeographicMapCellType(this: BasicTopViewGeographicMapCellType) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    @staticmethod
-    def createType(name: str, type_: int, cost: int) -> BasicTopViewGeographicMapCellType:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        types: BasicArrayList = BasicArrayListS(1)
-        types.add(type_)
-        return BasicTopViewGeographicMapCellType(name, types, cost)
     
-
-    def __init__(self, name: str, types: BasicArrayList, cost: int) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        size: int = types.size()
-        typeArray: list[int] = [0] * (size)
-        typeAsInteger: int = None
-        type_: int = 0
-        for index in range(0, size):
-            typeAsInteger = (types.get(index))
-            type_ = int(typeAsInteger)
-            if GeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[type_] is None:
-                RaceTrackGeographicMapCellType(name, type_, cost, 0)
-            else:
-                pass
-            typeArray[index] = type_
-        self.name = name
-        self.cost = cost
-        self.types = typeArray
     
+    discard
 
-    def isType(self, type_: GeographicMapCellType) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        return self.hasType(type_.getType())
-    
+proc createType*(t: typedesc[BasicTopViewGeographicMapCellType], name: string, `type`: int32, cost: int32): BasicTopViewGeographicMapCellType {.discardable.} =
+        let types: BasicArrayList = newBasicArrayListS(1)
+        types.add(`type`)
+        return newBasicTopViewGeographicMapCellType(name, types, cost)
 
-    def hasType(self, type_: int) -> bool:
-        size: int = len(self.types)
-        for index in range(0, size):
-            if self.types[index] == type_:
-                return True
-        return False
-    
+proc initBasicTopViewGeographicMapCellType*(this: BasicTopViewGeographicMapCellType, name: string, types: BasicArrayList, cost: int32) =
+        this.initFieldsBasicTopViewGeographicMapCellType()
+        let size: int32 = types.size()
+        let typeArray: JArray[int32] = newJArray[int32](size, default(int32))
+        var typeAsInteger: int32 = 0
+        var `type`: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                typeAsInteger = (jUnboxInteger(types.get(index)))
+                `type` = typeAsInteger.intValue()
+                if (jIsNil(GeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[`type`])):
+                    newRaceTrackGeographicMapCellType(name, `type`, cost, 0)
+                else:
+                    discard
+                typeArray[index] = `type`
+        this.name = name
+        this.cost = cost
+        this.types = typeArray
 
-    def getTypes(self) -> list[int]:
-        return self.types
-    
+proc newBasicTopViewGeographicMapCellType*(name: string, types: BasicArrayList, cost: int32): BasicTopViewGeographicMapCellType =
+    result = BasicTopViewGeographicMapCellType()
+    initBasicTopViewGeographicMapCellType(result, name, types, cost)
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        stringMaker: StringMaker = StringMaker()
-        size: int = len(self.types)
-        for index in range(0, size):
-            stringMaker.appendint(self.types[index]).append(CommonSeps.getInstance().COMMA)
-        return str(stringMaker)
+method isType*(this: BasicTopViewGeographicMapCellType, `type`: GeographicMapCellType): bool {.base, discardable.} =
+        return this.hasType(`type`.getType())
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+method hasType*(this: BasicTopViewGeographicMapCellType, `type`: int32): bool {.base, discardable.} =
+        let size: int32 = this.types.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                if this.types[index] == `type`:
+                    return true
+        return false
 
+method getTypes*(this: BasicTopViewGeographicMapCellType): JArray[int32] {.base, discardable.} =
+        return this.types
+
+method toString*(this: BasicTopViewGeographicMapCellType): string {.discardable.} =
+        let stringMaker: StringMaker = newStringMaker()
+        let size: int32 = this.types.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                stringMaker.appendint(this.types[index]).append(CommonSeps.getInstance().COMMA)
+        return stringMaker.toString()
 

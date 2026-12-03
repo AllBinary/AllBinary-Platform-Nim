@@ -1,55 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase as GeographicMapCellHistoryProgressBaseModule
+export GeographicMapCellHistoryProgressBaseModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgressBase import GeographicMapCellHistoryProgressBase
+type
+    GeographicMapCellHistoryProgress* = ref object of GeographicMapCellHistoryProgressBase
+        totalVisitedArray*: JArray[int32]
+        geographicMapCellHistoryArray*: JArray[GeographicMapCellHistory]
+
+proc newGeographicMapCellHistoryProgress*(geographicMapCellHistoryArray: JArray[GeographicMapCellHistory]): GeographicMapCellHistoryProgress
+proc initGeographicMapCellHistoryProgress*(this: GeographicMapCellHistoryProgress, geographicMapCellHistoryArray: JArray[GeographicMapCellHistory])
+method init*(this: GeographicMapCellHistoryProgress)
+method isAnyProgress*(this: GeographicMapCellHistoryProgress): bool {.discardable.}
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
 
 
-class GeographicMapCellHistoryProgress(GeographicMapCellHistoryProgressBase):
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellHistoryProgress(this: GeographicMapCellHistoryProgress) =
+    this.totalVisitedArray = NullUtil.getInstance().NULL_INT_ARRAY
+    this.geographicMapCellHistoryArray = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.totalVisitedArray: list[int] = NullUtil.getInstance().NULL_INT_ARRAY
-        self.geographicMapCellHistoryArray: list[GeographicMapCellHistory] = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
-    
+proc initGeographicMapCellHistoryProgress*(this: GeographicMapCellHistoryProgress, geographicMapCellHistoryArray: JArray[GeographicMapCellHistory]) =
+        initGeographicMapCellHistoryProgressBase(this)
+        this.initFieldsGeographicMapCellHistoryProgress()
+        this.geographicMapCellHistoryArray = geographicMapCellHistoryArray
+        this.init()
 
-    def __init__(self, geographicMapCellHistoryArray: list[GeographicMapCellHistory]) -> None:
-        super().__init__()
-        self._init_fields()
-        self.geographicMapCellHistoryArray = geographicMapCellHistoryArray
-        self.init()
-    
+proc newGeographicMapCellHistoryProgress*(geographicMapCellHistoryArray: JArray[GeographicMapCellHistory]): GeographicMapCellHistoryProgress =
+    result = GeographicMapCellHistoryProgress()
+    initGeographicMapCellHistoryProgress(result, geographicMapCellHistoryArray)
 
-    def init(self) -> None:
-        self.totalVisitedArray = [0] * (len(self.geographicMapCellHistoryArray))
-    
+method init*(this: GeographicMapCellHistoryProgress) =
+        this.totalVisitedArray = newJArray[int32](this.geographicMapCellHistoryArray.length, default(int32))
 
-    def isAnyProgress(self) -> bool:
-        isProgressing: bool = False
-        size: int = len(self.geographicMapCellHistoryArray)
-        currentTotalVisited: int = 0
-        totalVisited: int = 0
-        for index in range(0, size):
-            totalVisited = self.geographicMapCellHistoryArray[index].getTotalVisited()
-            currentTotalVisited = self.totalVisitedArray[index]
-            if currentTotalVisited < totalVisited:
-                isProgressing = True
-                self.totalVisitedArray[index] = totalVisited
+method isAnyProgress*(this: GeographicMapCellHistoryProgress): bool {.discardable.} =
+        var isProgressing: bool = false
+        var size: int32 = this.geographicMapCellHistoryArray.length
+        var currentTotalVisited: int32 = 0
+        var totalVisited: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                totalVisited = this.geographicMapCellHistoryArray[index].getTotalVisited()
+                currentTotalVisited = this.totalVisitedArray[index]
+                if currentTotalVisited < totalVisited:
+                    isProgressing = true
+                    this.totalVisitedArray[index] = totalVisited
         return isProgressing
-# from org.allbinary.logic.NullUtil import NullUtil
-from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
 
+when declared(newGeographicMapCellHistoryProgressHook1):
+    newGeographicMapCellHistoryProgressHook1 = proc (geographicMapCellHistoryArray: JArray[GeographicMapCellHistory]): GeographicMapCellHistoryProgressBase = newGeographicMapCellHistoryProgress(geographicMapCellHistoryArray)
 

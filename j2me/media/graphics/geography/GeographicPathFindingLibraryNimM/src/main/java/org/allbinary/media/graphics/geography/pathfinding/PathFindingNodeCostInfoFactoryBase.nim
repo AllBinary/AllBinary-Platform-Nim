@@ -1,46 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface as PathFindingNodeCostInfoFactoryBaseInterfaceModule
+export PathFindingNodeCostInfoFactoryBaseInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBaseInterface import PathFindingNodeCostInfoFactoryBaseInterface
+type
+    PathFindingNodeCostInfoFactoryBase* = ref object of PathFindingNodeCostInfoFactoryBaseInterface
 
+proc newPathFindingNodeCostInfoFactoryBase*(): PathFindingNodeCostInfoFactoryBase
+method create*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64)
+method getTotalCost*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.}
 
-class PathFindingNodeCostInfoFactoryBase(PathFindingNodeCostInfoFactoryBaseInterface):
-    NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE: PathFindingNodeCostInfoFactoryBase = None
-    
+var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue: PathFindingNodeCostInfoFactoryBase
+var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet = false
+proc NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE*(t: typedesc[PathFindingNodeCostInfoFactoryBase]): PathFindingNodeCostInfoFactoryBase =
+    if not PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet:
+        PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet = true
+        PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue = newPathFindingNodeCostInfoFactoryBase()
+    PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue
 
-    # throws Exception
-    def create(self, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int, costToEnd: int) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+proc initPathFindingNodeCostInfoFactoryBase*(this: PathFindingNodeCostInfoFactoryBase) =
+    discard
 
-    # throws Exception
-    def getTotalCost(self, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition) -> int:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+proc newPathFindingNodeCostInfoFactoryBase*(): PathFindingNodeCostInfoFactoryBase =
+    result = PathFindingNodeCostInfoFactoryBase()
+    initPathFindingNodeCostInfoFactoryBase(result)
 
+method create*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64) =
+        raise newJException("RuntimeException", "")
 
-def _PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE() -> object:
-    return PathFindingNodeCostInfoFactoryBase()
-
-lazy_static(PathFindingNodeCostInfoFactoryBase, "NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE", _PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE)
+method getTotalCost*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.} =
+        raise newJException("RuntimeException", "")
 

@@ -1,52 +1,70 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/graphics/paint/InitUpdatePaintable as InitUpdatePaintableModule
+export InitUpdatePaintableModule
+import org/allbinary/game/layer/SelectionHudPaintable as SelectionHudPaintableModule
+export SelectionHudPaintableModule
 
-from org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
+type
+    RTSLayerInfoPaintable* = ref object of InitUpdatePaintable
+        initUpdatePaintable*: InitUpdatePaintable
+
+proc newRTSLayerInfoPaintable*(): RTSLayerInfoPaintable
+proc initRTSLayerInfoPaintable*(this: RTSLayerInfoPaintable)
+method update*(this: RTSLayerInfoPaintable)
+method paint*(this: RTSLayerInfoPaintable, graphics: Graphics)
+method updateRTSLayerInfoInit*(this: RTSLayerInfoPaintable, hudPaintable: InitUpdatePaintable) {.base.}
+method updateRTSLayerInfoSelection*(this: RTSLayerInfoPaintable, hudPaintable: SelectionHudPaintable) {.base.}
+import org/allbinary/graphics/paint/NullInitUpdatePaintable as NullInitUpdatePaintableModule
+export NullInitUpdatePaintableModule
 
 
-class RTSLayerInfoPaintable(InitUpdatePaintable):
+# Java field initializers run after the base initializer
+proc initFieldsRTSLayerInfoPaintable(this: RTSLayerInfoPaintable) =
+    this.initUpdatePaintable = NullInitUpdatePaintable.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.paint.NullInitUpdatePaintable import NullInitUpdatePaintable
-        self.initUpdatePaintable: InitUpdatePaintable = NullInitUpdatePaintable.getInstance()
-    
+proc initRTSLayerInfoPaintable*(this: RTSLayerInfoPaintable) =
+        initInitUpdatePaintable(this)
+        this.initFieldsRTSLayerInfoPaintable()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newRTSLayerInfoPaintable*(): RTSLayerInfoPaintable =
+    result = RTSLayerInfoPaintable()
+    initRTSLayerInfoPaintable(result)
 
-    def update(self) -> None:
-        self.initUpdatePaintable.update()
-    
+method update*(this: RTSLayerInfoPaintable) =
+        this.initUpdatePaintable.update()
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        self.initUpdatePaintable.paint(graphics)
-    
+method paint*(this: RTSLayerInfoPaintable, graphics: Graphics) =
+        this.initUpdatePaintable.paint(graphics)
 
-    def updateRTSLayerInfoInit(self, hudPaintable: InitUpdatePaintable) -> None:
-        self.initUpdatePaintable = hudPaintable
-    
+method updateRTSLayerInfoInit*(this: RTSLayerInfoPaintable, hudPaintable: InitUpdatePaintable) {.base.} =
+        this.initUpdatePaintable = hudPaintable
 
-    def updateRTSLayerInfoSelection(self, hudPaintable: SelectionHudPaintable) -> None:
+method updateRTSLayerInfoSelection*(this: RTSLayerInfoPaintable, hudPaintable: SelectionHudPaintable) {.base.} =
         hudPaintable.updateSelectionInfo()
-        self.initUpdatePaintable = hudPaintable
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.paint.NullInitUpdatePaintable import NullInitUpdatePaintable
+        this.initUpdatePaintable = hudPaintable
 
+when declared(newRTSLayerInfoPaintableHook0):
+    newRTSLayerInfoPaintableHook0 = proc (): InitUpdatePaintable = newRTSLayerInfoPaintable()
 

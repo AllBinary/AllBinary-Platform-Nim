@@ -1,43 +1,48 @@
 # Generated Code Do Not Modify
 # package org.platform.opengl
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLGLU* = ref object of JObject
 
+proc newOpenGLGLU*(): OpenGLGLU
+proc getInstance*(t: typedesc[OpenGLGLU]): OpenGLGLU {.discardable.}
+method gluLookAt*(this: OpenGLGLU, gl: GL10, eyeX: float32, eyeY: float32, eyeZ: float32, centerX: float32, centerY: float32, centerZ: float32, upX: float32, upY: float32, upZ: float32) {.base.}
+method gluProject*(this: OpenGLGLU, gl: GL10, objX: float32, objY: float32, objZ: float32, model: JArray[float32], modelOffset: int32, project: JArray[float32], projectOffset: int32, view: JArray[int32], viewOffset: int32, win: JArray[float32], winOffset: int32): int32 {.base, discardable.}
+method gluUnProject*(this: OpenGLGLU, gl: GL10, winX: float32, winY: float32, winZ: float32, model: JArray[float32], modelOffset: int32, project: JArray[float32], projectOffset: int32, view: JArray[int32], viewOffset: int32, obj: JArray[float32], objOffset: int32): int32 {.base, discardable.}
+method glFrustumf*(this: OpenGLGLU, gl: GL10, lt: float32, rt: float32, btm: float32, top: float32, zNear: float32, zFar: float32) {.base.}
 
-class OpenGLGLU:
-    instance: OpenGLGLU = None
-    
+var OpenGLGLU_instanceValue: OpenGLGLU
+var OpenGLGLU_instanceSet = false
+proc instance*(t: typedesc[OpenGLGLU]): OpenGLGLU =
+    if not OpenGLGLU_instanceSet:
+        OpenGLGLU_instanceSet = true
+        OpenGLGLU_instanceValue = newOpenGLGLU()
+    OpenGLGLU_instanceValue
 
-    @staticmethod
-    def getInstance() -> OpenGLGLU:
+proc initOpenGLGLU*(this: OpenGLGLU) =
+    discard
+
+proc newOpenGLGLU*(): OpenGLGLU =
+    result = OpenGLGLU()
+    initOpenGLGLU(result)
+
+proc getInstance*(t: typedesc[OpenGLGLU]): OpenGLGLU {.discardable.} =
         return OpenGLGLU.instance
-    
 
-    def gluLookAt(self, gl: GL10, eyeX: float, eyeY: float, eyeZ: float, centerX: float, centerY: float, centerZ: float, upX: float, upY: float, upZ: float) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+method gluLookAt*(this: OpenGLGLU, gl: GL10, eyeX: float32, eyeY: float32, eyeZ: float32, centerX: float32, centerY: float32, centerZ: float32, upX: float32, upY: float32, upZ: float32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    def gluProject(self, gl: GL10, objX: float, objY: float, objZ: float, model: list[float], modelOffset: int, project: list[float], projectOffset: int, view: list[int], viewOffset: int, win: list[float], winOffset: int) -> int:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+method gluProject*(this: OpenGLGLU, gl: GL10, objX: float32, objY: float32, objZ: float32, model: JArray[float32], modelOffset: int32, project: JArray[float32], projectOffset: int32, view: JArray[int32], viewOffset: int32, win: JArray[float32], winOffset: int32): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def gluUnProject(self, gl: GL10, winX: float, winY: float, winZ: float, model: list[float], modelOffset: int, project: list[float], projectOffset: int, view: list[int], viewOffset: int, obj: list[float], objOffset: int) -> int:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-    
+method gluUnProject*(this: OpenGLGLU, gl: GL10, winX: float32, winY: float32, winZ: float32, model: JArray[float32], modelOffset: int32, project: JArray[float32], projectOffset: int32, view: JArray[int32], viewOffset: int32, obj: JArray[float32], objOffset: int32): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def glFrustumf(self, gl: GL10, lt: float, rt: float, btm: float, top: float, zNear: float, zFar: float) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        raise RuntimeError()
-# from javax.microedition.khronos.opengles.GL10 import GL10
-
-
-def _OpenGLGLU_instance() -> object:
-    return OpenGLGLU()
-
-lazy_static(OpenGLGLU, "instance", _OpenGLGLU_instance)
+method glFrustumf*(this: OpenGLGLU, gl: GL10, lt: float32, rt: float32, btm: float32, top: float32, zNear: float32, zFar: float32) {.base.} =
+        raise newJException("RuntimeException", "")
 

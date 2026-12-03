@@ -1,41 +1,51 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    RaceTrackRoadsGeographicMapCellHistoryFactory* = ref object of JObject
 
+proc newRaceTrackRoadsGeographicMapCellHistoryFactory*(): RaceTrackRoadsGeographicMapCellHistoryFactory
+proc initRaceTrackRoadsGeographicMapCellHistoryFactory*(this: RaceTrackRoadsGeographicMapCellHistoryFactory)
+proc getInstance*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory {.discardable.}
 
-class RaceTrackRoadsGeographicMapCellHistoryFactory:
-    geographicMapCellHistory: GeographicMapCellHistory = None
-    
+var RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue: GeographicMapCellHistory
+var RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = false
+proc geographicMapCellHistory*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory =
+    if not RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet:
+        RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = true
+        RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue = newGeographicMapCellHistory()
+    RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue
+proc `geographicMapCellHistory=`*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory], value: GeographicMapCellHistory) =
+    RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = true
+    RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue = value
 
-    def __init__(self) -> None:
-        pass
-    
+proc initRaceTrackRoadsGeographicMapCellHistoryFactory*(this: RaceTrackRoadsGeographicMapCellHistoryFactory) =
+        discard
+        discard
 
-    @staticmethod
-    def getInstance() -> GeographicMapCellHistory:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
+proc newRaceTrackRoadsGeographicMapCellHistoryFactory*(): RaceTrackRoadsGeographicMapCellHistoryFactory =
+    result = RaceTrackRoadsGeographicMapCellHistoryFactory()
+    initRaceTrackRoadsGeographicMapCellHistoryFactory(result)
+
+proc getInstance*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory {.discardable.} =
         return RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-
-
-def _RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistory() -> object:
-    from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-    return GeographicMapCellHistory()
-
-lazy_static(RaceTrackRoadsGeographicMapCellHistoryFactory, "geographicMapCellHistory", _RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistory)
 

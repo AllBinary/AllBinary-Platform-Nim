@@ -1,228 +1,263 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/layer/Layer as LayerModule
+export LayerModule
+import org/allbinary/logic/math/MathUtil as MathUtilModule
+export MathUtilModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/media/graphics/geography/map/SimpleGeographicMap as SimpleGeographicMapModule
+export SimpleGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapInterface as GeographicMapInterfaceModule
+export GeographicMapInterfaceModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory as BasicGeographicMapCellPositionFactoryModule
+export BasicGeographicMapCellPositionFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface as GeographicMapCellPositionFactoryInterfaceModule
+export GeographicMapCellPositionFactoryInterfaceModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory as GeographicMapCellPositionBaseFactoryModule
+export GeographicMapCellPositionBaseFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
 
-from org.allbinary.media.graphics.geography.map.SimpleGeographicMap import SimpleGeographicMap
-from org.allbinary.media.graphics.geography.map.GeographicMapInterface import GeographicMapInterface
+type
+    BasicGeographicMap* = ref object of SimpleGeographicMap
+        mathUtil*: MathUtil
+        geographicMapCellPositionFactory*: BasicGeographicMapCellPositionFactory
+        geographicMapCellPositionFactoryInterface*: GeographicMapCellPositionFactoryInterface
+        geographicMapCellTypeFactoryOfBasicGeographicMap*: GeographicMapCellTypeFactory
 
+converter jAsGeographicMapInterface*(value: BasicGeographicMap): GeographicMapInterface = cast[GeographicMapInterface](value)
+proc newBasicGeographicMap*(id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BasicGeographicMap
+proc initBasicGeographicMap*(this: BasicGeographicMap, id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory)
+method getCellPosition*(this: BasicGeographicMap, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition {.base, discardable.}
+method getCellPositionNoThrow*(this: BasicGeographicMap, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition {.base, discardable.}
+method isOfFourDirections*(this: BasicGeographicMap, oldGeographicMapCellPosition: GeographicMapCellPosition, newGeographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+method getCellPositionAtXY*(this: BasicGeographicMap, x: int32, y: int32): GeographicMapCellPosition {.discardable.}
+method getCellPositionAtXYNoThrow*(this: BasicGeographicMap, x: int32, y: int32): GeographicMapCellPosition {.discardable.}
+method isOnMap*(this: BasicGeographicMap, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+method getCellPositionAtNoThrow*(this: BasicGeographicMap, x: int32, y: int32, x2: int32, y2: int32, geographicMapCellPositionList: BasicArrayList): BasicArrayList {.base, discardable.}
+method getCellPositionsAt*(this: BasicGeographicMap, layer: Layer, currentCellPositionArray: JArray[JArray[GeographicMapCellPosition]], cellPositionArray: JArray[JArray[GeographicMapCellPosition]]): bool {.discardable.}
+method getCellTypeAtXY*(this: BasicGeographicMap, x: int32, y: int32): GeographicMapCellType {.discardable.}
+method getGeographicMapCellPositionFactory*(this: BasicGeographicMap): BasicGeographicMapCellPositionFactory {.discardable.}
+method getGeographicMapCellPositionFactoryInterface*(this: BasicGeographicMap): GeographicMapCellPositionFactoryInterface {.discardable.}
+method getGeographicMapCellTypeFactory*(this: BasicGeographicMap): GeographicMapCellTypeFactory {.base, discardable.}
+method getId*(this: BasicGeographicMap): int32 {.discardable.}
+method getName*(this: BasicGeographicMap): string {.discardable.}
+method reset*(this: BasicGeographicMap)
+method getAllBinaryTiledLayer*(this: BasicGeographicMap): AllBinaryTiledLayer {.discardable.}
+method getCellTypeFromMapCellTypeInt*(this: BasicGeographicMap, cellTypeId: int32): int32 {.discardable.}
+method getCellTypeAt*(this: BasicGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.}
+method getForegroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.}
+method getBackgroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.}
+import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
+export SimpleGeographicMapCellPositionFactoryModule
 
-class BasicGeographicMap(SimpleGeographicMap, GeographicMapInterface):
-    NULL_BASIC_GEOGRAPHIC_MAP_ARRAY: list[BasicGeographicMap] = [None] * (0)
+var BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue: JArray[BasicGeographicMap]
+var BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet = false
+proc NULL_BASIC_GEOGRAPHIC_MAP_ARRAY*(t: typedesc[BasicGeographicMap]): JArray[BasicGeographicMap] =
+    if not BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet:
+        BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet = true
+        BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue = newJArray[BasicGeographicMap](0, default(BasicGeographicMap))
+    BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.math.MathUtil import MathUtil
-        self.mathUtil: MathUtil = MathUtil.getInstance()
-        self.geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = None
-        self.geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface = None
-        self.geographicMapCellTypeFactory: GeographicMapCellTypeFactory = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicGeographicMap(this: BasicGeographicMap) =
+    this.mathUtil = MathUtil.getInstance()
     
-
-    def __init__(self, id: int, name: str, cellTypeIdToGeographicMapCellType: list[int], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().__init__(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
-        self._init_fields()
-        self.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
-        self.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(self)
-        self.geographicMapCellTypeFactory = geographicMapCellTypeFactory
     
+    
+    discard
 
-    # throws Exception
-    def getCellPosition(self, direction: int, oldGeographicMapCellPosition: GeographicMapCellPosition) -> GeographicMapCellPosition:
-        switch_value = direction
-        if switch_value in (0,):
-                return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow())
-        elif switch_value in (1,):
-                return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow())
-        elif switch_value in (2,):
-                return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1)
-        elif switch_value in (3,):
-                return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1)
+proc initBasicGeographicMap*(this: BasicGeographicMap, id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory) =
+        initSimpleGeographicMap(this, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
+        this.initFieldsBasicGeographicMap()
+        this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
+        this.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance(this)
+        this.geographicMapCellTypeFactoryOfBasicGeographicMap = geographicMapCellTypeFactory
+
+proc newBasicGeographicMap*(id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BasicGeographicMap =
+    result = BasicGeographicMap()
+    initBasicGeographicMap(result, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+
+method getCellPosition*(this: BasicGeographicMap, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition {.base, discardable.} =
+        case direction
+        of 0:
+                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() -% 1, oldGeographicMapCellPosition.getRow())
+        of 1:
+                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() +% 1, oldGeographicMapCellPosition.getRow())
+        of 2:
+                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() -% 1)
+        of 3:
+                return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() +% 1)
         else:
-                raise Exception("Only Four Directions")
-    
+                raise newJException("Exception", "Only Four Directions")
 
-    # throws Exception
-    def getCellPositionNoThrow(self, direction: int, oldGeographicMapCellPosition: GeographicMapCellPosition) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        switch_value = direction
-        if switch_value in (0,):
-                if oldGeographicMapCellPosition.getColumn() - 1 >= 0:
-                    return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow())
+method getCellPositionNoThrow*(this: BasicGeographicMap, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition {.base, discardable.} =
+        case direction
+        of 0:
+                if oldGeographicMapCellPosition.getColumn() -% 1 >= 0:
+                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() -% 1, oldGeographicMapCellPosition.getRow())
                 else:
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        elif switch_value in (1,):
-                if oldGeographicMapCellPosition.getColumn() + 1 < self.getAllBinaryTiledLayer().getColumns():
-                    return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow())
+        of 1:
+                if oldGeographicMapCellPosition.getColumn() +% 1 < this.getAllBinaryTiledLayer().getColumns():
+                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn() +% 1, oldGeographicMapCellPosition.getRow())
                 else:
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        elif switch_value in (2,):
-                if oldGeographicMapCellPosition.getRow() - 1 >= 0:
-                    return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1)
+        of 2:
+                if oldGeographicMapCellPosition.getRow() -% 1 >= 0:
+                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() -% 1)
                 else:
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        elif switch_value in (3,):
-                if oldGeographicMapCellPosition.getRow() + 1 < self.getAllBinaryTiledLayer().getRows():
-                    return self.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1)
+        of 3:
+                if oldGeographicMapCellPosition.getRow() +% 1 < this.getAllBinaryTiledLayer().getRows():
+                    return this.geographicMapCellPositionFactory.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() +% 1)
                 else:
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
         else:
                 return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    
 
-    # throws Exception
-    def isOfFourDirections(self, oldGeographicMapCellPosition: GeographicMapCellPosition, newGeographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        for index in range(0, 4):
-            if newGeographicMapCellPosition == self.getCellPositionNoThrow(index, oldGeographicMapCellPosition):
-                return True
-        return False
-    
+method isOfFourDirections*(this: BasicGeographicMap, oldGeographicMapCellPosition: GeographicMapCellPosition, newGeographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
+        block:
+            var index: int32 = 0
+            while index < 4:
+                defer: index = index +% 1
+                if (jSame(newGeographicMapCellPosition, this.getCellPositionNoThrow(index, oldGeographicMapCellPosition))):
+                    return true
+        return false
 
-    # throws Exception
-    def getCellPositionAtXY(self, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        allBinaryTiledLayer: AllBinaryTiledLayer = self.getAllBinaryTiledLayer()
-        i_column: int = self.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight())
-        i_row: int = self.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth())
-        return self.geographicMapCellPositionFactory.getAt(i_column, i_row)
-    
+method getCellPositionAtXY*(this: BasicGeographicMap, x: int32, y: int32): GeographicMapCellPosition {.discardable.} =
+        let allBinaryTiledLayer: AllBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        let i_column: int32 = this.mathUtil.abs(x div allBinaryTiledLayer.getCellHeight())
+        let i_row: int32 = this.mathUtil.abs(y div allBinaryTiledLayer.getCellWidth())
+        return this.geographicMapCellPositionFactory.getAt(i_column, i_row)
 
-    def getCellPositionAtXYNoThrow(self, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        allBinaryTiledLayer: AllBinaryTiledLayer = self.getAllBinaryTiledLayer()
-        i_column: int = self.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight())
-        i_row: int = self.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth())
+method getCellPositionAtXYNoThrow*(this: BasicGeographicMap, x: int32, y: int32): GeographicMapCellPosition {.discardable.} =
+        let allBinaryTiledLayer: AllBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        let i_column: int32 = this.mathUtil.abs(x div allBinaryTiledLayer.getCellHeight())
+        let i_row: int32 = this.mathUtil.abs(y div allBinaryTiledLayer.getCellWidth())
         if allBinaryTiledLayer.getColumns() > i_column and allBinaryTiledLayer.getRows() > i_row:
             try:
-                return self.geographicMapCellPositionFactory.getAt(i_column, i_row)
-            except Exception as e:
+                return this.geographicMapCellPositionFactory.getAt(i_column, i_row)
+            except CatchableError as jcaught:
+                let e = jToException(jcaught)
                 return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
         else:
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    
 
-    # throws Exception
-    def isOnMap(self, geographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        allBinaryTiledLayer: AllBinaryTiledLayer = self.getAllBinaryTiledLayer()
-        i_column: int = geographicMapCellPosition.getColumn()
-        i_row: int = geographicMapCellPosition.getRow()
+method isOnMap*(this: BasicGeographicMap, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
+        let allBinaryTiledLayer: AllBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        let i_column: int32 = geographicMapCellPosition.getColumn()
+        let i_row: int32 = geographicMapCellPosition.getRow()
         if allBinaryTiledLayer.getColumns() > i_column and allBinaryTiledLayer.getRows() > i_row:
-            return True
+            return true
         else:
-            return False
-    
+            return false
 
-    # throws Exception
-    def getCellPositionAtNoThrow(self, x: int, y: int, x2: int, y2: int, geographicMapCellPositionList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method getCellPositionAtNoThrow*(this: BasicGeographicMap, x: int32, y: int32, x2: int32, y2: int32, geographicMapCellPositionList: BasicArrayList): BasicArrayList {.base, discardable.} =
         geographicMapCellPositionList.clear()
-        allBinaryTiledLayer: AllBinaryTiledLayer = self.getAllBinaryTiledLayer()
-        i_columnMin: int = self.mathUtil.abs(x / allBinaryTiledLayer.getCellHeight())
-        i_rowMin: int = self.mathUtil.abs(y / allBinaryTiledLayer.getCellWidth())
-        i_columnMax: int = self.mathUtil.abs(x2 / allBinaryTiledLayer.getCellHeight()) + 1
-        i_rowMax: int = self.mathUtil.abs(y2 / allBinaryTiledLayer.getCellWidth()) + 1
-        for columnIndex in range(i_columnMin, i_columnMax):
-            for rowIndex in range(i_rowMin, i_rowMax):
-                if allBinaryTiledLayer.getColumns() > columnIndex and allBinaryTiledLayer.getRows() > rowIndex:
-                    geographicMapCellPositionList.add(self.geographicMapCellPositionFactory.getAt(columnIndex, rowIndex))
+        let allBinaryTiledLayer: AllBinaryTiledLayer = this.getAllBinaryTiledLayer()
+        let i_columnMin: int32 = this.mathUtil.abs(x div allBinaryTiledLayer.getCellHeight())
+        let i_rowMin: int32 = this.mathUtil.abs(y div allBinaryTiledLayer.getCellWidth())
+        let i_columnMax: int32 = this.mathUtil.abs(x2 div allBinaryTiledLayer.getCellHeight()) +% 1
+        let i_rowMax: int32 = this.mathUtil.abs(y2 div allBinaryTiledLayer.getCellWidth()) +% 1
+        block:
+            var columnIndex: int32 = i_columnMin
+            while columnIndex < i_columnMax:
+                defer: columnIndex = columnIndex +% 1
+                block:
+                    var rowIndex: int32 = i_rowMin
+                    while rowIndex < i_rowMax:
+                        defer: rowIndex = rowIndex +% 1
+                        if allBinaryTiledLayer.getColumns() > columnIndex and allBinaryTiledLayer.getRows() > rowIndex:
+                            geographicMapCellPositionList.add(this.geographicMapCellPositionFactory.getAt(columnIndex, rowIndex))
         return geographicMapCellPositionList
-    
 
-    # throws Exception
-    def getCellPositionsAt(self, layer: Layer, currentCellPositionArray: list[list[GeographicMapCellPosition]], cellPositionArray: list[list[GeographicMapCellPosition]]) -> bool:
-        from org.allbinary.layer.Layer import Layer
-        hasChanged: bool = False
-        size: int = len(cellPositionArray)
-        size2: int = len(cellPositionArray[0])
-        xPortion: int = layer.getXP() / (size - 1)
-        yPortion: int = layer.getYP() / (size - 1)
-        for index in range(0, size):
-            for index2 in range(0, size2):
-                x: int = xPortion * index
-                y: int = yPortion * index
-                cellPositionArray[index][index2] = self.getCellPositionAtXY(x, y)
-                if currentCellPositionArray[index][index2] != cellPositionArray[index][index2]:
-                    hasChanged = True
+method getCellPositionsAt*(this: BasicGeographicMap, layer: Layer, currentCellPositionArray: JArray[JArray[GeographicMapCellPosition]], cellPositionArray: JArray[JArray[GeographicMapCellPosition]]): bool {.discardable.} =
+        var hasChanged: bool = false
+        let size: int32 = cellPositionArray.length
+        let size2: int32 = cellPositionArray[0].length
+        let xPortion: int32 = layer.getXP() div (size -% 1)
+        let yPortion: int32 = layer.getYP() div (size -% 1)
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                block:
+                    var index2: int32 = 0
+                    while index2 < size2:
+                        defer: index2 = index2 +% 1
+                        let x: int32 = xPortion *% index
+                        let y: int32 = yPortion *% index
+                        cellPositionArray[index][index2] = this.getCellPositionAtXY(x, y)
+                        if currentCellPositionArray[index][index2] != cellPositionArray[index][index2]:
+                            hasChanged = true
         return hasChanged
-    
 
-    # throws Exception
-    def getCellTypeAtXY(self, x: int, y: int) -> GeographicMapCellType:
-        cellPosition: GeographicMapCellPosition = self.getCellPositionAtXY(x, y)
-        return self.getCellTypeAt(cellPosition)
-    
+method getCellTypeAtXY*(this: BasicGeographicMap, x: int32, y: int32): GeographicMapCellType {.discardable.} =
+        var cellPosition: GeographicMapCellPosition = this.getCellPositionAtXY(x, y)
+        return this.getCellTypeAt(cellPosition)
 
-    def getGeographicMapCellPositionFactory(self) -> BasicGeographicMapCellPositionFactory:
-        return self.geographicMapCellPositionFactory
-    
+method getGeographicMapCellPositionFactory*(this: BasicGeographicMap): BasicGeographicMapCellPositionFactory {.discardable.} =
+        return this.geographicMapCellPositionFactory
 
-    def getGeographicMapCellPositionFactoryInterface(self) -> GeographicMapCellPositionFactoryInterface:
-        return self.geographicMapCellPositionFactoryInterface
-    
+method getGeographicMapCellPositionFactoryInterface*(this: BasicGeographicMap): GeographicMapCellPositionFactoryInterface {.discardable.} =
+        return this.geographicMapCellPositionFactoryInterface
 
-    def getGeographicMapCellTypeFactory(self) -> GeographicMapCellTypeFactory:
-        return self.geographicMapCellTypeFactory
-    
+method getGeographicMapCellTypeFactory*(this: BasicGeographicMap): GeographicMapCellTypeFactory {.base, discardable.} =
+        return this.geographicMapCellTypeFactoryOfBasicGeographicMap
 
-    def getId(self) -> int:
-        return super().getId()
-    
+method getId*(this: BasicGeographicMap): int32 {.discardable.} =
+        return procCall SimpleGeographicMap(this).getId()
 
-    def getName(self) -> str:
-        return super().getName()
-    
+method getName*(this: BasicGeographicMap): string {.discardable.} =
+        return procCall SimpleGeographicMap(this).getName()
 
-    def reset(self) -> None:
-        super().reset()
-    
+method reset*(this: BasicGeographicMap) =
+        jSuperStatement(procCall SimpleGeographicMap(this).reset())
 
-    def getAllBinaryTiledLayer(self) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        return super().getAllBinaryTiledLayer()
-    
+method getAllBinaryTiledLayer*(this: BasicGeographicMap): AllBinaryTiledLayer {.discardable.} =
+        return procCall SimpleGeographicMap(this).getAllBinaryTiledLayer()
 
-    def getCellTypeFromMapCellTypeInt(self, cellTypeId: int) -> int:
-        return super().getCellTypeFromMapCellTypeInt(cellTypeId)
-    
+method getCellTypeFromMapCellTypeInt*(this: BasicGeographicMap, cellTypeId: int32): int32 {.discardable.} =
+        return procCall SimpleGeographicMap(this).getCellTypeFromMapCellTypeInt(cellTypeId)
 
-    # throws Exception
-    def getCellTypeAt(self, cellPosition: GeographicMapCellPosition) -> GeographicMapCellType:
-        return super().getCellTypeAt(cellPosition)
-    
+method getCellTypeAt*(this: BasicGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.} =
+        return procCall SimpleGeographicMap(this).getCellTypeAt(cellPosition)
 
-    def getForegroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return super().getForegroundBasicColor()
-    
+method getForegroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.} =
+        return procCall SimpleGeographicMap(this).getForegroundBasicColor()
 
-    def getBackgroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return super().getBackgroundBasicColor()
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.logic.math.MathUtil import MathUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method getBackgroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.} =
+        return procCall SimpleGeographicMap(this).getBackgroundBasicColor()
 
+when declared(newBasicGeographicMapHook9):
+    newBasicGeographicMapHook9 = proc (id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): SimpleGeographicMap = newBasicGeographicMap(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
 

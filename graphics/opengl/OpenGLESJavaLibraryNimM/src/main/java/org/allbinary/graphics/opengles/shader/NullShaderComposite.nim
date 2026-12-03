@@ -1,60 +1,70 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/opengles/OpenGLProcessor as OpenGLProcessorModule
+export OpenGLProcessorModule
+import org/allbinary/graphics/opengles/shader/ShaderComposite as ShaderCompositeModule
+export ShaderCompositeModule
+import org/allbinary/graphics/opengles/shader/Shader as ShaderModule
+export ShaderModule
+import org/allbinary/graphics/opengles/shader/CompositeShaderUpdater as CompositeShaderUpdaterModule
+export CompositeShaderUpdaterModule
+import org/allbinary/graphics/opengles/shader/ShaderInitializer as ShaderInitializerModule
+export ShaderInitializerModule
+import org/allbinary/graphics/opengles/shader/ModelViewProjection as ModelViewProjectionModule
+export ModelViewProjectionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.opengles.shader.ShaderComposite import ShaderComposite
+type
+    NullShaderComposite* = ref object of ShaderComposite
 
+proc newNullShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor): NullShaderComposite
+proc initNullShaderComposite*(this: NullShaderComposite, requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor)
+proc getInstance*(t: typedesc[NullShaderComposite]): ShaderComposite {.discardable.}
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import org/allbinary/graphics/opengles/NullOpenGLProcessorFactory as NullOpenGLProcessorFactoryModule
+export NullOpenGLProcessorFactoryModule
+import org/allbinary/graphics/opengles/OpenGLCapabilities as OpenGLCapabilitiesModule
+export OpenGLCapabilitiesModule
 
-class NullShaderComposite(ShaderComposite):
-    instance: NullShaderComposite = None
-    
+var NullShaderComposite_instanceValue: NullShaderComposite
+var NullShaderComposite_instanceSet = false
+proc instance*(t: typedesc[NullShaderComposite]): NullShaderComposite =
+    if not NullShaderComposite_instanceSet:
+        NullShaderComposite_instanceSet = true
+        NullShaderComposite_instanceValue = newNullShaderComposite(OpenGLCapabilities.getInstance().VERSION_2_0, newJArrayFromRefs[Shader](newShader(), newShader()), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance()) #[ Java anonymous class body: implement it as a named subclass
+        
+method init*(this: NullShaderComposite, gl: GL10) =
+            discard ]#
+    NullShaderComposite_instanceValue
 
-    @staticmethod
-    def getInstance() -> ShaderComposite:
+proc getInstance*(t: typedesc[NullShaderComposite]): ShaderComposite {.discardable.} =
         return NullShaderComposite.instance
-    
 
-    def __init__(self, requiresOpenGLVersion: str, shaderArray: list[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor) -> None:
-        from org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
-        from org.allbinary.graphics.opengles.OpenGLProcessor import OpenGLProcessor
-        super().__init__(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
-        self.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
-# from org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
-# from org.allbinary.graphics.opengles.OpenGLProcessor import OpenGLProcessor
+proc initNullShaderComposite*(this: NullShaderComposite, requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor) =
+        initShaderComposite(this, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
+        this.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
 
+proc newNullShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor): NullShaderComposite =
+    result = NullShaderComposite()
+    initNullShaderComposite(result, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
 
-def _NullShaderComposite_instance() -> object:
-    from org.allbinary.graphics.opengles.shader.Shader import Shader
-    from org.allbinary.graphics.opengles.shader.Shader import Shader
-    from org.allbinary.graphics.opengles.shader.CompositeShaderUpdater import CompositeShaderUpdater
-    from org.allbinary.graphics.opengles.shader.ShaderInitializer import ShaderInitializer
-    from org.allbinary.graphics.opengles.shader.ModelViewProjection import ModelViewProjection
-    from javax.microedition.khronos.opengles.GL10 import GL10
-    from org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
-    from org.allbinary.graphics.opengles.OpenGLCapabilities import OpenGLCapabilities
-    return (NullShaderComposite(OpenGLCapabilities.getInstance().VERSION_2_0, [Shader(), Shader()], CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())  # Java anonymous class body:
-#         
-# 
-#         def init(self, gl: GL10) -> None:
-#             from javax.microedition.khronos.opengles.GL10 import GL10
-#             pass
-)
-
-lazy_static(NullShaderComposite, "instance", _NullShaderComposite_instance)
+when declared(newNullShaderCompositeHook8):
+    newNullShaderCompositeHook8 = proc (requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor): ShaderComposite = newNullShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
 

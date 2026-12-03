@@ -1,38 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/audio/CompositeSound as CompositeSoundModule
+export CompositeSoundModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.CompositeSound import CompositeSound
+type
+    AttackSound* = ref object of CompositeSound
 
+proc newAttackSound*(): AttackSound
+proc initAttackSound*(this: AttackSound)
+proc getInstance*(t: typedesc[AttackSound]): Sound {.discardable.}
 
-class AttackSound(CompositeSound):
-    soundInterface: Sound = None
-    
+var AttackSound_soundInterfaceValue: Sound
+var AttackSound_soundInterfaceSet = false
+proc soundInterface*(t: typedesc[AttackSound]): Sound =
+    if not AttackSound_soundInterfaceSet:
+        AttackSound_soundInterfaceSet = true
+        AttackSound_soundInterfaceValue = newAttackSound()
+    AttackSound_soundInterfaceValue
+proc `soundInterface=`*(t: typedesc[AttackSound], value: Sound) =
+    AttackSound_soundInterfaceSet = true
+    AttackSound_soundInterfaceValue = value
 
-    def __init__(self) -> None:
-        super().__init__("resource:/wav/attack.wav")
-    
+proc initAttackSound*(this: AttackSound) =
+        initCompositeSound(this, "resource:/wav/attack.wav")
 
-    @staticmethod
-    def getInstance() -> Sound:
+proc newAttackSound*(): AttackSound =
+    result = AttackSound()
+    initAttackSound(result)
+
+proc getInstance*(t: typedesc[AttackSound]): Sound {.discardable.} =
         return AttackSound.soundInterface
 
-
-def _AttackSound_soundInterface() -> object:
-    return AttackSound()
-
-lazy_static(AttackSound, "soundInterface", _AttackSound_soundInterface)
+when declared(newAttackSoundHook0):
+    newAttackSoundHook0 = proc (): CompositeSound = newAttackSound()
 

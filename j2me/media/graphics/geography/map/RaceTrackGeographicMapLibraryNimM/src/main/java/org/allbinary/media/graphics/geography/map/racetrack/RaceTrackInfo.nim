@@ -1,115 +1,132 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties as RaceTrackFrictionPropertiesModule
+export RaceTrackFrictionPropertiesModule
+
+type
+    RaceTrackInfo* = ref object of JObject
+        id*: int32
+        name*: string
+        raceTrackFrictionProperties*: RaceTrackFrictionProperties
+        foregroundBasicColor*: BasicColor
+        backgroundBasicColor*: BasicColor
+        qualifyTime*: int32
+        worstContinuePosition*: int32
+        totalLaps*: int32
+
+proc newRaceTrackInfo*(id: int32, name: string, raceTrackFrictionProperties: RaceTrackFrictionProperties, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, qualifyTime: int32, worstContinuePosition: int32, totalLaps: int32): RaceTrackInfo
+proc initRaceTrackInfo*(this: RaceTrackInfo, id: int32, name: string, raceTrackFrictionProperties: RaceTrackFrictionProperties, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, qualifyTime: int32, worstContinuePosition: int32, totalLaps: int32)
+method getId*(this: RaceTrackInfo): int32 {.base, discardable.}
+method setId*(this: RaceTrackInfo, id: int32) {.base.}
+method getName*(this: RaceTrackInfo): string {.base, discardable.}
+method setName*(this: RaceTrackInfo, name: string) {.base.}
+method getQualifyTime*(this: RaceTrackInfo): int32 {.base, discardable.}
+method setQualifyTime*(this: RaceTrackInfo, qualifyTime: int32) {.base.}
+method getWorstContinuePosition*(this: RaceTrackInfo): int32 {.base, discardable.}
+method setWorstContinuePosition*(this: RaceTrackInfo, worstContinuePosition: int32) {.base.}
+method getTotalLaps*(this: RaceTrackInfo): int32 {.base, discardable.}
+method setTotalLaps*(this: RaceTrackInfo, totalLaps: int32) {.base.}
+method getForegroundBasicColor*(this: RaceTrackInfo): BasicColor {.base, discardable.}
+method setForegroundBasicColor*(this: RaceTrackInfo, foregroundBasicColor: BasicColor) {.base.}
+method getBackgroundBasicColor*(this: RaceTrackInfo): BasicColor {.base, discardable.}
+method setBackgroundBasicColor*(this: RaceTrackInfo, backgroundBasicColor: BasicColor) {.base.}
+method getRaceTrackFrictionProperties*(this: RaceTrackInfo): RaceTrackFrictionProperties {.base, discardable.}
+method setRaceTrackFrictionProperties*(this: RaceTrackInfo, raceTrackFrictionProperties: RaceTrackFrictionProperties) {.base.}
 
 
-
-class RaceTrackInfo:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.id: int = None
-        self.name: str = None
-        self.raceTrackFrictionProperties: RaceTrackFrictionProperties = None
-        self.foregroundBasicColor: BasicColor = None
-        self.backgroundBasicColor: BasicColor = None
-        self.qualifyTime: int = None
-        self.worstContinuePosition: int = None
-        self.totalLaps: int = None
+# Java field initializers run after the base initializer
+proc initFieldsRaceTrackInfo(this: RaceTrackInfo) =
     
-
-    def __init__(self, id: int, name: str, raceTrackFrictionProperties: RaceTrackFrictionProperties, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, qualifyTime: int, worstContinuePosition: int, totalLaps: int) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self._init_fields()
-        self.id = id
-        self.name = name
-        self.raceTrackFrictionProperties = raceTrackFrictionProperties
-        self.backgroundBasicColor = backgroundBasicColor
-        self.foregroundBasicColor = foregroundBasicColor
-        self.qualifyTime = qualifyTime
-        self.worstContinuePosition = worstContinuePosition
-        self.totalLaps = totalLaps
     
-
-    def getId(self) -> int:
-        return self.id
     
-
-    def setId(self, id: int) -> None:
-        self.id = id
     
-
-    def getName(self) -> str:
-        return self.name
     
-
-    def setName(self, name: str) -> None:
-        self.name = name
     
-
-    def getQualifyTime(self) -> int:
-        return self.qualifyTime
     
-
-    def setQualifyTime(self, qualifyTime: int) -> None:
-        self.qualifyTime = qualifyTime
     
+    discard
 
-    def getWorstContinuePosition(self) -> int:
-        return self.worstContinuePosition
-    
+proc initRaceTrackInfo*(this: RaceTrackInfo, id: int32, name: string, raceTrackFrictionProperties: RaceTrackFrictionProperties, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, qualifyTime: int32, worstContinuePosition: int32, totalLaps: int32) =
+        this.initFieldsRaceTrackInfo()
+        this.id = id
+        this.name = name
+        this.raceTrackFrictionProperties = raceTrackFrictionProperties
+        this.backgroundBasicColor = backgroundBasicColor
+        this.foregroundBasicColor = foregroundBasicColor
+        this.qualifyTime = qualifyTime
+        this.worstContinuePosition = worstContinuePosition
+        this.totalLaps = totalLaps
 
-    def setWorstContinuePosition(self, worstContinuePosition: int) -> None:
-        self.worstContinuePosition = worstContinuePosition
-    
+proc newRaceTrackInfo*(id: int32, name: string, raceTrackFrictionProperties: RaceTrackFrictionProperties, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, qualifyTime: int32, worstContinuePosition: int32, totalLaps: int32): RaceTrackInfo =
+    result = RaceTrackInfo()
+    initRaceTrackInfo(result, id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps)
 
-    def getTotalLaps(self) -> int:
-        return self.totalLaps
-    
+method getId*(this: RaceTrackInfo): int32 {.base, discardable.} =
+        return this.id
 
-    def setTotalLaps(self, totalLaps: int) -> None:
-        self.totalLaps = totalLaps
-    
+method setId*(this: RaceTrackInfo, id: int32) {.base.} =
+        this.id = id
 
-    def getForegroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return self.foregroundBasicColor
-    
+method getName*(this: RaceTrackInfo): string {.base, discardable.} =
+        return this.name
 
-    def setForegroundBasicColor(self, foregroundBasicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.foregroundBasicColor = foregroundBasicColor
-    
+method setName*(this: RaceTrackInfo, name: string) {.base.} =
+        this.name = name
 
-    def getBackgroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return self.backgroundBasicColor
-    
+method getQualifyTime*(this: RaceTrackInfo): int32 {.base, discardable.} =
+        return this.qualifyTime
 
-    def setBackgroundBasicColor(self, backgroundBasicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.backgroundBasicColor = backgroundBasicColor
-    
+method setQualifyTime*(this: RaceTrackInfo, qualifyTime: int32) {.base.} =
+        this.qualifyTime = qualifyTime
 
-    def getRaceTrackFrictionProperties(self) -> RaceTrackFrictionProperties:
-        return self.raceTrackFrictionProperties
-    
+method getWorstContinuePosition*(this: RaceTrackInfo): int32 {.base, discardable.} =
+        return this.worstContinuePosition
 
-    def setRaceTrackFrictionProperties(self, raceTrackFrictionProperties: RaceTrackFrictionProperties) -> None:
-        self.raceTrackFrictionProperties = raceTrackFrictionProperties
-# from org.allbinary.graphics.color.BasicColor import BasicColor
+method setWorstContinuePosition*(this: RaceTrackInfo, worstContinuePosition: int32) {.base.} =
+        this.worstContinuePosition = worstContinuePosition
 
+method getTotalLaps*(this: RaceTrackInfo): int32 {.base, discardable.} =
+        return this.totalLaps
+
+method setTotalLaps*(this: RaceTrackInfo, totalLaps: int32) {.base.} =
+        this.totalLaps = totalLaps
+
+method getForegroundBasicColor*(this: RaceTrackInfo): BasicColor {.base, discardable.} =
+        return this.foregroundBasicColor
+
+method setForegroundBasicColor*(this: RaceTrackInfo, foregroundBasicColor: BasicColor) {.base.} =
+        this.foregroundBasicColor = foregroundBasicColor
+
+method getBackgroundBasicColor*(this: RaceTrackInfo): BasicColor {.base, discardable.} =
+        return this.backgroundBasicColor
+
+method setBackgroundBasicColor*(this: RaceTrackInfo, backgroundBasicColor: BasicColor) {.base.} =
+        this.backgroundBasicColor = backgroundBasicColor
+
+method getRaceTrackFrictionProperties*(this: RaceTrackInfo): RaceTrackFrictionProperties {.base, discardable.} =
+        return this.raceTrackFrictionProperties
+
+method setRaceTrackFrictionProperties*(this: RaceTrackInfo, raceTrackFrictionProperties: RaceTrackFrictionProperties) {.base.} =
+        this.raceTrackFrictionProperties = raceTrackFrictionProperties
 

@@ -1,111 +1,130 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/direction/Direction as DirectionModule
+export DirectionModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GeographicMapDirectionUtil* = ref object of JObject
+        MESSAGE*: string
+        ERROR*: string
+        EQUAL*: string
 
+proc newGeographicMapDirectionUtil*(): GeographicMapDirectionUtil
+proc initGeographicMapDirectionUtil*(this: GeographicMapDirectionUtil)
+proc getInstance*(t: typedesc[GeographicMapDirectionUtil]): GeographicMapDirectionUtil {.discardable.}
+method getDirectionFromCellPositionToAdjacentCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.}
+method getEightDirectionFromCellPositionToAdjacentCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.}
+method getDirectionFromCellPositionToCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.}
+method getEightDirectionFromCellPositionToCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
+export DirectionFactoryModule
+import org/allbinary/graphics/CellPosition as CellPositionModule
+export CellPositionModule
 
-class GeographicMapDirectionUtil:
-    instance: GeographicMapDirectionUtil = None
+var GeographicMapDirectionUtil_instanceValue: GeographicMapDirectionUtil
+var GeographicMapDirectionUtil_instanceSet = false
+proc instance*(t: typedesc[GeographicMapDirectionUtil]): GeographicMapDirectionUtil =
+    if not GeographicMapDirectionUtil_instanceSet:
+        GeographicMapDirectionUtil_instanceSet = true
+        GeographicMapDirectionUtil_instanceValue = newGeographicMapDirectionUtil()
+    GeographicMapDirectionUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        self.MESSAGE: str = "Cell Position should have been cached!!!"
-        self.ERROR: str = "Error: "
-        self.EQUAL: str = " == "
-    
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapDirectionUtil(this: GeographicMapDirectionUtil) =
+    this.MESSAGE = "Cell Position should have been cached!!!"
+    this.ERROR = "Error: "
+    this.EQUAL = " == "
+    discard
 
-    @staticmethod
-    def getInstance() -> GeographicMapDirectionUtil:
+proc getInstance*(t: typedesc[GeographicMapDirectionUtil]): GeographicMapDirectionUtil {.discardable.} =
         return GeographicMapDirectionUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initGeographicMapDirectionUtil*(this: GeographicMapDirectionUtil) =
+        this.initFieldsGeographicMapDirectionUtil()
+        discard
 
-    # throws Exception
-    def getDirectionFromCellPositionToAdjacentCellPosition(self, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition) -> Direction:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        fromColumn: int = fromGeographicMapCellPosition.getColumn()
-        fromRow: int = fromGeographicMapCellPosition.getRow()
-        goColumn: int = toGeographicMapCellPosition.getColumn()
-        goRow: int = toGeographicMapCellPosition.getRow()
-        directionFactory: DirectionFactory = DirectionFactory.getInstance()
-        if fromColumn - 1 == goColumn:
+proc newGeographicMapDirectionUtil*(): GeographicMapDirectionUtil =
+    result = GeographicMapDirectionUtil()
+    initGeographicMapDirectionUtil(result)
+
+method getDirectionFromCellPositionToAdjacentCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.} =
+        var fromColumn: int32 = fromGeographicMapCellPosition.getColumn()
+        var fromRow: int32 = fromGeographicMapCellPosition.getRow()
+        var goColumn: int32 = toGeographicMapCellPosition.getColumn()
+        var goRow: int32 = toGeographicMapCellPosition.getRow()
+        var directionFactory: DirectionFactory = DirectionFactory.getInstance()
+        if fromColumn -% 1 == goColumn:
             return directionFactory.LEFT
-        elif fromColumn + 1 == goColumn:
+        elif fromColumn +% 1 == goColumn:
             return directionFactory.RIGHT
-        elif fromRow - 1 == goRow:
+        elif fromRow -% 1 == goRow:
             return directionFactory.UP
-        elif fromRow + 1 == goRow:
+        elif fromRow +% 1 == goRow:
             return directionFactory.DOWN
         elif fromGeographicMapCellPosition == toGeographicMapCellPosition:
             return directionFactory.NO_DIRECTION
         elif fromRow == goRow and fromColumn == goColumn:
-            raise Exception(self.MESSAGE)
+            raise newJException("Exception", this.MESSAGE)
         return directionFactory.NOT_BORDERED_WITH
-    
 
-    # throws Exception
-    def getEightDirectionFromCellPositionToAdjacentCellPosition(self, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition) -> Direction:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        fromColumn: int = fromGeographicMapCellPosition.getColumn()
-        fromRow: int = fromGeographicMapCellPosition.getRow()
-        goColumn: int = toGeographicMapCellPosition.getColumn()
-        goRow: int = toGeographicMapCellPosition.getRow()
-        directionFactory: DirectionFactory = DirectionFactory.getInstance()
+method getEightDirectionFromCellPositionToAdjacentCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.} =
+        var fromColumn: int32 = fromGeographicMapCellPosition.getColumn()
+        var fromRow: int32 = fromGeographicMapCellPosition.getRow()
+        var goColumn: int32 = toGeographicMapCellPosition.getColumn()
+        var goRow: int32 = toGeographicMapCellPosition.getRow()
+        var directionFactory: DirectionFactory = DirectionFactory.getInstance()
         if fromRow == goRow:
-            if fromColumn - 1 == goColumn:
+            if fromColumn -% 1 == goColumn:
                 return directionFactory.LEFT
-            elif fromColumn + 1 == goColumn:
+            elif fromColumn +% 1 == goColumn:
                 return directionFactory.RIGHT
-        elif fromRow - 1 == goRow:
+        elif fromRow -% 1 == goRow:
             if fromColumn == goColumn:
                 return directionFactory.UP
-            if fromColumn - 1 == goColumn:
+            if fromColumn -% 1 == goColumn:
                 return directionFactory.UP_LEFT
-            elif fromColumn + 1 == goColumn:
+            elif fromColumn +% 1 == goColumn:
                 return directionFactory.UP_RIGHT
-        elif fromRow + 1 == goRow:
+        elif fromRow +% 1 == goRow:
             if fromColumn == goColumn:
                 return directionFactory.DOWN
-            if fromColumn - 1 == goColumn:
+            if fromColumn -% 1 == goColumn:
                 return directionFactory.DOWN_LEFT
-            elif fromColumn + 1 == goColumn:
+            elif fromColumn +% 1 == goColumn:
                 return directionFactory.DOWN_RIGHT
         elif fromGeographicMapCellPosition == toGeographicMapCellPosition:
             return directionFactory.NO_DIRECTION
         elif fromRow == goRow and fromColumn == goColumn:
-            raise Exception(self.MESSAGE)
+            raise newJException("Exception", this.MESSAGE)
         return directionFactory.NOT_BORDERED_WITH
-    
 
-    # throws Exception
-    def getDirectionFromCellPositionToCellPosition(self, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition) -> Direction:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.graphics.CellPosition import CellPosition
-        fromColumn: int = fromGeographicMapCellPosition.getColumn()
-        fromRow: int = fromGeographicMapCellPosition.getRow()
-        goColumn: int = toGeographicMapCellPosition.getColumn()
-        goRow: int = toGeographicMapCellPosition.getRow()
-        directionFactory: DirectionFactory = DirectionFactory.getInstance()
+method getDirectionFromCellPositionToCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.} =
+        var fromColumn: int32 = fromGeographicMapCellPosition.getColumn()
+        var fromRow: int32 = fromGeographicMapCellPosition.getRow()
+        var goColumn: int32 = toGeographicMapCellPosition.getColumn()
+        var goRow: int32 = toGeographicMapCellPosition.getRow()
+        var directionFactory: DirectionFactory = DirectionFactory.getInstance()
         if fromColumn > goColumn:
             return directionFactory.LEFT
         elif fromColumn < goColumn:
@@ -114,23 +133,17 @@ class GeographicMapDirectionUtil:
             return directionFactory.UP
         elif fromRow < goRow:
             return directionFactory.DOWN
-        stringMaker: StringMaker = StringMaker()
-        string: str = str(stringMaker.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)))
+        let stringMaker: StringMaker = newStringMaker()
+        let string: string = stringMaker.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition)).append(" == ").append(CellPosition.toStringCellPosition(toGeographicMapCellPosition)).toString()
         stringMaker.delete(0, stringMaker.length())
-        raise Exception(str(stringMaker.append("Error: ").append(string)))
-    
+        raise newJException("Exception", stringMaker.append("Error: ").append(string).toString())
 
-    # throws Exception
-    def getEightDirectionFromCellPositionToCellPosition(self, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition) -> Direction:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.graphics.CellPosition import CellPosition
-        fromColumn: int = fromGeographicMapCellPosition.getColumn()
-        fromRow: int = fromGeographicMapCellPosition.getRow()
-        goColumn: int = toGeographicMapCellPosition.getColumn()
-        goRow: int = toGeographicMapCellPosition.getRow()
-        directionFactory: DirectionFactory = DirectionFactory.getInstance()
+method getEightDirectionFromCellPositionToCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.} =
+        var fromColumn: int32 = fromGeographicMapCellPosition.getColumn()
+        var fromRow: int32 = fromGeographicMapCellPosition.getRow()
+        var goColumn: int32 = toGeographicMapCellPosition.getColumn()
+        var goRow: int32 = toGeographicMapCellPosition.getRow()
+        var directionFactory: DirectionFactory = DirectionFactory.getInstance()
         if fromGeographicMapCellPosition == toGeographicMapCellPosition:
             return directionFactory.NO_DIRECTION
         elif fromRow == goRow:
@@ -152,20 +165,10 @@ class GeographicMapDirectionUtil:
                 return directionFactory.DOWN_RIGHT
             elif fromColumn == goColumn:
                 return directionFactory.DOWN
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(self.ERROR)
+        var stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(this.ERROR)
         stringBuffer.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition))
-        stringBuffer.append(self.EQUAL)
+        stringBuffer.append(this.EQUAL)
         stringBuffer.append(CellPosition.toStringCellPosition(toGeographicMapCellPosition))
-        raise Exception(str(stringBuffer))
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.graphics.CellPosition import CellPosition
-
-
-def _GeographicMapDirectionUtil_instance() -> object:
-    return GeographicMapDirectionUtil()
-
-lazy_static(GeographicMapDirectionUtil, "instance", _GeographicMapDirectionUtil_instance)
+        raise newJException("Exception", stringBuffer.toString())
 

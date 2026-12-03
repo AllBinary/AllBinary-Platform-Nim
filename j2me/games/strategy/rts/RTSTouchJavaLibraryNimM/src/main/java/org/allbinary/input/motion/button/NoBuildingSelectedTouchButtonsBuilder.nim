@@ -1,52 +1,70 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/input/motion/button/BaseTouchInput as BaseTouchInputModule
+export BaseTouchInputModule
 
-from org.allbinary.input.motion.button.BaseTouchInput import BaseTouchInput
+type
+    NoBuildingSelectedTouchButtonsBuilder* = ref object of BaseTouchInput
+        logUtil*: LogUtil
+
+proc newNoBuildingSelectedTouchButtonsBuilder*(): NoBuildingSelectedTouchButtonsBuilder
+method getList*(this: NoBuildingSelectedTouchButtonsBuilder): BasicArrayList {.discardable.}
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
+export BasicArrayListUtilModule
+import org/allbinary/input/motion/button/BasicTouchButtonsBuilder as BasicTouchButtonsBuilderModule
+export BasicTouchButtonsBuilderModule
+import org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder as BuildingScrollTouchButtonsBuilderModule
+export BuildingScrollTouchButtonsBuilderModule
 
 
-class NoBuildingSelectedTouchButtonsBuilder(BaseTouchInput):
+# Java field initializers run after the base initializer
+proc initFieldsNoBuildingSelectedTouchButtonsBuilder(this: NoBuildingSelectedTouchButtonsBuilder) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initNoBuildingSelectedTouchButtonsBuilder*(this: NoBuildingSelectedTouchButtonsBuilder) =
+    initBaseTouchInput(this)
+    this.initFieldsNoBuildingSelectedTouchButtonsBuilder()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newNoBuildingSelectedTouchButtonsBuilder*(): NoBuildingSelectedTouchButtonsBuilder =
+    result = NoBuildingSelectedTouchButtonsBuilder()
+    initNoBuildingSelectedTouchButtonsBuilder(result)
 
-    def getList(self) -> BasicArrayList:
-        from org.allbinary.input.motion.button.BasicTouchButtonsBuilder import BasicTouchButtonsBuilder
-        from org.allbinary.input.motion.button.BuildingScrollTouchButtonsBuilder import BuildingScrollTouchButtonsBuilder
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
+method getList*(this: NoBuildingSelectedTouchButtonsBuilder): BasicArrayList {.discardable.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            list_: BasicArrayList = BasicArrayListD()
-            list_.addAllList(BasicTouchButtonsBuilder().getList())
-            list_.addAllList(BuildingScrollTouchButtonsBuilder().getList())
-            return list_
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+            let list: BasicArrayList = newBasicArrayListD()
+            list.addAllList(newBasicTouchButtonsBuilder().getList())
+            list.addAllList(newBuildingScrollTouchButtonsBuilder().getList())
+            return list
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
             return BasicArrayListUtil.getInstance().getImmutableInstance()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
 
+when declared(newNoBuildingSelectedTouchButtonsBuilderHook0):
+    newNoBuildingSelectedTouchButtonsBuilderHook0 = proc (): BaseTouchInput = newNoBuildingSelectedTouchButtonsBuilder()
 

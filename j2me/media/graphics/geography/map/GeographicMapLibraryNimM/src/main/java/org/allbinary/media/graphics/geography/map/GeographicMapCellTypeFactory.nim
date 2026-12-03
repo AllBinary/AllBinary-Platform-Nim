@@ -1,67 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GeographicMapCellTypeFactory* = ref object of JObject
+        logUtil*: LogUtil
+        geographicMapCellTypeArray*: JArray[GeographicMapCellType]
 
+proc newGeographicMapCellTypeFactory*(): GeographicMapCellTypeFactory
+proc getInstance*(t: typedesc[GeographicMapCellTypeFactory]): GeographicMapCellTypeFactory {.discardable.}
+method get*(this: GeographicMapCellTypeFactory, `type`: int32): GeographicMapCellType {.base, discardable.}
+method getGeographicMapCellTypeArray*(this: GeographicMapCellTypeFactory): JArray[GeographicMapCellType] {.base, discardable.}
+method getStartType*(this: GeographicMapCellTypeFactory): int32 {.base, discardable.}
+method getEndType*(this: GeographicMapCellTypeFactory): int32 {.base, discardable.}
+method getEmptyType*(this: GeographicMapCellTypeFactory): int32 {.base, discardable.}
+method isPath*(this: GeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.base, discardable.}
 
-class GeographicMapCellTypeFactory:
-    instance: GeographicMapCellTypeFactory = None
+var GeographicMapCellTypeFactory_instanceValue: GeographicMapCellTypeFactory
+var GeographicMapCellTypeFactory_instanceSet = false
+proc instance*(t: typedesc[GeographicMapCellTypeFactory]): GeographicMapCellTypeFactory =
+    if not GeographicMapCellTypeFactory_instanceSet:
+        GeographicMapCellTypeFactory_instanceSet = true
+        GeographicMapCellTypeFactory_instanceValue = newGeographicMapCellTypeFactory()
+    GeographicMapCellTypeFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.geographicMapCellTypeArray: list[GeographicMapCellType] = [None] * (512)
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellTypeFactory(this: GeographicMapCellTypeFactory) =
+    this.logUtil = LogUtil.getInstance()
+    this.geographicMapCellTypeArray = newJArray[GeographicMapCellType](512, default(GeographicMapCellType))
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initGeographicMapCellTypeFactory*(this: GeographicMapCellTypeFactory) =
+    this.initFieldsGeographicMapCellTypeFactory()
 
-    @staticmethod
-    def getInstance() -> GeographicMapCellTypeFactory:
+proc newGeographicMapCellTypeFactory*(): GeographicMapCellTypeFactory =
+    result = GeographicMapCellTypeFactory()
+    initGeographicMapCellTypeFactory(result)
+
+proc getInstance*(t: typedesc[GeographicMapCellTypeFactory]): GeographicMapCellTypeFactory {.discardable.} =
         return GeographicMapCellTypeFactory.instance
-    
 
-    def get(self, type_: int) -> GeographicMapCellType:
-        return self.geographicMapCellTypeArray[type_]
-    
+method get*(this: GeographicMapCellTypeFactory, `type`: int32): GeographicMapCellType {.base, discardable.} =
+        return this.geographicMapCellTypeArray[`type`]
 
-    def getGeographicMapCellTypeArray(self) -> list[GeographicMapCellType]:
-        return self.geographicMapCellTypeArray
-    
+method getGeographicMapCellTypeArray*(this: GeographicMapCellTypeFactory): JArray[GeographicMapCellType] {.base, discardable.} =
+        return this.geographicMapCellTypeArray
 
-    def getStartType(self) -> int:
-        raise RuntimeError()
-    
+method getStartType*(this: GeographicMapCellTypeFactory): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getEndType(self) -> int:
-        raise RuntimeError()
-    
+method getEndType*(this: GeographicMapCellTypeFactory): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getEmptyType(self) -> int:
-        raise RuntimeError()
-    
+method getEmptyType*(this: GeographicMapCellTypeFactory): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isPath(self, cellType: GeographicMapCellType) -> bool:
-        raise RuntimeError()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-
-
-def _GeographicMapCellTypeFactory_instance() -> object:
-    return GeographicMapCellTypeFactory()
-
-lazy_static(GeographicMapCellTypeFactory, "instance", _GeographicMapCellTypeFactory_instance)
+method isPath*(this: GeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

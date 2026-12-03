@@ -1,271 +1,305 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Boolean as BooleanModule
+export BooleanModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/graphics/font/MyFontProcessor as MyFontProcessorModule
+export MyFontProcessorModule
+import org/allbinary/graphics/font/UpdateMyFontInterface as UpdateMyFontInterfaceModule
+export UpdateMyFontInterfaceModule
+import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule
+export BasicDecimalModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
 
-from org.allbinary.graphics.font.UpdateMyFontInterface import UpdateMyFontInterface
+type
+    GeographicMapCellHistory* = ref object of UpdateMyFontInterface
+        logUtil*: LogUtil
+        booleanFactory*: BooleanFactory
+        list*: BasicArrayList
+        visitedList*: BasicArrayList
+        MISSED_INFO*: string
+        animation*: Animation
+        myFontProcessor*: MyFontProcessor
+        totalVisited*: int32
+        halfWidth*: int32
+        fontHeight*: int32
+        RED*: int32
 
+proc newGeographicMapCellHistory*(): GeographicMapCellHistory
+proc initGeographicMapCellHistory*(this: GeographicMapCellHistory)
+method updateMeasurement*(this: GeographicMapCellHistory, graphics: Graphics)
+method getTotalVisited*(this: GeographicMapCellHistory): int32 {.base, discardable.}
+method getTotalNotVisited*(this: GeographicMapCellHistory): int32 {.base, discardable.}
+method getSize*(this: GeographicMapCellHistory): int32 {.base, discardable.}
+method trackAll*(this: GeographicMapCellHistory, list: BasicArrayList) {.base.}
+method track*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition) {.base.}
+method getTracked*(this: GeographicMapCellHistory): BasicArrayList {.base, discardable.}
+method getVisited*(this: GeographicMapCellHistory): BasicArrayList {.base, discardable.}
+method getAfterIfNotLast*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition {.base, discardable.}
+method getFirstUnvisited*(this: GeographicMapCellHistory): GeographicMapCellPosition {.base, discardable.}
+method getFirstUnvisitedIndex*(this: GeographicMapCellHistory): int32 {.base, discardable.}
+method getInPathButNotTracked*(this: GeographicMapCellHistory, pathList: BasicArrayList): BasicArrayList {.base, discardable.}
+method isVisited*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+method visit*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+method isAllVisited*(this: GeographicMapCellHistory): bool {.base, discardable.}
+method isAllVisited2*(this: GeographicMapCellHistory): bool {.base, discardable.}
+method isPortionVisited*(this: GeographicMapCellHistory, basicDecimal: BasicDecimal): bool {.base, discardable.}
+method reset*(this: GeographicMapCellHistory) {.base.}
+method paintNotVisitedRelativeToPoint*(this: GeographicMapCellHistory, graphics: Graphics, tiledLayer: AllBinaryTiledLayer, point: GPoint) {.base.}
+method paintNotVisited*(this: GeographicMapCellHistory, graphics: Graphics, geographicMapInterface: BasicGeographicMap) {.base.}
+method init*(this: GeographicMapCellHistory) {.base.}
+import javax/microedition/lcdui/Font as FontModule
+export FontModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
+export AnimationBehaviorModule
+import org/allbinary/animation/text/TextAnimation as TextAnimationModule
+export TextAnimationModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule
+export UpdateMyFontProcessorModule
 
-class GeographicMapCellHistory(UpdateMyFontInterface):
-    NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY: list[GeographicMapCellHistory] = [None] * (0)
+var GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue: JArray[GeographicMapCellHistory]
+var GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet = false
+proc NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY*(t: typedesc[GeographicMapCellHistory]): JArray[GeographicMapCellHistory] =
+    if not GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet:
+        GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet = true
+        GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue = newJArray[GeographicMapCellHistory](0, default(GeographicMapCellHistory))
+    GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.animation.Animation import Animation
-        from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-        from org.allbinary.animation.text.TextAnimation import TextAnimation
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-        self.list_: BasicArrayList = None
-        self.visitedList: BasicArrayList = None
-        self.MISSED_INFO: str = "Missed"
-        self.animation: Animation = TextAnimation(self.MISSED_INFO, AnimationBehavior.getInstance())
-        self.myFontProcessor: MyFontProcessor = UpdateMyFontProcessor(self)
-        self.totalVisited: int = 0
-        self.halfWidth: int = 0
-        self.fontHeight: int = 0
-        self.RED: int = int(BasicColorFactory.getInstance().RED)
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellHistory(this: GeographicMapCellHistory) =
+    this.logUtil = LogUtil.getInstance()
+    this.booleanFactory = BooleanFactory.getInstance()
     
-
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self._init_fields()
-        self.list_ = BasicArrayListD()
-        self.visitedList = BasicArrayListD()
-        self.init()
     
+    this.MISSED_INFO = "Missed"
+    this.animation = newTextAnimation(this.MISSED_INFO, AnimationBehavior.getInstance())
+    this.myFontProcessor = newUpdateMyFontProcessor(this)
+    this.totalVisited = 0
+    this.halfWidth = 0
+    this.fontHeight = 0
+    this.RED = BasicColorFactory.getInstance().RED.intValue()
+    discard
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        font: Font = graphics.getFont()
-        self.fontHeight = font.getHeight()
-        self.myFontProcessor = MyFontProcessor.getInstance()
-    
+proc initGeographicMapCellHistory*(this: GeographicMapCellHistory) =
+        this.initFieldsGeographicMapCellHistory()
+        this.list = newBasicArrayListD()
+        this.visitedList = newBasicArrayListD()
+        this.init()
 
-    def getTotalVisited(self) -> int:
-        return self.totalVisited
-    
+proc newGeographicMapCellHistory*(): GeographicMapCellHistory =
+    result = GeographicMapCellHistory()
+    initGeographicMapCellHistory(result)
 
-    def getTotalNotVisited(self) -> int:
-        return self.getSize() - self.totalVisited
-    
+method updateMeasurement*(this: GeographicMapCellHistory, graphics: Graphics) =
+        let font: Font = graphics.getFont()
+        this.fontHeight = font.getHeight()
+        this.myFontProcessor = MyFontProcessor.getInstance()
 
-    def getSize(self) -> int:
-        return self.list_.size()
-    
+method getTotalVisited*(this: GeographicMapCellHistory): int32 {.base, discardable.} =
+        return this.totalVisited
 
-    def trackAll(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        size: int = list_.size()
-        self.list_.ensureCapacity(size)
-        self.visitedList.ensureCapacity(size)
-        geographicMapCellPosition: GeographicMapCellPosition = None
-        for index in range(0, size):
-            geographicMapCellPosition = list_.get(index)
-            self.track(geographicMapCellPosition)
-    
+method getTotalNotVisited*(this: GeographicMapCellHistory): int32 {.base, discardable.} =
+        return this.getSize() -% this.totalVisited
 
-    def track(self, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        if not self.list_.contains(geographicMapCellPosition):
-            self.list_.add(geographicMapCellPosition)
-            self.visitedList.add(self.booleanFactory.FALSE)
-    
+method getSize*(this: GeographicMapCellHistory): int32 {.base, discardable.} =
+        return this.list.size()
 
-    def getTracked(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.list_
-    
+method trackAll*(this: GeographicMapCellHistory, list: BasicArrayList) {.base.} =
+        let size: int32 = list.size()
+        this.list.ensureCapacity(size)
+        this.visitedList.ensureCapacity(size)
+        var geographicMapCellPosition: GeographicMapCellPosition = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                geographicMapCellPosition = GeographicMapCellPosition(JObject(list.get(index)))
+                this.track(geographicMapCellPosition)
 
-    def getVisited(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.visitedList
-    
+method track*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        if (not this.list.contains(geographicMapCellPosition)):
+            this.list.add(geographicMapCellPosition)
+            this.visitedList.add(this.booleanFactory.FALSE)
 
-    def getAfterIfNotLast(self, geographicMapCellPosition: GeographicMapCellPosition) -> GeographicMapCellPosition:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        localList: BasicArrayList = self.list_
-        index: int = localList.indexOf(geographicMapCellPosition)
-        if localList.size() > index + 1:
-            return localList.get(index + 1)
+method getTracked*(this: GeographicMapCellHistory): BasicArrayList {.base, discardable.} =
+        return this.list
+
+method getVisited*(this: GeographicMapCellHistory): BasicArrayList {.base, discardable.} =
+        return this.visitedList
+
+method getAfterIfNotLast*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition {.base, discardable.} =
+        let localList: BasicArrayList = this.list
+        let index: int32 = localList.indexOf(geographicMapCellPosition)
+        if localList.size() > index +% 1:
+            return GeographicMapCellPosition(JObject(localList.get(index +% 1)))
         return geographicMapCellPosition
-    
 
-    def getFirstUnvisited(self) -> GeographicMapCellPosition:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        localList: BasicArrayList = self.list_
-        localVisitedList: BasicArrayList = self.visitedList
-        size: int = localVisitedList.size()
-        value: bool = None
-        for index in range(0, size):
-            value = self.visitedList.get(index)
-            if value == self.booleanFactory.FALSE:
-                return localList.get(index)
-        return localList.get(0)
-    
+method getFirstUnvisited*(this: GeographicMapCellHistory): GeographicMapCellPosition {.base, discardable.} =
+        let localList: BasicArrayList = this.list
+        let localVisitedList: BasicArrayList = this.visitedList
+        let size: int32 = localVisitedList.size()
+        var value: bool = false
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                value = jUnboxBoolean(this.visitedList.get(index))
+                if value == this.booleanFactory.FALSE:
+                    return GeographicMapCellPosition(JObject(localList.get(index)))
+        return GeographicMapCellPosition(JObject(localList.get(0)))
 
-    def getFirstUnvisitedIndex(self) -> int:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        localVisitedList: BasicArrayList = self.visitedList
-        size: int = localVisitedList.size()
-        value: bool = None
-        for index in range(0, size):
-            value = self.visitedList.get(index)
-            if value == self.booleanFactory.FALSE:
-                return index
+method getFirstUnvisitedIndex*(this: GeographicMapCellHistory): int32 {.base, discardable.} =
+        var localVisitedList: BasicArrayList = this.visitedList
+        var size: int32 = localVisitedList.size()
+        var value: bool = false
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                value = jUnboxBoolean(this.visitedList.get(index))
+                if value == this.booleanFactory.FALSE:
+                    return index
         return 0
-    
 
-    def getInPathButNotTracked(self, pathList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        inPathButNotTrackedList: BasicArrayList = BasicArrayListD()
-        localList: BasicArrayList = self.list_
-        size: int = pathList.size()
-        geographicMapCellPosition: GeographicMapCellPosition = None
-        for index in range(0, size):
-            geographicMapCellPosition = pathList.get(index)
-            if not localList.contains(geographicMapCellPosition):
-                inPathButNotTrackedList.add(geographicMapCellPosition)
+method getInPathButNotTracked*(this: GeographicMapCellHistory, pathList: BasicArrayList): BasicArrayList {.base, discardable.} =
+        let inPathButNotTrackedList: BasicArrayList = newBasicArrayListD()
+        let localList: BasicArrayList = this.list
+        let size: int32 = pathList.size()
+        var geographicMapCellPosition: GeographicMapCellPosition = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                geographicMapCellPosition = GeographicMapCellPosition(JObject(pathList.get(index)))
+                if (not localList.contains(geographicMapCellPosition)):
+                    inPathButNotTrackedList.add(geographicMapCellPosition)
         return inPathButNotTrackedList
-    
 
-    def isVisited(self, geographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        index: int = self.list_.indexOf(geographicMapCellPosition)
+method isVisited*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
+        var index: int32 = this.list.indexOf(geographicMapCellPosition)
         if index != -1:
-            value: bool = self.visitedList.get(index)
-            if value == self.booleanFactory.TRUE:
-                return True
+            var value: bool = jUnboxBoolean(this.visitedList.get(index))
+            if value == this.booleanFactory.TRUE:
+                return true
         else:
-            pass
-        return False
-    
+            discard
+        return false
 
-    def visit(self, geographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        index: int = self.list_.indexOf(geographicMapCellPosition)
-        value: bool = None
+method visit*(this: GeographicMapCellHistory, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
+        let index: int32 = this.list.indexOf(geographicMapCellPosition)
+        var value: bool = false
         if index != -1:
-            value = self.visitedList.get(index)
-            TRUE: bool = self.booleanFactory.TRUE
+            value = jUnboxBoolean(this.visitedList.get(index))
+            var TRUE: bool = this.booleanFactory.TRUE
             if value != TRUE:
-                self.visitedList.set(index, TRUE)
-                self.totalVisited += 1
-                return True
+                this.visitedList.set(index, TRUE)
+                this.totalVisited = this.totalVisited +% 1
+                return true
         else:
-            pass
-        return False
-    
+            discard
+        return false
 
-    # throws Exception
-    def isAllVisited(self) -> bool:
-        if self.totalVisited == self.getSize() - 1:
-            return True
+method isAllVisited*(this: GeographicMapCellHistory): bool {.base, discardable.} =
+        if this.totalVisited == this.getSize() -% 1:
+            return true
         else:
-            return False
-    
+            return false
 
-    # throws Exception
-    def isAllVisited2(self) -> bool:
-        if self.totalVisited == self.getSize():
-            return True
+method isAllVisited2*(this: GeographicMapCellHistory): bool {.base, discardable.} =
+        if this.totalVisited == this.getSize():
+            return true
         else:
-            return False
-    
+            return false
 
-    # throws Exception
-    def isPortionVisited(self, basicDecimal: BasicDecimal) -> bool:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        size: int = self.getSize()
-        numberRequired: int = int((size << basicDecimal.getScaledFactor()) / int(basicDecimal.getUnscaled()))
-        numberNotVisited: int = self.getSize() - 1 - self.totalVisited
-        if size - numberNotVisited > numberRequired:
-            return True
+method isPortionVisited*(this: GeographicMapCellHistory, basicDecimal: BasicDecimal): bool {.base, discardable.} =
+        let size: int32 = this.getSize()
+        let numberRequired: int32 = (size shl basicDecimal.getScaledFactor()) div int32(basicDecimal.getUnscaled())
+        let numberNotVisited: int32 = this.getSize() -% 1 -% this.totalVisited
+        if size -% numberNotVisited > numberRequired:
+            return true
         else:
-            return False
-    
+            return false
 
-    # throws Exception
-    def reset(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        localVisitedList: BasicArrayList = self.visitedList
-        localFalseBoolean: bool = self.booleanFactory.FALSE
-        size: int = localVisitedList.size()
-        for index in range(size - 1, 0 - 1, -1):
-            localVisitedList.set(index, localFalseBoolean)
-        self.totalVisited = 0
-    
+method reset*(this: GeographicMapCellHistory) {.base.} =
+        let localVisitedList: BasicArrayList = this.visitedList
+        let localFalseBoolean: bool = this.booleanFactory.FALSE
+        var size: int32 = localVisitedList.size()
+        block:
+            var index: int32 = size -% 1
+            while index >= 0:
+                defer: index = index -% 1
+                localVisitedList.set(index, localFalseBoolean)
+        this.totalVisited = 0
 
-    def paintNotVisitedRelativeToPoint(self, graphics: Graphics, tiledLayer: AllBinaryTiledLayer, point: GPoint) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        x: int = point.getX() - tiledLayer.getXP()
-        y: int = point.getY() - tiledLayer.getYP()
-        if self.halfWidth == 0:
-            self.halfWidth = (graphics.getFont().stringWidth(self.MISSED_INFO) >> 1)
-        height: int = 2 * self.fontHeight
-        self.animation.paintXY(graphics, x + self.halfWidth, y + (height))
-    
+method paintNotVisitedRelativeToPoint*(this: GeographicMapCellHistory, graphics: Graphics, tiledLayer: AllBinaryTiledLayer, point: GPoint) {.base.} =
+        let x: int32 = point.getX() -% tiledLayer.getXP()
+        let y: int32 = point.getY() -% tiledLayer.getYP()
+        if this.halfWidth == 0:
+            this.halfWidth = (ashr(graphics.getFont().stringWidth(this.MISSED_INFO), 1))
+        let height: int32 = 2 *% this.fontHeight
+        this.animation.paintXY(graphics, x +% this.halfWidth, y +% (height))
 
-    def paintNotVisited(self, graphics: Graphics, geographicMapInterface: BasicGeographicMap) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.string.CommonStrings import CommonStrings
+method paintNotVisited*(this: GeographicMapCellHistory, graphics: Graphics, geographicMapInterface: BasicGeographicMap) {.base.} =
         try:
-            self.myFontProcessor.process(graphics)
-            graphics.setColor(self.RED)
-            localVisitedList: BasicArrayList = self.visitedList
-            size: int = localVisitedList.size()
-            geographicMapCellPosition: GeographicMapCellPosition = None
-            isCellVisitedBoolean: bool = None
-            index = size
-            while (index := index - 1) >= 0:
-                geographicMapCellPosition = self.list_.get(index)
-                isCellVisitedBoolean = localVisitedList.get(index)
-                if not isCellVisitedBoolean:
-                    self.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition.getPoint())
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, "paintNotVisited", e)
-    
+            this.myFontProcessor.process(graphics)
+            graphics.setColor(this.RED)
+            let localVisitedList: BasicArrayList = this.visitedList
+            let size: int32 = localVisitedList.size()
+            var geographicMapCellPosition: GeographicMapCellPosition = nil
+            var isCellVisitedBoolean: bool = false
+            block:
+                var index: int32 = size
+                while jPreDecrement(index) >= 0:
+                    geographicMapCellPosition = GeographicMapCellPosition(JObject(this.list.get(index)))
+                    isCellVisitedBoolean = jUnboxBoolean(localVisitedList.get(index))
+                    if (not isCellVisitedBoolean.booleanValue()):
+                        this.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition.getPoint())
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, "paintNotVisited", e)
 
-    def init(self) -> None:
-        self.list_.clear()
-        self.visitedList.clear()
-        self.totalVisited = 0
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-# from org.allbinary.animation.text.TextAnimation import TextAnimation
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.graphics.font.UpdateMyFontProcessor import UpdateMyFontProcessor
-# from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-
+method init*(this: GeographicMapCellHistory) {.base.} =
+        this.list.clear()
+        this.visitedList.clear()
+        this.totalVisited = 0
 

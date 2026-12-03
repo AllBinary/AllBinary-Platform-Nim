@@ -1,39 +1,50 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.resource
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/motion/button/TouchButtonResource as TouchButtonResourceModule
+export TouchButtonResourceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
+type
+    TouchButtonUpgradeResource* = ref object of TouchButtonResource
 
+proc newTouchButtonUpgradeResource*(): TouchButtonUpgradeResource
+proc initTouchButtonUpgradeResource*(this: TouchButtonUpgradeResource)
+proc getInstance*(t: typedesc[TouchButtonUpgradeResource]): TouchButtonResource {.discardable.}
 
-class TouchButtonUpgradeResource(TouchButtonResource):
-    instance: TouchButtonResource = None
-    
+var TouchButtonUpgradeResource_instanceValue: TouchButtonResource
+var TouchButtonUpgradeResource_instanceSet = false
+proc instance*(t: typedesc[TouchButtonUpgradeResource]): TouchButtonResource =
+    if not TouchButtonUpgradeResource_instanceSet:
+        TouchButtonUpgradeResource_instanceSet = true
+        TouchButtonUpgradeResource_instanceValue = newTouchButtonUpgradeResource()
+    TouchButtonUpgradeResource_instanceValue
 
-    @staticmethod
-    def getInstance() -> TouchButtonResource:
+proc getInstance*(t: typedesc[TouchButtonUpgradeResource]): TouchButtonResource {.discardable.} =
         return TouchButtonUpgradeResource.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
+proc initTouchButtonUpgradeResource*(this: TouchButtonUpgradeResource) =
+        initTouchButtonResource(this, "/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
 
+proc newTouchButtonUpgradeResource*(): TouchButtonUpgradeResource =
+    result = TouchButtonUpgradeResource()
+    initTouchButtonUpgradeResource(result)
 
-def _TouchButtonUpgradeResource_instance() -> object:
-    return TouchButtonUpgradeResource()
-
-lazy_static(TouchButtonUpgradeResource, "instance", _TouchButtonUpgradeResource_instance)
+when declared(newTouchButtonUpgradeResourceHook0):
+    newTouchButtonUpgradeResourceHook0 = proc (): TouchButtonResource = newTouchButtonUpgradeResource()
 

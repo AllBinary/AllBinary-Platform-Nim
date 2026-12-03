@@ -1,74 +1,86 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    RTSLayer2LogHelper* = ref object of JObject
 
+proc newRTSLayer2LogHelper*(): RTSLayer2LogHelper
+proc getInstance*(t: typedesc[RTSLayer2LogHelper]): RTSLayer2LogHelper {.discardable.}
+method steeringUp*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
+method steeringFireOrStop*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
+method buildingAbove*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
+method buildingChaseLeft*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.}
+method buildingChaseRight*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.}
+method buildingDown*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
+method buildingChaseDown*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.}
+method buildingChaseUp*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.}
+method buildingLeft*(this: RTSLayer2LogHelper) {.base.}
+method buildingRight*(this: RTSLayer2LogHelper) {.base.}
 
-class RTSLayer2LogHelper:
-    instance: RTSLayer2LogHelper = None
-    
+var RTSLayer2LogHelper_instanceValue: RTSLayer2LogHelper
+var RTSLayer2LogHelper_instanceSet = false
+proc instance*(t: typedesc[RTSLayer2LogHelper]): RTSLayer2LogHelper =
+    if not RTSLayer2LogHelper_instanceSet:
+        RTSLayer2LogHelper_instanceSet = true
+        RTSLayer2LogHelper_instanceValue = newRTSLayer2LogHelper()
+    RTSLayer2LogHelper_instanceValue
 
-    @staticmethod
-    def getInstance() -> RTSLayer2LogHelper:
+proc initRTSLayer2LogHelper*(this: RTSLayer2LogHelper) =
+    discard
+
+proc newRTSLayer2LogHelper*(): RTSLayer2LogHelper =
+    result = RTSLayer2LogHelper()
+    initRTSLayer2LogHelper(result)
+
+proc getInstance*(t: typedesc[RTSLayer2LogHelper]): RTSLayer2LogHelper {.discardable.} =
         return RTSLayer2LogHelper.instance
-    
 
-    def steeringUp(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        pass
-    
+method steeringUp*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def steeringFireOrStop(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        pass
-    
+method steeringFireOrStop*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def buildingAbove(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        pass
-    
+method buildingAbove*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def buildingChaseLeft(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        pass
-    
+method buildingChaseLeft*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.} =
+        discard
 
-    def buildingChaseRight(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        pass
-    
+method buildingChaseRight*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.} =
+        discard
 
-    def buildingDown(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        pass
-    
+method buildingDown*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def buildingChaseDown(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        pass
-    
+method buildingChaseDown*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.} =
+        discard
 
-    def buildingChaseUp(self, pathFindingLayerInterface: PathFindingLayerInterface, angle: int) -> None:
-        pass
-    
+method buildingChaseUp*(this: RTSLayer2LogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32) {.base.} =
+        discard
 
-    def buildingLeft(self) -> None:
-        pass
-    
+method buildingLeft*(this: RTSLayer2LogHelper) {.base.} =
+        discard
 
-    def buildingRight(self) -> None:
-        pass
-
-
-def _RTSLayer2LogHelper_instance() -> object:
-    return RTSLayer2LogHelper()
-
-lazy_static(RTSLayer2LogHelper, "instance", _RTSLayer2LogHelper_instance)
+method buildingRight*(this: RTSLayer2LogHelper) {.base.} =
+        discard
 

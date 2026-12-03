@@ -1,94 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL as GLModule
+export GLModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ChoiceGroupImageUtil* = ref object of JObject
 
+proc newChoiceGroupImageUtil*(): ChoiceGroupImageUtil
+proc getInstance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil {.discardable.}
+method init*(this: ChoiceGroupImageUtil) {.base.}
+method update*(this: ChoiceGroupImageUtil, gl: GL) {.base.}
+method update*(this: ChoiceGroupImageUtil, graphics: Graphics) {.base.}
+import javax/microedition/lcdui/ChoiceGroupImageFactory as ChoiceGroupImageFactoryModule
+export ChoiceGroupImageFactoryModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/image/PreResourceImageUtil as PreResourceImageUtilModule
+export PreResourceImageUtilModule
 
-class ChoiceGroupImageUtil:
-    instance: ChoiceGroupImageUtil = None
-    
+var ChoiceGroupImageUtil_instanceValue: ChoiceGroupImageUtil
+var ChoiceGroupImageUtil_instanceSet = false
+proc instance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil =
+    if not ChoiceGroupImageUtil_instanceSet:
+        ChoiceGroupImageUtil_instanceSet = true
+        ChoiceGroupImageUtil_instanceValue = newChoiceGroupImageUtil()
+    ChoiceGroupImageUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> ChoiceGroupImageUtil:
+proc initChoiceGroupImageUtil*(this: ChoiceGroupImageUtil) =
+    discard
+
+proc newChoiceGroupImageUtil*(): ChoiceGroupImageUtil =
+    result = ChoiceGroupImageUtil()
+    initChoiceGroupImageUtil(result)
+
+proc getInstance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil {.discardable.} =
         return ChoiceGroupImageUtil.instance
-    
 
-    def init(self) -> None:
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        from javax.microedition.lcdui.ChoiceGroupImageFactory import ChoiceGroupImageFactory
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.game.configuration.feature.Features import Features
-        features: Features = Features.getInstance()
-        choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
-        imageArray: list[Image] = choiceGroupFactory.getImageArray()
+method init*(this: ChoiceGroupImageUtil) {.base.} =
+        let features: Features = Features.getInstance()
+        let choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
+        let imageArray: JArray[Image] = choiceGroupFactory.getImageArray()
         if features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
-            preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-            size: int = len(imageArray)
-            for index in range(0, size):
-                imageArray[index] = preResourceImageUtil.encapsulate(imageArray[index])
+            let preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
+            let size: int32 = imageArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    imageArray[index] = preResourceImageUtil.encapsulate(imageArray[index])
             choiceGroupFactory.init(imageArray)
-    
 
-    def update(self, gl: GL) -> None:
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        from javax.microedition.khronos.opengles.GL import GL
-        from javax.microedition.lcdui.ChoiceGroupImageFactory import ChoiceGroupImageFactory
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.game.configuration.feature.Features import Features
-        features: Features = Features.getInstance()
-        choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
-        imageArray: list[Image] = choiceGroupFactory.getImageArray()
+method update*(this: ChoiceGroupImageUtil, gl: GL) {.base.} =
+        let features: Features = Features.getInstance()
+        let choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
+        let imageArray: JArray[Image] = choiceGroupFactory.getImageArray()
         if features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
-            preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-            size: int = len(imageArray)
-            for index in range(0, size):
-                preResourceImageUtil.updateGL(gl, imageArray[index])
+            let preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
+            let size: int32 = imageArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    preResourceImageUtil.updateGL(gl, imageArray[index])
         choiceGroupFactory.init(imageArray)
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def update(self, graphics: Graphics) -> None:
-        from org.allbinary.image.PreResourceImageUtil import PreResourceImageUtil
-        from javax.microedition.lcdui.ChoiceGroupImageFactory import ChoiceGroupImageFactory
-        from javax.microedition.lcdui.Graphics import Graphics
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.game.configuration.feature.Features import Features
-        features: Features = Features.getInstance()
-        choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
-        imageArray: list[Image] = choiceGroupFactory.getImageArray()
+method update*(this: ChoiceGroupImageUtil, graphics: Graphics) {.base.} =
+        let features: Features = Features.getInstance()
+        let choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
+        let imageArray: JArray[Image] = choiceGroupFactory.getImageArray()
         if features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
-            preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
-            size: int = len(imageArray)
-            for index in range(0, size):
-                preResourceImageUtil.update(graphics, imageArray[index])
+            let preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
+            let size: int32 = imageArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    preResourceImageUtil.update(graphics, imageArray[index])
         choiceGroupFactory.init(imageArray)
-# from javax.microedition.khronos.opengles.GL import GL
-# from javax.microedition.lcdui.ChoiceGroupImageFactory import ChoiceGroupImageFactory
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-# from org.allbinary.game.configuration.feature.Features import Features
-
-
-def _ChoiceGroupImageUtil_instance() -> object:
-    return ChoiceGroupImageUtil()
-
-lazy_static(ChoiceGroupImageUtil, "instance", _ChoiceGroupImageUtil_instance)
 

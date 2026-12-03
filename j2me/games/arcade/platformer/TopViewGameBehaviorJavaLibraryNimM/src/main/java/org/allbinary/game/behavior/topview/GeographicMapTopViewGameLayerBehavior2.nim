@@ -1,265 +1,218 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior as MultiGeographicMapBehaviorModule
+export MultiGeographicMapBehaviorModule
+import org/allbinary/game/physics/acceleration/GravityUtil as GravityUtilModule
+export GravityUtilModule
+import org/allbinary/game/physics/velocity/VelocityProperties as VelocityPropertiesModule
+export VelocityPropertiesModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+import org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior as GeographicMapTopViewLayerBehaviorModule
+export GeographicMapTopViewLayerBehaviorModule
 
-from org.allbinary.game.behavior.topview.GeographicMapTopViewLayerBehavior import GeographicMapTopViewLayerBehavior
+type
+    GeographicMapTopViewGameLayerBehavior2* = ref object of GeographicMapTopViewLayerBehavior
+        gravityUtil*: GravityUtil
+        geographicMapBehavior*: MultiGeographicMapBehavior
+        autoStepBlocks*: bool
+        offsetY*: int32
+        previousGeographicMapCellPosition*: GeographicMapCellPosition
+
+proc newGeographicMapTopViewGameLayerBehavior2*(maxGravityActionIndex: int32, autoStepBlocks: bool, offsetY: int32): GeographicMapTopViewGameLayerBehavior2
+proc initGeographicMapTopViewGameLayerBehavior2*(this: GeographicMapTopViewGameLayerBehavior2, maxGravityActionIndex: int32, autoStepBlocks: bool, offsetY: int32)
+method gravity*(this: GeographicMapTopViewGameLayerBehavior2, velocityProperties: VelocityProperties, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition)
+method getPositionTopLeft*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.}
+method getPositionTopRight*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.}
+method getPositionBottomLeft*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.}
+method getPositionBottomRight*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.}
+method getLeftPosition*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer): GeographicMapCellPosition {.base, discardable.}
+method getRightPosition*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer): GeographicMapCellPosition {.base, discardable.}
+method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.discardable.}
+method getGeographicMapCellPositionIfNotSolidBlockOrOffMap*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition, velocityProperties: VelocityProperties, layer: AllBinaryLayer): GeographicMapCellPosition {.discardable.}
+method moveAndLand*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition, velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32)
+method move*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32): bool {.discardable.}
+method left*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer)
+method right*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer)
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
+export SimpleGeographicMapCellPositionFactoryModule
+import org/allbinary/game/behavior/topview/TopViewCharacterInterface as TopViewCharacterInterfaceModule
+export TopViewCharacterInterfaceModule
 
 
-class GeographicMapTopViewGameLayerBehavior2(GeographicMapTopViewLayerBehavior):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior import MultiGeographicMapBehavior
-        from org.allbinary.game.physics.acceleration.GravityUtil import GravityUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        self.gravityUtil: GravityUtil = GravityUtil.getInstance()
-        self.geographicMapBehavior: MultiGeographicMapBehavior = MultiGeographicMapBehavior()
-        self.autoStepBlocks: bool = None
-        self.offsetY: int = None
-        self.previousGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapTopViewGameLayerBehavior2(this: GeographicMapTopViewGameLayerBehavior2) =
+    this.gravityUtil = GravityUtil.getInstance()
+    this.geographicMapBehavior = newMultiGeographicMapBehavior()
     
-
-    def __init__(self, maxGravityActionIndex: int, autoStepBlocks: bool, offsetY: int) -> None:
-        super().__init__(maxGravityActionIndex)
-        self._init_fields()
-        self.autoStepBlocks = autoStepBlocks
-        self.offsetY = offsetY
     
+    this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    discard
 
-    # throws Exception
-    def gravity(self, velocityProperties: VelocityProperties, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            self.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
-            hasSolidBlock: bool = self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
-            if not hasSolidBlock:
-                self.gravityUtil.process(velocityProperties, self.gravityUtil.GAME_GRAVITY_VELOCITY)
+proc initGeographicMapTopViewGameLayerBehavior2*(this: GeographicMapTopViewGameLayerBehavior2, maxGravityActionIndex: int32, autoStepBlocks: bool, offsetY: int32) =
+        initGeographicMapTopViewLayerBehavior(this, maxGravityActionIndex)
+        this.initFieldsGeographicMapTopViewGameLayerBehavior2()
+        this.autoStepBlocks = autoStepBlocks
+        this.offsetY = offsetY
+
+proc newGeographicMapTopViewGameLayerBehavior2*(maxGravityActionIndex: int32, autoStepBlocks: bool, offsetY: int32): GeographicMapTopViewGameLayerBehavior2 =
+    result = GeographicMapTopViewGameLayerBehavior2()
+    initGeographicMapTopViewGameLayerBehavior2(result, maxGravityActionIndex, autoStepBlocks, offsetY)
+
+method gravity*(this: GeographicMapTopViewGameLayerBehavior2, velocityProperties: VelocityProperties, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) =
+        if (not jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
+            let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
+            if (not hasSolidBlock):
+                this.gravityUtil.process(velocityProperties, this.gravityUtil.GAME_GRAVITY_VELOCITY)
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity()
-                self.gravity()
+                this.gravity()
             else:
-                pass
-    
+                discard
 
-    # throws Exception
-    def getPositionTopLeft(self, geographicMapInterfaceArray: list[BasicGeographicMap], layer: AllBinaryLayer, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        xCellPosition: int = layer.getXP() + -x
-        yCellPosition: int = layer.getYP() + -y
+method getPositionTopLeft*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.} =
+        let xCellPosition: int32 = layer.getXP() +% -x
+        let yCellPosition: int32 = layer.getYP() +% -y
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-    
 
-    # throws Exception
-    def getPositionTopRight(self, geographicMapInterfaceArray: list[BasicGeographicMap], layer: AllBinaryLayer, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        xCellPosition: int = layer.getXP() + -x + layer.getWidth()
-        yCellPosition: int = layer.getYP() + -y
+method getPositionTopRight*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.} =
+        let xCellPosition: int32 = layer.getXP() +% -x +% layer.getWidth()
+        let yCellPosition: int32 = layer.getYP() +% -y
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-    
 
-    # throws Exception
-    def getPositionBottomLeft(self, geographicMapInterfaceArray: list[BasicGeographicMap], layer: AllBinaryLayer, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        xCellPosition: int = layer.getXP() + -x
-        yCellPosition: int = layer.getYP() + -y + layer.getHeight()
+method getPositionBottomLeft*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.} =
+        let xCellPosition: int32 = layer.getXP() +% -x
+        let yCellPosition: int32 = layer.getYP() +% -y +% layer.getHeight()
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-    
 
-    # throws Exception
-    def getPositionBottomRight(self, geographicMapInterfaceArray: list[BasicGeographicMap], layer: AllBinaryLayer, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        xCellPosition: int = layer.getXP() + -x + layer.getWidth()
-        yCellPosition: int = layer.getYP() + -y + layer.getHeight()
+method getPositionBottomRight*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.} =
+        let xCellPosition: int32 = layer.getXP() +% -x +% layer.getWidth()
+        let yCellPosition: int32 = layer.getYP() +% -y +% layer.getHeight()
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-    
 
-    # throws Exception
-    def getLeftPosition(self, geographicMapInterfaceArray: list[BasicGeographicMap], layer: AllBinaryLayer) -> GeographicMapCellPosition:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        xCellPosition: int = layer.getXP()
-        yCellPosition: int = layer.getYP() + layer.getHeight()
+method getLeftPosition*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer): GeographicMapCellPosition {.base, discardable.} =
+        let xCellPosition: int32 = layer.getXP()
+        let yCellPosition: int32 = layer.getYP() +% layer.getHeight()
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-    
 
-    # throws Exception
-    def getRightPosition(self, geographicMapInterfaceArray: list[BasicGeographicMap], layer: AllBinaryLayer) -> GeographicMapCellPosition:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        xCellPosition: int = layer.getXP() + layer.getWidth()
-        yCellPosition: int = layer.getYP() + layer.getHeight()
+method getRightPosition*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], layer: AllBinaryLayer): GeographicMapCellPosition {.base, discardable.} =
+        let xCellPosition: int32 = layer.getXP() +% layer.getWidth()
+        let yCellPosition: int32 = layer.getYP() +% layer.getHeight()
         return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow(xCellPosition, yCellPosition)
-    
 
-    # throws Exception
-    def getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int, y: int) -> GeographicMapCellPosition:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        geographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        topLeftGeographicMapCellPosition: GeographicMapCellPosition = self.getPositionTopLeft(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = self.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topLeftGeographicMapCellPosition, velocityProperties, layer)
-        if geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.discardable.} =
+        var geographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        let topLeftGeographicMapCellPosition: GeographicMapCellPosition = this.getPositionTopLeft(geographicMapInterfaceArray, layer, x, y)
+        geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topLeftGeographicMapCellPosition, velocityProperties, layer)
+        if (jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        topRightGeographicMapCellPosition: GeographicMapCellPosition = self.getPositionTopRight(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = self.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topRightGeographicMapCellPosition, velocityProperties, layer)
-        if geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        let topRightGeographicMapCellPosition: GeographicMapCellPosition = this.getPositionTopRight(geographicMapInterfaceArray, layer, x, y)
+        geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topRightGeographicMapCellPosition, velocityProperties, layer)
+        if (jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = self.getPositionBottomLeft(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = self.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomLeftGeographicMapCellPosition, velocityProperties, layer)
-        if geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
+        let bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = this.getPositionBottomLeft(geographicMapInterfaceArray, layer, x, y)
+        geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomLeftGeographicMapCellPosition, velocityProperties, layer)
+        if (jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        bottomRightGeographicMapCellPosition: GeographicMapCellPosition = self.getPositionBottomRight(geographicMapInterfaceArray, layer, x, y)
-        geographicMapCellPosition = self.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomRightGeographicMapCellPosition, velocityProperties, layer)
-        if geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            pass
+        let bottomRightGeographicMapCellPosition: GeographicMapCellPosition = this.getPositionBottomRight(geographicMapInterfaceArray, layer, x, y)
+        geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomRightGeographicMapCellPosition, velocityProperties, layer)
+        if (jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            discard
         else:
-            pass
+            discard
         return geographicMapCellPosition
-    
 
-    # throws Exception
-    def getGeographicMapCellPositionIfNotSolidBlockOrOffMap(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition, velocityProperties: VelocityProperties, layer: AllBinaryLayer) -> GeographicMapCellPosition:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPosition
-            tiledLayer: AllBinaryTiledLayer = geographicMapInterfaceArray[0].getAllBinaryTiledLayer()
+method getGeographicMapCellPositionIfNotSolidBlockOrOffMap*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition, velocityProperties: VelocityProperties, layer: AllBinaryLayer): GeographicMapCellPosition {.discardable.} =
+        if (not jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPosition
+            let tiledLayer: AllBinaryTiledLayer = geographicMapInterfaceArray[0].getAllBinaryTiledLayer()
             if possibleStepGeographicMapCellPosition.getColumn() > 0 and possibleStepGeographicMapCellPosition.getRow() > 0 and possibleStepGeographicMapCellPosition.getColumn() < tiledLayer.getColumns() and possibleStepGeographicMapCellPosition.getRow() < tiledLayer.getRows():
-                self.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
-                hasSolidBlock: bool = self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
-                hasOffMap: bool = self.isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray)
+                this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
+                let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
+                let hasOffMap: bool = this.isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray)
                 if hasSolidBlock or hasOffMap:
-                    self.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                    this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 else:
-                    self.previousGeographicMapCellPosition = possibleStepGeographicMapCellPosition
+                    this.previousGeographicMapCellPosition = possibleStepGeographicMapCellPosition
                     return possibleStepGeographicMapCellPosition
         else:
-            pass
-        self.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+            discard
+        this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
         return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    
 
-    # throws Exception
-    def moveAndLand(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition, velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int, y: int) -> None:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            topViewCharacterInterface: TopViewCharacterInterface = (layer)
+method moveAndLand*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition, velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32) =
+        if (not jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
             topViewCharacterInterface.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y)
         else:
-            pass
-    
+            discard
 
-    # throws Exception
-    def move(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int, y: int) -> bool:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        geographicMapCellPosition: GeographicMapCellPosition = self.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y)
-        self.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y)
-        if geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            return False
+method move*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32): bool {.discardable.} =
+        let geographicMapCellPosition: GeographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y)
+        this.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y)
+        if (jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            return false
         else:
-            return True
-    
+            return true
 
-    # throws Exception
-    def left(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer) -> None:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        geographicMapCellPosition: GeographicMapCellPosition = self.getLeftPosition(geographicMapInterfaceArray, layer)
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1)
-            self.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
-            hasSolidBlock: bool = self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
+method left*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer) =
+        let geographicMapCellPosition: GeographicMapCellPosition = this.getLeftPosition(geographicMapInterfaceArray, layer)
+        if (not jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() -% 1)
+            this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
+            let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             if hasSolidBlock:
-                if self.autoStepBlocks:
-                    topViewCharacterInterface: TopViewCharacterInterface = (layer)
+                if this.autoStepBlocks:
+                    let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
                     topViewCharacterInterface.leftp()
                 else:
                     velocityProperties.getVelocityXBasicDecimalP().setint(0)
             else:
-                topViewCharacterInterface: TopViewCharacterInterface = (layer)
+                let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
                 topViewCharacterInterface.leftp()
-    
 
-    # throws Exception
-    def right(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer) -> None:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        geographicMapCellPosition: GeographicMapCellPosition = self.getRightPosition(geographicMapInterfaceArray, layer)
-        if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() - 1)
-            self.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
-            hasSolidBlock: bool = self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
+method right*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer) =
+        let geographicMapCellPosition: GeographicMapCellPosition = this.getRightPosition(geographicMapInterfaceArray, layer)
+        if (not jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow() -% 1)
+            this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
+            let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             if hasSolidBlock:
-                if self.autoStepBlocks:
-                    topViewCharacterInterface: TopViewCharacterInterface = (layer)
+                if this.autoStepBlocks:
+                    let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
                     topViewCharacterInterface.rightp()
                 else:
                     velocityProperties.getVelocityXBasicDecimalP().setint(0)
             else:
-                topViewCharacterInterface: TopViewCharacterInterface = (layer)
+                let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
                 topViewCharacterInterface.rightp()
-# from org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior import MultiGeographicMapBehavior
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.physics.acceleration.GravityUtil import GravityUtil
-# from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
 
+when declared(newGeographicMapTopViewGameLayerBehavior2Hook3):
+    newGeographicMapTopViewGameLayerBehavior2Hook3 = proc (maxGravityActionIndex: int32, autoStepBlocks: bool, offsetY: int32): GeographicMapTopViewLayerBehavior = newGeographicMapTopViewGameLayerBehavior2(maxGravityActionIndex, autoStepBlocks, offsetY)
 

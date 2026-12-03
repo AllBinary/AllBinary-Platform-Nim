@@ -1,315 +1,328 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/animation/AnimationInterfaceFactoryInterface as AnimationInterfaceFactoryInterfaceModule
+export AnimationInterfaceFactoryInterfaceModule
+import org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface as ProceduralAnimationInterfaceFactoryInterfaceModule
+export ProceduralAnimationInterfaceFactoryInterfaceModule
+import org/allbinary/animation/transition/shake/ShakeAnimationListener as ShakeAnimationListenerModule
+export ShakeAnimationListenerModule
+import org/allbinary/game/combat/destroy/event/DestroyedEvent as DestroyedEventModule
+export DestroyedEventModule
+import org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface as DestroyedEventListenerInterfaceModule
+export DestroyedEventListenerInterfaceModule
+import org/allbinary/game/health/Health as HealthModule
+export HealthModule
+import org/allbinary/game/identification/Group as GroupModule
+export GroupModule
+import org/allbinary/game/input/form/RTSFormInput as RTSFormInputModule
+export RTSFormInputModule
+import org/allbinary/game/layer/waypoint/Waypoint2LogHelper as Waypoint2LogHelperModule
+export Waypoint2LogHelperModule
+import org/allbinary/game/layer/waypoint/WaypointLogHelper as WaypointLogHelperModule
+export WaypointLogHelperModule
+import org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper as WaypointRunnableLogHelperModule
+export WaypointRunnableLogHelperModule
+import org/allbinary/game/multiplayer/layer/RemoteInfo as RemoteInfoModule
+export RemoteInfoModule
+import org/allbinary/game/tick/TickableInterface as TickableInterfaceModule
+export TickableInterfaceModule
+import org/allbinary/graphics/Rectangle as RectangleModule
+export RectangleModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/AllBinaryVibrationME as AllBinaryVibrationMEModule
+export AllBinaryVibrationMEModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/view/ViewPositionBase as ViewPositionBaseModule
+export ViewPositionBaseModule
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
+import org/allbinary/game/layer/AdvancedRTSProperties as AdvancedRTSPropertiesModule
+export AdvancedRTSPropertiesModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/game/layer/WaypointBehaviorBase as WaypointBehaviorBaseModule
+export WaypointBehaviorBaseModule
+import org/allbinary/game/layer/RTSPlayerLayerInterface as RTSPlayerLayerInterfaceModule
+export RTSPlayerLayerInterfaceModule
 
-from org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface import DestroyedEventListenerInterface
-from org.allbinary.game.layer.RTSLayer import RTSLayer
+type
+    AdvancedRTSGameLayer* = ref object of RTSLayer
+        shakeListener*: ShakeAnimationListener
+        vibration*: AllBinaryVibrationME
+        duration*: int32
+        parentLayer*: PathFindingLayerInterface
+        waypointBehaviorBase*: TickableInterface
+
+converter jAsDestroyedEventListenerInterface*(value: AdvancedRTSGameLayer): DestroyedEventListenerInterface = cast[DestroyedEventListenerInterface](value)
+proc newAdvancedRTSGameLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): AdvancedRTSGameLayer
+proc initAdvancedRTSGameLayer*(this: AdvancedRTSGameLayer, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase)
+proc createSimulated*(t: typedesc[AdvancedRTSGameLayer]): AdvancedRTSGameLayer {.discardable.}
+method updateWaypointBehavior*(this: AdvancedRTSGameLayer, geographicMapInterface: BasicGeographicMap)
+method initVisibility*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) {.base.}
+method construct*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface)
+method setDestroyed*(this: AdvancedRTSGameLayer, destroyed: bool)
+method getParentLayer*(this: AdvancedRTSGameLayer): PathFindingLayerInterface {.discardable.}
+method setParentLayer*(this: AdvancedRTSGameLayer, parentLayer: PathFindingLayerInterface) {.base.}
+method getWaypointBehavior*(this: AdvancedRTSGameLayer): WaypointBehaviorBase {.discardable.}
+method setWaypointBehavior*(this: AdvancedRTSGameLayer, unitWaypointHelper: WaypointBehaviorBase) {.base.}
+method getWaypointLogHelper*(this: AdvancedRTSGameLayer): WaypointLogHelper {.discardable.}
+method getWaypoint2LogHelper*(this: AdvancedRTSGameLayer): Waypoint2LogHelper {.discardable.}
+method getWaypointRunnableLogHelper*(this: AdvancedRTSGameLayer): WaypointRunnableLogHelper {.discardable.}
+method shouldAddWaypointFromBuilding*(this: AdvancedRTSGameLayer): bool {.discardable.}
+method isWaypointListEmptyOrOnlyTargets*(this: AdvancedRTSGameLayer): bool {.discardable.}
+method buildingChase*(this: AdvancedRTSGameLayer, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): bool {.discardable.}
+method getSurroundingGeographicMapCellPositionList*(this: AdvancedRTSGameLayer): BasicArrayList {.discardable.}
+method setSelected*(this: AdvancedRTSGameLayer, selected: bool)
+method onDestroyed*(this: AdvancedRTSGameLayer, destroyedEvent: DestroyedEvent)
+import javax/microedition/lcdui/Canvas as CanvasModule
+export CanvasModule
+import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
+export NullAnimationFactoryModule
+import org/allbinary/animation/NullIndexedAnimationFactory as NullIndexedAnimationFactoryModule
+export NullIndexedAnimationFactoryModule
+import org/allbinary/direction/Direction as DirectionModule
+export DirectionModule
+import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
+export DirectionFactoryModule
+import org/allbinary/game/GameTypeFactory as GameTypeFactoryModule
+export GameTypeFactoryModule
+import org/allbinary/game/combat/destroy/event/DestroyedEventHandler as DestroyedEventHandlerModule
+export DestroyedEventHandlerModule
+import org/allbinary/game/identification/GroupFactory as GroupFactoryModule
+export GroupFactoryModule
+import org/allbinary/game/input/event/GameKeyEventFactory as GameKeyEventFactoryModule
+export GameKeyEventFactoryModule
+import org/allbinary/game/input/form/NullRTSFormInputFactory as NullRTSFormInputFactoryModule
+export NullRTSFormInputFactoryModule
+import org/allbinary/game/layer/building/event/BuildingEventHandler as BuildingEventHandlerModule
+export BuildingEventHandlerModule
+import org/allbinary/game/layer/waypoint/Waypoint2SelectedLogHelper as Waypoint2SelectedLogHelperModule
+export Waypoint2SelectedLogHelperModule
+import org/allbinary/game/layer/waypoint/WaypointBase as WaypointBaseModule
+export WaypointBaseModule
+import org/allbinary/game/layer/waypoint/WaypointRunnableSelectedLogHelper as WaypointRunnableSelectedLogHelperModule
+export WaypointRunnableSelectedLogHelperModule
+import org/allbinary/game/layer/waypoint/WaypointSelectedLogHelper as WaypointSelectedLogHelperModule
+export WaypointSelectedLogHelperModule
+import org/allbinary/game/tick/NullTickable as NullTickableModule
+export NullTickableModule
+import org/allbinary/game/view/TileLayerPositionIntoViewPosition as TileLayerPositionIntoViewPositionModule
+export TileLayerPositionIntoViewPositionModule
+import org/allbinary/graphics/RectangleFactory as RectangleFactoryModule
+export RectangleFactoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/math/FrameUtil as FrameUtilModule
+export FrameUtilModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface as GeographicMapCompositeInterfaceModule
+export GeographicMapCompositeInterfaceModule
+import org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil as GeographicMapDirectionUtilModule
+export GeographicMapDirectionUtilModule
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
+import org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface as AdvancedRTSPlayerLayerInterfaceModule
+export AdvancedRTSPlayerLayerInterfaceModule
+import org/allbinary/game/layer/RTSLayerUtil as RTSLayerUtilModule
+export RTSLayerUtilModule
 
 
-class AdvancedRTSGameLayer(RTSLayer, DestroyedEventListenerInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.animation.transition.shake.ShakeAnimationListener import ShakeAnimationListener
-        from org.allbinary.game.tick.NullTickable import NullTickable
-        from org.allbinary.game.tick.TickableInterface import TickableInterface
-        from org.allbinary.media.AllBinaryVibrationME import AllBinaryVibrationME
-        self.shakeListener: ShakeAnimationListener = None
-        self.vibration: AllBinaryVibrationME = None
-        self.duration: int = None
-        self.parentLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-        self.waypointBehaviorBase: TickableInterface = NullTickable.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsAdvancedRTSGameLayer(this: AdvancedRTSGameLayer) =
     
-
-    # throws Exception
-    @staticmethod
-    def createSimulated() -> AdvancedRTSGameLayer:
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.AdvancedRTSProperties import AdvancedRTSProperties
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.animation.NullIndexedAnimationFactory import NullIndexedAnimationFactory
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.identification.GroupFactory import GroupFactory
-        from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.graphics.RectangleFactory import RectangleFactory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        nullAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
-        nullIndexedAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
-        return AdvancedRTSGameLayer(RemoteInfo.REMOTE_INFO, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, TileLayerPositionIntoViewPosition())
     
-
-    def __init__(self, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: list[Group], rootName: str, name: str, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int, y: int, viewPosition: ViewPositionBase) -> None:
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        from org.allbinary.graphics.Rectangle import Rectangle
-        from org.allbinary.view.ViewPositionBase import ViewPositionBase
-        super().__init__(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
-        self._init_fields()
-        self.setVisible(False)
-        self.setWaypointBehavior(WaypointBehaviorBase())
-        self.shakeListener = advancedRTSProperties.shakeListener
-        self.vibration = advancedRTSProperties.vibration
-        self.duration = advancedRTSProperties.duration
-        self.setParentLayer(parentLayer)
     
+    this.parentLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
+    this.waypointBehaviorBase = NullTickable.getInstance()
+    discard
 
-    # throws Exception
-    def updateWaypointBehavior(self, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        super().updateWaypointBehavior(geographicMapInterface)
-        self.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(self.allBinaryGameLayerManagerP)
-    
+proc createSimulated*(t: typedesc[AdvancedRTSGameLayer]): AdvancedRTSGameLayer {.discardable.} =
+        let nullAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
+        let nullIndexedAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
+        return newAdvancedRTSGameLayer(RemoteInfo.REMOTE_INFOStatic, NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic, AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0, newTileLayerPositionIntoViewPosition())
 
-    def initVisibility(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface) -> None:
-        from org.allbinary.game.GameTypeFactory import GameTypeFactory
-        advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
+proc initAdvancedRTSGameLayer*(this: AdvancedRTSGameLayer, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase) =
+        initRTSLayer(this, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
+        this.initFieldsAdvancedRTSGameLayer()
+        this.setVisible(false)
+        this.setWaypointBehavior(newWaypointBehaviorBase())
+        this.shakeListener = advancedRTSProperties.shakeListener
+        this.vibration = advancedRTSProperties.vibration
+        this.duration = advancedRTSProperties.duration
+        this.setParentLayer(parentLayer)
+
+proc newAdvancedRTSGameLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): AdvancedRTSGameLayer =
+    result = AdvancedRTSGameLayer()
+    initAdvancedRTSGameLayer(result, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
+
+method updateWaypointBehavior*(this: AdvancedRTSGameLayer, geographicMapInterface: BasicGeographicMap) =
+        jSuperStatement(procCall RTSLayer(this).updateWaypointBehavior(geographicMapInterface))
+        this.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP)
+
+method initVisibility*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) {.base.} =
+        var advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = AdvancedRTSPlayerLayerInterface(JObject(rtsPlayerLayerInterface))
         if advancedRTSPlayerLayerInterface.isLocalPlayer() or advancedRTSPlayerLayerInterface.getGameType() == GameTypeFactory.getInstance().BOT:
-            self.setVisible(True)
+            this.setVisible(true)
         else:
-            self.setVisible(False)
-    
+            this.setVisible(false)
 
-    # throws Exception
-    def construct(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface) -> None:
-        from org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
-        super().construct(rtsPlayerLayerInterface)
-        self.initVisibility(rtsPlayerLayerInterface)
-        BuildingEventHandler.getInstance().addListenerInterface(self.getWaypointBehavior().getWaypoint())
-    
+method construct*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
+        jSuperStatement(procCall RTSLayer(this).construct(rtsPlayerLayerInterface))
+        this.initVisibility(rtsPlayerLayerInterface)
+        BuildingEventHandler.getInstance().addListenerInterface(this.getWaypointBehavior().getWaypoint())
 
-    # throws Exception
-    def setDestroyed(self, destroyed: bool) -> None:
-        from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
-        from org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler
-        from org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
-        super().setDestroyed(destroyed)
-        if self.isDestroyed():
-            BuildingEventHandler.getInstance().removeListener(self.getWaypointBehavior().getWaypoint())
-            BuildingEventHandler.getInstance().removeListener(self)
-            DestroyedEventHandler.getInstance().addListener(self)
-            RTSLayerUtil.getInstance().destroyAndClear(self.getWaypointBehavior().getOwnedWaypointList())
-    
+method setDestroyed*(this: AdvancedRTSGameLayer, destroyed: bool) =
+        jSuperStatement(procCall RTSLayer(this).setDestroyed(destroyed))
+        if this.isDestroyed():
+            BuildingEventHandler.getInstance().removeListener(this.getWaypointBehavior().getWaypoint())
+            BuildingEventHandler.getInstance().removeListener(this)
+            DestroyedEventHandler.getInstance().addListener(this)
+            RTSLayerUtil.getInstance().destroyAndClear(this.getWaypointBehavior().getOwnedWaypointList())
 
-    def getParentLayer(self) -> PathFindingLayerInterface:
-        return self.parentLayer
-    
+method getParentLayer*(this: AdvancedRTSGameLayer): PathFindingLayerInterface {.discardable.} =
+        return this.parentLayer
 
-    def setParentLayer(self, parentLayer: PathFindingLayerInterface) -> None:
-        self.parentLayer = parentLayer
-    
+method setParentLayer*(this: AdvancedRTSGameLayer, parentLayer: PathFindingLayerInterface) {.base.} =
+        this.parentLayer = parentLayer
 
-    def getWaypointBehavior(self) -> WaypointBehaviorBase:
-        return self.waypointBehaviorBase
-    
+method getWaypointBehavior*(this: AdvancedRTSGameLayer): WaypointBehaviorBase {.discardable.} =
+        return WaypointBehaviorBase(JObject(this.waypointBehaviorBase))
 
-    def setWaypointBehavior(self, unitWaypointHelper: WaypointBehaviorBase) -> None:
-        self.waypointBehaviorBase = unitWaypointHelper
-    
+method setWaypointBehavior*(this: AdvancedRTSGameLayer, unitWaypointHelper: WaypointBehaviorBase) {.base.} =
+        this.waypointBehaviorBase = unitWaypointHelper
 
-    def getWaypointLogHelper(self) -> WaypointLogHelper:
-        from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-        return self.waypointLogHelperP
-    
+method getWaypointLogHelper*(this: AdvancedRTSGameLayer): WaypointLogHelper {.discardable.} =
+        return this.waypointLogHelperP
 
-    def getWaypoint2LogHelper(self) -> Waypoint2LogHelper:
-        from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-        return self.waypoint2LogHelperP
-    
+method getWaypoint2LogHelper*(this: AdvancedRTSGameLayer): Waypoint2LogHelper {.discardable.} =
+        return this.waypoint2LogHelperP
 
-    def getWaypointRunnableLogHelper(self) -> WaypointRunnableLogHelper:
-        from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-        return self.waypointRunnableLogHelperP
-    
+method getWaypointRunnableLogHelper*(this: AdvancedRTSGameLayer): WaypointRunnableLogHelper {.discardable.} =
+        return this.waypointRunnableLogHelperP
 
-    def shouldAddWaypointFromBuilding(self) -> bool:
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        if self.parentLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
-            parentAdvancedRTSGameLayer: AdvancedRTSGameLayer = self.parentLayer
+method shouldAddWaypointFromBuilding*(this: AdvancedRTSGameLayer): bool {.discardable.} =
+        if (not jSame(this.parentLayer, NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic)):
+            let parentAdvancedRTSGameLayer: AdvancedRTSGameLayer = AdvancedRTSGameLayer(JObject(this.parentLayer))
             if parentAdvancedRTSGameLayer.getType() != 1:
-                return True
-        return False
-    
+                return true
+        return false
 
-    def isWaypointListEmptyOrOnlyTargets(self) -> bool:
-        if self.getType() != 1:
-            return True
-        return False
-    
+method isWaypointListEmptyOrOnlyTargets*(this: AdvancedRTSGameLayer): bool {.discardable.} =
+        if this.getType() != 1:
+            return true
+        return false
 
-    # throws Exception
-    def buildingChase(self, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition) -> bool:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.game.input.event.GameKeyEventFactory import GameKeyEventFactory
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.math.FrameUtil import FrameUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil import GeographicMapDirectionUtil
-        geographicMapCellPosition: GeographicMapCellPosition = self.getCurrentGeographicMapCellPosition()
-        buildingDirection: Direction = GeographicMapDirectionUtil.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition)
-        angleInfo: AngleInfo = self.getRotationAnimationInterface().getAngleInfoP()
-        angle: int = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() + 90)
-        gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()
-        if buildingDirection == DirectionFactory.getInstance().UP:
-            self.rtsLayer2LogHelper.buildingAbove(self)
+method buildingChase*(this: AdvancedRTSGameLayer, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): bool {.discardable.} =
+        let geographicMapCellPosition: GeographicMapCellPosition = this.getCurrentGeographicMapCellPosition()
+        let buildingDirection: Direction = GeographicMapDirectionUtil.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition)
+        let angleInfo: AngleInfo = this.getRotationAnimationInterface().getAngleInfoP()
+        let angle: int32 = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() +% 90)
+        let gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()
+        if (jSame(buildingDirection, DirectionFactory.getInstance().UP)):
+            this.rtsLayer2LogHelper.buildingAbove(this)
             if angle > 180 and angle < 360:
-                self.rtsLayer2LogHelper.buildingChaseLeft(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.LEFT))
+                this.rtsLayer2LogHelper.buildingChaseLeft(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT))
                 if angle <= 190:
-                    return True
+                    return true
             else:
-                self.rtsLayer2LogHelper.buildingChaseRight(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
+                this.rtsLayer2LogHelper.buildingChaseRight(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT))
                 if angle >= 170:
-                    return True
-        elif buildingDirection == DirectionFactory.getInstance().DOWN:
-            self.rtsLayer2LogHelper.buildingDown(self)
+                    return true
+        elif (jSame(buildingDirection, DirectionFactory.getInstance().DOWN)):
+            this.rtsLayer2LogHelper.buildingDown(this)
             if angle > 180 and angle < 360:
-                self.rtsLayer2LogHelper.buildingChaseLeft(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
+                this.rtsLayer2LogHelper.buildingChaseLeft(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT))
                 if angle > 315:
-                    return True
+                    return true
             else:
-                self.rtsLayer2LogHelper.buildingChaseRight(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.LEFT))
+                this.rtsLayer2LogHelper.buildingChaseRight(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT))
                 if angle < 45:
-                    return True
-        elif buildingDirection == DirectionFactory.getInstance().LEFT:
-            self.rtsLayer2LogHelper.buildingLeft()
+                    return true
+        elif (jSame(buildingDirection, DirectionFactory.getInstance().LEFT)):
+            this.rtsLayer2LogHelper.buildingLeft()
             if angle > 90 and angle < 270:
-                self.rtsLayer2LogHelper.buildingChaseDown(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.LEFT))
+                this.rtsLayer2LogHelper.buildingChaseDown(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT))
                 if angle < 135:
-                    return True
+                    return true
             else:
-                self.rtsLayer2LogHelper.buildingChaseUp(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
+                this.rtsLayer2LogHelper.buildingChaseUp(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT))
                 if angle > 45:
-                    return True
-        elif buildingDirection == DirectionFactory.getInstance().RIGHT:
-            self.rtsLayer2LogHelper.buildingRight()
+                    return true
+        elif (jSame(buildingDirection, DirectionFactory.getInstance().RIGHT)):
+            this.rtsLayer2LogHelper.buildingRight()
             if angle > 90 and angle < 270:
-                self.rtsLayer2LogHelper.buildingChaseDown(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.RIGHT))
+                this.rtsLayer2LogHelper.buildingChaseDown(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT))
                 if angle > 225:
-                    return True
+                    return true
             else:
-                self.rtsLayer2LogHelper.buildingChaseUp(self, angle)
-                self.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(self, Canvas.LEFT))
+                this.rtsLayer2LogHelper.buildingChaseUp(this, angle)
+                this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT))
                 if angle < 315 and angle > 180:
-                    return True
+                    return true
         else:
-            return True
-        return False
-    
+            return true
+        return false
 
-    # throws Exception
-    def getSurroundingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        self.geographicMapCellPositionAreaBase.update(geographicMapInterface)
-        return self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
-    
+method getSurroundingGeographicMapCellPositionList*(this: AdvancedRTSGameLayer): BasicArrayList {.discardable.} =
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(this.allBinaryGameLayerManagerP))
+        let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
+        this.geographicMapCellPositionAreaBase.update(geographicMapInterface)
+        return this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
 
-    def setSelected(self, selected: bool) -> None:
-        from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-        from org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper import Waypoint2SelectedLogHelper
-        from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-        from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-        from org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper import WaypointRunnableSelectedLogHelper
-        from org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper import WaypointSelectedLogHelper
-        super().setSelected(selected)
-        if self.debug:
+method setSelected*(this: AdvancedRTSGameLayer, selected: bool) =
+        jSuperStatement(procCall RTSLayer(this).setSelected(selected))
+        if this.debug:
             if selected:
-                self.waypointLogHelperP = WaypointSelectedLogHelper.getInstance()
-                self.waypoint2LogHelperP = Waypoint2SelectedLogHelper.getInstance()
-                self.waypointRunnableLogHelperP = WaypointRunnableSelectedLogHelper.getInstance()
+                this.waypointLogHelperP = WaypointSelectedLogHelper.getInstance()
+                this.waypoint2LogHelperP = Waypoint2SelectedLogHelper.getInstance()
+                this.waypointRunnableLogHelperP = WaypointRunnableSelectedLogHelper.getInstance()
             else:
-                self.waypointLogHelperP = WaypointLogHelper.getInstance()
-                self.waypoint2LogHelperP = Waypoint2LogHelper.getInstance()
-                self.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance()
-    
+                this.waypointLogHelperP = WaypointLogHelper.getInstance()
+                this.waypoint2LogHelperP = Waypoint2LogHelper.getInstance()
+                this.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance()
 
-    def onDestroyed(self, destroyedEvent: DestroyedEvent) -> None:
-        from org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
-        from org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler
-        from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
+method onDestroyed*(this: AdvancedRTSGameLayer, destroyedEvent: DestroyedEvent) =
         try:
-            layerInterface: AllBinaryLayer = destroyedEvent.getLayerInterface()
-            if layerInterface == self:
-                DestroyedEventHandler.getInstance().removeListener(self)
-                waypoint: WaypointBase = self.getWaypointBehavior().getWaypoint()
+            var layerInterface: AllBinaryLayer = destroyedEvent.getLayerInterface()
+            if (jSame(layerInterface, this)):
+                DestroyedEventHandler.getInstance().removeListener(this)
+                var waypoint: WaypointBase = WaypointBase(JObject(this.getWaypointBehavior().getWaypoint()))
                 waypoint.reset()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onDestroyed", e)
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-# from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-# from org.allbinary.animation.NullIndexedAnimationFactory import NullIndexedAnimationFactory
-# from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-# from org.allbinary.animation.transition.shake.ShakeAnimationListener import ShakeAnimationListener
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.game.GameTypeFactory import GameTypeFactory
-# from org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
-# from org.allbinary.game.combat.destroy.event.DestroyedEventHandler import DestroyedEventHandler
-# from org.allbinary.game.health.Health import Health
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.identification.GroupFactory import GroupFactory
-# from org.allbinary.game.input.event.GameKeyEventFactory import GameKeyEventFactory
-# from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-# from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-# from org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
-# from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-# from org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper import Waypoint2SelectedLogHelper
-# from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-# from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-# from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-# from org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper import WaypointRunnableSelectedLogHelper
-# from org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper import WaypointSelectedLogHelper
-# from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-# from org.allbinary.game.tick.NullTickable import NullTickable
-# from org.allbinary.game.tick.TickableInterface import TickableInterface
-# from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.graphics.RectangleFactory import RectangleFactory
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.math.FrameUtil import FrameUtil
-# from org.allbinary.media.AllBinaryVibrationME import AllBinaryVibrationME
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil import GeographicMapDirectionUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.view.ViewPositionBase import ViewPositionBase
-from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onDestroyed", e)
 
+when declared(newAdvancedRTSGameLayerHook18):
+    newAdvancedRTSGameLayerHook18 = proc (remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): RTSLayer = newAdvancedRTSGameLayer(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
 

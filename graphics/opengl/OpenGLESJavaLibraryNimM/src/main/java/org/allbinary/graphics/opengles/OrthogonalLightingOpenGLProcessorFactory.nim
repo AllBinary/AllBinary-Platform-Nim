@@ -1,42 +1,56 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/opengles/OpenGLProcessor as OpenGLProcessorModule
+export OpenGLProcessorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OrthogonalLightingOpenGLProcessorFactory* = ref object of JObject
+        sceneLightingOrthogonalModeOpenGLProcessor*: OpenGLProcessor
+        sceneLightsOrthogonalModeOpenGLProcessor*: OpenGLProcessor
 
+proc newOrthogonalLightingOpenGLProcessorFactory*(): OrthogonalLightingOpenGLProcessorFactory
+proc getInstance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): OrthogonalLightingOpenGLProcessorFactory {.discardable.}
+import org/allbinary/graphics/opengles/NullOpenGLProcessorFactory as NullOpenGLProcessorFactoryModule
+export NullOpenGLProcessorFactoryModule
 
-class OrthogonalLightingOpenGLProcessorFactory:
-    instance: OrthogonalLightingOpenGLProcessorFactory = None
+var OrthogonalLightingOpenGLProcessorFactory_instanceValue: OrthogonalLightingOpenGLProcessorFactory
+var OrthogonalLightingOpenGLProcessorFactory_instanceSet = false
+proc instance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): OrthogonalLightingOpenGLProcessorFactory =
+    if not OrthogonalLightingOpenGLProcessorFactory_instanceSet:
+        OrthogonalLightingOpenGLProcessorFactory_instanceSet = true
+        OrthogonalLightingOpenGLProcessorFactory_instanceValue = newOrthogonalLightingOpenGLProcessorFactory()
+    OrthogonalLightingOpenGLProcessorFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.sceneLightingOrthogonalModeOpenGLProcessor: OpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-        self.sceneLightsOrthogonalModeOpenGLProcessor: OpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsOrthogonalLightingOpenGLProcessorFactory(this: OrthogonalLightingOpenGLProcessorFactory) =
+    this.sceneLightingOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
+    this.sceneLightsOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initOrthogonalLightingOpenGLProcessorFactory*(this: OrthogonalLightingOpenGLProcessorFactory) =
+    this.initFieldsOrthogonalLightingOpenGLProcessorFactory()
 
-    @staticmethod
-    def getInstance() -> OrthogonalLightingOpenGLProcessorFactory:
+proc newOrthogonalLightingOpenGLProcessorFactory*(): OrthogonalLightingOpenGLProcessorFactory =
+    result = OrthogonalLightingOpenGLProcessorFactory()
+    initOrthogonalLightingOpenGLProcessorFactory(result)
+
+proc getInstance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): OrthogonalLightingOpenGLProcessorFactory {.discardable.} =
         return OrthogonalLightingOpenGLProcessorFactory.instance
-from org.allbinary.graphics.opengles.NullOpenGLProcessorFactory import NullOpenGLProcessorFactory
-
-
-def _OrthogonalLightingOpenGLProcessorFactory_instance() -> object:
-    return OrthogonalLightingOpenGLProcessorFactory()
-
-lazy_static(OrthogonalLightingOpenGLProcessorFactory, "instance", _OrthogonalLightingOpenGLProcessorFactory_instance)
 

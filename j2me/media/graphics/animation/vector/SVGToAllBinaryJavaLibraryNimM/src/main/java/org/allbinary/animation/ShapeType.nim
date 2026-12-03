@@ -1,34 +1,45 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    ShapeType* = ref object of JObject
+        name*: string
+
+proc newShapeType*(name: string): ShapeType
+proc initShapeType*(this: ShapeType, name: string)
+method getName*(this: ShapeType): string {.base, discardable.}
 
 
-
-class ShapeType:
-
-    def _init_fields(self) -> None:
-        self.name: str = None
+# Java field initializers run after the base initializer
+proc initFieldsShapeType(this: ShapeType) =
     
+    discard
 
-    def __init__(self, name: str) -> None:
-        self._init_fields()
-        self.name = name
-    
+proc initShapeType*(this: ShapeType, name: string) =
+        this.initFieldsShapeType()
+        this.name = name
 
-    def getName(self) -> str:
-        return self.name
+proc newShapeType*(name: string): ShapeType =
+    result = ShapeType()
+    initShapeType(result, name)
 
+method getName*(this: ShapeType): string {.base, discardable.} =
+        return this.name
 

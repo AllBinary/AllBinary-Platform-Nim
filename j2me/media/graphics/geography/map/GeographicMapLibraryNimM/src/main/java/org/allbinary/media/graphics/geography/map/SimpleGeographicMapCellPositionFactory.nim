@@ -1,36 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface as GeographicMapCellPositionFactoryInterfaceModule
+export GeographicMapCellPositionFactoryInterfaceModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
+type
+    SimpleGeographicMapCellPositionFactory* = ref object of GeographicMapCellPositionFactoryInterface
 
+proc newSimpleGeographicMapCellPositionFactory*(): SimpleGeographicMapCellPositionFactory
+method getInstance*(this: SimpleGeographicMapCellPositionFactory, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.}
 
-class SimpleGeographicMapCellPositionFactory(GeographicMapCellPositionFactoryInterface):
-    NULL_GEOGRAPHIC_MAP_CELL_POSITION: GeographicMapCellPosition = None
-    
+var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue: GeographicMapCellPosition
+var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet = false
+proc NULL_GEOGRAPHIC_MAP_CELL_POSITION*(t: typedesc[SimpleGeographicMapCellPositionFactory]): GeographicMapCellPosition =
+    if not SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet:
+        SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet = true
+        SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue = newGeographicMapCellPosition(-1, -1, -1, -1, -1, -1)
+    SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue
 
-    def getInstance(self, geographicMapInterface: BasicGeographicMap, i_column: int, i_row: int, columns: int, rows: int, width: int, height: int) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return GeographicMapCellPosition(i_column, i_row, columns, rows, width, height)
+proc initSimpleGeographicMapCellPositionFactory*(this: SimpleGeographicMapCellPositionFactory) =
+    discard
 
+proc newSimpleGeographicMapCellPositionFactory*(): SimpleGeographicMapCellPositionFactory =
+    result = SimpleGeographicMapCellPositionFactory()
+    initSimpleGeographicMapCellPositionFactory(result)
 
-def _SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION() -> object:
-    from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-    return GeographicMapCellPosition(-1, -1, -1, -1, -1, -1)
-
-lazy_static(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION", _SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+method getInstance*(this: SimpleGeographicMapCellPositionFactory, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.} =
+        return newGeographicMapCellPosition(i_column, i_row, columns, rows, width, height)
 

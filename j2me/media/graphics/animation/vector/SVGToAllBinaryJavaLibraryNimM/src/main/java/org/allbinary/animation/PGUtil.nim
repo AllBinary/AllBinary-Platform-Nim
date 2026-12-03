@@ -1,41 +1,53 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PGUtil* = ref object of JObject
 
+proc newPGUtil*(): PGUtil
+proc getInstance*(t: typedesc[PGUtil]): PGUtil {.discardable.}
+method flattenCubicBezier*(this: PGUtil, x0: int32, y0: int32, x1: int32, y1: int32, x2: int32, y2: int32, x3: int32, y3: int32, outX: JArray[int32], outY: JArray[int32], count: JArray[int32], maxPoints: int32) {.base.}
+import org/allbinary/animation/FixedPoint as FixedPointModule
+export FixedPointModule
 
-class PGUtil:
-    instance: PGUtil = None
-    
+var PGUtil_instanceValue: PGUtil
+var PGUtil_instanceSet = false
+proc instance*(t: typedesc[PGUtil]): PGUtil =
+    if not PGUtil_instanceSet:
+        PGUtil_instanceSet = true
+        PGUtil_instanceValue = newPGUtil()
+    PGUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> PGUtil:
+proc initPGUtil*(this: PGUtil) =
+    discard
+
+proc newPGUtil*(): PGUtil =
+    result = PGUtil()
+    initPGUtil(result)
+
+proc getInstance*(t: typedesc[PGUtil]): PGUtil {.discardable.} =
         return PGUtil.instance
-    
 
-    def flattenCubicBezier(self, x0: int, y0: int, x1: int, y1: int, x2: int, y2: int, x3: int, y3: int, outX: list[int], outY: list[int], count: list[int], maxPoints: int) -> None:
-        from org.allbinary.animation.FixedPoint import FixedPoint
-        fixedPoint: FixedPoint = FixedPoint.getInstance()
-        steps: int = 10
-        for i in range(1, steps + 1):
-            t: int = fixedPoint.div(fixedPoint.toFixed(float(i)), fixedPoint.toFixed(steps))
-            mt: int = fixedPoint.ONE - t
-            mt3: int = fixedPoint.mul(fixedPoint.mul(mt, mt), mt)
-            mt2t3: int = 3 * fixedPoint.mul(fixedPoint.mul(mt, mt), t)
-            mtt23: int = 3 * fixedPoint.mul(fixedPoint.mul(mt, t), t)
-            t3: int = fixedPoint.mul(fixedPoint.mul(t, t), t)
-            x: int = fixedPoint.mul(mt3, x0) + fixedPoint.mul(mt2t3, x1) + fixedPoint.mul(mtt23, x2) + fixedPoint.mul(t3, x3)
-            y: int = fixedPoint.mul(mt3, y0) + fixedPoint.mul(mt2t3, y1) + fixedPoint.mul(mtt23, y2) + fixedPoint.mul(t3, y3)
-            if count[0] < maxPoints:
-                outX[count[0]] = x
-                outY[count[0]] = y
-                count[0] += 1
-
-
-def _PGUtil_instance() -> object:
-    return PGUtil()
-
-lazy_static(PGUtil, "instance", _PGUtil_instance)
+method flattenCubicBezier*(this: PGUtil, x0: int32, y0: int32, x1: int32, y1: int32, x2: int32, y2: int32, x3: int32, y3: int32, outX: JArray[int32], outY: JArray[int32], count: JArray[int32], maxPoints: int32) {.base.} =
+        let fixedPoint: FixedPoint = FixedPoint.getInstance()
+        var steps: int32 = 10
+        block:
+            var i: int32 = 1
+            while i <= steps:
+                defer: i = i +% 1
+                var jt: int32 = fixedPoint.`div`(fixedPoint.toFixed(float64(i)), fixedPoint.toFixed(steps))
+                var mt: int32 = fixedPoint.ONE -% jt
+                var mt3: int32 = fixedPoint.mul(fixedPoint.mul(mt, mt), mt)
+                var mt2t3: int32 = 3 *% fixedPoint.mul(fixedPoint.mul(mt, mt), jt)
+                var mtt23: int32 = 3 *% fixedPoint.mul(fixedPoint.mul(mt, jt), jt)
+                var t3: int32 = fixedPoint.mul(fixedPoint.mul(jt, jt), jt)
+                var x: int32 = fixedPoint.mul(mt3, x0) +% fixedPoint.mul(mt2t3, x1) +% fixedPoint.mul(mtt23, x2) +% fixedPoint.mul(t3, x3)
+                var y: int32 = fixedPoint.mul(mt3, y0) +% fixedPoint.mul(mt2t3, y1) +% fixedPoint.mul(mtt23, y2) +% fixedPoint.mul(t3, y3)
+                if count[0] < maxPoints:
+                    outX[count[0]] = x
+                    outY[count[0]] = y
+                    count[0] = count[0] +% 1
 

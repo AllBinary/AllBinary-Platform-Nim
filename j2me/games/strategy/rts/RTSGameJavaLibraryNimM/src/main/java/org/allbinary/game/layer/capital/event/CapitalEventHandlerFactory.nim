@@ -1,46 +1,65 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/identification/Group as GroupModule
+export GroupModule
+import org/allbinary/game/layer/capital/event/CapitalEventHandler as CapitalEventHandlerModule
+export CapitalEventHandlerModule
 
-from org.allbinary.game.layer.capital.event.CapitalEventHandler import CapitalEventHandler
+type
+    CapitalEventHandlerFactory* = ref object of JObject
 
+proc newCapitalEventHandlerFactory*(): CapitalEventHandlerFactory
+proc getInstance*(t: typedesc[CapitalEventHandlerFactory], groupInterface: Group): CapitalEventHandler {.discardable.}
+proc removeAll*(t: typedesc[CapitalEventHandlerFactory])
 
-class CapitalEventHandlerFactory:
-    capitalEventHandlerArray: list[CapitalEventHandler] = [None] * (10)
-    
+var CapitalEventHandlerFactory_capitalEventHandlerArrayValue: JArray[CapitalEventHandler]
+var CapitalEventHandlerFactory_capitalEventHandlerArraySet = false
+proc capitalEventHandlerArray*(t: typedesc[CapitalEventHandlerFactory]): JArray[CapitalEventHandler] =
+    if not CapitalEventHandlerFactory_capitalEventHandlerArraySet:
+        CapitalEventHandlerFactory_capitalEventHandlerArraySet = true
+        CapitalEventHandlerFactory_capitalEventHandlerArrayValue = newJArray[CapitalEventHandler](10, default(CapitalEventHandler))
+    CapitalEventHandlerFactory_capitalEventHandlerArrayValue
 
-    @staticmethod
-    def _static_init() -> None:
-        for index in range(len(CapitalEventHandlerFactory.capitalEventHandlerArray) - 1, 0 - 1, -1):
-            CapitalEventHandlerFactory.capitalEventHandlerArray[index] = CapitalEventHandler()
-    
+proc initCapitalEventHandlerFactory*(this: CapitalEventHandlerFactory) =
+    discard
 
-    @staticmethod
-    def getInstance(groupInterface: Group) -> CapitalEventHandler:
-        from org.allbinary.game.identification.Group import Group
-        groupId: int = int(groupInterface.getGroupId())
+proc newCapitalEventHandlerFactory*(): CapitalEventHandlerFactory =
+    result = CapitalEventHandlerFactory()
+    initCapitalEventHandlerFactory(result)
+
+# Java initializer: call it from the static field getters or the init proc
+proc staticInitializerCapitalEventHandlerFactory() =
+        block:
+            var index: int32 = CapitalEventHandlerFactory.capitalEventHandlerArray.length -% 1
+            while index >= 0:
+                defer: index = index -% 1
+                CapitalEventHandlerFactory.capitalEventHandlerArray[index] = newCapitalEventHandler()
+
+proc getInstance*(t: typedesc[CapitalEventHandlerFactory], groupInterface: Group): CapitalEventHandler {.discardable.} =
+        let groupId: int32 = int32(groupInterface.getGroupId())
         return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId]
-    
 
-    @staticmethod
-    def removeAll() -> None:
-        for index in range(len(CapitalEventHandlerFactory.capitalEventHandlerArray) - 1, 0 - 1, -1):
-            CapitalEventHandlerFactory.capitalEventHandlerArray[index].removeAllListeners()
-# from org.allbinary.game.identification.Group import Group
-
-
-CapitalEventHandlerFactory._static_init()
+proc removeAll*(t: typedesc[CapitalEventHandlerFactory]) =
+        block:
+            var index: int32 = CapitalEventHandlerFactory.capitalEventHandlerArray.length -% 1
+            while index >= 0:
+                defer: index = index -% 1
+                CapitalEventHandlerFactory.capitalEventHandlerArray[index].removeAllListeners()
 

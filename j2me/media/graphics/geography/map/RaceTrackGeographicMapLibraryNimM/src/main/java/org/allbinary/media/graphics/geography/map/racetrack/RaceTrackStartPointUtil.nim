@@ -1,46 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo as PathFindingInfoModule
+export PathFindingInfoModule
+
+type
+    RaceTrackStartPointUtil* = ref object of JObject
+
+proc newRaceTrackStartPointUtil*(): RaceTrackStartPointUtil
+proc get*(t: typedesc[RaceTrackStartPointUtil], geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, index: int32): GPoint {.discardable.}
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNode as PathFindingNodeModule
+export PathFindingNodeModule
 
 
+proc initRaceTrackStartPointUtil*(this: RaceTrackStartPointUtil) =
+    discard
 
-class RaceTrackStartPointUtil:
-    
+proc newRaceTrackStartPointUtil*(): RaceTrackStartPointUtil =
+    result = RaceTrackStartPointUtil()
+    initRaceTrackStartPointUtil(result)
 
-    # throws Exception
-    @staticmethod
-    def get(geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, index: int) -> GPoint:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-        list_: BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
-        startPathFindingNode: PathFindingNode = list_.get(index)
-        geographicMapCellPosition: GeographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
-        point: GPoint = geographicMapCellPosition.getPoint()
-        return PointFactory.getInstance().createXY(point.getX(), point.getY() + geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight())
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo import PathFindingInfo
-# from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
-
+proc get*(t: typedesc[RaceTrackStartPointUtil], geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, index: int32): GPoint {.discardable.} =
+        let list: BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
+        let startPathFindingNode: PathFindingNode = PathFindingNode(JObject(list.get(index)))
+        let geographicMapCellPosition: GeographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
+        let point: GPoint = geographicMapCellPosition.getPoint()
+        return PointFactory.getInstance().createXY(point.getX(), point.getY() +% geographicMapInterface.getAllBinaryTiledLayer().getHalfCellHeight())
 

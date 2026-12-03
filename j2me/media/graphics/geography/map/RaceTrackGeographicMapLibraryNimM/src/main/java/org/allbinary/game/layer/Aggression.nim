@@ -1,60 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+
+type
+    Aggression* = ref object of JObject
+        ram*: int32
+        projectile*: int32
+        drops*: int32
+
+proc newAggression*(ram: int32, projectile: int32, drops: int32): Aggression
+proc initAggression*(this: Aggression, ram: int32, projectile: int32, drops: int32)
+method getRam*(this: Aggression): int32 {.base, discardable.}
+method setRam*(this: Aggression, ram: int32) {.base.}
+method getProjectile*(this: Aggression): int32 {.base, discardable.}
+method setProjectile*(this: Aggression, projectile: int32) {.base.}
+method getDrops*(this: Aggression): int32 {.base, discardable.}
+method setDrops*(this: Aggression, drops: int32) {.base.}
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsAggression(this: Aggression) =
+    this.ram = SmallIntegerSingletonFactory.getInstance().getAt(0)
+    this.projectile = SmallIntegerSingletonFactory.getInstance().getAt(0)
+    this.drops = SmallIntegerSingletonFactory.getInstance().getAt(0)
+    discard
 
-class Aggression:
+proc initAggression*(this: Aggression, ram: int32, projectile: int32, drops: int32) =
+        this.initFieldsAggression()
+        this.setRam(ram)
+        this.setProjectile(projectile)
+        this.setDrops(drops)
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        self.ram: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-        self.projectile: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-        self.drops: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-    
+proc newAggression*(ram: int32, projectile: int32, drops: int32): Aggression =
+    result = Aggression()
+    initAggression(result, ram, projectile, drops)
 
-    def __init__(self, ram: int, projectile: int, drops: int) -> None:
-        self._init_fields()
-        self.setRam(ram)
-        self.setProjectile(projectile)
-        self.setDrops(drops)
-    
+method getRam*(this: Aggression): int32 {.base, discardable.} =
+        return this.ram
 
-    def getRam(self) -> int:
-        return self.ram
-    
+method setRam*(this: Aggression, ram: int32) {.base.} =
+        this.ram = ram
 
-    def setRam(self, ram: int) -> None:
-        self.ram = ram
-    
+method getProjectile*(this: Aggression): int32 {.base, discardable.} =
+        return this.projectile
 
-    def getProjectile(self) -> int:
-        return self.projectile
-    
+method setProjectile*(this: Aggression, projectile: int32) {.base.} =
+        this.projectile = projectile
 
-    def setProjectile(self, projectile: int) -> None:
-        self.projectile = projectile
-    
+method getDrops*(this: Aggression): int32 {.base, discardable.} =
+        return this.drops
 
-    def getDrops(self) -> int:
-        return self.drops
-    
-
-    def setDrops(self, drops: int) -> None:
-        self.drops = drops
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-
+method setDrops*(this: Aggression, drops: int32) {.base.} =
+        this.drops = drops
 

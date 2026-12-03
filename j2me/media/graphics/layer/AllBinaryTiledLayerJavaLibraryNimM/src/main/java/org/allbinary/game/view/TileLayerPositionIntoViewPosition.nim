@@ -1,53 +1,68 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.view
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/layer/Layer as LayerModule
+export LayerModule
+import org/allbinary/view/ViewPosition as ViewPositionModule
+export ViewPositionModule
 
-from org.allbinary.view.ViewPosition import ViewPosition
+type
+    TileLayerPositionIntoViewPosition* = ref object of ViewPosition
+        tiledLayer*: Layer
+
+proc newTileLayerPositionIntoViewPosition*(): TileLayerPositionIntoViewPosition
+proc initTileLayerPositionIntoViewPosition*(this: TileLayerPositionIntoViewPosition)
+method getX*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.}
+method getY*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.}
+method getZ*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.}
+method setTiledLayer*(this: TileLayerPositionIntoViewPosition, tiledLayer: AllBinaryTiledLayer) {.base.}
+import org/allbinary/layer/NullLayer as NullLayerModule
+export NullLayerModule
 
 
-class TileLayerPositionIntoViewPosition(ViewPosition):
+# Java field initializers run after the base initializer
+proc initFieldsTileLayerPositionIntoViewPosition(this: TileLayerPositionIntoViewPosition) =
+    this.tiledLayer = NullLayer.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.layer.Layer import Layer
-        from org.allbinary.layer.NullLayer import NullLayer
-        self.tiledLayer: Layer = NullLayer.getInstance()
-    
+proc initTileLayerPositionIntoViewPosition*(this: TileLayerPositionIntoViewPosition) =
+        initViewPosition(this, 0, 0, 0)
+        this.initFieldsTileLayerPositionIntoViewPosition()
 
-    def __init__(self) -> None:
-        super().__init__(0, 0, 0)
-        self._init_fields()
-    
+proc newTileLayerPositionIntoViewPosition*(): TileLayerPositionIntoViewPosition =
+    result = TileLayerPositionIntoViewPosition()
+    initTileLayerPositionIntoViewPosition(result)
 
-    def getX(self) -> int:
-        return super().getX() - self.tiledLayer.getXP()
-    
+method getX*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.} =
+        return procCall ViewPosition(this).getX() - this.tiledLayer.getXP()
 
-    def getY(self) -> int:
-        return super().getY() - self.tiledLayer.getYP()
-    
+method getY*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.} =
+        return procCall ViewPosition(this).getY() - this.tiledLayer.getYP()
 
-    def getZ(self) -> int:
-        return super().getZ() - self.tiledLayer.getZP()
-    
+method getZ*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.} =
+        return procCall ViewPosition(this).getZ() - this.tiledLayer.getZP()
 
-    def setTiledLayer(self, tiledLayer: AllBinaryTiledLayer) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        self.tiledLayer = tiledLayer
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.layer.NullLayer import NullLayer
+method setTiledLayer*(this: TileLayerPositionIntoViewPosition, tiledLayer: AllBinaryTiledLayer) {.base.} =
+        this.tiledLayer = tiledLayer
 
+when declared(newTileLayerPositionIntoViewPositionHook0):
+    newTileLayerPositionIntoViewPositionHook0 = proc (): ViewPosition = newTileLayerPositionIntoViewPosition()
 

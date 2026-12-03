@@ -1,57 +1,60 @@
 # Generated Code Do Not Modify
 # package org.platform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLResources* = ref object of JObject
 
+proc newOpenGLResources*(): OpenGLResources
+proc getInstance*(t: typedesc[OpenGLResources]): OpenGLResources {.discardable.}
+method init*(this: OpenGLResources) {.base.}
+method isExcluded*(this: OpenGLResources, name: string): bool {.base, discardable.}
+method getIdentifier*(this: OpenGLResources, name: string, defType: string, defPackage: string): int32 {.base, discardable.}
+method openRawResource*(this: OpenGLResources, id: int32): InputStream {.base, discardable.}
+method openRawResourceFromName*(this: OpenGLResources, resourceName: string): InputStream {.base, discardable.}
+method getResourceAsStream*(this: OpenGLResources, resourceName: string): InputStream {.base, discardable.}
+method getPackageName*(this: OpenGLResources): string {.base, discardable.}
 
-class OpenGLResources:
-    instance: OpenGLResources = None
-    
+var OpenGLResources_instanceValue: OpenGLResources
+var OpenGLResources_instanceSet = false
+proc instance*(t: typedesc[OpenGLResources]): OpenGLResources =
+    if not OpenGLResources_instanceSet:
+        OpenGLResources_instanceSet = true
+        OpenGLResources_instanceValue = newOpenGLResources()
+    OpenGLResources_instanceValue
 
-    @staticmethod
-    def getInstance() -> OpenGLResources:
+proc initOpenGLResources*(this: OpenGLResources) =
+    discard
+
+proc newOpenGLResources*(): OpenGLResources =
+    result = OpenGLResources()
+    initOpenGLResources(result)
+
+proc getInstance*(t: typedesc[OpenGLResources]): OpenGLResources {.discardable.} =
         return OpenGLResources.instance
-    
 
-    def init(self) -> None:
-        pass
-    
+method init*(this: OpenGLResources) {.base.} =
+        discard
 
-    def isExcluded(self, name: str) -> bool:
-        raise RuntimeError()
-    
+method isExcluded*(this: OpenGLResources, name: string): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getIdentifier(self, name: str, defType: str, defPackage: str) -> int:
-        raise RuntimeError()
-    
+method getIdentifier*(this: OpenGLResources, name: string, defType: string, defPackage: string): int32 {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def openRawResource(self, id: int) -> InputStream:
-        from java.io.InputStream import InputStream
-        raise RuntimeError()
-    
+method openRawResource*(this: OpenGLResources, id: int32): InputStream {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def openRawResourceFromName(self, resourceName: str) -> InputStream:
-        from java.io.InputStream import InputStream
-        raise RuntimeError()
-    
+method openRawResourceFromName*(this: OpenGLResources, resourceName: string): InputStream {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def getResourceAsStream(self, resourceName: str) -> InputStream:
-        from java.io.InputStream import InputStream
-        raise RuntimeError()
-    
+method getResourceAsStream*(this: OpenGLResources, resourceName: string): InputStream {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getPackageName(self) -> str:
-        raise RuntimeError()
-# from java.io.InputStream import InputStream
-
-
-def _OpenGLResources_instance() -> object:
-    return OpenGLResources()
-
-lazy_static(OpenGLResources, "instance", _OpenGLResources_instance)
+method getPackageName*(this: OpenGLResources): string {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

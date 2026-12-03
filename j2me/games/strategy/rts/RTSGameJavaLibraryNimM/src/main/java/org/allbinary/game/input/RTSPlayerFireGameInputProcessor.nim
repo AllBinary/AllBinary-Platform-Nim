@@ -1,36 +1,49 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
+export GameKeyEventModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/game/input/RTSPlayerGameInputProcessor as RTSPlayerGameInputProcessorModule
+export RTSPlayerGameInputProcessorModule
+import org/allbinary/game/input/RTSPlayerGameInput as RTSPlayerGameInputModule
+export RTSPlayerGameInputModule
 
-from org.allbinary.game.input.RTSPlayerGameInputProcessor import RTSPlayerGameInputProcessor
+type
+    RTSPlayerFireGameInputProcessor* = ref object of RTSPlayerGameInputProcessor
+
+proc newRTSPlayerFireGameInputProcessor*(rtsPlayerGameInput: RTSPlayerGameInput): RTSPlayerFireGameInputProcessor
+proc initRTSPlayerFireGameInputProcessor*(this: RTSPlayerFireGameInputProcessor, rtsPlayerGameInput: RTSPlayerGameInput)
+method processEvent*(this: RTSPlayerFireGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
-class RTSPlayerFireGameInputProcessor(RTSPlayerGameInputProcessor):
-    
+proc initRTSPlayerFireGameInputProcessor*(this: RTSPlayerFireGameInputProcessor, rtsPlayerGameInput: RTSPlayerGameInput) =
+        initRTSPlayerGameInputProcessor(this, rtsPlayerGameInput)
 
-    def __init__(self, rtsPlayerGameInput: RTSPlayerGameInput) -> None:
-        super().__init__(rtsPlayerGameInput)
-    
+proc newRTSPlayerFireGameInputProcessor*(rtsPlayerGameInput: RTSPlayerGameInput): RTSPlayerFireGameInputProcessor =
+    result = RTSPlayerFireGameInputProcessor()
+    initRTSPlayerFireGameInputProcessor(result, rtsPlayerGameInput)
 
-    # throws Exception
-    def processEvent(self, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) -> None:
-        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.rtsPlayerGameInput.addForRemoval(gameKeyEvent)
-# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+method processEvent*(this: RTSPlayerFireGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =
+        this.rtsPlayerGameInput.addForRemoval(gameKeyEvent)
 
+when declared(newRTSPlayerFireGameInputProcessorHook1):
+    newRTSPlayerFireGameInputProcessorHook1 = proc (rtsPlayerGameInput: RTSPlayerGameInput): RTSPlayerGameInputProcessor = newRTSPlayerFireGameInputProcessor(rtsPlayerGameInput)
 

@@ -1,48 +1,61 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/EventListenerInterface as EventListenerInterfaceModule
+export EventListenerInterfaceModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+type
+    TechEventHandler* = ref object of BasicEventHandler
 
+proc newTechEventHandler*(): TechEventHandler
+proc initTechEventHandler*(this: TechEventHandler)
+proc getInstance*(t: typedesc[TechEventHandler]): TechEventHandler {.discardable.}
+method process*(this: TechEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+import org/allbinary/game/rts/technology/event/TechEventListenerInterface as TechEventListenerInterfaceModule
+export TechEventListenerInterfaceModule
 
-class TechEventHandler(BasicEventHandler):
-    eventHandler: TechEventHandler = None
-    
+var TechEventHandler_eventHandlerValue: TechEventHandler
+var TechEventHandler_eventHandlerSet = false
+proc eventHandler*(t: typedesc[TechEventHandler]): TechEventHandler =
+    if not TechEventHandler_eventHandlerSet:
+        TechEventHandler_eventHandlerSet = true
+        TechEventHandler_eventHandlerValue = newTechEventHandler()
+    TechEventHandler_eventHandlerValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initTechEventHandler*(this: TechEventHandler) =
+        initBasicEventHandler(this)
+        discard
 
-    @staticmethod
-    def getInstance() -> TechEventHandler:
+proc newTechEventHandler*(): TechEventHandler =
+    result = TechEventHandler()
+    initTechEventHandler(result)
+
+proc getInstance*(t: typedesc[TechEventHandler]): TechEventHandler {.discardable.} =
         return TechEventHandler.eventHandler
-    
 
-    # throws Exception
-    def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        techEventListenerInterface: TechEventListenerInterface = (eventListenerInterface)
+method process*(this: TechEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
+        let techEventListenerInterface: TechEventListenerInterface = (TechEventListenerInterface(JObject(eventListenerInterface)))
         techEventListenerInterface.onTechEvent(eventObject)
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
 
-
-def _TechEventHandler_eventHandler() -> object:
-    return TechEventHandler()
-
-lazy_static(TechEventHandler, "eventHandler", _TechEventHandler_eventHandler)
+when declared(newTechEventHandlerHook0):
+    newTechEventHandlerHook0 = proc (): BasicEventHandler = newTechEventHandler()
 

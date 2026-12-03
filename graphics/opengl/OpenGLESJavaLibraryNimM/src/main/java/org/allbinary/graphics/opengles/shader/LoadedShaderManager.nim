@@ -1,35 +1,46 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/opengles/shader/ShaderManager as ShaderManagerModule
+export ShaderManagerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LoadedShaderManager* = ref object of JObject
 
+proc newLoadedShaderManager*(): LoadedShaderManager
+proc getInstance*(t: typedesc[LoadedShaderManager]): ShaderManager {.discardable.}
 
-class LoadedShaderManager:
-    instance: ShaderManager = None
-    
+var LoadedShaderManager_instanceValue: ShaderManager
+var LoadedShaderManager_instanceSet = false
+proc instance*(t: typedesc[LoadedShaderManager]): ShaderManager =
+    if not LoadedShaderManager_instanceSet:
+        LoadedShaderManager_instanceSet = true
+        LoadedShaderManager_instanceValue = newShaderManager(-1, -1)
+    LoadedShaderManager_instanceValue
 
-    @staticmethod
-    def getInstance() -> ShaderManager:
+proc initLoadedShaderManager*(this: LoadedShaderManager) =
+    discard
+
+proc newLoadedShaderManager*(): LoadedShaderManager =
+    result = LoadedShaderManager()
+    initLoadedShaderManager(result)
+
+proc getInstance*(t: typedesc[LoadedShaderManager]): ShaderManager {.discardable.} =
         return LoadedShaderManager.instance
-
-
-def _LoadedShaderManager_instance() -> object:
-    from org.allbinary.graphics.opengles.shader.ShaderManager import ShaderManager
-    return ShaderManager(-1, -1)
-
-lazy_static(LoadedShaderManager, "instance", _LoadedShaderManager_instance)
 

@@ -1,124 +1,144 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud as GameNotificationHudModule
+export GameNotificationHudModule
+import org/allbinary/game/combat/destroy/event/DestroyedEvent as DestroyedEventModule
+export DestroyedEventModule
+import org/allbinary/game/input/PlayerGameInput as PlayerGameInputModule
+export PlayerGameInputModule
+import org/allbinary/game/input/form/RTSFormInput as RTSFormInputModule
+export RTSFormInputModule
+import org/allbinary/game/layer/capital/Capital as CapitalModule
+export CapitalModule
+import org/allbinary/graphics/form/ScrollSelectionForm as ScrollSelectionFormModule
+export ScrollSelectionFormModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
+import org/allbinary/game/layer/RTSPlayerLayerInterface as RTSPlayerLayerInterfaceModule
+export RTSPlayerLayerInterfaceModule
+import org/allbinary/game/layer/PlayerOwnedRTSLayers as PlayerOwnedRTSLayersModule
+export PlayerOwnedRTSLayersModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
+type
+    NullRTSLayer* = ref object of NullPathFindingLayer
 
+converter jAsRTSPlayerLayerInterface*(value: NullRTSLayer): RTSPlayerLayerInterface = cast[RTSPlayerLayerInterface](value)
+converter jAsGameNotificationHudCompositeInterface*(value: NullRTSLayer): GameNotificationHudCompositeInterface = cast[GameNotificationHudCompositeInterface](value)
+converter jAsBuildMenuCompositeInterface*(value: NullRTSLayer): BuildMenuCompositeInterface = cast[BuildMenuCompositeInterface](value)
+converter jAsPlayerGameInputCompositeInterface*(value: NullRTSLayer): PlayerGameInputCompositeInterface = cast[PlayerGameInputCompositeInterface](value)
+converter jAsDestroyedEventListenerInterface*(value: NullRTSLayer): DestroyedEventListenerInterface = cast[DestroyedEventListenerInterface](value)
+converter jAsTickableInterface*(value: NullRTSLayer): TickableInterface = cast[TickableInterface](value)
+converter jAsPathFindingLayerInterface*(value: NullRTSLayer): PathFindingLayerInterface = cast[PathFindingLayerInterface](value)
+converter jAsWaypointLayerInterface*(value: NullRTSLayer): WaypointLayerInterface = cast[WaypointLayerInterface](value)
+converter jAsGameKeyEventSourceInterface*(value: NullRTSLayer): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
+converter jAsGroupInterfaceCompositeInterface*(value: NullRTSLayer): GroupInterfaceCompositeInterface = cast[GroupInterfaceCompositeInterface](value)
+converter jAsDestroyableInterface*(value: NullRTSLayer): DestroyableInterface = cast[DestroyableInterface](value)
+proc newNullRTSLayer*(): NullRTSLayer
+method getName*(this: NullRTSLayer): string {.discardable.}
+method processInput*(this: NullRTSLayer, layerManager: AllBinaryLayerManager)
+method initInputProcessors*(this: NullRTSLayer)
+method getGameNotificationHud*(this: NullRTSLayer): GameNotificationHud {.discardable.}
+method getCurrentScrollSelectionForm*(this: NullRTSLayer): ScrollSelectionForm {.discardable.}
+method setCurrentScrollSelectionForm*(this: NullRTSLayer, currentScrollSelectionForm: ScrollSelectionForm)
+method getBuildingScrollSelectionForm*(this: NullRTSLayer): ScrollSelectionForm {.discardable.}
+method getPlayerGameInput*(this: NullRTSLayer): PlayerGameInput {.discardable.}
+method onEvent*(this: NullRTSLayer, eventObject: AllBinaryEventObject)
+method onDestroyed*(this: NullRTSLayer, destroyedEvent: DestroyedEvent)
+method processTick*(this: NullRTSLayer, allBinaryLayerManager: AllBinaryLayerManager)
+method getCapital*(this: NullRTSLayer): Capital {.discardable.}
+method getRTSFormInput*(this: NullRTSLayer): RTSFormInput {.discardable.}
+method add*(this: NullRTSLayer, sound: Sound)
+method getPlayerOwnedRTSLayers*(this: NullRTSLayer): PlayerOwnedRTSLayers {.discardable.}
+method implmentsArtificialIntelligenceCompositeInterface*(this: NullRTSLayer): bool {.discardable.}
+import org/allbinary/game/input/form/NullRTSFormInputFactory as NullRTSFormInputFactoryModule
+export NullRTSFormInputFactoryModule
 
-class NullRTSLayer(NullPathFindingLayer, RTSPlayerLayerInterface):
-    NULL_RTS_LAYER: NullRTSLayer = None
+var NullRTSLayer_NULL_RTS_LAYERValue: NullRTSLayer
+var NullRTSLayer_NULL_RTS_LAYERSet = false
+proc NULL_RTS_LAYERStatic*(t: typedesc[NullRTSLayer]): NullRTSLayer =
+    if not NullRTSLayer_NULL_RTS_LAYERSet:
+        NullRTSLayer_NULL_RTS_LAYERSet = true
+        NullRTSLayer_NULL_RTS_LAYERValue = newNullRTSLayer()
+    NullRTSLayer_NULL_RTS_LAYERValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initNullRTSLayer*(this: NullRTSLayer) =
+    initNullPathFindingLayer(this)
 
-    def getName(self) -> str:
-        raise RuntimeError()
-    
+proc newNullRTSLayer*(): NullRTSLayer =
+    result = NullRTSLayer()
+    initNullRTSLayer(result)
 
-    # throws Exception
-    def processInput(self, layerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        raise RuntimeError()
-    
+method getName*(this: NullRTSLayer): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def initInputProcessors(self) -> None:
-        raise RuntimeError()
-    
+method processInput*(this: NullRTSLayer, layerManager: AllBinaryLayerManager) =
+        raise newJException("RuntimeException", "")
 
-    def getGameNotificationHud(self) -> GameNotificationHud:
-        from org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud import GameNotificationHud
-        raise RuntimeError()
-    
+method initInputProcessors*(this: NullRTSLayer) =
+        raise newJException("RuntimeException", "")
 
-    def getCurrentScrollSelectionForm(self) -> ScrollSelectionForm:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        raise RuntimeError()
-    
+method getGameNotificationHud*(this: NullRTSLayer): GameNotificationHud {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def setCurrentScrollSelectionForm(self, currentScrollSelectionForm: ScrollSelectionForm) -> None:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        raise RuntimeError()
-    
+method getCurrentScrollSelectionForm*(this: NullRTSLayer): ScrollSelectionForm {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getBuildingScrollSelectionForm(self) -> ScrollSelectionForm:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        raise RuntimeError()
-    
+method setCurrentScrollSelectionForm*(this: NullRTSLayer, currentScrollSelectionForm: ScrollSelectionForm) =
+        raise newJException("RuntimeException", "")
 
-    def getPlayerGameInput(self) -> PlayerGameInput:
-        from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
-        raise RuntimeError()
-    
+method getBuildingScrollSelectionForm*(this: NullRTSLayer): ScrollSelectionForm {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def onEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        raise RuntimeError()
-    
+method getPlayerGameInput*(this: NullRTSLayer): PlayerGameInput {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def onDestroyed(self, destroyedEvent: DestroyedEvent) -> None:
-        from org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
-        raise RuntimeError()
-    
+method onEvent*(this: NullRTSLayer, eventObject: AllBinaryEventObject) =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        raise RuntimeError()
-    
+method onDestroyed*(this: NullRTSLayer, destroyedEvent: DestroyedEvent) =
+        raise newJException("RuntimeException", "")
 
-    def getCapital(self) -> Capital:
-        from org.allbinary.game.layer.capital.Capital import Capital
-        raise RuntimeError()
-    
+method processTick*(this: NullRTSLayer, allBinaryLayerManager: AllBinaryLayerManager) =
+        raise newJException("RuntimeException", "")
 
-    def getRTSFormInput(self) -> RTSFormInput:
-        from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
+method getCapital*(this: NullRTSLayer): Capital {.discardable.} =
+        raise newJException("RuntimeException", "")
+
+method getRTSFormInput*(this: NullRTSLayer): RTSFormInput {.discardable.} =
         return NullRTSFormInputFactory.getInstance()
-    
 
-    def add(self, sound: Sound) -> None:
-        from org.allbinary.media.audio.Sound import Sound
-        raise RuntimeError()
-    
+method add*(this: NullRTSLayer, sound: Sound) =
+        raise newJException("RuntimeException", "")
 
-    def getPlayerOwnedRTSLayers(self) -> PlayerOwnedRTSLayers:
-        raise RuntimeError()
-    
+method getPlayerOwnedRTSLayers*(this: NullRTSLayer): PlayerOwnedRTSLayers {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def implmentsArtificialIntelligenceCompositeInterface(self) -> bool:
-        raise RuntimeError()
-# from org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud import GameNotificationHud
-# from org.allbinary.game.combat.destroy.event.DestroyedEvent import DestroyedEvent
-# from org.allbinary.game.input.PlayerGameInput import PlayerGameInput
-# from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-# from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-# from org.allbinary.game.layer.capital.Capital import Capital
-# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.media.audio.Sound import Sound
+method implmentsArtificialIntelligenceCompositeInterface*(this: NullRTSLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-
-def _NullRTSLayer_NULL_RTS_LAYER() -> object:
-    return NullRTSLayer()
-
-lazy_static(NullRTSLayer, "NULL_RTS_LAYER", _NullRTSLayer_NULL_RTS_LAYER)
+when declared(newNullRTSLayerHook0):
+    newNullRTSLayerHook0 = proc (): NullPathFindingLayer = newNullRTSLayer()
 

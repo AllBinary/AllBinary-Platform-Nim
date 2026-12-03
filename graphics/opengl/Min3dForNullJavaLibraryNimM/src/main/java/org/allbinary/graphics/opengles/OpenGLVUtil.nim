@@ -1,38 +1,49 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/opengles/OpenGLVUtilBase as OpenGLVUtilBaseModule
+export OpenGLVUtilBaseModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.graphics.opengles.OpenGLVUtilBase import OpenGLVUtilBase
+type
+    OpenGLVUtil* = ref object of OpenGLVUtilBase
 
+proc newOpenGLVUtil*(): OpenGLVUtil
+proc getInstance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil {.discardable.}
 
-class OpenGLVUtil(OpenGLVUtilBase):
-    instance: OpenGLVUtil = None
+var OpenGLVUtil_instanceValue: OpenGLVUtil
+var OpenGLVUtil_instanceSet = false
+proc instance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil =
+    if not OpenGLVUtil_instanceSet:
+        OpenGLVUtil_instanceSet = true
+        OpenGLVUtil_instanceValue = newOpenGLVUtil()
+    OpenGLVUtil_instanceValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initOpenGLVUtil*(this: OpenGLVUtil) =
+    initOpenGLVUtilBase(this)
 
-    @staticmethod
-    def getInstance() -> OpenGLVUtil:
+proc newOpenGLVUtil*(): OpenGLVUtil =
+    result = OpenGLVUtil()
+    initOpenGLVUtil(result)
+
+proc getInstance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil {.discardable.} =
         return OpenGLVUtil.instance
 
-
-def _OpenGLVUtil_instance() -> object:
-    return OpenGLVUtil()
-
-lazy_static(OpenGLVUtil, "instance", _OpenGLVUtil_instance)
+when declared(newOpenGLVUtilHook0):
+    newOpenGLVUtilHook0 = proc (): OpenGLVUtilBase = newOpenGLVUtil()
 

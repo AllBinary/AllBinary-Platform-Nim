@@ -1,204 +1,193 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/ByteArrayInputStream as ByteArrayInputStreamModule
+export ByteArrayInputStreamModule
+import java/io/InputStream as InputStreamModule
+export InputStreamModule
+import javax/microedition/media/Control as ControlModule
+export ControlModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/microemu/midp/media/BasicPlayer as BasicPlayerModule
+export BasicPlayerModule
 
-import math
-import threading
-# from javax.sound.sampled.LineListener import LineListener
-from org.allbinary.media.audio.BasicPlayer import BasicPlayer
+type
+    PCClipWavPlayer* = ref object of BasicPlayer
+        logUtil*: LogUtil
+        audioInputStream*: AudioInputStream
+        clip*: Clip
+
+converter jAsLineListener*(value: PCClipWavPlayer): LineListener = cast[LineListener](value)
+proc newPCClipWavPlayer*(inputStream: InputStream): PCClipWavPlayer
+proc initPCClipWavPlayer*(this: PCClipWavPlayer, inputStream: InputStream)
+method close*(this: PCClipWavPlayer)
+method close2*(this: PCClipWavPlayer) {.base.}
+method getContentType*(this: PCClipWavPlayer): string {.discardable.}
+method start*(this: PCClipWavPlayer)
+method start2*(this: PCClipWavPlayer) {.base.}
+method create*(this: PCClipWavPlayer, audioInputStream: AudioInputStream): Clip {.base, discardable.}
+method stop*(this: PCClipWavPlayer)
+method stop2*(this: PCClipWavPlayer) {.base.}
+method getControl*(this: PCClipWavPlayer, controlType: string): Control {.discardable.}
+method getControls*(this: PCClipWavPlayer): JArray[Control] {.discardable.}
+method setVolume*(this: PCClipWavPlayer, leftVolume: int32, rightVolume: int32)
+method getVolume*(this: PCClipWavPlayer): float32 {.base, discardable.}
+method setVolumeF*(this: PCClipWavPlayer, volume: float32) {.base.}
+method getDuration*(this: PCClipWavPlayer): int64 {.discardable.}
+method update*(this: PCClipWavPlayer, event: LineEvent)
+import org/allbinary/thread/ARunnable as ARunnableModule
+export ARunnableModule
+import javax/microedition/media/MediaException as MediaExceptionModule
+export MediaExceptionModule
+import javax/microedition/media/PlayerListener as PlayerListenerModule
+export PlayerListenerModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/thread/MusicThreadPool as MusicThreadPoolModule
+export MusicThreadPoolModule
+import org/allbinary/media/audio/NullAudioFormat as NullAudioFormatModule
+export NullAudioFormatModule
+import org/allbinary/media/audio/NullClip as NullClipModule
+export NullClipModule
+import org/microemu/midp/media/NullControl as NullControlModule
+export NullControlModule
 
 
-class PCClipWavPlayer(BasicPlayer, LineListener):
-    _lock = threading.RLock()
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.audioInputStream: AudioInputStream = None
-        self.clip: Clip = None
+# Java field initializers run after the base initializer
+proc initFieldsPCClipWavPlayer(this: PCClipWavPlayer) =
+    this.logUtil = LogUtil.getInstance()
     
+    
+    discard
 
-    def __init__(self, inputStream: InputStream) -> None:
-        from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
-        from org.allbinary.media.audio.NullClip import NullClip
-        from java.io.InputStream import InputStream
-        from org.allbinary.logic.NullUtil import NullUtil
-        super().__init__()
-        self._init_fields()
-        audioInputStream: AudioInputStream = AudioInputStream(ByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMAT, 0)
-        clip: Clip = NullClip()
+proc initPCClipWavPlayer*(this: PCClipWavPlayer, inputStream: InputStream) =
+        initBasicPlayer(this)
+        this.initFieldsPCClipWavPlayer()
+        var audioInputStream: AudioInputStream = newAudioInputStream(newByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), NullAudioFormat.NULL_AUDIO_FORMATStatic, 0)
+        var clip: Clip = newNullClip()
         try:
             audioInputStream = AudioSystem.getAudioInputStream(inputStream)
-            clip = self.create(audioInputStream)
-            if clip is None:
-                self.logUtil.put("Clip was null", self, self.commonStrings.CONSTRUCTOR, Exception())
-                raise RuntimeError()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        self.audioInputStream = audioInputStream
-        self.clip = clip
-    
+            clip = this.create(audioInputStream)
+            if (jIsNil(clip)):
+                this.logUtil.put("Clip was null", this, this.commonStrings.CONSTRUCTOR, newJException("Exception", ""))
+                raise newJException("RuntimeException", "")
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
+        this.audioInputStream = audioInputStream
+        this.clip = clip
 
-    def close(self) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        MusicThreadPool.getInstance().runTask((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-#                 try:
-#                     self.close2()
-#                 except Exception as e:
-#                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-))
-    
+proc newPCClipWavPlayer*(inputStream: InputStream): PCClipWavPlayer =
+    result = PCClipWavPlayer()
+    initPCClipWavPlayer(result, inputStream)
 
-    # throws Exception
-    def close2(self) -> None:
-        self.clip.drain()
-        self.clip.flush()
-        self.clip.close()
-    
+method close*(this: PCClipWavPlayer) =
+        MusicThreadPool.getInstance().runTask(newARunnable() #[ Java anonymous class body: implement it as a named subclass
+            
+method run*(this: PCClipWavPlayer) =
+                try:
+                    this.close2()
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e) ]#)
 
-    def getContentType(self) -> str:
-        from org.allbinary.logic.string.StringUtil import StringUtil
+method close2*(this: PCClipWavPlayer) {.base.} =
+        this.clip.drain()
+        this.clip.flush()
+        this.clip.close()
+
+method getContentType*(this: PCClipWavPlayer): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
-    
 
-    # throws MediaException
-    def start(self) -> None:
-        with self._lock:
-            return self._start_unlocked()
+method start*(this: PCClipWavPlayer) =
+        MusicThreadPool.getInstance().runTask(newARunnable() #[ Java anonymous class body: implement it as a named subclass
+            
+method run*(this: PCClipWavPlayer) =
+                try:
+                    this.start2()
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e) ]#)
 
-    def _start_unlocked(self) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from javax.microedition.media.MediaException import MediaException
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        MusicThreadPool.getInstance().runTask((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-#                 try:
-#                     self.start2()
-#                 except Exception as e:
-#                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-))
-    
+method start2*(this: PCClipWavPlayer) {.base.} =
+        this.clip.setFramePosition(0)
+        this.clip.loop(this.getLoopCount())
+        this.clip.start()
+        jSuperStatement(procCall BasicPlayer(this).start())
 
-    # throws Exception
-    def start2(self) -> None:
-        self.clip.setFramePosition(0)
-        self.clip.loop(self.getLoopCount())
-        self.clip.start()
-        super().start()
-    
-
-    # throws Exception
-    def create(self, audioInputStream: AudioInputStream) -> Clip:
-        clip: Clip = AudioSystem.getClip()
-        clip.addLineListener(self)
+method create*(this: PCClipWavPlayer, audioInputStream: AudioInputStream): Clip {.base, discardable.} =
+        let clip: Clip = AudioSystem.getClip()
+        clip.addLineListener(this)
         clip.open(audioInputStream)
         return clip
-    
 
-    # throws MediaException
-    def stop(self) -> None:
-        with self._lock:
-            return self._stop_unlocked()
+method stop*(this: PCClipWavPlayer) =
+        MusicThreadPool.getInstance().runTask(newARunnable() #[ Java anonymous class body: implement it as a named subclass
+            
+method run*(this: PCClipWavPlayer) =
+                try:
+                    this.stop2()
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e) ]#)
 
-    def _stop_unlocked(self) -> None:
-        from org.allbinary.thread.ARunnable import ARunnable
-        from javax.microedition.media.MediaException import MediaException
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.allbinary.thread.MusicThreadPool import MusicThreadPool
-        MusicThreadPool.getInstance().runTask((ARunnable()  # Java anonymous class body:
-#             
-# 
-#             def run(self) -> None:
-#                 from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-#                 try:
-#                     self.stop2()
-#                 except Exception as e:
-#                     PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-))
-    
+method stop2*(this: PCClipWavPlayer) {.base.} =
+        this.clip.stop()
+        jSuperStatement(procCall BasicPlayer(this).stop())
 
-    # throws Exception
-    def stop2(self) -> None:
-        self.clip.stop()
-        super().stop()
-    
+method getControl*(this: PCClipWavPlayer, controlType: string): Control {.discardable.} =
+        return newNullControl()
 
-    def getControl(self, controlType: str) -> Control:
-        from org.allbinary.media.audio.NullControl import NullControl
-        from javax.microedition.media.Control import Control
-        return NullControl()
-    
+method getControls*(this: PCClipWavPlayer): JArray[Control] {.discardable.} =
+        return newJArray[Control](0, default(Control))
 
-    def getControls(self) -> list[Control]:
-        from javax.microedition.media.Control import Control
-        return [None] * (0)
-    
+method setVolume*(this: PCClipWavPlayer, leftVolume: int32, rightVolume: int32) =
+        this.setVolumeF((float32(leftVolume)) / 100.0'f32)
 
-    def setVolume(self, leftVolume: int, rightVolume: int) -> None:
-        self.setVolumeF((float(leftVolume)) / 100.0)
-    
+method getVolume*(this: PCClipWavPlayer): float32 {.base, discardable.} =
+        let masterGainFloatControl: FloatControl = FloatControl(JObject(this.clip.getControl(FloatControl.Type.MASTER_GAIN)))
+        return float32(jpow(10.0'f32, masterGainFloatControl.getValue() / 20.0'f32))
 
-    def getVolume(self) -> float:
-        masterGainFloatControl: FloatControl = self.clip.getControl(FloatControl.Type.MASTER_GAIN)
-        return float(math.pow(10.0, masterGainFloatControl.getValue() / 20.0))
-    
+method setVolumeF*(this: PCClipWavPlayer, volume: float32) {.base.} =
+        if volume < 0.0'f32 or volume > 1.0'f32:
+            raise newJException("IllegalArgumentException", jstr("Volume: ") & jstr(volume))
+        let masterGainFloatControl: FloatControl = FloatControl(JObject(this.clip.getControl(FloatControl.Type.MASTER_GAIN)))
+        masterGainFloatControl.setValue(20.0'f32 * float32(jlog10(volume)))
 
-    def setVolumeF(self, volume: float) -> None:
-        if volume < 0.0 or volume > 1.0:
-            raise ValueError("Volume: " + str(volume))
-        masterGainFloatControl: FloatControl = self.clip.getControl(FloatControl.Type.MASTER_GAIN)
-        masterGainFloatControl.setValue(20.0 * float(math.log10(volume)))
-    
+method getDuration*(this: PCClipWavPlayer): int64 {.discardable.} =
+        return this.clip.getMicrosecondLength() div 1000'i64
 
-    def getDuration(self) -> int:
-        return self.clip.getMicrosecondLength() / 1000
-    
-
-    def update(self, event: LineEvent) -> None:
-        from javax.microedition.media.PlayerListener import PlayerListener
+method update*(this: PCClipWavPlayer, event: LineEvent) =
         if event.getType().equals(LineEvent.Type.STOP):
-            size: int = self.listenersList.size()
-            for index in range(0, size):
-                listener: PlayerListener = self.listenersList.get(size)
-                listener.playerUpdate(self, PlayerListener.END_OF_MEDIA, None)
-# from org.allbinary.thread.ARunnable import ARunnable
-# from java.io.ByteArrayInputStream import ByteArrayInputStream
-# from java.io.InputStream import InputStream
-# from javax.microedition.media.Control import Control
-# from javax.microedition.media.MediaException import MediaException
-# from javax.microedition.media.PlayerListener import PlayerListener
-# from javax.sound.sampled.AudioInputStream import AudioInputStream
-# from javax.sound.sampled.AudioSystem import AudioSystem
-# from javax.sound.sampled.Clip import Clip
-# from javax.sound.sampled.FloatControl import FloatControl
-# from javax.sound.sampled.LineEvent import LineEvent
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.thread.MusicThreadPool import MusicThreadPool
+            let size: int32 = this.listenersList.size()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    var listener: PlayerListener = PlayerListener(JObject(this.listenersList.get(size)))
+                    listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, nil)
 
+when declared(newPCClipWavPlayerHook1):
+    newPCClipWavPlayerHook1 = proc (inputStream: InputStream): BasicPlayer = newPCClipWavPlayer(inputStream)
 

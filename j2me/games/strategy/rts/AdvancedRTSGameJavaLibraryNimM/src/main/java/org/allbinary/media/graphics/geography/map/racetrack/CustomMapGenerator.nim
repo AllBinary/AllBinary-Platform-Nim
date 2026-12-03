@@ -1,83 +1,107 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
+import org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory as DropCellPositionHistoryModule
+export DropCellPositionHistoryModule
+import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase as CustomMapGeneratorBaseModule
+export CustomMapGeneratorBaseModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap as RaceTrackGeographicMapModule
+export RaceTrackGeographicMapModule
 
-from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase import CustomMapGeneratorBase
+type
+    CustomMapGenerator* = ref object of CustomMapGeneratorBase
+        customMapArray*: JArray[JArray[int32]]
+        raceTrackGeographicMap*: RaceTrackGeographicMap
+        geographicMapCellTypeFactory*: GeographicMapCellTypeFactory
+        dropCellPositionHistory*: DropCellPositionHistory
+
+proc newCustomMapGenerator*(raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGenerator
+proc initCustomMapGenerator*(this: CustomMapGenerator, raceTrackGeographicMap: RaceTrackGeographicMap)
+method copyMapIntoCustomMap*(this: CustomMapGenerator)
+method getCustomType*(this: CustomMapGenerator, column: int32, row: int32, currentType: int32): int32 {.discardable.}
+method getCustomMapArray*(this: CustomMapGenerator): JArray[JArray[int32]] {.discardable.}
+import org/allbinary/game/layer/AdvancedRTSGameLayer as AdvancedRTSGameLayerModule
+export AdvancedRTSGameLayerModule
+import org/allbinary/game/layer/waypoint/WaypointLayer as WaypointLayerModule
+export WaypointLayerModule
+import org/allbinary/graphics/CellPosition as CellPositionModule
+export CellPositionModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory as BasicGeographicMapCellPositionFactoryModule
+export BasicGeographicMapCellPositionFactoryModule
 
 
-class CustomMapGenerator(CustomMapGeneratorBase):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        self.customMapArray: list[list[int]] = None
-        self.raceTrackGeographicMap: RaceTrackGeographicMap = None
-        self.geographicMapCellTypeFactory: GeographicMapCellTypeFactory = None
-        self.dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsCustomMapGenerator(this: CustomMapGenerator) =
     
-
-    def __init__(self, raceTrackGeographicMap: RaceTrackGeographicMap) -> None:
-        super().__init__()
-        self._init_fields()
-        self.raceTrackGeographicMap = raceTrackGeographicMap
-        self.geographicMapCellTypeFactory = self.raceTrackGeographicMap.getGeographicMapCellTypeFactory()
-        mapArray: list[list[int]] = raceTrackGeographicMap.getRaceTrackData().getMapArray()
-        size2: int = len(mapArray[0])
-        self.customMapArray = [[0] * (size2) for _ in range(len(mapArray))]
-        if len(mapArray) != len(self.customMapArray) or len(mapArray[0]) != len(self.customMapArray[0]):
-            raise Exception("Array Incorrect")
     
-
-    # throws Exception
-    def copyMapIntoCustomMap(self) -> None:
-        mapArray: list[list[int]] = self.raceTrackGeographicMap.getRaceTrackData().getMapArray()
-        startIndex2: int = len(mapArray[0]) - 1
-        for index in range(len(mapArray) - 1, 0 - 1, -1):
-            for index2 in range(startIndex2, 0 - 1, -1):
-                self.customMapArray[index][index2] = self.getCustomType(index2, index, mapArray[index][index2])
     
+    this.dropCellPositionHistory = DropCellPositionHistory.getInstance()
+    discard
 
-    # throws Exception
-    def getCustomType(self, column: int, row: int, currentType: int) -> int:
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        emptyType: int = self.geographicMapCellTypeFactory.getEmptyType()
-        geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = self.raceTrackGeographicMap.getGeographicMapCellPositionFactory()
-        cellPosition: CellPosition = geographicMapCellPositionFactory.getAt(column, row)
-        if self.dropCellPositionHistory.isCellPositionWithDrop(cellPosition):
-            layer: AllBinaryLayer = self.dropCellPositionHistory.getLayerInterface(cellPosition)
-            if layer == AllBinaryLayer.NULL_ALLBINARY_LAYER:
+proc initCustomMapGenerator*(this: CustomMapGenerator, raceTrackGeographicMap: RaceTrackGeographicMap) =
+        initCustomMapGeneratorBase(this)
+        this.initFieldsCustomMapGenerator()
+        this.raceTrackGeographicMap = raceTrackGeographicMap
+        this.geographicMapCellTypeFactory = this.raceTrackGeographicMap.getGeographicMapCellTypeFactory()
+        let mapArray: JArray[JArray[int32]] = raceTrackGeographicMap.getRaceTrackData().getMapArray()
+        let size2: int32 = mapArray[0].length
+        this.customMapArray = newJArrayOf[JArray[int32]](mapArray.length, proc (): JArray[int32] = newJArray[int32](size2, default(int32)))
+        if mapArray.length != this.customMapArray.length or mapArray[0].length != this.customMapArray[0].length:
+            raise newJException("Exception", "Array Incorrect")
+
+proc newCustomMapGenerator*(raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGenerator =
+    result = CustomMapGenerator()
+    initCustomMapGenerator(result, raceTrackGeographicMap)
+
+method copyMapIntoCustomMap*(this: CustomMapGenerator) =
+        var mapArray: JArray[JArray[int32]] = this.raceTrackGeographicMap.getRaceTrackData().getMapArray()
+        var startIndex2: int32 = mapArray[0].length -% 1
+        block:
+            var index: int32 = mapArray.length -% 1
+            while index >= 0:
+                defer: index = index -% 1
+                block:
+                    var index2: int32 = startIndex2
+                    while index2 >= 0:
+                        defer: index2 = index2 -% 1
+                        this.customMapArray[index][index2] = this.getCustomType(index2, index, mapArray[index][index2])
+
+method getCustomType*(this: CustomMapGenerator, column: int32, row: int32, currentType: int32): int32 {.discardable.} =
+        let emptyType: int32 = this.geographicMapCellTypeFactory.getEmptyType()
+        let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = this.raceTrackGeographicMap.getGeographicMapCellPositionFactory()
+        let cellPosition: CellPosition = geographicMapCellPositionFactory.getAt(column, row)
+        if this.dropCellPositionHistory.isCellPositionWithDrop(cellPosition):
+            let layer: AllBinaryLayer = this.dropCellPositionHistory.getLayerInterface(cellPosition)
+            if (jSame(layer, AllBinaryLayer.NULL_ALLBINARY_LAYER)):
                 return emptyType
-            rtsLayer: AdvancedRTSGameLayer = layer
-            if not (rtsLayer.getType() == WaypointLayer.getStaticType()):
+            let rtsLayer: AdvancedRTSGameLayer = AdvancedRTSGameLayer(JObject(layer))
+            if (not (rtsLayer.getType() == WaypointLayer.getStaticType())):
                 return emptyType
         return currentType
-    
 
-    def getCustomMapArray(self) -> list[list[int]]:
-        return self.customMapArray
-# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-# from org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
+method getCustomMapArray*(this: CustomMapGenerator): JArray[JArray[int32]] {.discardable.} =
+        return this.customMapArray
 
+when declared(newCustomMapGeneratorHook1):
+    newCustomMapGeneratorHook1 = proc (raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase = newCustomMapGenerator(raceTrackGeographicMap)
 

@@ -1,63 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GeographicMapCellType* = ref object of JObject
+        logUtil*: LogUtil
+        `type`*: int32
 
+proc newGeographicMapCellType*(`type`: int32, reset: int32): GeographicMapCellType
+proc initGeographicMapCellType*(this: GeographicMapCellType, `type`: int32, reset: int32)
+method getType*(this: GeographicMapCellType): int32 {.base, discardable.}
+method toString*(this: GeographicMapCellType): string {.discardable.}
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
 
-class GeographicMapCellType:
-    NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: list[GeographicMapCellType] = [None] * (0)
-    NULL_GEOGRAPHIC_MAP_CELL_TYPE: GeographicMapCellType = None
+var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue: JArray[GeographicMapCellType]
+var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet = false
+proc NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY*(t: typedesc[GeographicMapCellType]): JArray[GeographicMapCellType] =
+    if not GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet:
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet = true
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue = newJArray[GeographicMapCellType](0, default(GeographicMapCellType))
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue
+var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue: GeographicMapCellType
+var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet = false
+proc NULL_GEOGRAPHIC_MAP_CELL_TYPE*(t: typedesc[GeographicMapCellType]): GeographicMapCellType =
+    if not GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet:
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet = true
+        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue = newGeographicMapCellType(Integer.MIN_VALUE, 0)
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.type_: int = None
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellType(this: GeographicMapCellType) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, type_: int, reset: int) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        self._init_fields()
-        self.type_ = type_
-        if type_ != -2147483648:
-            geographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-            geographicMapCellTypeArray: list[GeographicMapCellType] = geographicMapCellTypeFactory.getGeographicMapCellTypeArray()
-            if geographicMapCellTypeArray[type_] is None or reset == 1:
-                geographicMapCellTypeArray[type_] = self
+proc initGeographicMapCellType*(this: GeographicMapCellType, `type`: int32, reset: int32) =
+        this.initFieldsGeographicMapCellType()
+        this.`type` = `type`
+        if `type` != Integer.MIN_VALUE:
+            let geographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
+            let geographicMapCellTypeArray: JArray[GeographicMapCellType] = geographicMapCellTypeFactory.getGeographicMapCellTypeArray()
+            if (jIsNil(geographicMapCellTypeArray[`type`])) or reset == 1:
+                geographicMapCellTypeArray[`type`] = this
             else:
                 if reset != -1:
-                    raise RuntimeError()
-    
+                    raise newJException("RuntimeException", "")
 
-    def getType(self) -> int:
-        return self.type_
-    
+proc newGeographicMapCellType*(`type`: int32, reset: int32): GeographicMapCellType =
+    result = GeographicMapCellType()
+    initGeographicMapCellType(result, `type`, reset)
 
-    def toString(self) -> str:
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        return str(SmallIntegerSingletonFactory.getInstance().getAt(self.type_))
+method getType*(this: GeographicMapCellType): int32 {.base, discardable.} =
+        return this.`type`
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-
-
-def _GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE() -> object:
-    return GeographicMapCellType(-2147483648, 0)
-
-lazy_static(GeographicMapCellType, "NULL_GEOGRAPHIC_MAP_CELL_TYPE", _GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE)
+method toString*(this: GeographicMapCellType): string {.discardable.} =
+        return SmallIntegerSingletonFactory.getInstance().getAt(this.`type`).toString()
 

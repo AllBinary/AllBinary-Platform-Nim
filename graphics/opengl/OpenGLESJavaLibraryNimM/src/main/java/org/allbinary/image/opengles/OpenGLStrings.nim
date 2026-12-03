@@ -1,29 +1,38 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLStrings* = ref object of JObject
+        GL_ERROR_LABEL*: string
+        SET*: string
 
+proc newOpenGLStrings*(): OpenGLStrings
+proc getInstance*(t: typedesc[OpenGLStrings]): OpenGLStrings {.discardable.}
 
-class OpenGLStrings:
-    instance: OpenGLStrings = None
+var OpenGLStrings_instanceValue: OpenGLStrings
+var OpenGLStrings_instanceSet = false
+proc instance*(t: typedesc[OpenGLStrings]): OpenGLStrings =
+    if not OpenGLStrings_instanceSet:
+        OpenGLStrings_instanceSet = true
+        OpenGLStrings_instanceValue = newOpenGLStrings()
+    OpenGLStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        self.GL_ERROR_LABEL: str = "GLError: "
-        self.SET: str = "set(GL10)"
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLStrings(this: OpenGLStrings) =
+    this.GL_ERROR_LABEL = "GLError: "
+    this.SET = "set(GL10)"
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initOpenGLStrings*(this: OpenGLStrings) =
+    this.initFieldsOpenGLStrings()
 
-    @staticmethod
-    def getInstance() -> OpenGLStrings:
+proc newOpenGLStrings*(): OpenGLStrings =
+    result = OpenGLStrings()
+    initOpenGLStrings(result)
+
+proc getInstance*(t: typedesc[OpenGLStrings]): OpenGLStrings {.discardable.} =
         return OpenGLStrings.instance
-
-
-def _OpenGLStrings_instance() -> object:
-    return OpenGLStrings()
-
-lazy_static(OpenGLStrings, "instance", _OpenGLStrings_instance)
 

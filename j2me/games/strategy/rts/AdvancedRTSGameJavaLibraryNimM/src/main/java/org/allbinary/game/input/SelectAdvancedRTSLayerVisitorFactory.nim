@@ -1,46 +1,58 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/visitor/Visitor as VisitorModule
+export VisitorModule
+import org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface as SelectRTSLayerVisitorFactoryInterfaceModule
+export SelectRTSLayerVisitorFactoryInterfaceModule
+import org/allbinary/game/input/SelectedRTSLayersPlayerGameInput as SelectedRTSLayersPlayerGameInputModule
+export SelectedRTSLayersPlayerGameInputModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.SelectRTSLayerVisitorFactoryInterface import SelectRTSLayerVisitorFactoryInterface
+type
+    SelectAdvancedRTSLayerVisitorFactory* = ref object of SelectRTSLayerVisitorFactoryInterface
 
+proc newSelectAdvancedRTSLayerVisitorFactory*(): SelectAdvancedRTSLayerVisitorFactory
+proc initSelectAdvancedRTSLayerVisitorFactory*(this: SelectAdvancedRTSLayerVisitorFactory)
+proc getInstance*(t: typedesc[SelectAdvancedRTSLayerVisitorFactory]): SelectAdvancedRTSLayerVisitorFactory {.discardable.}
+method create*(this: SelectAdvancedRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): Visitor {.discardable.}
+import org/allbinary/game/input/SelectAdvancedRTSLayerVisitor as SelectAdvancedRTSLayerVisitorModule
+export SelectAdvancedRTSLayerVisitorModule
 
-class SelectAdvancedRTSLayerVisitorFactory(SelectRTSLayerVisitorFactoryInterface):
-    instance: SelectAdvancedRTSLayerVisitorFactory = None
-    
+var SelectAdvancedRTSLayerVisitorFactory_instanceValue: SelectAdvancedRTSLayerVisitorFactory
+var SelectAdvancedRTSLayerVisitorFactory_instanceSet = false
+proc instance*(t: typedesc[SelectAdvancedRTSLayerVisitorFactory]): SelectAdvancedRTSLayerVisitorFactory =
+    if not SelectAdvancedRTSLayerVisitorFactory_instanceSet:
+        SelectAdvancedRTSLayerVisitorFactory_instanceSet = true
+        SelectAdvancedRTSLayerVisitorFactory_instanceValue = newSelectAdvancedRTSLayerVisitorFactory()
+    SelectAdvancedRTSLayerVisitorFactory_instanceValue
 
-    @staticmethod
-    def getInstance() -> SelectAdvancedRTSLayerVisitorFactory:
+proc getInstance*(t: typedesc[SelectAdvancedRTSLayerVisitorFactory]): SelectAdvancedRTSLayerVisitorFactory {.discardable.} =
         return SelectAdvancedRTSLayerVisitorFactory.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initSelectAdvancedRTSLayerVisitorFactory*(this: SelectAdvancedRTSLayerVisitorFactory) =
+        discard
+        discard
 
-    def create(self, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput) -> Visitor:
-        from org.allbinary.game.input.SelectAdvancedRTSLayerVisitor import SelectAdvancedRTSLayerVisitor
-        from org.allbinary.logic.util.visitor.Visitor import Visitor
-        return SelectAdvancedRTSLayerVisitor(selectedRTSLayersPlayerGameInput)
-# from org.allbinary.logic.util.visitor.Visitor import Visitor
+proc newSelectAdvancedRTSLayerVisitorFactory*(): SelectAdvancedRTSLayerVisitorFactory =
+    result = SelectAdvancedRTSLayerVisitorFactory()
+    initSelectAdvancedRTSLayerVisitorFactory(result)
 
-
-def _SelectAdvancedRTSLayerVisitorFactory_instance() -> object:
-    return SelectAdvancedRTSLayerVisitorFactory()
-
-lazy_static(SelectAdvancedRTSLayerVisitorFactory, "instance", _SelectAdvancedRTSLayerVisitorFactory_instance)
+method create*(this: SelectAdvancedRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): Visitor {.discardable.} =
+        return newSelectAdvancedRTSLayerVisitor(selectedRTSLayersPlayerGameInput)
 

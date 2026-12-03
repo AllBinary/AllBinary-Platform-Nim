@@ -1,403 +1,415 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.building
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/game/input/form/RTSFormInput as RTSFormInputModule
+export RTSFormInputModule
+import org/allbinary/game/layer/AdvancedRTSGameLayer as AdvancedRTSGameLayerModule
+export AdvancedRTSGameLayerModule
+import org/allbinary/game/layer/AdvancedRTSProperties as AdvancedRTSPropertiesModule
+export AdvancedRTSPropertiesModule
+import org/allbinary/game/layer/RTSPlayerLayerInterface as RTSPlayerLayerInterfaceModule
+export RTSPlayerLayerInterfaceModule
+import org/allbinary/game/layer/SelectionHudPaintable as SelectionHudPaintableModule
+export SelectionHudPaintableModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/animation/AnimationInterfaceFactoryInterface as AnimationInterfaceFactoryInterfaceModule
+export AnimationInterfaceFactoryInterfaceModule
+import org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface as ProceduralAnimationInterfaceFactoryInterfaceModule
+export ProceduralAnimationInterfaceFactoryInterfaceModule
+import org/allbinary/animation/RotationAnimationInterfaceCompositeInterface as RotationAnimationInterfaceCompositeInterfaceModule
+export RotationAnimationInterfaceCompositeInterfaceModule
+import org/allbinary/game/combat/damage/DamageFloaters as DamageFloatersModule
+export DamageFloatersModule
+import org/allbinary/game/health/Health as HealthModule
+export HealthModule
+import org/allbinary/game/identification/Group as GroupModule
+export GroupModule
+import org/allbinary/game/tracking/TrackingEvent as TrackingEventModule
+export TrackingEventModule
+import org/allbinary/game/tracking/TrackingEventListenerInterface as TrackingEventListenerInterfaceModule
+export TrackingEventListenerInterfaceModule
+import org/allbinary/graphics/Rectangle as RectangleModule
+export RectangleModule
+import org/allbinary/graphics/paint/Paintable as PaintableModule
+export PaintableModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/game/multiplayer/layer/RemoteInfo as RemoteInfoModule
+export RemoteInfoModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/animation/RotationAnimation as RotationAnimationModule
+export RotationAnimationModule
+import org/allbinary/game/layer/building/BuildingPropertiesFactory as BuildingPropertiesFactoryModule
+export BuildingPropertiesFactoryModule
 
-from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-from org.allbinary.animation.RotationAnimationInterfaceCompositeInterface import RotationAnimationInterfaceCompositeInterface
-from org.allbinary.game.tracking.TrackingEventListenerInterface import TrackingEventListenerInterface
+type
+    BuildingLayer* = ref object of AdvancedRTSGameLayer
+        buildingLevelCost*: int32
+        productivity*: int32
+        efficiency*: int32
+        efficiencyPerLevel*: int32
+        trackingEvent*: TrackingEvent
+        damageFloaters*: DamageFloaters
+        damageFloatersPaintableInterface*: Paintable
+        healthBar*: Paintable
+        pathsHashtable*: ABHashtable
+        local*: bool
+        timeDelayHelper*: TimeDelayHelper
+
+converter jAsRotationAnimationInterfaceCompositeInterface*(value: BuildingLayer): RotationAnimationInterfaceCompositeInterface = cast[RotationAnimationInterfaceCompositeInterface](value)
+converter jAsTrackingEventListenerInterface*(value: BuildingLayer): TrackingEventListenerInterface = cast[TrackingEventListenerInterface](value)
+proc newBuildingLayer*(remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): BuildingLayer
+proc initBuildingLayer*(this: BuildingLayer, remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32)
+proc createSimulated*(t: typedesc[BuildingLayer]): BuildingLayer {.discardable.}
+method initVisibility*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface)
+method construct*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface)
+method onMovement*(this: BuildingLayer, trackingEvent: TrackingEvent)
+method processBuiltTick*(this: BuildingLayer, allBinaryLayerManager: AllBinaryLayerManager)
+method calculateEfficiency*(this: BuildingLayer): int32 {.base, discardable.}
+method getCost*(this: BuildingLayer): int32 {.discardable.}
+method getDowngradeCost*(this: BuildingLayer): int32 {.discardable.}
+method getUpgradeCost*(this: BuildingLayer): int32 {.discardable.}
+method downgrade*(this: BuildingLayer)
+method upgrade*(this: BuildingLayer)
+method getBuildingLevelCost*(this: BuildingLayer): int32 {.base, discardable.}
+method setBuildingLevelCost*(this: BuildingLayer, buildingLevelCost: int32) {.base.}
+method getProductivity*(this: BuildingLayer): int32 {.base, discardable.}
+method setProductivity*(this: BuildingLayer, productivity: int32) {.base.}
+method getEfficiency*(this: BuildingLayer): int32 {.base, discardable.}
+method setEfficiency*(this: BuildingLayer, efficiency: int32) {.base.}
+method generateMoveOutOfBuildAreaPaths*(this: BuildingLayer) {.base.}
+method getMoveOutOfBuildAreaPath*(this: BuildingLayer, geographicMapCellPosition: GeographicMapCellPosition): BasicArrayList {.discardable.}
+method getEndGeographicMapCellPositionList*(this: BuildingLayer): BasicArrayList {.discardable.}
+method shouldHandleStartSameAsEnd*(this: BuildingLayer): bool {.discardable.}
+method paint*(this: BuildingLayer, graphics: Graphics)
+method damage*(this: BuildingLayer, damage: int32, damageType: int32)
+method getDamage*(this: BuildingLayer, damageType: int32): int32 {.discardable.}
+method addVisibility*(this: BuildingLayer) {.base.}
+method removeVisibility*(this: BuildingLayer) {.base.}
+method setDestroyed*(this: BuildingLayer, destroyed: bool)
+method createHudPaintable*(this: BuildingLayer): SelectionHudPaintable {.discardable.}
+method getHudPaintable*(this: BuildingLayer): SelectionHudPaintable {.discardable.}
+method getType*(this: BuildingLayer): int32 {.discardable.}
+proc getStaticType*(t: typedesc[BuildingLayer]): int32 {.discardable.}
+method getRotationAnimationInterface*(this: BuildingLayer): RotationAnimation {.discardable.}
+method setFrame*(this: BuildingLayer, index: int32)
+import org/allbinary/ag/weapon/media/audio/ExplosionBasicSound as ExplosionBasicSoundModule
+export ExplosionBasicSoundModule
+import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
+export NullAnimationFactoryModule
+import org/allbinary/animation/NullIndexedAnimationFactory as NullIndexedAnimationFactoryModule
+export NullIndexedAnimationFactoryModule
+import org/allbinary/game/identification/GroupFactory as GroupFactoryModule
+export GroupFactoryModule
+import org/allbinary/game/input/form/NullRTSFormInputFactory as NullRTSFormInputFactoryModule
+export NullRTSFormInputFactoryModule
+import org/allbinary/game/input/form/VisibleCellPositionsSingleton as VisibleCellPositionsSingletonModule
+export VisibleCellPositionsSingletonModule
+import org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface as AdvancedRTSPlayerLayerInterfaceModule
+export AdvancedRTSPlayerLayerInterfaceModule
+import org/allbinary/game/layer/CollidableRTSBehavior as CollidableRTSBehaviorModule
+export CollidableRTSBehaviorModule
+import org/allbinary/game/layer/RTSLayerUtil as RTSLayerUtilModule
+export RTSLayerUtilModule
+import org/allbinary/game/layer/waypoint/Waypoint as WaypointModule
+export WaypointModule
+import org/allbinary/game/view/TileLayerPositionIntoViewPosition as TileLayerPositionIntoViewPositionModule
+export TileLayerPositionIntoViewPositionModule
+import org/allbinary/graphics/RectangleFactory as RectangleFactoryModule
+export RectangleFactoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/direction/Direction as DirectionModule
+export DirectionModule
+import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
+export DirectionFactoryModule
+import org/allbinary/game/layer/GeographicMapCellPositionAreaBase as GeographicMapCellPositionAreaBaseModule
+export GeographicMapCellPositionAreaBaseModule
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
+import org/allbinary/game/tracking/TrackingEventHandler as TrackingEventHandlerModule
+export TrackingEventHandlerModule
+import org/allbinary/media/audio/SecondaryPlayerQueueFactory as SecondaryPlayerQueueFactoryModule
+export SecondaryPlayerQueueFactoryModule
+import org/allbinary/media/audio/SelectSound as SelectSoundModule
+export SelectSoundModule
+import org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil as GeographicMapDirectionUtilModule
+export GeographicMapDirectionUtilModule
+import org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory as DropCellPositionHistoryModule
+export DropCellPositionHistoryModule
+import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
+export BasicArrayListSModule
+import org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory as SimulatedBuildingPropertiesFactoryModule
+export SimulatedBuildingPropertiesFactoryModule
+import org/allbinary/game/layer/building/BuildingInfoHudPaintable as BuildingInfoHudPaintableModule
+export BuildingInfoHudPaintableModule
 
 
-class BuildingLayer(AdvancedRTSGameLayer, RotationAnimationInterfaceCompositeInterface, TrackingEventListenerInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-        from org.allbinary.graphics.paint.Paintable import Paintable
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.allbinary.util.ABHashtable import ABHashtable
-        self.buildingLevelCost: int = 0
-        self.productivity: int = 0
-        self.efficiency: int = None
-        self.efficiencyPerLevel: int = None
-        self.trackingEvent: TrackingEvent = None
-        self.damageFloaters: DamageFloaters = None
-        self.damageFloatersPaintableInterface: Paintable = None
-        self.healthBar: Paintable = None
-        self.pathsHashtable: ABHashtable[object, object] = None
-        self.local: bool = False
-        self.timeDelayHelper: TimeDelayHelper = TimeDelayHelper(3000)
+# Java field initializers run after the base initializer
+proc initFieldsBuildingLayer(this: BuildingLayer) =
+    this.buildingLevelCost = 0
+    this.productivity = 0
     
-
-    # throws Exception
-    @staticmethod
-    def createSimulated() -> BuildingLayer:
-        from org.allbinary.game.layer.building.SimulatedBuildingPropertiesFactory import SimulatedBuildingPropertiesFactory
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.animation.NullIndexedAnimationFactory import NullIndexedAnimationFactory
-        from org.allbinary.game.identification.GroupFactory import GroupFactory
-        from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-        from org.allbinary.game.layer.AdvancedRTSProperties import AdvancedRTSProperties
-        from org.allbinary.graphics.RectangleFactory import RectangleFactory
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        nullAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
-        nullIndexedAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
-        return BuildingLayer(RemoteInfo.REMOTE_INFO, SimulatedBuildingPropertiesFactory.getInstance(), AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0)
     
-
-    def __init__(self, remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: list[Group], rootName: str, name: str, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int, y: int) -> None:
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        from org.allbinary.game.layer.AdvancedRTSProperties import AdvancedRTSProperties
-        from org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
-        from org.allbinary.game.layer.waypoint.Waypoint import Waypoint
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-        from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-        from org.allbinary.game.health.Health import Health
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.graphics.Rectangle import Rectangle
-        from org.allbinary.media.audio.SelectSound import SelectSound
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        super().__init__(remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition())
-        self._init_fields()
-        self.setCollidableInferface(CollidableRTSBehavior(True))
-        self.getWaypointBehavior().setWaypoint(Waypoint(self, SelectSound.getInstance()))
-        self.damageFloaters = buildingPropertiesFactory.getDamageFloaters(self)
-        self.damageFloatersPaintableInterface = buildingPropertiesFactory.damageFloatersPaintableInterface
-        self.healthBar = buildingPropertiesFactory.getHealthBar(self)
-        self.pathsHashtable = buildingPropertiesFactory.getHashtable()
-        self.setMaxLevel(30)
-        self.setProductivity(1)
-        self.setEfficiency(self.calculateEfficiency())
-        self.efficiencyPerLevel = buildingPropertiesFactory.getEfficiencyPerLevel(self)
-        self.efficiency = self.efficiencyPerLevel
-        self.generateMoveOutOfBuildAreaPaths()
-        self.trackingEvent = buildingPropertiesFactory.getTrackingEvent(self)
     
+    
+    
+    
+    
+    this.local = false
+    this.timeDelayHelper = newTimeDelayHelper(3000)
+    discard
 
-    def initVisibility(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface) -> None:
-        from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
+proc createSimulated*(t: typedesc[BuildingLayer]): BuildingLayer {.discardable.} =
+        let nullAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullAnimationFactory.getFactoryInstance()
+        let nullIndexedAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance()
+        return newBuildingLayer(RemoteInfo.REMOTE_INFOStatic, SimulatedBuildingPropertiesFactory.getInstance(), AdvancedRTSProperties.createPropertiesSimulated(), GroupFactory.getInstance().NULL_GROUP_ARRAY, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, Health.NULL_HEALTH, NullRTSFormInputFactory.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance(), RectangleFactory.SINGLETON, 0, 0)
+
+proc initBuildingLayer*(this: BuildingLayer, remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32) =
+        initAdvancedRTSGameLayer(this, remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, newTileLayerPositionIntoViewPosition())
+        this.initFieldsBuildingLayer()
+        this.setCollidableInferface(newCollidableRTSBehavior(true))
+        this.getWaypointBehavior().setWaypoint(newWaypoint(this, SelectSound.getInstance()))
+        this.damageFloaters = buildingPropertiesFactory.getDamageFloaters(this)
+        this.damageFloatersPaintableInterface = buildingPropertiesFactory.damageFloatersPaintableInterface
+        this.healthBar = buildingPropertiesFactory.getHealthBar(this)
+        this.pathsHashtable = buildingPropertiesFactory.getHashtable()
+        this.setMaxLevel(30)
+        this.setProductivity(1)
+        this.setEfficiency(this.calculateEfficiency())
+        this.efficiencyPerLevel = buildingPropertiesFactory.getEfficiencyPerLevel(this)
+        this.efficiency = this.efficiencyPerLevel
+        this.generateMoveOutOfBuildAreaPaths()
+        this.trackingEvent = buildingPropertiesFactory.getTrackingEvent(this)
+
+proc newBuildingLayer*(remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): BuildingLayer =
+    result = BuildingLayer()
+    initBuildingLayer(result, remoteInfo, buildingPropertiesFactory, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
+
+method initVisibility*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
+        let advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = AdvancedRTSPlayerLayerInterface(JObject(rtsPlayerLayerInterface))
         if advancedRTSPlayerLayerInterface.isLocalPlayer():
-            self.local = True
-            self.addVisibility()
+            this.local = true
+            this.addVisibility()
         else:
-            self.local = False
-        super().initVisibility(rtsPlayerLayerInterface)
-    
+            this.local = false
+        jSuperStatement(procCall AdvancedRTSGameLayer(this).initVisibility(rtsPlayerLayerInterface))
 
-    # throws Exception
-    def construct(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface) -> None:
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-        super().construct(rtsPlayerLayerInterface)
-        TrackingEventHandler.getInstance().addListenerInterface(self)
-    
+method construct*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
+        jSuperStatement(procCall AdvancedRTSGameLayer(this).construct(rtsPlayerLayerInterface))
+        TrackingEventHandler.getInstance().addListenerInterface(this)
 
-    def onMovement(self, trackingEvent: TrackingEvent) -> None:
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
+method onMovement*(this: BuildingLayer, trackingEvent: TrackingEvent) =
         try:
-            layerInterface: AdvancedRTSGameLayer = trackingEvent.getLayerInterface()
-            if layerInterface.getGroupInterface()[0] != self.getGroupInterface()[0]:
-                layerInterface.onMovementFound(self.trackingEvent)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onMovement", e)
-    
+            let layerInterface: AdvancedRTSGameLayer = AdvancedRTSGameLayer(JObject(trackingEvent.getLayerInterface()))
+            if layerInterface.getGroupInterface()[0] != this.getGroupInterface()[0]:
+                layerInterface.onMovementFound(this.trackingEvent)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onMovement", e)
 
-    # throws Exception
-    def processBuiltTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.ag.weapon.media.audio.ExplosionBasicSound import ExplosionBasicSound
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-        if self.getHealthInterface().isDamaged():
-            self.setAnimationInterface(self.destroyAnimationInterface)
-        if not self.getHealthInterface().isAlive():
-            if self.isReadyForExplosion():
-                currentFrame: int = self.destroyAnimationInterface.getFrame()
-                size: int = self.destroyAnimationInterface.getSize() - 1
-                if currentFrame == size and not self.timeDelayHelper.isTimeTNT():
-                    if not self.getHealthInterface().isAlive():
-                        self.setDestroyed(True)
+method processBuiltTick*(this: BuildingLayer, allBinaryLayerManager: AllBinaryLayerManager) =
+        if this.getHealthInterface().isDamaged():
+            this.setAnimationInterface(this.destroyAnimationInterface)
+        if (not this.getHealthInterface().isAlive()):
+            if this.isReadyForExplosion():
+                let currentFrame: int32 = this.destroyAnimationInterface.getFrame()
+                let size: int32 = this.destroyAnimationInterface.getSize() -% 1
+                if currentFrame == size and (not this.timeDelayHelper.isTimeTNT()):
+                    if (not this.getHealthInterface().isAlive()):
+                        this.setDestroyed(true)
                 else:
-                    self.destroyAnimationInterface.nextFrame()
+                    this.destroyAnimationInterface.nextFrame()
             else:
-                self.setAnimationInterface(self.destroyAnimationInterface)
+                this.setAnimationInterface(this.destroyAnimationInterface)
                 SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance())
-                self.shakeListener.onSmallShakeEvent()
-                self.vibration.vibrate(self.duration, 0, 0)
-                self.timeDelayHelper.setStartTimeTNT()
-                self.setReadyForExplosion(True)
+                this.shakeListener.onSmallShakeEvent()
+                this.vibration.vibrate(this.duration, 0, 0)
+                this.timeDelayHelper.setStartTimeTNT()
+                this.setReadyForExplosion(true)
         else:
-            super().processBuiltTick(allBinaryLayerManager)
-        self.indexedButShouldBeRotationAnimationInterface.nextFrame()
-    
+            jSuperStatement(procCall AdvancedRTSGameLayer(this).processBuiltTick(allBinaryLayerManager))
+        this.indexedButShouldBeRotationAnimationInterface.nextFrame()
 
-    def calculateEfficiency(self) -> int:
-        return self.efficiencyPerLevel
-    
+method calculateEfficiency*(this: BuildingLayer): int32 {.base, discardable.} =
+        return this.efficiencyPerLevel
 
-    def getCost(self) -> int:
-        from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
-        total: int = RTSLayerUtil.getInstance().getCostExponential(int((self.getLevel() * self.getBuildingLevelCost())))
-        return total
-    
+method getCost*(this: BuildingLayer): int32 {.discardable.} =
+        let total: int64 = RTSLayerUtil.getInstance().getCostExponential(int64((this.getLevel() *% this.getBuildingLevelCost())))
+        return jToInt32(total)
 
-    def getDowngradeCost(self) -> int:
-        from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
-        downgradeCost: int = RTSLayerUtil.getInstance().getCostExponential(int(((self.getLevel() - 1) * self.getBuildingLevelCost())))
-        self.logUtil.putF("Cost: " + str(downgradeCost), self, "getDowngradeCost")
-        return int(downgradeCost * 9 / 10)
-    
+method getDowngradeCost*(this: BuildingLayer): int32 {.discardable.} =
+        let downgradeCost: int64 = RTSLayerUtil.getInstance().getCostExponential(int64(((this.getLevel() -% 1) *% this.getBuildingLevelCost())))
+        this.logUtil.putF(jstr("Cost: ") & jstr(downgradeCost), this, "getDowngradeCost")
+        return jToInt32(downgradeCost) *% 9 div 10
 
-    def getUpgradeCost(self) -> int:
-        from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
-        upgradeCost: int = RTSLayerUtil.getInstance().getCostExponential(int(((self.getLevel() + 1) * self.getBuildingLevelCost())))
-        return upgradeCost
-    
+method getUpgradeCost*(this: BuildingLayer): int32 {.discardable.} =
+        let upgradeCost: int64 = RTSLayerUtil.getInstance().getCostExponential(int64(((this.getLevel() +% 1) *% this.getBuildingLevelCost())))
+        return jToInt32(upgradeCost)
 
-    def downgrade(self) -> None:
-        super().downgrade()
-        self.setProductivity(self.getProductivity() - 1)
-        self.setEfficiency(self.getEfficiency() - self.calculateEfficiency())
-        self.getHealthInterface().setMaxHealth(self.getHealthInterface().getMaxHealth() - ((self.getLevel() + 1) * 100))
-    
+method downgrade*(this: BuildingLayer) =
+        jSuperStatement(procCall AdvancedRTSGameLayer(this).downgrade())
+        this.setProductivity(this.getProductivity() -% 1)
+        this.setEfficiency(this.getEfficiency() -% this.calculateEfficiency())
+        this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() -% ((this.getLevel() +% 1) *% 100))
 
-    def upgrade(self) -> None:
-        super().upgrade()
-        self.setProductivity(self.getProductivity() + 1)
-        self.setEfficiency(self.getEfficiency() + self.calculateEfficiency())
-        self.getHealthInterface().setMaxHealth(self.getHealthInterface().getMaxHealth() + (self.getLevel() * 100))
-    
+method upgrade*(this: BuildingLayer) =
+        jSuperStatement(procCall AdvancedRTSGameLayer(this).upgrade())
+        this.setProductivity(this.getProductivity() +% 1)
+        this.setEfficiency(this.getEfficiency() +% this.calculateEfficiency())
+        this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() +% (this.getLevel() *% 100))
 
-    def getBuildingLevelCost(self) -> int:
-        return self.buildingLevelCost
-    
+method getBuildingLevelCost*(this: BuildingLayer): int32 {.base, discardable.} =
+        return this.buildingLevelCost
 
-    def setBuildingLevelCost(self, buildingLevelCost: int) -> None:
-        self.buildingLevelCost = buildingLevelCost
-    
+method setBuildingLevelCost*(this: BuildingLayer, buildingLevelCost: int32) {.base.} =
+        this.buildingLevelCost = buildingLevelCost
 
-    def getProductivity(self) -> int:
-        return self.productivity
-    
+method getProductivity*(this: BuildingLayer): int32 {.base, discardable.} =
+        return this.productivity
 
-    def setProductivity(self, productivity: int) -> None:
-        self.productivity = productivity
-    
+method setProductivity*(this: BuildingLayer, productivity: int32) {.base.} =
+        this.productivity = productivity
 
-    def getEfficiency(self) -> int:
-        return self.efficiency
-    
+method getEfficiency*(this: BuildingLayer): int32 {.base, discardable.} =
+        return this.efficiency
 
-    def setEfficiency(self, efficiency: int) -> None:
-        self.efficiency = efficiency
-    
+method setEfficiency*(this: BuildingLayer, efficiency: int32) {.base.} =
+        this.efficiency = efficiency
 
-    # throws Exception
-    def generateMoveOutOfBuildAreaPaths(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.direction.DirectionFactory import DirectionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil import GeographicMapDirectionUtil
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        occupyList: BasicArrayList = self.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
-        surroundList: BasicArrayList = self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
-        NO_DIRECTION: Direction = DirectionFactory.getInstance().NO_DIRECTION
-        geographicMapDirectionUtil: GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
-        pathsList: BasicArrayList = None
-        occupyGeographicMapCellPosition: GeographicMapCellPosition = None
-        surroundGeographicMapCellPosition: GeographicMapCellPosition = None
-        list_: BasicArrayList = None
-        for index2 in range(occupyList.size() - 1, 0 - 1, -1):
-            pathsList = BasicArrayListD()
-            occupyGeographicMapCellPosition = occupyList.get(index2)
-            for index in range(surroundList.size() - 1, 0 - 1, -1):
-                surroundGeographicMapCellPosition = surroundList.get(index)
-                if geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition) != NO_DIRECTION:
-                    list_ = BasicArrayListS(1)
-                    list_.add(surroundGeographicMapCellPosition)
-                    pathsList.add(list_)
-            self.pathsHashtable.put(occupyGeographicMapCellPosition, pathsList)
-    
+method generateMoveOutOfBuildAreaPaths*(this: BuildingLayer) {.base.} =
+        let occupyList: BasicArrayList = this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        let surroundList: BasicArrayList = this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
+        let NO_DIRECTION: Direction = DirectionFactory.getInstance().NO_DIRECTION
+        let geographicMapDirectionUtil: GeographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance()
+        var pathsList: BasicArrayList = nil
+        var occupyGeographicMapCellPosition: GeographicMapCellPosition = nil
+        var surroundGeographicMapCellPosition: GeographicMapCellPosition = nil
+        var list: BasicArrayList = nil
+        block:
+            var index2: int32 = occupyList.size() -% 1
+            while index2 >= 0:
+                defer: index2 = index2 -% 1
+                pathsList = newBasicArrayListD()
+                occupyGeographicMapCellPosition = GeographicMapCellPosition(JObject(occupyList.get(index2)))
+                block:
+                    var index: int32 = surroundList.size() -% 1
+                    while index >= 0:
+                        defer: index = index -% 1
+                        surroundGeographicMapCellPosition = GeographicMapCellPosition(JObject(surroundList.get(index)))
+                        if (not jSame(geographicMapDirectionUtil.getEightDirectionFromCellPositionToAdjacentCellPosition(surroundGeographicMapCellPosition, occupyGeographicMapCellPosition), NO_DIRECTION)):
+                            list = newBasicArrayListS(1)
+                            list.add(surroundGeographicMapCellPosition)
+                            pathsList.add(list)
+                this.pathsHashtable.put(occupyGeographicMapCellPosition, pathsList)
 
-    def getMoveOutOfBuildAreaPath(self, geographicMapCellPosition: GeographicMapCellPosition) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pathsList: BasicArrayList = self.pathsHashtable.get(geographicMapCellPosition)
+method getMoveOutOfBuildAreaPath*(this: BuildingLayer, geographicMapCellPosition: GeographicMapCellPosition): BasicArrayList {.discardable.} =
+        let pathsList: BasicArrayList = BasicArrayList(JObject(this.pathsHashtable.get(geographicMapCellPosition)))
         return pathsList
-    
 
-    def getEndGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
-    
+method getEndGeographicMapCellPositionList*(this: BuildingLayer): BasicArrayList {.discardable.} =
+        return this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
 
-    def shouldHandleStartSameAsEnd(self) -> bool:
-        return False
-    
+method shouldHandleStartSameAsEnd*(this: BuildingLayer): bool {.discardable.} =
+        return false
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        if self.isVisible():
-            super().paint(graphics)
-            self.damageFloatersPaintableInterface.paint(graphics)
-            self.healthBar.paint(graphics)
-    
+method paint*(this: BuildingLayer, graphics: Graphics) =
+        if this.isVisible():
+            jSuperStatement(procCall AdvancedRTSGameLayer(this).paint(graphics))
+            this.damageFloatersPaintableInterface.paint(graphics)
+            this.healthBar.paint(graphics)
 
-    # throws Exception
-    def damage(self, damage: int, damageType: int) -> None:
-        super().damage(damage, damageType)
-        self.damageFloaters.add(damage)
+method damage*(this: BuildingLayer, damage: int32, damageType: int32) =
+        jSuperStatement(procCall AdvancedRTSGameLayer(this).damage(damage, damageType))
+        this.damageFloaters.add(damage)
         if damage > 0:
-            self.getHealthInterface().damage(damage)
-    
+            this.getHealthInterface().damage(damage)
 
-    # throws Exception
-    def getDamage(self, damageType: int) -> int:
+method getDamage*(this: BuildingLayer, damageType: int32): int32 {.discardable.} =
         return 0
-    
 
-    def addVisibility(self) -> None:
-        from org.allbinary.game.input.form.VisibleCellPositionsSingleton import VisibleCellPositionsSingleton
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-        geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = self.geographicMapCellPositionAreaBase
-        occupyList: BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
+method addVisibility*(this: BuildingLayer) {.base.} =
+        let geographicMapCellPositionArea: GeographicMapCellPositionAreaBase = this.geographicMapCellPositionAreaBase
+        let occupyList: BasicArrayList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList()
         VisibleCellPositionsSingleton.getInstance().addStationaryCellPositions(occupyList)
-        surroundList: BasicArrayList = geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList()
+        let surroundList: BasicArrayList = geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList()
         VisibleCellPositionsSingleton.getInstance().addStationaryCellPositions(surroundList)
-    
 
-    def removeVisibility(self) -> None:
-        from org.allbinary.game.input.form.VisibleCellPositionsSingleton import VisibleCellPositionsSingleton
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        occupyList: BasicArrayList = self.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+method removeVisibility*(this: BuildingLayer) {.base.} =
+        let occupyList: BasicArrayList = this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
         VisibleCellPositionsSingleton.getInstance().removeStationaryCellPositions(occupyList)
-        surroundList: BasicArrayList = self.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
+        let surroundList: BasicArrayList = this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
         VisibleCellPositionsSingleton.getInstance().removeStationaryCellPositions(surroundList)
-    
 
-    # throws Exception
-    def setDestroyed(self, destroyed: bool) -> None:
-        from org.allbinary.ag.weapon.media.audio.ExplosionBasicSound import ExplosionBasicSound
-        from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-        from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        super().setDestroyed(destroyed)
-        if self.isDestroyed():
-            DropCellPositionHistory.getInstance().removeAll(self)
-            TrackingEventHandler.getInstance().removeListener(self)
-            if self.local:
-                self.removeVisibility()
-            if not self.getHealthInterface().isAlive():
-                damage: int = self.getHealthInterface().getMaxHealth()
+method setDestroyed*(this: BuildingLayer, destroyed: bool) =
+        jSuperStatement(procCall AdvancedRTSGameLayer(this).setDestroyed(destroyed))
+        if this.isDestroyed():
+            DropCellPositionHistory.getInstance().removeAll(this)
+            TrackingEventHandler.getInstance().removeListener(this)
+            if this.local:
+                this.removeVisibility()
+            if (not this.getHealthInterface().isAlive()):
+                let damage: int32 = this.getHealthInterface().getMaxHealth()
                 if damage > 10:
                     SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance())
                     if damage < 100:
-                        self.shakeListener.onSmallShakeEvent()
-                        self.vibration.vibrate(self.duration, 0, 0)
+                        this.shakeListener.onSmallShakeEvent()
+                        this.vibration.vibrate(this.duration, 0, 0)
                     elif damage < 1000:
-                        self.shakeListener.onMediumShakeEvent()
-                        self.vibration.vibrate(self.duration * 2, 0, 0)
+                        this.shakeListener.onMediumShakeEvent()
+                        this.vibration.vibrate(this.duration *% 2, 0, 0)
                     elif damage < 3000:
-                        self.shakeListener.onLargeShakeEvent()
-                        self.vibration.vibrate(self.duration * 4, 0, 0)
-    
+                        this.shakeListener.onLargeShakeEvent()
+                        this.vibration.vibrate(this.duration *% 4, 0, 0)
 
-    def createHudPaintable(self) -> SelectionHudPaintable:
-        from org.allbinary.game.layer.building.BuildingInfoHudPaintable import BuildingInfoHudPaintable
-        from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
-        buildingInfoHudPaintable: BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
-        buildingInfoHudPaintable.setBasicColorP(self.allBinaryGameLayerManagerP.getForegroundBasicColor())
-        buildingInfoHudPaintable.setRtsLayer(self)
+method createHudPaintable*(this: BuildingLayer): SelectionHudPaintable {.discardable.} =
+        let buildingInfoHudPaintable: BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
+        buildingInfoHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor())
+        buildingInfoHudPaintable.setRtsLayer(this)
         return buildingInfoHudPaintable
-    
 
-    def getHudPaintable(self) -> SelectionHudPaintable:
-        from org.allbinary.game.layer.building.BuildingInfoHudPaintable import BuildingInfoHudPaintable
-        from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
-        buildingInfoHudPaintable: BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
+method getHudPaintable*(this: BuildingLayer): SelectionHudPaintable {.discardable.} =
+        let buildingInfoHudPaintable: BuildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance()
         return buildingInfoHudPaintable
-    
 
-    def getType(self) -> int:
+method getType*(this: BuildingLayer): int32 {.discardable.} =
         return BuildingLayer.getStaticType()
-    
 
-    @staticmethod
-    def getStaticType() -> int:
+proc getStaticType*(t: typedesc[BuildingLayer]): int32 {.discardable.} =
         return 2
-    
 
-    def getRotationAnimationInterface(self) -> RotationAnimation:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        return super().getRotationAnimationInterface()
-    
+method getRotationAnimationInterface*(this: BuildingLayer): RotationAnimation {.discardable.} =
+        return procCall AdvancedRTSGameLayer(this).getRotationAnimationInterface()
 
-    def setFrame(self, index: int) -> None:
-        super().setFrame(index)
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.ag.weapon.media.audio.ExplosionBasicSound import ExplosionBasicSound
-# from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-# from org.allbinary.animation.NullIndexedAnimationFactory import NullIndexedAnimationFactory
-# from org.allbinary.game.identification.GroupFactory import GroupFactory
-# from org.allbinary.game.input.form.NullRTSFormInputFactory import NullRTSFormInputFactory
-# from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-# from org.allbinary.game.input.form.VisibleCellPositionsSingleton import VisibleCellPositionsSingleton
-# from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-# from org.allbinary.game.layer.AdvancedRTSProperties import AdvancedRTSProperties
-# from org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
-# from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
-# from org.allbinary.game.layer.waypoint.Waypoint import Waypoint
-# from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-# from org.allbinary.graphics.RectangleFactory import RectangleFactory
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
-# from org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface import ProceduralAnimationInterfaceFactoryInterface
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.direction.DirectionFactory import DirectionFactory
-# from org.allbinary.game.combat.damage.DamageFloaters import DamageFloaters
-# from org.allbinary.game.health.Health import Health
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.GeographicMapCellPositionAreaBase import GeographicMapCellPositionAreaBase
-# from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-# from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-# from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.graphics.paint.Paintable import Paintable
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.media.audio.SecondaryPlayerQueueFactory import SecondaryPlayerQueueFactory
-# from org.allbinary.media.audio.SelectSound import SelectSound
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil import GeographicMapDirectionUtil
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
-# from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.animation.RotationAnimation import RotationAnimation
+method setFrame*(this: BuildingLayer, index: int32) =
+        jSuperStatement(procCall AdvancedRTSGameLayer(this).setFrame(index))
 
+when declared(newBuildingLayerHook17):
+    newBuildingLayerHook17 = proc (remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): AdvancedRTSGameLayer = newBuildingLayer(remoteInfo, buildingPropertiesFactory, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
 

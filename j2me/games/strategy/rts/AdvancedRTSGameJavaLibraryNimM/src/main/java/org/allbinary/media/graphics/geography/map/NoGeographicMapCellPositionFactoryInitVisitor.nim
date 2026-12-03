@@ -1,30 +1,43 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface as GeographicMapCellPositionFactoryInitVisitorInterfaceModule
+export GeographicMapCellPositionFactoryInitVisitorInterfaceModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface import GeographicMapCellPositionFactoryInitVisitorInterface
+type
+    NoGeographicMapCellPositionFactoryInitVisitor* = ref object of GeographicMapCellPositionFactoryInitVisitorInterface
+
+proc newNoGeographicMapCellPositionFactoryInitVisitor*(): NoGeographicMapCellPositionFactoryInitVisitor
+method visit*(this: NoGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition)
 
 
-class NoGeographicMapCellPositionFactoryInitVisitor(GeographicMapCellPositionFactoryInitVisitorInterface):
-    
+proc initNoGeographicMapCellPositionFactoryInitVisitor*(this: NoGeographicMapCellPositionFactoryInitVisitor) =
+    discard
 
-    # throws Exception
-    def visit(self, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        pass
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
+proc newNoGeographicMapCellPositionFactoryInitVisitor*(): NoGeographicMapCellPositionFactoryInitVisitor =
+    result = NoGeographicMapCellPositionFactoryInitVisitor()
+    initNoGeographicMapCellPositionFactoryInitVisitor(result)
 
+method visit*(this: NoGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition) =
+        discard
 

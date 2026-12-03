@@ -1,72 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geographic.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/CellPositionsUtil as CellPositionsUtilModule
+export CellPositionsUtilModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LayerCoveringCellPositionsUtil* = ref object of JObject
+        cellPositionsUtil*: CellPositionsUtil
 
+proc newLayerCoveringCellPositionsUtil*(): LayerCoveringCellPositionsUtil
+proc getInstance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCellPositionsUtil {.discardable.}
+method getAllXY*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, x: int32, y: int32, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
+method getAll*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: BasicGeographicMap, topLeftGeographicMapCellPosition: GeographicMapCellPosition, layerInterface: AllBinaryLayer, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
 
-class LayerCoveringCellPositionsUtil:
-    instance: LayerCoveringCellPositionsUtil = None
+var LayerCoveringCellPositionsUtil_instanceValue: LayerCoveringCellPositionsUtil
+var LayerCoveringCellPositionsUtil_instanceSet = false
+proc instance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCellPositionsUtil =
+    if not LayerCoveringCellPositionsUtil_instanceSet:
+        LayerCoveringCellPositionsUtil_instanceSet = true
+        LayerCoveringCellPositionsUtil_instanceValue = newLayerCoveringCellPositionsUtil()
+    LayerCoveringCellPositionsUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.CellPositionsUtil import CellPositionsUtil
-        self.cellPositionsUtil: CellPositionsUtil = CellPositionsUtil.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsLayerCoveringCellPositionsUtil(this: LayerCoveringCellPositionsUtil) =
+    this.cellPositionsUtil = CellPositionsUtil.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initLayerCoveringCellPositionsUtil*(this: LayerCoveringCellPositionsUtil) =
+    this.initFieldsLayerCoveringCellPositionsUtil()
 
-    @staticmethod
-    def getInstance() -> LayerCoveringCellPositionsUtil:
+proc newLayerCoveringCellPositionsUtil*(): LayerCoveringCellPositionsUtil =
+    result = LayerCoveringCellPositionsUtil()
+    initLayerCoveringCellPositionsUtil(result)
+
+proc getInstance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCellPositionsUtil {.discardable.} =
         return LayerCoveringCellPositionsUtil.instance
-    
 
-    # throws Exception
-    def getAllXY(self, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, x: int, y: int, reusableList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        topLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y)
-        return self.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
-    
+method getAllXY*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, x: int32, y: int32, reusableList: BasicArrayList): BasicArrayList {.base, discardable.} =
+        let topLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y)
+        return this.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
 
-    # throws Exception
-    def getAll(self, geographicMapInterface: BasicGeographicMap, topLeftGeographicMapCellPosition: GeographicMapCellPosition, layerInterface: AllBinaryLayer, reusableList: BasicArrayList) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+method getAll*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: BasicGeographicMap, topLeftGeographicMapCellPosition: GeographicMapCellPosition, layerInterface: AllBinaryLayer, reusableList: BasicArrayList): BasicArrayList {.base, discardable.} =
         reusableList.clear()
-        columns: int = layerInterface.getWidth() / geographicMapInterface.getAllBinaryTiledLayer().getCellWidth()
-        rows: int = layerInterface.getHeight() / geographicMapInterface.getAllBinaryTiledLayer().getCellHeight()
+        var columns: int32 = layerInterface.getWidth() div geographicMapInterface.getAllBinaryTiledLayer().getCellWidth()
+        var rows: int32 = layerInterface.getHeight() div geographicMapInterface.getAllBinaryTiledLayer().getCellHeight()
         if columns == 0:
             columns = 1
         if rows == 0:
             rows = 1
-        return self.cellPositionsUtil.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.CellPositionsUtil import CellPositionsUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-
-
-def _LayerCoveringCellPositionsUtil_instance() -> object:
-    return LayerCoveringCellPositionsUtil()
-
-lazy_static(LayerCoveringCellPositionsUtil, "instance", _LayerCoveringCellPositionsUtil_instance)
+        return this.cellPositionsUtil.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
 

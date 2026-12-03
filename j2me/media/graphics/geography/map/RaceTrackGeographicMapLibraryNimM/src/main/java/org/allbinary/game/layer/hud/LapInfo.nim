@@ -1,73 +1,85 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LapInfo* = ref object of JObject
+        numberOfLaps*: int32
+        totalLaps*: int32
 
+proc newLapInfo*(totalLaps: int32): LapInfo
+proc initLapInfo*(this: LapInfo, totalLaps: int32)
+method add*(this: LapInfo) {.base.}
+method getCurrentLap*(this: LapInfo): int32 {.base, discardable.}
+method getTotalLaps*(this: LapInfo): int32 {.base, discardable.}
+method isDone*(this: LapInfo): bool {.base, discardable.}
+method toString*(this: LapInfo): string {.discardable.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
-class LapInfo:
-    NULL_LAP_INFO: LapInfo = None
+var LapInfo_NULL_LAP_INFOValue: LapInfo
+var LapInfo_NULL_LAP_INFOSet = false
+proc NULL_LAP_INFO*(t: typedesc[LapInfo]): LapInfo =
+    if not LapInfo_NULL_LAP_INFOSet:
+        LapInfo_NULL_LAP_INFOSet = true
+        LapInfo_NULL_LAP_INFOValue = newLapInfo(-1)
+    LapInfo_NULL_LAP_INFOValue
+proc `NULL_LAP_INFO=`*(t: typedesc[LapInfo], value: LapInfo) =
+    LapInfo_NULL_LAP_INFOSet = true
+    LapInfo_NULL_LAP_INFOValue = value
 
-    def _init_fields(self) -> None:
-        self.numberOfLaps: int = None
-        self.totalLaps: int = None
+# Java field initializers run after the base initializer
+proc initFieldsLapInfo(this: LapInfo) =
     
-
-    def __init__(self, totalLaps: int) -> None:
-        self._init_fields()
-        self.totalLaps = totalLaps
-        self.numberOfLaps = 1
     
+    discard
 
-    def add(self) -> None:
-        self.numberOfLaps += 1
-    
+proc initLapInfo*(this: LapInfo, totalLaps: int32) =
+        this.initFieldsLapInfo()
+        this.totalLaps = totalLaps
+        this.numberOfLaps = 1
 
-    def getCurrentLap(self) -> int:
-        return self.numberOfLaps
-    
+proc newLapInfo*(totalLaps: int32): LapInfo =
+    result = LapInfo()
+    initLapInfo(result, totalLaps)
 
-    def getTotalLaps(self) -> int:
-        return self.totalLaps
-    
+method add*(this: LapInfo) {.base.} =
+        this.numberOfLaps = this.numberOfLaps +% 1
 
-    def isDone(self) -> bool:
-        if self.numberOfLaps >= self.totalLaps:
-            return True
-        return False
-    
+method getCurrentLap*(this: LapInfo): int32 {.base, discardable.} =
+        return this.numberOfLaps
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method getTotalLaps*(this: LapInfo): int32 {.base, discardable.} =
+        return this.totalLaps
+
+method isDone*(this: LapInfo): bool {.base, discardable.} =
+        if this.numberOfLaps >= this.totalLaps:
+            return true
+        return false
+
+method toString*(this: LapInfo): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("isDone: ")
-        stringBuffer.appendboolean(self.isDone())
+        stringBuffer.appendboolean(this.isDone())
         stringBuffer.append(" CurrentLap: ")
-        stringBuffer.appendint(self.getCurrentLap())
+        stringBuffer.appendint(this.getCurrentLap())
         stringBuffer.append(" Total Laps: ")
-        stringBuffer.appendint(self.getTotalLaps())
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
-
-
-def _LapInfo_NULL_LAP_INFO() -> object:
-    return LapInfo(-1)
-
-lazy_static(LapInfo, "NULL_LAP_INFO", _LapInfo_NULL_LAP_INFO)
+        stringBuffer.appendint(this.getTotalLaps())
+        return stringBuffer.toString()
 

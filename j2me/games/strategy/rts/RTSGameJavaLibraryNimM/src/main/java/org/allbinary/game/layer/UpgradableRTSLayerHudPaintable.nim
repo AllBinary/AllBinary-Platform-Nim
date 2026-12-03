@@ -1,128 +1,156 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
+export CollidableDestroyableDamageableLayerModule
+import org/allbinary/game/layer/SelectionHudPaintable as SelectionHudPaintableModule
+export SelectionHudPaintableModule
+import org/allbinary/game/layer/RTSLayerCompositePaintable as RTSLayerCompositePaintableModule
+export RTSLayerCompositePaintableModule
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
+type
+    UpgradableRTSLayerHudPaintable* = ref object of SelectionHudPaintable
+        PERCENT*: string
+        rtsLayer*: CollidableDestroyableDamageableLayer
+        costY*: int32
+        costY1*: int32
+        percentCompleteX2*: int32
+        rtsLayerCompositePaintableLateInit*: RTSLayerCompositePaintable
+        charHeight*: int32
+        charWidth*: int32
+        percentComplete*: int32
+        percentCompleteX*: int32
+        percentCompleteArray*: JArray[uint16]
+        currentTotalDigits*: int32
 
+proc newUpgradableRTSLayerHudPaintable*(): UpgradableRTSLayerHudPaintable
+proc initUpgradableRTSLayerHudPaintable*(this: UpgradableRTSLayerHudPaintable)
+proc getInstance*(t: typedesc[UpgradableRTSLayerHudPaintable]): UpgradableRTSLayerHudPaintable {.discardable.}
+method updateMeasurement*(this: UpgradableRTSLayerHudPaintable, graphics: Graphics)
+method update*(this: UpgradableRTSLayerHudPaintable)
+method updateSelectionInfo*(this: UpgradableRTSLayerHudPaintable)
+method updateInfo*(this: UpgradableRTSLayerHudPaintable)
+method paint*(this: UpgradableRTSLayerHudPaintable, graphics: Graphics)
+method setRtsLayer*(this: UpgradableRTSLayerHudPaintable, rtsLayer: RTSLayer) {.base.}
+method getRtsLayer*(this: UpgradableRTSLayerHudPaintable): CollidableDestroyableDamageableLayer {.base, discardable.}
+import javax/microedition/lcdui/Font as FontModule
+export FontModule
+import org/allbinary/logic/java/character/CharArrayFactory as CharArrayFactoryModule
+export CharArrayFactoryModule
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
+import org/allbinary/graphics/font/MyFontProcessor as MyFontProcessorModule
+export MyFontProcessorModule
+import org/allbinary/input/motion/button/CommonButtons as CommonButtonsModule
+export CommonButtonsModule
+import org/allbinary/game/layer/UpgradableWideRTSLayerPaintable as UpgradableWideRTSLayerPaintableModule
+export UpgradableWideRTSLayerPaintableModule
 
-class UpgradableRTSLayerHudPaintable(SelectionHudPaintable):
-    instance: UpgradableRTSLayerHudPaintable = None
+var UpgradableRTSLayerHudPaintable_instanceValue: UpgradableRTSLayerHudPaintable
+var UpgradableRTSLayerHudPaintable_instanceSet = false
+proc instance*(t: typedesc[UpgradableRTSLayerHudPaintable]): UpgradableRTSLayerHudPaintable =
+    if not UpgradableRTSLayerHudPaintable_instanceSet:
+        UpgradableRTSLayerHudPaintable_instanceSet = true
+        UpgradableRTSLayerHudPaintable_instanceValue = newUpgradableRTSLayerHudPaintable()
+    UpgradableRTSLayerHudPaintable_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.logic.java.character.CharArrayFactory import CharArrayFactory
-        self.PERCENT: str = "%"
-        self.rtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
-        self.costY: int = 0
-        self.costY1: int = 0
-        self.percentCompleteX2: int = 0
-        self.rtsLayerCompositePaintableLateInit: RTSLayerCompositePaintable = None
-        self.charHeight: int = 0
-        self.charWidth: int = 0
-        self.percentComplete: int = 0
-        self.percentCompleteX: int = 0
-        self.percentCompleteArray: list[str] = CharArrayFactory.getInstance().getZeroCharArray()
-        self.currentTotalDigits: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsUpgradableRTSLayerHudPaintable(this: UpgradableRTSLayerHudPaintable) =
+    this.PERCENT = "%"
+    this.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance()
+    this.costY = 0
+    this.costY1 = 0
+    this.percentCompleteX2 = 0
     
+    this.charHeight = 0
+    this.charWidth = 0
+    this.percentComplete = 0
+    this.percentCompleteX = 0
+    this.percentCompleteArray = CharArrayFactory.getInstance().getZeroCharArray()
+    this.currentTotalDigits = 0
+    discard
 
-    @staticmethod
-    def getInstance() -> UpgradableRTSLayerHudPaintable:
+proc getInstance*(t: typedesc[UpgradableRTSLayerHudPaintable]): UpgradableRTSLayerHudPaintable {.discardable.} =
         return UpgradableRTSLayerHudPaintable.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initUpgradableRTSLayerHudPaintable*(this: UpgradableRTSLayerHudPaintable) =
+        initSelectionHudPaintable(this)
+        this.initFieldsUpgradableRTSLayerHudPaintable()
+        discard
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-        super().updateMeasurement(graphics)
-        font: Font = graphics.getFont()
-        self.charHeight = font.getHeight()
-        self.charWidth = MyFontProcessor.defaultCharWidth(font)
-    
+proc newUpgradableRTSLayerHudPaintable*(): UpgradableRTSLayerHudPaintable =
+    result = UpgradableRTSLayerHudPaintable()
+    initUpgradableRTSLayerHudPaintable(result)
 
-    def update(self) -> None:
-        from org.allbinary.game.layer.RTSLayerCompositePaintable import RTSLayerCompositePaintable
-        from org.allbinary.game.layer.UpgradableWideRTSLayerPaintable import UpgradableWideRTSLayerPaintable
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        super().update()
-        commonButtons: CommonButtons = CommonButtons.getInstance()
-        self.costY = (self.y + commonButtons.STANDARD_BUTTON_SIZE)
-        self.costY1 = (self.y + commonButtons.STANDARD_BUTTON_SIZE - self.charHeight)
-        self.percentCompleteX2 = self.imageX + commonButtons.STANDARD_BUTTON_SIZE - self.charWidth
-        displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+method updateMeasurement*(this: UpgradableRTSLayerHudPaintable, graphics: Graphics) =
+        jSuperStatement(procCall SelectionHudPaintable(this).updateMeasurement(graphics))
+        let font: Font = graphics.getFont()
+        this.charHeight = font.getHeight()
+        this.charWidth = MyFontProcessor.defaultCharWidth(font)
+
+method update*(this: UpgradableRTSLayerHudPaintable) =
+        jSuperStatement(procCall SelectionHudPaintable(this).update())
+        let commonButtons: CommonButtons = CommonButtons.getInstance()
+        this.costY = (this.y + commonButtons.STANDARD_BUTTON_SIZE)
+        this.costY1 = (this.y + commonButtons.STANDARD_BUTTON_SIZE -% this.charHeight)
+        this.percentCompleteX2 = this.imageX + commonButtons.STANDARD_BUTTON_SIZE -% this.charWidth
+        let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
         if displayInfoSingleton.getLastWidth() > 320:
-            self.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable(self)
+            this.rtsLayerCompositePaintableLateInit = newUpgradableWideRTSLayerPaintable(this)
         else:
-            self.rtsLayerCompositePaintableLateInit = RTSLayerCompositePaintable(self)
-    
+            this.rtsLayerCompositePaintableLateInit = newRTSLayerCompositePaintable(this)
 
-    def updateSelectionInfo(self) -> None:
-        rtsLayer: RTSLayer = self.getRtsLayer()
-        self.rtsLayerCompositePaintableLateInit.update(rtsLayer)
-        self.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface())
-        self.setName(rtsLayer.getName())
-    
+method updateSelectionInfo*(this: UpgradableRTSLayerHudPaintable) =
+        let rtsLayer: RTSLayer = RTSLayer(JObject(this.getRtsLayer()))
+        this.rtsLayerCompositePaintableLateInit.update(rtsLayer)
+        this.setAnimationInterface(rtsLayer.getVerticleBuildAnimationInterface())
+        this.setName(rtsLayer.getName())
 
-    def updateInfo(self) -> None:
-        rtsLayer: RTSLayer = self.getRtsLayer()
-        self.percentComplete = rtsLayer.getPercentComplete()
-        if self.percentComplete < 10:
-            self.percentCompleteX = 32
-        elif self.percentComplete < 100:
-            self.percentCompleteX = 24
+method updateInfo*(this: UpgradableRTSLayerHudPaintable) =
+        let rtsLayer: RTSLayer = RTSLayer(JObject(this.getRtsLayer()))
+        this.percentComplete = rtsLayer.getPercentComplete()
+        if this.percentComplete < 10:
+            this.percentCompleteX = 32
+        elif this.percentComplete < 100:
+            this.percentCompleteX = 24
         else:
-            self.percentCompleteX = 16
-        self.percentCompleteArray = self.getPrimitiveLongUtil().getCharArray(self.percentComplete)
-        self.currentTotalDigits = self.getPrimitiveLongUtil().getCurrentTotalDigits()
-    
+            this.percentCompleteX = 16
+        this.percentCompleteArray = this.getPrimitiveLongUtil().getCharArray(this.percentComplete)
+        this.currentTotalDigits = this.getPrimitiveLongUtil().getCurrentTotalDigits()
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paint(graphics)
-        self.rtsLayerCompositePaintableLateInit.paint(graphics)
-        graphics.drawChars(self.percentCompleteArray, 0, self.currentTotalDigits, self.imageX + self.percentCompleteX, self.costY, 0)
-        graphics.drawString(self.PERCENT, self.percentCompleteX2, self.costY, 0)
-        self.getAnimationInterface().paintXY(graphics, self.imageX, self.y)
-    
+method paint*(this: UpgradableRTSLayerHudPaintable, graphics: Graphics) =
+        jSuperStatement(procCall SelectionHudPaintable(this).paint(graphics))
+        this.rtsLayerCompositePaintableLateInit.paint(graphics)
+        graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX +% this.percentCompleteX, this.costY, 0)
+        graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0)
+        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y)
 
-    def setRtsLayer(self, rtsLayer: RTSLayer) -> None:
-        self.rtsLayer = rtsLayer
-    
+method setRtsLayer*(this: UpgradableRTSLayerHudPaintable, rtsLayer: RTSLayer) {.base.} =
+        this.rtsLayer = rtsLayer
 
-    def getRtsLayer(self) -> CollidableDestroyableDamageableLayer:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        return self.rtsLayer
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.logic.java.character.CharArrayFactory import CharArrayFactory
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.font.MyFontProcessor import MyFontProcessor
-# from org.allbinary.input.motion.button.CommonButtons import CommonButtons
+method getRtsLayer*(this: UpgradableRTSLayerHudPaintable): CollidableDestroyableDamageableLayer {.base, discardable.} =
+        return this.rtsLayer
 
-
-def _UpgradableRTSLayerHudPaintable_instance() -> object:
-    return UpgradableRTSLayerHudPaintable()
-
-lazy_static(UpgradableRTSLayerHudPaintable, "instance", _UpgradableRTSLayerHudPaintable_instance)
+when declared(newUpgradableRTSLayerHudPaintableHook0):
+    newUpgradableRTSLayerHudPaintableHook0 = proc (): SelectionHudPaintable = newUpgradableRTSLayerHudPaintable()
 

@@ -1,30 +1,40 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    NullAudioFormat* = ref object of JObject
 
+proc newNullAudioFormat*(): NullAudioFormat
 
-class NullAudioFormat:
-    NULL_AUDIO_FORMAT: AudioFormat = None
-# from javax.sound.sampled.AudioFormat import AudioFormat
+var NullAudioFormat_NULL_AUDIO_FORMATValue: AudioFormat
+var NullAudioFormat_NULL_AUDIO_FORMATSet = false
+proc NULL_AUDIO_FORMATStatic*(t: typedesc[NullAudioFormat]): AudioFormat =
+    if not NullAudioFormat_NULL_AUDIO_FORMATSet:
+        NullAudioFormat_NULL_AUDIO_FORMATSet = true
+        NullAudioFormat_NULL_AUDIO_FORMATValue = newAudioFormat(AudioFormat.Encoding.PCM_UNSIGNED, 0.0'f32, 0, 0, 0, 0.0'f32, false)
+    NullAudioFormat_NULL_AUDIO_FORMATValue
 
+proc initNullAudioFormat*(this: NullAudioFormat) =
+    discard
 
-def _NullAudioFormat_NULL_AUDIO_FORMAT() -> object:
-    return AudioFormat(AudioFormat.Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, False)
-
-lazy_static(NullAudioFormat, "NULL_AUDIO_FORMAT", _NullAudioFormat_NULL_AUDIO_FORMAT)
+proc newNullAudioFormat*(): NullAudioFormat =
+    result = NullAudioFormat()
+    initNullAudioFormat(result)
 

@@ -1,47 +1,64 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/input/motion/button/BaseTouchInput as BaseTouchInputModule
+export BaseTouchInputModule
 
-from org.allbinary.input.motion.button.BaseTouchInput import BaseTouchInput
+type
+    TouchButtonsListBuilder* = ref object of BaseTouchInput
+        baseTouchInputList*: BasicArrayList
+
+proc newTouchButtonsListBuilder*(): TouchButtonsListBuilder
+method addList*(this: TouchButtonsListBuilder, list: BasicArrayList) {.base.}
+method add*(this: TouchButtonsListBuilder, baseTouchInput: BaseTouchInput) {.base.}
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class TouchButtonsListBuilder(BaseTouchInput):
+# Java field initializers run after the base initializer
+proc initFieldsTouchButtonsListBuilder(this: TouchButtonsListBuilder) =
+    this.baseTouchInputList = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.baseTouchInputList: BasicArrayList = BasicArrayListD()
+proc initTouchButtonsListBuilder*(this: TouchButtonsListBuilder) =
+    initBaseTouchInput(this)
+    this.initFieldsTouchButtonsListBuilder()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newTouchButtonsListBuilder*(): TouchButtonsListBuilder =
+    result = TouchButtonsListBuilder()
+    initTouchButtonsListBuilder(result)
 
-    def addList(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        size: int = self.baseTouchInputList.size()
-        baseTouchInput: BaseTouchInput = None
-        for index in range(0, size):
-            baseTouchInput = self.baseTouchInputList.get(index)
-            list_.addAllList(baseTouchInput.getList())
-    
+method addList*(this: TouchButtonsListBuilder, list: BasicArrayList) {.base.} =
+        let size: int32 = this.baseTouchInputList.size()
+        var baseTouchInput: BaseTouchInput = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                baseTouchInput = BaseTouchInput(JObject(this.baseTouchInputList.get(index)))
+                list.addAllList(baseTouchInput.getList())
 
-    def add(self, baseTouchInput: BaseTouchInput) -> None:
-        self.baseTouchInputList.add(baseTouchInput)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method add*(this: TouchButtonsListBuilder, baseTouchInput: BaseTouchInput) {.base.} =
+        this.baseTouchInputList.add(baseTouchInput)
 
+when declared(newTouchButtonsListBuilderHook0):
+    newTouchButtonsListBuilderHook0 = proc (): BaseTouchInput = newTouchButtonsListBuilder()
 

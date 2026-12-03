@@ -1,163 +1,199 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/graphics/paint/PaintableInterface as PaintableInterfaceModule
+export PaintableInterfaceModule
+import org/allbinary/layer/Layer as LayerModule
+export LayerModule
+import org/allbinary/layer/NamedInterface as NamedInterfaceModule
+export NamedInterfaceModule
 
-from org.allbinary.graphics.paint.PaintableInterface import PaintableInterface
-from org.allbinary.layer.Layer import Layer
-from org.allbinary.layer.NamedInterface import NamedInterface
+type
+    AllBinaryTiledLayer* = ref object of Layer
+        cellWidth*: int32
+        cellHeight*: int32
+        halfWidth*: int32
+        halfHeight*: int32
+        halfCellWidth*: int32
+        halfCellHeight*: int32
+        dataId*: int32
+
+converter jAsNamedInterface*(value: AllBinaryTiledLayer): NamedInterface = cast[NamedInterface](value)
+converter jAsPaintableInterface*(value: AllBinaryTiledLayer): PaintableInterface = cast[PaintableInterface](value)
+proc newAllBinaryTiledLayer*(dataId: int32, width: int32, height: int32, cellWidth: int32, cellHeight: int32): AllBinaryTiledLayer
+proc initAllBinaryTiledLayer*(this: AllBinaryTiledLayer, dataId: int32, width: int32, height: int32, cellWidth: int32, cellHeight: int32)
+method setCells*(this: AllBinaryTiledLayer, mapTwoDArray: JArray[JArray[int32]]) {.base.}
+method updateCells*(this: AllBinaryTiledLayer, mapTwoDArray: JArray[JArray[int32]], fromTileId: int32, toTileId: int32) {.base.}
+method getName*(this: AllBinaryTiledLayer): string {.discardable.}
+method paint*(this: AllBinaryTiledLayer, graphics: Graphics)
+method paintThreed*(this: AllBinaryTiledLayer, graphics: Graphics)
+method getX2*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getY2*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getZ2*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getCellWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getCellHeight*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getCell*(this: AllBinaryTiledLayer, col: int32, row: int32): int32 {.base, discardable.}
+method getColumns*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getRows*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method setCell*(this: AllBinaryTiledLayer, col: int32, row: int32, tileIndex: int32) {.base.}
+method getHalfWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getHalfHeight*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getDataId*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getHalfCellWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method getHalfCellHeight*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
+method isOnTileLayer*(this: AllBinaryTiledLayer, column: int32, row: int32): bool {.base, discardable.}
+method getAnimatedTile*(this: AllBinaryTiledLayer, animationTileIndex: int32): int32 {.base, discardable.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class AllBinaryTiledLayer(Layer, NamedInterface, PaintableInterface):
-
-    def _init_fields(self) -> None:
-        self.cellWidth: int = None
-        self.cellHeight: int = None
-        self.halfWidth: int = None
-        self.halfHeight: int = None
-        self.halfCellWidth: int = None
-        self.halfCellHeight: int = None
-        self.dataId: int = None
+# Java field initializers run after the base initializer
+proc initFieldsAllBinaryTiledLayer(this: AllBinaryTiledLayer) =
     
-
-    def __init__(self, dataId: int, width: int, height: int, cellWidth: int, cellHeight: int) -> None:
-        super().__init__(0, 0)
-        self._init_fields()
-        self.dataId = dataId
-        self.setLayerWidth(width)
-        self.setLayerHeight(height)
-        super().setPosition(0, 0, 0)
-        self.cellWidth = cellWidth
-        self.cellHeight = cellHeight
-        self.halfWidth = (self.getWidth() >> 1)
-        self.halfHeight = (self.getHeight() >> 1)
-        self.halfCellWidth = (cellWidth >> 1)
-        self.halfCellHeight = (cellHeight >> 1)
     
+    
+    
+    
+    
+    
+    discard
 
-    def setCells(self, mapTwoDArray: list[list[int]]) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+proc initAllBinaryTiledLayer*(this: AllBinaryTiledLayer, dataId: int32, width: int32, height: int32, cellWidth: int32, cellHeight: int32) =
+        initLayer(this, 0, 0)
+        this.initFieldsAllBinaryTiledLayer()
+        this.dataId = dataId
+        this.setLayerWidth(width)
+        this.setLayerHeight(height)
+        jSuperStatement(procCall Layer(this).setPosition(0, 0, 0))
+        this.cellWidth = cellWidth
+        this.cellHeight = cellHeight
+        this.halfWidth = (ashr(this.getWidth(), 1))
+        this.halfHeight = (ashr(this.getHeight(), 1))
+        this.halfCellWidth = (ashr(cellWidth, 1))
+        this.halfCellHeight = (ashr(cellHeight, 1))
+
+proc newAllBinaryTiledLayer*(dataId: int32, width: int32, height: int32, cellWidth: int32, cellHeight: int32): AllBinaryTiledLayer =
+    result = AllBinaryTiledLayer()
+    initAllBinaryTiledLayer(result, dataId, width, height, cellWidth, cellHeight)
+
+method setCells*(this: AllBinaryTiledLayer, mapTwoDArray: JArray[JArray[int32]]) {.base.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("Start: r: ")
-        stringBuffer.appendint(len(mapTwoDArray))
+        stringBuffer.appendint(mapTwoDArray.length)
         stringBuffer.append(" c: ")
-        stringBuffer.appendint(len(mapTwoDArray[0]))
+        stringBuffer.appendint(mapTwoDArray[0].length)
         stringBuffer.append(" rows: ")
-        stringBuffer.appendint(self.getRows())
+        stringBuffer.appendint(this.getRows())
         stringBuffer.append(" columns: ")
-        stringBuffer.appendint(self.getColumns())
-        self.logUtil.putF(str(stringBuffer), self, "setCells")
-        rows: int = self.getRows()
-        columns: int = self.getColumns()
-        for col in range(0, columns):
-            for row in range(0, rows):
-                self.setCell(col, row, mapTwoDArray[row][col])
-    
+        stringBuffer.appendint(this.getColumns())
+        this.logUtil.putF(stringBuffer.toString(), this, "setCells")
+        let rows: int32 = this.getRows()
+        let columns: int32 = this.getColumns()
+        block:
+            var col: int32 = 0
+            while col < columns:
+                defer: col = col +% 1
+                block:
+                    var row: int32 = 0
+                    while row < rows:
+                        defer: row = row +% 1
+                        this.setCell(col, row, mapTwoDArray[row][col])
 
-    def updateCells(self, mapTwoDArray: list[list[int]], fromTileId: int, toTileId: int) -> None:
-        rows: int = self.getRows()
-        columns: int = self.getColumns()
-        for col in range(0, columns):
-            for row in range(0, rows):
-                if fromTileId == mapTwoDArray[row][col]:
-                    mapTwoDArray[row][col] = toTileId
-                    self.setCell(col, row, mapTwoDArray[row][col])
-    
+method updateCells*(this: AllBinaryTiledLayer, mapTwoDArray: JArray[JArray[int32]], fromTileId: int32, toTileId: int32) {.base.} =
+        let rows: int32 = this.getRows()
+        let columns: int32 = this.getColumns()
+        block:
+            var col: int32 = 0
+            while col < columns:
+                defer: col = col +% 1
+                block:
+                    var row: int32 = 0
+                    while row < rows:
+                        defer: row = row +% 1
+                        if fromTileId == mapTwoDArray[row][col]:
+                            mapTwoDArray[row][col] = toTileId
+                            this.setCell(col, row, mapTwoDArray[row][col])
 
-    def getName(self) -> str:
-        return type(self).__module__ + "." + type(self).__qualname__
-    
+method getName*(this: AllBinaryTiledLayer): string {.discardable.} =
+        return jClassName(this)
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
-    
+method paint*(this: AllBinaryTiledLayer, graphics: Graphics) =
+        discard
 
-    def paintThreed(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
-    
+method paintThreed*(this: AllBinaryTiledLayer, graphics: Graphics) =
+        discard
 
-    def getX2(self) -> int:
-        return self.x + self.getWidth()
-    
+method getX2*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.x +% this.getWidth()
 
-    def getY2(self) -> int:
-        return self.y + self.getHeight()
-    
+method getY2*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.y +% this.getHeight()
 
-    def getZ2(self) -> int:
-        return int((self.z + self.getDepth()))
-    
+method getZ2*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return int32((this.z + this.getDepth()))
 
-    def getCellWidth(self) -> int:
-        return self.cellWidth
-    
+method getCellWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.cellWidth
 
-    def getCellHeight(self) -> int:
-        return self.cellHeight
-    
+method getCellHeight*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.cellHeight
 
-    def getCell(self, col: int, row: int) -> int:
+method getCell*(this: AllBinaryTiledLayer, col: int32, row: int32): int32 {.base, discardable.} =
         return -1
-    
 
-    def getColumns(self) -> int:
+method getColumns*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
         return -1
-    
 
-    def getRows(self) -> int:
+method getRows*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
         return -1
-    
 
-    def setCell(self, col: int, row: int, tileIndex: int) -> None:
-        pass
-    
+method setCell*(this: AllBinaryTiledLayer, col: int32, row: int32, tileIndex: int32) {.base.} =
+        discard
 
-    def getHalfWidth(self) -> int:
-        return self.halfWidth
-    
+method getHalfWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.halfWidth
 
-    def getHalfHeight(self) -> int:
-        return self.halfHeight
-    
+method getHalfHeight*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.halfHeight
 
-    def getDataId(self) -> int:
-        return self.dataId
-    
+method getDataId*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.dataId
 
-    def getHalfCellWidth(self) -> int:
-        return self.halfCellWidth
-    
+method getHalfCellWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.halfCellWidth
 
-    def getHalfCellHeight(self) -> int:
-        return self.halfCellHeight
-    
+method getHalfCellHeight*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
+        return this.halfCellHeight
 
-    def isOnTileLayer(self, column: int, row: int) -> bool:
-        if self.getColumns() > column and self.getRows() > row and row >= 0 and column >= 0:
-            return True
+method isOnTileLayer*(this: AllBinaryTiledLayer, column: int32, row: int32): bool {.base, discardable.} =
+        if this.getColumns() > column and this.getRows() > row and row >= 0 and column >= 0:
+            return true
         else:
-            return False
-    
+            return false
 
-    def getAnimatedTile(self, animationTileIndex: int) -> int:
+method getAnimatedTile*(this: AllBinaryTiledLayer, animationTileIndex: int32): int32 {.base, discardable.} =
         return animationTileIndex
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
 
+when declared(newAllBinaryTiledLayerHook5):
+    newAllBinaryTiledLayerHook5 = proc (dataId: int32, width: int32, height: int32, cellWidth: int32, cellHeight: int32): Layer = newAllBinaryTiledLayer(dataId, width, height, cellWidth, cellHeight)
 

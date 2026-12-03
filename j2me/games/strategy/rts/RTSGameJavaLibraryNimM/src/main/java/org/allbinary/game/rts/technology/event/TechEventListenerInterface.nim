@@ -1,29 +1,30 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/EventListenerInterface as EventListenerInterfaceModule
+export EventListenerInterfaceModule
 
-from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+type
+    TechEventListenerInterface* = ref object of EventListenerInterface
 
 
-# Java interface
-class TechEventListenerInterface(EventListenerInterface):
-    
-
-    def onTechEvent(self, event: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        raise NotImplementedError()
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-
+method onTechEvent*(this: TechEventListenerInterface, event: AllBinaryEventObject) {.base.} =
+        raise newJException("AbstractMethodError", "onTechEvent")
 

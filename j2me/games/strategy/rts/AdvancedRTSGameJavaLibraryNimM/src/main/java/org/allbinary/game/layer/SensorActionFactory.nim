@@ -1,43 +1,56 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/SensorAction as SensorActionModule
+export SensorActionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    SensorActionFactory* = ref object of JObject
+        ATTACK*: SensorAction
+        EVADE*: SensorAction
 
+proc newSensorActionFactory*(): SensorActionFactory
+proc initSensorActionFactory*(this: SensorActionFactory)
+proc getInstance*(t: typedesc[SensorActionFactory]): SensorActionFactory {.discardable.}
 
-class SensorActionFactory:
-    instance: SensorActionFactory = None
+var SensorActionFactory_instanceValue: SensorActionFactory
+var SensorActionFactory_instanceSet = false
+proc instance*(t: typedesc[SensorActionFactory]): SensorActionFactory =
+    if not SensorActionFactory_instanceSet:
+        SensorActionFactory_instanceSet = true
+        SensorActionFactory_instanceValue = newSensorActionFactory()
+    SensorActionFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.ATTACK: SensorAction = SensorAction("Attack")
-        self.EVADE: SensorAction = SensorAction("Evade")
-    
+# Java field initializers run after the base initializer
+proc initFieldsSensorActionFactory(this: SensorActionFactory) =
+    this.ATTACK = newSensorAction("Attack")
+    this.EVADE = newSensorAction("Evade")
+    discard
 
-    @staticmethod
-    def getInstance() -> SensorActionFactory:
+proc getInstance*(t: typedesc[SensorActionFactory]): SensorActionFactory {.discardable.} =
         return SensorActionFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-from org.allbinary.game.layer.SensorAction import SensorAction
+proc initSensorActionFactory*(this: SensorActionFactory) =
+        this.initFieldsSensorActionFactory()
+        discard
 
-
-def _SensorActionFactory_instance() -> object:
-    return SensorActionFactory()
-
-lazy_static(SensorActionFactory, "instance", _SensorActionFactory_instance)
+proc newSensorActionFactory*(): SensorActionFactory =
+    result = SensorActionFactory()
+    initSensorActionFactory(result)
 

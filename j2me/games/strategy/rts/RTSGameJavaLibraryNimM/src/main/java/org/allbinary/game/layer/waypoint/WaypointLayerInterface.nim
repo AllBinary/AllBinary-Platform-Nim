@@ -1,141 +1,110 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/animation/caption/CaptionAnimationHelperBase as CaptionAnimationHelperBaseModule
+export CaptionAnimationHelperBaseModule
+import org/allbinary/game/layer/WaypointBehaviorBase as WaypointBehaviorBaseModule
+export WaypointBehaviorBaseModule
+import org/allbinary/game/tracking/TrackingEvent as TrackingEventModule
+export TrackingEventModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/waypoint/WaypointLogHelper as WaypointLogHelperModule
+export WaypointLogHelperModule
+import org/allbinary/game/layer/waypoint/Waypoint2LogHelper as Waypoint2LogHelperModule
+export Waypoint2LogHelperModule
+import org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper as WaypointRunnableLogHelperModule
+export WaypointRunnableLogHelperModule
+
+type
+    WaypointLayerInterface* = ref object of JObject
 
 
+method init*(this: WaypointLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPositionBasicArrayList: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "init")
 
-# Java interface
-class WaypointLayerInterface:
-    
+method getMoveOutOfBuildAreaPath*(this: WaypointLayerInterface, geographicMapCellPosition: GeographicMapCellPosition): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMoveOutOfBuildAreaPath")
 
-    # throws Exception
-    def init(self, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPositionBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method setClosestGeographicMapCellHistory*(this: WaypointLayerInterface, pathsList: BasicArrayList) {.base.} =
+        raise newJException("AbstractMethodError", "setClosestGeographicMapCellHistory")
 
-    def getMoveOutOfBuildAreaPath(self, geographicMapCellPosition: GeographicMapCellPosition) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method teleportTo*(this: WaypointLayerInterface, geographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        raise newJException("AbstractMethodError", "teleportTo")
 
-    # throws Exception
-    def setClosestGeographicMapCellHistory(self, pathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method setLoad*(this: WaypointLayerInterface, resource: int32) {.base.} =
+        raise newJException("AbstractMethodError", "setLoad")
 
-    def teleportTo(self, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise NotImplementedError()
-    
+method getSurroundingGeographicMapCellPositionList*(this: WaypointLayerInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSurroundingGeographicMapCellPositionList")
 
-    # throws Exception
-    def setLoad(self, resource: int) -> None:
-        raise NotImplementedError()
-    
+method isSelected*(this: WaypointLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isSelected")
 
-    # throws Exception
-    def getSurroundingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method shouldAddWaypointFromBuilding*(this: WaypointLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "shouldAddWaypointFromBuilding")
 
-    def isSelected(self) -> bool:
-        raise NotImplementedError()
-    
+method isShowMoreCaptionStates*(this: WaypointLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isShowMoreCaptionStates")
 
-    def shouldAddWaypointFromBuilding(self) -> bool:
-        raise NotImplementedError()
-    
+method trackTo*(this: WaypointLayerInterface, reason: string) {.base.} =
+        raise newJException("AbstractMethodError", "trackTo")
 
-    def isShowMoreCaptionStates(self) -> bool:
-        raise NotImplementedError()
-    
+method trackToDXY*(this: WaypointLayerInterface, dx: int32, dy: int32) {.base.} =
+        raise newJException("AbstractMethodError", "trackToDXY")
 
-    # throws Exception
-    def trackTo(self, reason: str) -> None:
-        raise NotImplementedError()
-    
+method buildingChase*(this: WaypointLayerInterface, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "buildingChase")
 
-    # throws Exception
-    def trackToDXY(self, dx: int, dy: int) -> None:
-        raise NotImplementedError()
-    
+method getTrackingEvent*(this: WaypointLayerInterface): TrackingEvent {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTrackingEvent")
 
-    # throws Exception
-    def buildingChase(self, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition) -> bool:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise NotImplementedError()
-    
+method allStop*(this: WaypointLayerInterface) {.base.} =
+        raise newJException("AbstractMethodError", "allStop")
 
-    def getTrackingEvent(self) -> TrackingEvent:
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-        raise NotImplementedError()
-    
+method isWaypointListEmptyOrOnlyTargets*(this: WaypointLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isWaypointListEmptyOrOnlyTargets")
 
-    def allStop(self) -> None:
-        raise NotImplementedError()
-    
+method getCurrentGeographicMapCellPosition*(this: WaypointLayerInterface): GeographicMapCellPosition {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentGeographicMapCellPosition")
 
-    def isWaypointListEmptyOrOnlyTargets(self) -> bool:
-        raise NotImplementedError()
-    
+method getTopLeftGeographicMapCellPosition*(this: WaypointLayerInterface): GeographicMapCellPosition {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getTopLeftGeographicMapCellPosition")
 
-    # throws Exception
-    def getCurrentGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise NotImplementedError()
-    
+method getCaptionAnimationHelper*(this: WaypointLayerInterface): CaptionAnimationHelperBase {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCaptionAnimationHelper")
 
-    # throws Exception
-    def getTopLeftGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise NotImplementedError()
-    
+method getWaypointBehavior*(this: WaypointLayerInterface): WaypointBehaviorBase {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWaypointBehavior")
 
-    def getCaptionAnimationHelper(self) -> CaptionAnimationHelperBase:
-        from org.allbinary.animation.caption.CaptionAnimationHelperBase import CaptionAnimationHelperBase
-        raise NotImplementedError()
-    
+method getWaypointLogHelper*(this: WaypointLayerInterface): WaypointLogHelper {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWaypointLogHelper")
 
-    def getWaypointBehavior(self) -> WaypointBehaviorBase:
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        raise NotImplementedError()
-    
+method getWaypoint2LogHelper*(this: WaypointLayerInterface): Waypoint2LogHelper {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWaypoint2LogHelper")
 
-    def getWaypointLogHelper(self) -> WaypointLogHelper:
-        raise NotImplementedError()
-    
-
-    def getWaypoint2LogHelper(self) -> Waypoint2LogHelper:
-        raise NotImplementedError()
-    
-
-    def getWaypointRunnableLogHelper(self) -> WaypointRunnableLogHelper:
-        raise NotImplementedError()
-# from org.allbinary.animation.caption.CaptionAnimationHelperBase import CaptionAnimationHelperBase
-# from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-# from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+method getWaypointRunnableLogHelper*(this: WaypointLayerInterface): WaypointRunnableLogHelper {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getWaypointRunnableLogHelper")
 

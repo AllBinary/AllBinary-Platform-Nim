@@ -1,84 +1,110 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType as RaceTrackGeographicMapCellTypeModule
+export RaceTrackGeographicMapCellTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
+type
+    RaceTrackGeographicMapCellTypeFactory* = ref object of GeographicMapCellTypeFactory
+        EMPTY_CELL_TYPE*: GeographicMapCellType
+        EASY_CELL_TYPE*: GeographicMapCellType
+        BOTTOM_LEFT_TURN_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        TOP_LEFT_TURN_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        TOP_RIGHT_TURN_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        VERTICAL_STRAIGHT_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        START_LINE_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        DEFAULT_FINISH_LINE_ROAD_CELL_TYPE*: RaceTrackGeographicMapCellType
+        FINISH_LINE_ROAD_CELL_TYPE*: GeographicMapCellType
 
+proc newRaceTrackGeographicMapCellTypeFactory*(): RaceTrackGeographicMapCellTypeFactory
+proc initRaceTrackGeographicMapCellTypeFactory*(this: RaceTrackGeographicMapCellTypeFactory)
+proc getInstance*(t: typedesc[RaceTrackGeographicMapCellTypeFactory]): RaceTrackGeographicMapCellTypeFactory {.discardable.}
+method getStartType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.}
+method getEndType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.}
+method getEmptyType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.}
+method isPath*(this: RaceTrackGeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.discardable.}
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes as RaceTrackGeographicMapCellTypesModule
+export RaceTrackGeographicMapCellTypesModule
 
-class RaceTrackGeographicMapCellTypeFactory(GeographicMapCellTypeFactory):
-    instanceC: RaceTrackGeographicMapCellTypeFactory = None
+var RaceTrackGeographicMapCellTypeFactory_instanceCValue: RaceTrackGeographicMapCellTypeFactory
+var RaceTrackGeographicMapCellTypeFactory_instanceCSet = false
+proc instanceC*(t: typedesc[RaceTrackGeographicMapCellTypeFactory]): RaceTrackGeographicMapCellTypeFactory =
+    if not RaceTrackGeographicMapCellTypeFactory_instanceCSet:
+        RaceTrackGeographicMapCellTypeFactory_instanceCSet = true
+        RaceTrackGeographicMapCellTypeFactory_instanceCValue = newRaceTrackGeographicMapCellTypeFactory()
+    RaceTrackGeographicMapCellTypeFactory_instanceCValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        self.EMPTY_CELL_TYPE: GeographicMapCellType = GeographicMapCellType(0, -1)
-        self.EASY_CELL_TYPE: GeographicMapCellType = self.EMPTY_CELL_TYPE
-        self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.TOP_LEFT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.TOP_RIGHT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.VERTICAL_STRAIGHT_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.START_LINE_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType = None
-        self.FINISH_LINE_ROAD_CELL_TYPE: GeographicMapCellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+# Java field initializers run after the base initializer
+proc initFieldsRaceTrackGeographicMapCellTypeFactory(this: RaceTrackGeographicMapCellTypeFactory) =
+    this.EMPTY_CELL_TYPE = newGeographicMapCellType(0, -1)
+    this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
     
+    
+    
+    
+    
+    
+    
+    
+    this.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+    discard
 
-    @staticmethod
-    def getInstance() -> RaceTrackGeographicMapCellTypeFactory:
+proc getInstance*(t: typedesc[RaceTrackGeographicMapCellTypeFactory]): RaceTrackGeographicMapCellTypeFactory {.discardable.} =
         return RaceTrackGeographicMapCellTypeFactory.instanceC
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypes import RaceTrackGeographicMapCellTypes
-        super().__init__()
-        self._init_fields()
-        raceTrackGeographicMapCellTypes: RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance()
-        self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
-        self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
-        self.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_LEFT_TURN_ROAD_CELL_TYPE
-        self.TOP_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_RIGHT_TURN_ROAD_CELL_TYPE
-        self.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE
-        self.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.VERTICAL_STRAIGHT_ROAD_CELL_TYPE
-        self.START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.START_LINE_ROAD_CELL_TYPE
-        self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
-    
+proc initRaceTrackGeographicMapCellTypeFactory*(this: RaceTrackGeographicMapCellTypeFactory) =
+        initGeographicMapCellTypeFactory(this)
+        this.initFieldsRaceTrackGeographicMapCellTypeFactory()
+        let raceTrackGeographicMapCellTypes: RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance()
+        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
+        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
+        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_LEFT_TURN_ROAD_CELL_TYPE
+        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_RIGHT_TURN_ROAD_CELL_TYPE
+        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE
+        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.VERTICAL_STRAIGHT_ROAD_CELL_TYPE
+        this.START_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.START_LINE_ROAD_CELL_TYPE
+        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
 
-    def getStartType(self) -> int:
-        return self.START_LINE_ROAD_CELL_TYPE.getType()
-    
+proc newRaceTrackGeographicMapCellTypeFactory*(): RaceTrackGeographicMapCellTypeFactory =
+    result = RaceTrackGeographicMapCellTypeFactory()
+    initRaceTrackGeographicMapCellTypeFactory(result)
 
-    def getEndType(self) -> int:
-        return self.FINISH_LINE_ROAD_CELL_TYPE.getType()
-    
+method getStartType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.} =
+        return this.START_LINE_ROAD_CELL_TYPE.getType()
 
-    def getEmptyType(self) -> int:
-        return self.EMPTY_CELL_TYPE.getType()
-    
+method getEndType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.} =
+        return this.FINISH_LINE_ROAD_CELL_TYPE.getType()
 
-    def isPath(self, cellType: GeographicMapCellType) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        if cellType != self.EMPTY_CELL_TYPE and cellType != self.EASY_CELL_TYPE:
-            return True
-        return False
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+method getEmptyType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.} =
+        return this.EMPTY_CELL_TYPE.getType()
 
+method isPath*(this: RaceTrackGeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.discardable.} =
+        if cellType != this.EMPTY_CELL_TYPE and cellType != this.EASY_CELL_TYPE:
+            return true
+        return false
 
-def _RaceTrackGeographicMapCellTypeFactory_instanceC() -> object:
-    return RaceTrackGeographicMapCellTypeFactory()
-
-lazy_static(RaceTrackGeographicMapCellTypeFactory, "instanceC", _RaceTrackGeographicMapCellTypeFactory_instanceC)
+when declared(newRaceTrackGeographicMapCellTypeFactoryHook0):
+    newRaceTrackGeographicMapCellTypeFactoryHook0 = proc (): GeographicMapCellTypeFactory = newRaceTrackGeographicMapCellTypeFactory()
 

@@ -1,61 +1,51 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+
+type
+    TopViewCharacterInterface* = ref object of JObject
 
 
+method terrainMove*(this: TopViewCharacterInterface, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], x: int32, y: int32) {.base.} =
+        raise newJException("AbstractMethodError", "terrainMove")
 
-# Java interface
-class TopViewCharacterInterface:
-    
+method terrainEvent*(this: TopViewCharacterInterface, x: int32, y: int32, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        raise newJException("AbstractMethodError", "terrainEvent")
 
-    def terrainMove(self, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], x: int, y: int) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        raise NotImplementedError()
-    
+method move*(this: TopViewCharacterInterface) {.base.} =
+        raise newJException("AbstractMethodError", "move")
 
-    # throws Exception
-    def terrainEvent(self, x: int, y: int, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellTypeArray: list[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        raise NotImplementedError()
-    
+method upp*(this: TopViewCharacterInterface) {.base.} =
+        raise newJException("AbstractMethodError", "upp")
 
-    def move(self) -> None:
-        raise NotImplementedError()
-    
+method leftp*(this: TopViewCharacterInterface) {.base.} =
+        raise newJException("AbstractMethodError", "leftp")
 
-    def upp(self) -> None:
-        raise NotImplementedError()
-    
+method rightp*(this: TopViewCharacterInterface) {.base.} =
+        raise newJException("AbstractMethodError", "rightp")
 
-    def leftp(self) -> None:
-        raise NotImplementedError()
-    
-
-    def rightp(self) -> None:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def reset(self) -> None:
-        raise NotImplementedError()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-
+method reset*(this: TopViewCharacterInterface) {.base.} =
+        raise newJException("AbstractMethodError", "reset")
 

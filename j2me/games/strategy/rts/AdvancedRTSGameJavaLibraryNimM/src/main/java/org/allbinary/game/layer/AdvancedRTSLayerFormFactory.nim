@@ -1,57 +1,75 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/RTSLayerFormFactory as RTSLayerFormFactoryModule
+export RTSLayerFormFactoryModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/graphics/form/ScrollSelectionForm as ScrollSelectionFormModule
+export ScrollSelectionFormModule
+import org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface as ItemArraySingletonFactoryInterfaceModule
+export ItemArraySingletonFactoryInterfaceModule
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
 
-from org.allbinary.game.input.RTSLayerFormFactory import RTSLayerFormFactory
+type
+    AdvancedRTSLayerFormFactory* = ref object of RTSLayerFormFactory
+        logUtil*: LogUtil
+        scrollSelectionForm*: ScrollSelectionForm
+
+proc newAdvancedRTSLayerFormFactory*(label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface): AdvancedRTSLayerFormFactory
+proc initAdvancedRTSLayerFormFactory*(this: AdvancedRTSLayerFormFactory, label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface)
+method getInstance*(this: AdvancedRTSLayerFormFactory, rtsLayer: RTSLayer): ScrollSelectionForm {.discardable.}
+import org/allbinary/graphics/form/item/ABCustomItem as ABCustomItemModule
+export ABCustomItemModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/game/layer/RTSScrollSelectionFormFactory as RTSScrollSelectionFormFactoryModule
+export RTSScrollSelectionFormFactoryModule
 
 
-class AdvancedRTSLayerFormFactory(RTSLayerFormFactory):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.scrollSelectionForm: ScrollSelectionForm = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvancedRTSLayerFormFactory(this: AdvancedRTSLayerFormFactory) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, label: str, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface) -> None:
-        from org.allbinary.game.layer.RTSScrollSelectionFormFactory import RTSScrollSelectionFormFactory
-        from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        from org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface import ItemArraySingletonFactoryInterface
-        super().__init__()
-        self._init_fields()
-        scrollSelectionForm: ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
+proc initAdvancedRTSLayerFormFactory*(this: AdvancedRTSLayerFormFactory, label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface) =
+        initRTSLayerFormFactory(this)
+        this.initFieldsAdvancedRTSLayerFormFactory()
+        var scrollSelectionForm: ScrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm()
         try:
-            items: list[ABCustomItem] = itemArrayFactoryInterface.getItems()
+            let items: JArray[ABCustomItem] = itemArrayFactoryInterface.getItems()
             scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance(label, items)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        self.scrollSelectionForm = scrollSelectionForm
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
+        this.scrollSelectionForm = scrollSelectionForm
 
-    def getInstance(self, rtsLayer: RTSLayer) -> ScrollSelectionForm:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        return self.scrollSelectionForm
-# from org.allbinary.graphics.form.item.ABCustomItem import ABCustomItem
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-# from org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface import ItemArraySingletonFactoryInterface
+proc newAdvancedRTSLayerFormFactory*(label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface): AdvancedRTSLayerFormFactory =
+    result = AdvancedRTSLayerFormFactory()
+    initAdvancedRTSLayerFormFactory(result, label, itemArrayFactoryInterface)
 
+method getInstance*(this: AdvancedRTSLayerFormFactory, rtsLayer: RTSLayer): ScrollSelectionForm {.discardable.} =
+        return this.scrollSelectionForm
+
+when declared(newAdvancedRTSLayerFormFactoryHook2):
+    newAdvancedRTSLayerFormFactoryHook2 = proc (label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface): RTSLayerFormFactory = newAdvancedRTSLayerFormFactory(label, itemArrayFactoryInterface)
 

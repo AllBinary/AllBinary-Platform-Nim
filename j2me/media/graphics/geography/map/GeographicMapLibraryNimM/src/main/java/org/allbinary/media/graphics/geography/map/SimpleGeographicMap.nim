@@ -1,104 +1,121 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+
+type
+    SimpleGeographicMap* = ref object of JObject
+        commonStrings*: CommonStrings
+        id*: int32
+        name*: string
+        cellTypeIdToGeographicMapCellType*: JArray[int32]
+        tiledLayer*: AllBinaryTiledLayer
+        foregroundBasicColor*: BasicColor
+        backgroundBasicColor*: BasicColor
+        geographicMapCellTypeFactory*: GeographicMapCellTypeFactory
+
+proc newSimpleGeographicMap*(id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor): SimpleGeographicMap
+proc initSimpleGeographicMap*(this: SimpleGeographicMap, id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor)
+method getId*(this: SimpleGeographicMap): int32 {.base, discardable.}
+method getName*(this: SimpleGeographicMap): string {.base, discardable.}
+method reset*(this: SimpleGeographicMap) {.base.}
+method getAllBinaryTiledLayer*(this: SimpleGeographicMap): AllBinaryTiledLayer {.base, discardable.}
+method getCellTypeAt*(this: SimpleGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.base, discardable.}
+method getCellTypeFromMapCellTypeInt*(this: SimpleGeographicMap, cellTypeId: int32): int32 {.base, discardable.}
+method getForegroundBasicColor*(this: SimpleGeographicMap): BasicColor {.base, discardable.}
+method setForegroundBasicColor*(this: SimpleGeographicMap, foregroundBasicColor: BasicColor) {.base.}
+method getBackgroundBasicColor*(this: SimpleGeographicMap): BasicColor {.base, discardable.}
+method setBackgroundBasicColor*(this: SimpleGeographicMap, backgroundBasicColor: BasicColor) {.base.}
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
 
 
-
-class SimpleGeographicMap:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.id: int = None
-        self.name: str = None
-        self.cellTypeIdToGeographicMapCellType: list[int] = None
-        self.tiledLayer: AllBinaryTiledLayer = None
-        self.foregroundBasicColor: BasicColor = BasicColorFactory.getInstance().NULL_COLOR
-        self.backgroundBasicColor: BasicColor = BasicColorFactory.getInstance().NULL_COLOR
-        self.geographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsSimpleGeographicMap(this: SimpleGeographicMap) =
+    this.commonStrings = CommonStrings.getInstance()
     
-
-    def __init__(self, id: int, name: str, cellTypeIdToGeographicMapCellType: list[int], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self._init_fields()
-        self.id = id
-        self.name = name
-        self.cellTypeIdToGeographicMapCellType = cellTypeIdToGeographicMapCellType
-        self.tiledLayer = tiledLayer
-        self.setBackgroundBasicColor(backgroundBasicColor)
-        self.setForegroundBasicColor(foregroundBasicColor)
     
-
-    def getId(self) -> int:
-        return self.id
     
-
-    def getName(self) -> str:
-        return self.name
     
+    this.foregroundBasicColor = BasicColorFactory.getInstance().NULL_COLOR
+    this.backgroundBasicColor = BasicColorFactory.getInstance().NULL_COLOR
+    this.geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
+    discard
 
-    def reset(self) -> None:
-        pass
-    
+proc initSimpleGeographicMap*(this: SimpleGeographicMap, id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor) =
+        this.initFieldsSimpleGeographicMap()
+        this.id = id
+        this.name = name
+        this.cellTypeIdToGeographicMapCellType = cellTypeIdToGeographicMapCellType
+        this.tiledLayer = tiledLayer
+        this.setBackgroundBasicColor(backgroundBasicColor)
+        this.setForegroundBasicColor(foregroundBasicColor)
 
-    def getAllBinaryTiledLayer(self) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        return self.tiledLayer
-    
+proc newSimpleGeographicMap*(id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor): SimpleGeographicMap =
+    result = SimpleGeographicMap()
+    initSimpleGeographicMap(result, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
 
-    # throws Exception
-    def getCellTypeAt(self, cellPosition: GeographicMapCellPosition) -> GeographicMapCellType:
-        i_column: int = cellPosition.getColumn()
-        i_row: int = cellPosition.getRow()
-        cellTypeId: int = self.tiledLayer.getCell(i_column, i_row)
+method getId*(this: SimpleGeographicMap): int32 {.base, discardable.} =
+        return this.id
+
+method getName*(this: SimpleGeographicMap): string {.base, discardable.} =
+        return this.name
+
+method reset*(this: SimpleGeographicMap) {.base.} =
+        discard
+
+method getAllBinaryTiledLayer*(this: SimpleGeographicMap): AllBinaryTiledLayer {.base, discardable.} =
+        return this.tiledLayer
+
+method getCellTypeAt*(this: SimpleGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.base, discardable.} =
+        let i_column: int32 = cellPosition.getColumn()
+        let i_row: int32 = cellPosition.getRow()
+        var cellTypeId: int32 = this.tiledLayer.getCell(i_column, i_row)
         if cellTypeId < 0:
-            cellTypeId = self.tiledLayer.getAnimatedTile(cellTypeId)
-        return self.geographicMapCellTypeFactory.get(self.cellTypeIdToGeographicMapCellType[cellTypeId])
-    
+            cellTypeId = this.tiledLayer.getAnimatedTile(cellTypeId)
+        return this.geographicMapCellTypeFactory.get(this.cellTypeIdToGeographicMapCellType[cellTypeId])
 
-    def getCellTypeFromMapCellTypeInt(self, cellTypeId: int) -> int:
-        return self.cellTypeIdToGeographicMapCellType[cellTypeId]
-    
+method getCellTypeFromMapCellTypeInt*(this: SimpleGeographicMap, cellTypeId: int32): int32 {.base, discardable.} =
+        return this.cellTypeIdToGeographicMapCellType[cellTypeId]
 
-    def getForegroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return self.foregroundBasicColor
-    
+method getForegroundBasicColor*(this: SimpleGeographicMap): BasicColor {.base, discardable.} =
+        return this.foregroundBasicColor
 
-    def setForegroundBasicColor(self, foregroundBasicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.foregroundBasicColor = foregroundBasicColor
-    
+method setForegroundBasicColor*(this: SimpleGeographicMap, foregroundBasicColor: BasicColor) {.base.} =
+        this.foregroundBasicColor = foregroundBasicColor
 
-    def getBackgroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return self.backgroundBasicColor
-    
+method getBackgroundBasicColor*(this: SimpleGeographicMap): BasicColor {.base, discardable.} =
+        return this.backgroundBasicColor
 
-    def setBackgroundBasicColor(self, backgroundBasicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.backgroundBasicColor = backgroundBasicColor
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-
+method setBackgroundBasicColor*(this: SimpleGeographicMap, backgroundBasicColor: BasicColor) {.base.} =
+        this.backgroundBasicColor = backgroundBasicColor
 

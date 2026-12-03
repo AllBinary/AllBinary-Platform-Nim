@@ -1,15 +1,15 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking as GeographicMapCellPositionTrackingModule
+export GeographicMapCellPositionTrackingModule
+
+type
+    GeographicMapCellPositionTrackingCompositeInterface* = ref object of JObject
 
 
-
-# Java interface
-class GeographicMapCellPositionTrackingCompositeInterface:
-    
-
-    def getGeographicMapCellPositionTracking(self) -> GeographicMapCellPositionTracking:
-        raise NotImplementedError()
-
+method getGeographicMapCellPositionTracking*(this: GeographicMapCellPositionTrackingCompositeInterface): GeographicMapCellPositionTracking {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGeographicMapCellPositionTracking")
 

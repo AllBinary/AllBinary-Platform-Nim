@@ -1,54 +1,63 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/LayerPositionFinderInterface as LayerPositionFinderInterfaceModule
+export LayerPositionFinderInterfaceModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.input.LayerPositionFinderInterface import LayerPositionFinderInterface
+type
+    AdvancedRTSGameLayerPositionFinder* = ref object of LayerPositionFinderInterface
 
+proc newAdvancedRTSGameLayerPositionFinder*(): AdvancedRTSGameLayerPositionFinder
+proc initAdvancedRTSGameLayerPositionFinder*(this: AdvancedRTSGameLayerPositionFinder)
+proc getInstance*(t: typedesc[AdvancedRTSGameLayerPositionFinder]): AdvancedRTSGameLayerPositionFinder {.discardable.}
+method getLayerInterface*(this: AdvancedRTSGameLayerPositionFinder, geographicMapCellPosition: GeographicMapCellPosition): AllBinaryLayer {.discardable.}
+import org/allbinary/game/layer/waypoint/WaypointCellPositionHistory as WaypointCellPositionHistoryModule
+export WaypointCellPositionHistoryModule
+import org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory as DropCellPositionHistoryModule
+export DropCellPositionHistoryModule
 
-class AdvancedRTSGameLayerPositionFinder(LayerPositionFinderInterface):
-    instance: AdvancedRTSGameLayerPositionFinder = None
-    
+var AdvancedRTSGameLayerPositionFinder_instanceValue: AdvancedRTSGameLayerPositionFinder
+var AdvancedRTSGameLayerPositionFinder_instanceSet = false
+proc instance*(t: typedesc[AdvancedRTSGameLayerPositionFinder]): AdvancedRTSGameLayerPositionFinder =
+    if not AdvancedRTSGameLayerPositionFinder_instanceSet:
+        AdvancedRTSGameLayerPositionFinder_instanceSet = true
+        AdvancedRTSGameLayerPositionFinder_instanceValue = newAdvancedRTSGameLayerPositionFinder()
+    AdvancedRTSGameLayerPositionFinder_instanceValue
 
-    @staticmethod
-    def getInstance() -> AdvancedRTSGameLayerPositionFinder:
+proc getInstance*(t: typedesc[AdvancedRTSGameLayerPositionFinder]): AdvancedRTSGameLayerPositionFinder {.discardable.} =
         return AdvancedRTSGameLayerPositionFinder.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initAdvancedRTSGameLayerPositionFinder*(this: AdvancedRTSGameLayerPositionFinder) =
+        discard
+        discard
 
-    def getLayerInterface(self, geographicMapCellPosition: GeographicMapCellPosition) -> AllBinaryLayer:
-        from org.allbinary.game.layer.waypoint.WaypointCellPositionHistory import WaypointCellPositionHistory
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        layerInterface: AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
-        if layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER:
+proc newAdvancedRTSGameLayerPositionFinder*(): AdvancedRTSGameLayerPositionFinder =
+    result = AdvancedRTSGameLayerPositionFinder()
+    initAdvancedRTSGameLayerPositionFinder(result)
+
+method getLayerInterface*(this: AdvancedRTSGameLayerPositionFinder, geographicMapCellPosition: GeographicMapCellPosition): AllBinaryLayer {.discardable.} =
+        var layerInterface: AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
+        if (jSame(layerInterface, AllBinaryLayer.NULL_ALLBINARY_LAYER)):
             layerInterface = WaypointCellPositionHistory.getInstance().getLayerInterface(geographicMapCellPosition)
         return layerInterface
-# from org.allbinary.game.layer.waypoint.WaypointCellPositionHistory import WaypointCellPositionHistory
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-
-
-def _AdvancedRTSGameLayerPositionFinder_instance() -> object:
-    return AdvancedRTSGameLayerPositionFinder()
-
-lazy_static(AdvancedRTSGameLayerPositionFinder, "instance", _AdvancedRTSGameLayerPositionFinder_instance)
 

@@ -1,50 +1,67 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/physics/FrictionProperties as FrictionPropertiesModule
+export FrictionPropertiesModule
 
-from org.allbinary.game.physics.FrictionProperties import FrictionProperties
+type
+    CharacterFrictionProperties* = ref object of FrictionProperties
+        WATER_FRICTION_NOMINATOR*: int32
+        AIR_FRICTION_NOMINATOR*: int32
+        COLLISION_FRICTION_NOMINATOR*: int32
+
+proc newCharacterFrictionProperties*(airFriction: int32, waterFriction: int32, collisionFriction: int32): CharacterFrictionProperties
+proc initCharacterFrictionProperties*(this: CharacterFrictionProperties, airFriction: int32, waterFriction: int32, collisionFriction: int32)
+method getWATER_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.}
+method getAIR_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.}
+method getCOLLISION_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.}
+import org/allbinary/game/physics/friction/FrictionData as FrictionDataModule
+export FrictionDataModule
 
 
-class CharacterFrictionProperties(FrictionProperties):
-
-    def _init_fields(self) -> None:
-        self.WATER_FRICTION_NOMINATOR: int = None
-        self.AIR_FRICTION_NOMINATOR: int = None
-        self.COLLISION_FRICTION_NOMINATOR: int = None
+# Java field initializers run after the base initializer
+proc initFieldsCharacterFrictionProperties(this: CharacterFrictionProperties) =
     
-
-    def __init__(self, airFriction: int, waterFriction: int, collisionFriction: int) -> None:
-        from org.allbinary.game.physics.friction.FrictionData import FrictionData
-        super().__init__()
-        self._init_fields()
-        self.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction
-        self.COLLISION_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - collisionFriction
-        self.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - waterFriction
     
-
-    def getWATER_FRICTION_NOMINATOR(self) -> int:
-        return self.WATER_FRICTION_NOMINATOR
     
+    discard
 
-    def getAIR_FRICTION_NOMINATOR(self) -> int:
-        return self.AIR_FRICTION_NOMINATOR
-    
+proc initCharacterFrictionProperties*(this: CharacterFrictionProperties, airFriction: int32, waterFriction: int32, collisionFriction: int32) =
+        initFrictionProperties(this)
+        this.initFieldsCharacterFrictionProperties()
+        this.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() -% airFriction
+        this.COLLISION_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() -% collisionFriction
+        this.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() -% waterFriction
 
-    def getCOLLISION_FRICTION_NOMINATOR(self) -> int:
-        return self.COLLISION_FRICTION_NOMINATOR
-# from org.allbinary.game.physics.friction.FrictionData import FrictionData
+proc newCharacterFrictionProperties*(airFriction: int32, waterFriction: int32, collisionFriction: int32): CharacterFrictionProperties =
+    result = CharacterFrictionProperties()
+    initCharacterFrictionProperties(result, airFriction, waterFriction, collisionFriction)
 
+method getWATER_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.} =
+        return this.WATER_FRICTION_NOMINATOR
+
+method getAIR_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.} =
+        return this.AIR_FRICTION_NOMINATOR
+
+method getCOLLISION_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.} =
+        return this.COLLISION_FRICTION_NOMINATOR
+
+when declared(newCharacterFrictionPropertiesHook3):
+    newCharacterFrictionPropertiesHook3 = proc (airFriction: int32, waterFriction: int32, collisionFriction: int32): FrictionProperties = newCharacterFrictionProperties(airFriction, waterFriction, collisionFriction)
 

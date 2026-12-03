@@ -1,102 +1,119 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/nio/Buffer as BufferModule
+export BufferModule
+import java/nio/ByteBuffer as ByteBufferModule
+export ByteBufferModule
+import java/nio/ByteOrder as ByteOrderModule
+export ByteOrderModule
+import java/nio/FloatBuffer as FloatBufferModule
+export FloatBufferModule
 
-import math
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GLUtil* = ref object of JObject
+        BYTES_PER_FLOAT*: int32
+        NULL_FLOAT_BUFFER*: FloatBuffer
 
+proc newGLUtil*(): GLUtil
+proc getInstance*(t: typedesc[GLUtil]): GLUtil {.discardable.}
+method makeFloatBuffer3*(this: GLUtil, p_a: float32, p_b: float32, p_c: float32): FloatBuffer {.base, discardable.}
+method makeFloatBuffer4*(this: GLUtil, p_a: float32, p_b: float32, p_c: float32, p_d: float32): FloatBuffer {.base, discardable.}
+method makeFloatBuffer*(this: GLUtil, byteBuffer: ByteBuffer): FloatBuffer {.base, discardable.}
+method position*(this: GLUtil, buffer: Buffer, newPosition: int32): Buffer {.base, discardable.}
+method rotateUVs*(this: GLUtil, uvs: JArray[float32], angleDegrees: float32, pivotU: float32, pivotV: float32) {.base.}
 
-class GLUtil:
-    instance: GLUtil = None
+var GLUtil_instanceValue: GLUtil
+var GLUtil_instanceSet = false
+proc instance*(t: typedesc[GLUtil]): GLUtil =
+    if not GLUtil_instanceSet:
+        GLUtil_instanceSet = true
+        GLUtil_instanceValue = newGLUtil()
+    GLUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        self.BYTES_PER_FLOAT: int = 4
-        self.NULL_FLOAT_BUFFER: FloatBuffer = ByteBuffer.allocateDirect(0).asFloatBuffer()
+# Java field initializers run after the base initializer
+proc initFieldsGLUtil(this: GLUtil) =
+    this.BYTES_PER_FLOAT = 4
+    this.NULL_FLOAT_BUFFER = ByteBuffer.allocateDirect(0).asFloatBuffer()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initGLUtil*(this: GLUtil) =
+    this.initFieldsGLUtil()
 
-    @staticmethod
-    def getInstance() -> GLUtil:
+proc newGLUtil*(): GLUtil =
+    result = GLUtil()
+    initGLUtil(result)
+
+proc getInstance*(t: typedesc[GLUtil]): GLUtil {.discardable.} =
         return GLUtil.instance
-    
 
-    def makeFloatBuffer3(self, p_a: float, p_b: float, p_c: float) -> FloatBuffer:
-        b: ByteBuffer = ByteBuffer.allocateDirect(3 * self.BYTES_PER_FLOAT)
+method makeFloatBuffer3*(this: GLUtil, p_a: float32, p_b: float32, p_c: float32): FloatBuffer {.base, discardable.} =
+        let b: ByteBuffer = ByteBuffer.allocateDirect(3 *% this.BYTES_PER_FLOAT)
         b.order(ByteOrder.nativeOrder())
-        buffer: FloatBuffer = b.asFloatBuffer()
+        let buffer: FloatBuffer = b.asFloatBuffer()
         buffer.put(p_a)
         buffer.put(p_b)
         buffer.put(p_c)
-        self.position(buffer, 0)
+        this.position(buffer, 0)
         return buffer
-    
 
-    def makeFloatBuffer4(self, p_a: float, p_b: float, p_c: float, p_d: float) -> FloatBuffer:
-        b: ByteBuffer = ByteBuffer.allocateDirect(4 * self.BYTES_PER_FLOAT)
+method makeFloatBuffer4*(this: GLUtil, p_a: float32, p_b: float32, p_c: float32, p_d: float32): FloatBuffer {.base, discardable.} =
+        let b: ByteBuffer = ByteBuffer.allocateDirect(4 *% this.BYTES_PER_FLOAT)
         b.order(ByteOrder.nativeOrder())
-        buffer: FloatBuffer = b.asFloatBuffer()
+        let buffer: FloatBuffer = b.asFloatBuffer()
         buffer.put(p_a)
         buffer.put(p_b)
         buffer.put(p_c)
         buffer.put(p_d)
-        self.position(buffer, 0)
+        this.position(buffer, 0)
         return buffer
-    
 
-    def makeFloatBuffer(self, byteBuffer: ByteBuffer) -> FloatBuffer:
-        b: ByteBuffer = ByteBuffer.allocateDirect(byteBuffer.limit() * self.BYTES_PER_FLOAT)
+method makeFloatBuffer*(this: GLUtil, byteBuffer: ByteBuffer): FloatBuffer {.base, discardable.} =
+        let b: ByteBuffer = ByteBuffer.allocateDirect(byteBuffer.limit() *% this.BYTES_PER_FLOAT)
         b.order(ByteOrder.nativeOrder())
-        buffer: FloatBuffer = b.asFloatBuffer()
-        unsigned: int = 0
-        v: float = 0.0
+        let buffer: FloatBuffer = b.asFloatBuffer()
+        var unsigned: int32 = 0
+        var v: float32 = 0.0'f32
         while byteBuffer.hasRemaining():
-            unsigned = (int(byteBuffer.get())) & 0xFF
-            v = (float(unsigned)) / 255.0
+            unsigned = (int32(byteBuffer.get())) and 0xFF
+            v = (float32(unsigned)) / 255.0'f32
             buffer.put(v)
-        self.position(buffer, 0)
+        this.position(buffer, 0)
         return buffer
-    
 
-    def position(self, buffer: Buffer, newPosition: int) -> Buffer:
+method position*(this: GLUtil, buffer: Buffer, newPosition: int32): Buffer {.base, discardable.} =
         return buffer.position(newPosition)
-    
 
-    def rotateUVs(self, uvs: list[float], angleDegrees: float, pivotU: float, pivotV: float) -> None:
-        angleRad: float = math.radians(angleDegrees)
-        cosA: float = math.cos(angleRad)
-        sinA: float = math.sin(angleRad)
-        for i in range(0, len(uvs), 2):
-            u: float = uvs[i]
-            v: float = uvs[i + 1]
-            du: float = u - pivotU
-            dv: float = v - pivotV
-            ru: float = (du * cosA - dv * sinA) + pivotU
-            rv: float = (du * sinA + dv * cosA) + pivotV
-            uvs[i] = ru
-            uvs[i + 1] = rv
-# from java.nio.Buffer import Buffer
-# from java.nio.ByteBuffer import ByteBuffer
-# from java.nio.ByteOrder import ByteOrder
-# from java.nio.FloatBuffer import FloatBuffer
-
-
-def _GLUtil_instance() -> object:
-    return GLUtil()
-
-lazy_static(GLUtil, "instance", _GLUtil_instance)
+method rotateUVs*(this: GLUtil, uvs: JArray[float32], angleDegrees: float32, pivotU: float32, pivotV: float32) {.base.} =
+        let angleRad: float64 = jtoRadians(float64(angleDegrees))
+        let cosA: float64 = jcos(angleRad)
+        let sinA: float64 = jsin(angleRad)
+        block:
+            var i: int32 = 0
+            while i < uvs.length:
+                defer: i = i +% 2
+                var u: float32 = uvs[i]
+                var v: float32 = uvs[i +% 1]
+                var du: float32 = u - pivotU
+                var dv: float32 = v - pivotV
+                var ru: float32 = float32((float64(du) * cosA - float64(dv) * sinA)) + pivotU
+                var rv: float32 = float32((float64(du) * sinA + float64(dv) * cosA)) + pivotV
+                uvs[i] = ru
+                uvs[i +% 1] = rv
 

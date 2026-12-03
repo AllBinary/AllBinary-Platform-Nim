@@ -1,44 +1,44 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/GameType as GameTypeModule
+export GameTypeModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/game/layer/RTSPlayerLayerInterface as RTSPlayerLayerInterfaceModule
+export RTSPlayerLayerInterfaceModule
+import org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers as AdvancedPlayerOwnedRTSLayersModule
+export AdvancedPlayerOwnedRTSLayersModule
 
-from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
+type
+    AdvancedRTSPlayerLayerInterface* = ref object of RTSPlayerLayerInterface
 
 
-# Java interface
-class AdvancedRTSPlayerLayerInterface(RTSPlayerLayerInterface):
-    
+method getAdvancedPlayerOwnedRTSLayers*(this: AdvancedRTSPlayerLayerInterface): AdvancedPlayerOwnedRTSLayers {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getAdvancedPlayerOwnedRTSLayers")
 
-    def getAdvancedPlayerOwnedRTSLayers(self) -> AdvancedPlayerOwnedRTSLayers:
-        raise NotImplementedError()
-    
+method isLocalPlayer*(this: AdvancedRTSPlayerLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isLocalPlayer")
 
-    def isLocalPlayer(self) -> bool:
-        raise NotImplementedError()
-    
+method getGameType*(this: AdvancedRTSPlayerLayerInterface): GameType {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGameType")
 
-    def getGameType(self) -> GameType:
-        from org.allbinary.game.GameType import GameType
-        raise NotImplementedError()
-    
-
-    def getDecalBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        raise NotImplementedError()
-# from org.allbinary.game.GameType import GameType
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-
+method getDecalBasicColor*(this: AdvancedRTSPlayerLayerInterface): BasicColor {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDecalBasicColor")
 

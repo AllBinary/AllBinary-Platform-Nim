@@ -1,48 +1,59 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/layer/Layer as LayerModule
+export LayerModule
+import org/allbinary/game/layer/LinePathAnimation as LinePathAnimationModule
+export LinePathAnimationModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.LinePathAnimation import LinePathAnimation
+type
+    LinePathRelativeAnimation* = ref object of LinePathAnimation
 
+proc newLinePathRelativeAnimation*(): LinePathRelativeAnimation
+proc getInstance*(t: typedesc[LinePathRelativeAnimation]): LinePathAnimation {.discardable.}
+method paint*(this: LinePathRelativeAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer)
 
-class LinePathRelativeAnimation(LinePathAnimation):
-    instanceC: LinePathRelativeAnimation = None
+var LinePathRelativeAnimation_instanceCValue: LinePathRelativeAnimation
+var LinePathRelativeAnimation_instanceCSet = false
+proc instanceC*(t: typedesc[LinePathRelativeAnimation]): LinePathRelativeAnimation =
+    if not LinePathRelativeAnimation_instanceCSet:
+        LinePathRelativeAnimation_instanceCSet = true
+        LinePathRelativeAnimation_instanceCValue = newLinePathRelativeAnimation()
+    LinePathRelativeAnimation_instanceCValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initLinePathRelativeAnimation*(this: LinePathRelativeAnimation) =
+    initLinePathAnimation(this)
 
-    @staticmethod
-    def getInstance() -> LinePathAnimation:
+proc newLinePathRelativeAnimation*(): LinePathRelativeAnimation =
+    result = LinePathRelativeAnimation()
+    initLinePathRelativeAnimation(result)
+
+proc getInstance*(t: typedesc[LinePathRelativeAnimation]): LinePathAnimation {.discardable.} =
         return LinePathRelativeAnimation.instanceC
-    
 
-    def paint(self, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.layer.Layer import Layer
-        graphics.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP())
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.layer.Layer import Layer
+method paint*(this: LinePathRelativeAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) =
+        graphics.drawLine(nextPoint.getX() -% tiledLayer.getXP(), nextPoint.getY() -% tiledLayer.getYP(), point.getX() -% tiledLayer.getXP(), point.getY() -% tiledLayer.getYP())
 
-
-def _LinePathRelativeAnimation_instanceC() -> object:
-    return LinePathRelativeAnimation()
-
-lazy_static(LinePathRelativeAnimation, "instanceC", _LinePathRelativeAnimation_instanceC)
+when declared(newLinePathRelativeAnimationHook0):
+    newLinePathRelativeAnimationHook0 = proc (): LinePathAnimation = newLinePathRelativeAnimation()
 

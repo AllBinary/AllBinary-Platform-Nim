@@ -1,50 +1,62 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+type
+    CapitalEvent* = ref object of AllBinaryEventObject
+        value*: int32
+
+proc newCapitalEvent*(anyType: JObject): CapitalEvent
+proc initCapitalEvent*(this: CapitalEvent, anyType: JObject)
+method toString*(this: CapitalEvent): string {.discardable.}
+method getValue*(this: CapitalEvent): int32 {.base, discardable.}
+method setValue*(this: CapitalEvent, value: int32) {.base.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class CapitalEvent(AllBinaryEventObject):
+# Java field initializers run after the base initializer
+proc initFieldsCapitalEvent(this: CapitalEvent) =
+    this.value = 0
+    discard
 
-    def _init_fields(self) -> None:
-        self.value: int = 0
-    
+proc initCapitalEvent*(this: CapitalEvent, anyType: JObject) =
+        initAllBinaryEventObject(this, anyType)
+        this.initFieldsCapitalEvent()
 
-    def __init__(self, anyType: object) -> None:
-        super().__init__(anyType)
-        self._init_fields()
-    
+proc newCapitalEvent*(anyType: JObject): CapitalEvent =
+    result = CapitalEvent()
+    initCapitalEvent(result, anyType)
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method toString*(this: CapitalEvent): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("CapitalEvent: Value: \n")
-        stringBuffer.appendint(self.getValue())
-        return str(stringBuffer)
+        stringBuffer.appendint(this.getValue())
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method getValue*(this: CapitalEvent): int32 {.base, discardable.} =
+        return this.value
 
-    def getValue(self) -> int:
-        return self.value
-    
+method setValue*(this: CapitalEvent, value: int32) {.base.} =
+        this.value = value
 
-    def setValue(self, value: int) -> None:
-        self.value = value
-# from org.allbinary.logic.string.StringMaker import StringMaker
-
+when declared(newCapitalEventHook1):
+    newCapitalEventHook1 = proc (anyType: JObject): AllBinaryEventObject = newCapitalEvent(anyType)
 

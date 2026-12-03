@@ -1,102 +1,98 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/game/layer/WaypointBehaviorBase as WaypointBehaviorBaseModule
+export WaypointBehaviorBaseModule
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
+export CollidableDestroyableDamageableLayerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    WaypointLogHelper* = ref object of JObject
 
+proc newWaypointLogHelper*(): WaypointLogHelper
+proc getInstance*(t: typedesc[WaypointLogHelper]): WaypointLogHelper {.discardable.}
+method onWaypointEvent*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method addWaypointFromBuilding*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method addWaypointFromBuildingList*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface, list: BasicArrayList) {.base.}
+method insertWaypoint*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string) {.base.}
+method insertWaypointList*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string, list: BasicArrayList) {.base.}
+method setRandomGeographicMapCellHistoryList*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) {.base.}
+method moveAwayFromBuilding*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method needToMove*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior: WaypointBehaviorBase) {.base.}
+method setRandomGeographicMapCellHistory*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method setCurrentPathGeographicMapCellPosition*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition, currentPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
+method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
 
-class WaypointLogHelper:
-    instance: WaypointLogHelper = None
-    
+var WaypointLogHelper_instanceValue: WaypointLogHelper
+var WaypointLogHelper_instanceSet = false
+proc instance*(t: typedesc[WaypointLogHelper]): WaypointLogHelper =
+    if not WaypointLogHelper_instanceSet:
+        WaypointLogHelper_instanceSet = true
+        WaypointLogHelper_instanceValue = newWaypointLogHelper()
+    WaypointLogHelper_instanceValue
 
-    @staticmethod
-    def getInstance() -> WaypointLogHelper:
+proc initWaypointLogHelper*(this: WaypointLogHelper) =
+    discard
+
+proc newWaypointLogHelper*(): WaypointLogHelper =
+    result = WaypointLogHelper()
+    initWaypointLogHelper(result)
+
+proc getInstance*(t: typedesc[WaypointLogHelper]): WaypointLogHelper {.discardable.} =
         return WaypointLogHelper.instance
-    
 
-    def onWaypointEvent(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
+method onWaypointEvent*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def addWaypointFromBuilding(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
+method addWaypointFromBuilding*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def addWaypointFromBuildingList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface, list_: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+method addWaypointFromBuildingList*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface, list: BasicArrayList) {.base.} =
+        discard
 
-    def insertWaypoint(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: str) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        pass
-    
+method insertWaypoint*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string) {.base.} =
+        discard
 
-    def insertWaypointList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: str, list_: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+method insertWaypointList*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, index: int32, rtsLayer: CollidableDestroyableDamageableLayer, waypointName: string, list: BasicArrayList) {.base.} =
+        discard
 
-    def setRandomGeographicMapCellHistoryList(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+method setRandomGeographicMapCellHistoryList*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) {.base.} =
+        discard
 
-    def moveAwayFromBuilding(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
+method moveAwayFromBuilding*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def needToMove(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior: WaypointBehaviorBase) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        pass
-    
+method needToMove*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, unitWaypointBehavior: WaypointBehaviorBase) {.base.} =
+        discard
 
-    def setRandomGeographicMapCellHistory(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
+method setRandomGeographicMapCellHistory*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def setCurrentPathGeographicMapCellPosition(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition, currentPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
+method setCurrentPathGeographicMapCellPosition*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition, currentPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        discard
 
-    def setNextUnvisitedPathGeographicMapCellPosition(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
-
-def _WaypointLogHelper_instance() -> object:
-    return WaypointLogHelper()
-
-lazy_static(WaypointLogHelper, "instance", _WaypointLogHelper_instance)
+method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        discard
 

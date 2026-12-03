@@ -1,44 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/layer/Layer as LayerModule
+export LayerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    LinePathAnimation* = ref object of JObject
 
+proc newLinePathAnimation*(): LinePathAnimation
+proc getInstance*(t: typedesc[LinePathAnimation]): LinePathAnimation {.discardable.}
+method paint*(this: LinePathAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) {.base.}
 
-class LinePathAnimation:
-    instance: LinePathAnimation = None
-    
+var LinePathAnimation_instanceValue: LinePathAnimation
+var LinePathAnimation_instanceSet = false
+proc instance*(t: typedesc[LinePathAnimation]): LinePathAnimation =
+    if not LinePathAnimation_instanceSet:
+        LinePathAnimation_instanceSet = true
+        LinePathAnimation_instanceValue = newLinePathAnimation()
+    LinePathAnimation_instanceValue
 
-    @staticmethod
-    def getInstance() -> LinePathAnimation:
+proc initLinePathAnimation*(this: LinePathAnimation) =
+    discard
+
+proc newLinePathAnimation*(): LinePathAnimation =
+    result = LinePathAnimation()
+    initLinePathAnimation(result)
+
+proc getInstance*(t: typedesc[LinePathAnimation]): LinePathAnimation {.discardable.} =
         return LinePathAnimation.instance
-    
 
-    def paint(self, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.layer.Layer import Layer
+method paint*(this: LinePathAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) {.base.} =
         graphics.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY())
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.layer.Layer import Layer
-
-
-def _LinePathAnimation_instance() -> object:
-    return LinePathAnimation()
-
-lazy_static(LinePathAnimation, "instance", _LinePathAnimation_instance)
 

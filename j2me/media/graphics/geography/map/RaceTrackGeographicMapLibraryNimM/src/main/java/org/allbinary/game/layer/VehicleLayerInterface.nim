@@ -1,86 +1,75 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/animation/RotationAnimation as RotationAnimationModule
+export RotationAnimationModule
+import org/allbinary/layer/LayerInterface as LayerInterfaceModule
+export LayerInterfaceModule
+import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule
+export BasicDecimalModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking as GeographicMapCellPositionTrackingModule
+export GeographicMapCellPositionTrackingModule
+import org/allbinary/game/layer/VehiclePropertiesCompositeInterface as VehiclePropertiesCompositeInterfaceModule
+export VehiclePropertiesCompositeInterfaceModule
 
-from org.allbinary.layer.LayerInterface import LayerInterface
-from org.allbinary.game.layer.VehiclePropertiesCompositeInterface import VehiclePropertiesCompositeInterface
+type
+    VehicleLayerInterface* = ref object of LayerInterface
 
+converter jAsVehiclePropertiesCompositeInterface*(value: VehicleLayerInterface): VehiclePropertiesCompositeInterface = cast[VehiclePropertiesCompositeInterface](value)
 
-# Java interface
-class VehicleLayerInterface(LayerInterface, VehiclePropertiesCompositeInterface):
-    
+method getGameKeyEventList*(this: VehicleLayerInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGameKeyEventList")
 
-    def getGameKeyEventList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method getSpeedBasicDecimal*(this: VehicleLayerInterface): BasicDecimal {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSpeedBasicDecimal")
 
-    def getSpeedBasicDecimal(self) -> BasicDecimal:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        raise NotImplementedError()
-    
+method isReadyForExplosion*(this: VehicleLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isReadyForExplosion")
 
-    def isReadyForExplosion(self) -> bool:
-        raise NotImplementedError()
-    
+method getRotationAnimationInterface*(this: VehicleLayerInterface): RotationAnimation {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRotationAnimationInterface")
 
-    def getRotationAnimationInterface(self) -> RotationAnimation:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        raise NotImplementedError()
-    
+method setRotationAnimationInterface*(this: VehicleLayerInterface, animationInterface: RotationAnimation) {.base.} =
+        raise newJException("AbstractMethodError", "setRotationAnimationInterface")
 
-    def setRotationAnimationInterface(self, animationInterface: RotationAnimation) -> None:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        raise NotImplementedError()
-    
+method isDestroyed*(this: VehicleLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isDestroyed")
 
-    def isDestroyed(self) -> bool:
-        raise NotImplementedError()
-    
+method isFinish*(this: VehicleLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isFinish")
 
-    def isFinish(self) -> bool:
-        raise NotImplementedError()
-    
+method getFinalPosition*(this: VehicleLayerInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getFinalPosition")
 
-    def getFinalPosition(self) -> int:
-        raise NotImplementedError()
-    
+method handleFinish*(this: VehicleLayerInterface) {.base.} =
+        raise newJException("AbstractMethodError", "handleFinish")
 
-    # throws Exception
-    def handleFinish(self) -> None:
-        raise NotImplementedError()
-    
+method getGeographicMapCellPositionTracking*(this: VehicleLayerInterface): GeographicMapCellPositionTracking {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGeographicMapCellPositionTracking")
 
-    def getGeographicMapCellPositionTracking(self) -> GeographicMapCellPositionTracking:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-        raise NotImplementedError()
-    
+method getGeographicMapCellHistoryArray*(this: VehicleLayerInterface): JArray[GeographicMapCellHistory] {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGeographicMapCellHistoryArray")
 
-    def getGeographicMapCellHistoryArray(self) -> list[GeographicMapCellHistory]:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise NotImplementedError()
-    
-
-    def setGeographicMapCellHistoryArray(self, geographicMapCellHistory: list[GeographicMapCellHistory]) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.animation.RotationAnimation import RotationAnimation
-# from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-
+method setGeographicMapCellHistoryArray*(this: VehicleLayerInterface, geographicMapCellHistory: JArray[GeographicMapCellHistory]) {.base.} =
+        raise newJException("AbstractMethodError", "setGeographicMapCellHistoryArray")
 

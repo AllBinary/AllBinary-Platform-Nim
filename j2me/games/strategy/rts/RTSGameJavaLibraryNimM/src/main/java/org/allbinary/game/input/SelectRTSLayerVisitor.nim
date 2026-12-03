@@ -1,27 +1,40 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/visitor/Visitor as VisitorModule
+export VisitorModule
 
-from org.allbinary.logic.util.visitor.Visitor import Visitor
+type
+    SelectRTSLayerVisitor* = ref object of Visitor
+
+proc newSelectRTSLayerVisitor*(): SelectRTSLayerVisitor
+proc initSelectRTSLayerVisitor*(this: SelectRTSLayerVisitor)
 
 
-class SelectRTSLayerVisitor(Visitor):
-    
+proc initSelectRTSLayerVisitor*(this: SelectRTSLayerVisitor) =
+        initVisitor(this)
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
+proc newSelectRTSLayerVisitor*(): SelectRTSLayerVisitor =
+    result = SelectRTSLayerVisitor()
+    initSelectRTSLayerVisitor(result)
 
+when declared(newSelectRTSLayerVisitorHook0):
+    newSelectRTSLayerVisitorHook0 = proc (): Visitor = newSelectRTSLayerVisitor()
 

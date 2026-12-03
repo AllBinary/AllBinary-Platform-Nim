@@ -1,56 +1,60 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FinalPositionRaceTrackFactory* = ref object of JObject
 
+proc newFinalPositionRaceTrackFactory*(): FinalPositionRaceTrackFactory
+proc initFinalPositionRaceTrackFactory*(this: FinalPositionRaceTrackFactory)
+proc getInstance*(t: typedesc[FinalPositionRaceTrackFactory]): int32 {.discardable.}
+proc reset*(t: typedesc[FinalPositionRaceTrackFactory])
 
-class FinalPositionRaceTrackFactory:
-    FIRST_POSITION: int = 1
-    index: int = None
-    _lock = threading.RLock()
-    
+var FinalPositionRaceTrackFactory_FIRST_POSITIONValue: int32
+var FinalPositionRaceTrackFactory_FIRST_POSITIONSet = false
+proc FIRST_POSITION*(t: typedesc[FinalPositionRaceTrackFactory]): int32 =
+    if not FinalPositionRaceTrackFactory_FIRST_POSITIONSet:
+        FinalPositionRaceTrackFactory_FIRST_POSITIONSet = true
+        FinalPositionRaceTrackFactory_FIRST_POSITIONValue = 1
+    FinalPositionRaceTrackFactory_FIRST_POSITIONValue
+var FinalPositionRaceTrackFactory_indexValue: int32
+var FinalPositionRaceTrackFactory_indexSet = false
+proc index*(t: typedesc[FinalPositionRaceTrackFactory]): int32 =
+    if not FinalPositionRaceTrackFactory_indexSet:
+        FinalPositionRaceTrackFactory_indexSet = true
+        FinalPositionRaceTrackFactory_indexValue = FinalPositionRaceTrackFactory.FIRST_POSITION
+    FinalPositionRaceTrackFactory_indexValue
+proc `index=`*(t: typedesc[FinalPositionRaceTrackFactory], value: int32) =
+    FinalPositionRaceTrackFactory_indexSet = true
+    FinalPositionRaceTrackFactory_indexValue = value
 
-    def __init__(self) -> None:
-        pass
-    
+proc initFinalPositionRaceTrackFactory*(this: FinalPositionRaceTrackFactory) =
+        discard
+        discard
 
-    @staticmethod
-    def getInstance() -> int:
-        with FinalPositionRaceTrackFactory._lock:
-            return FinalPositionRaceTrackFactory._getInstance_unlocked()
+proc newFinalPositionRaceTrackFactory*(): FinalPositionRaceTrackFactory =
+    result = FinalPositionRaceTrackFactory()
+    initFinalPositionRaceTrackFactory(result)
 
-    @staticmethod
-    def _getInstance_unlocked() -> int:
-        return ((setattr(FinalPositionRaceTrackFactory, "index", FinalPositionRaceTrackFactory.index + 1) or FinalPositionRaceTrackFactory.index) - 1)
-    
+proc getInstance*(t: typedesc[FinalPositionRaceTrackFactory]): int32 {.discardable.} =
+        return jPostIncrement(FinalPositionRaceTrackFactory.index)
 
-    @staticmethod
-    def reset() -> None:
-        with FinalPositionRaceTrackFactory._lock:
-            return FinalPositionRaceTrackFactory._reset_unlocked()
-
-    @staticmethod
-    def _reset_unlocked() -> None:
+proc reset*(t: typedesc[FinalPositionRaceTrackFactory]) =
         FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION
-
-
-def _FinalPositionRaceTrackFactory_index() -> object:
-    return FinalPositionRaceTrackFactory.FIRST_POSITION
-
-lazy_static(FinalPositionRaceTrackFactory, "index", _FinalPositionRaceTrackFactory_index)
 

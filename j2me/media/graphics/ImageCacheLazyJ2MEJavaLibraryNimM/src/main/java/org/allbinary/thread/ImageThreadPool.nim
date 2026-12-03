@@ -1,68 +1,74 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
-from __future__ import annotations
-
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.thread.ThreadPool import ThreadPool
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Runnable as RunnableModule
+export RunnableModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/thread/ThreadPool as ThreadPoolModule
+export ThreadPoolModule
 
 #This is mainly for network communications.
-class ImageThreadPool(ThreadPool):
-    instance: ThreadPool = None
-    _lock = threading.RLock()
+type
+    ImageThreadPool* = ref object of ThreadPool
+        logUtil*: LogUtil
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-    
+proc newImageThreadPool*(poolName: string, numThreads: int32, priority: int32): ImageThreadPool
+proc initImageThreadPool*(this: ImageThreadPool, poolName: string, numThreads: int32, priority: int32)
+proc getInstance*(t: typedesc[ImageThreadPool]): ThreadPool {.discardable.}
+method runTask*(this: ImageThreadPool, task: Runnable)
+method startTask*(this: ImageThreadPool, task: Runnable)
+method completedTask*(this: ImageThreadPool, task: Runnable)
 
-    @staticmethod
-    def getInstance() -> ThreadPool:
+var ImageThreadPool_instanceValue: ThreadPool
+var ImageThreadPool_instanceSet = false
+proc instance*(t: typedesc[ImageThreadPool]): ThreadPool =
+    if not ImageThreadPool_instanceSet:
+        ImageThreadPool_instanceSet = true
+        ImageThreadPool_instanceValue = newImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
+    ImageThreadPool_instanceValue
+
+# Java field initializers run after the base initializer
+proc initFieldsImageThreadPool(this: ImageThreadPool) =
+    this.logUtil = LogUtil.getInstance()
+    discard
+
+proc getInstance*(t: typedesc[ImageThreadPool]): ThreadPool {.discardable.} =
         return ImageThreadPool.instance
-    
 
-    def __init__(self, poolName: str, numThreads: int, priority: int) -> None:
-        super().__init__(poolName, numThreads, priority)
-        self._init_fields()
-    
+proc initImageThreadPool*(this: ImageThreadPool, poolName: string, numThreads: int32, priority: int32) =
+        initThreadPool(this, poolName, numThreads, priority)
+        this.initFieldsImageThreadPool()
 
-    def runTask(self, task: object) -> None:
-        with self._lock:
-            return self._runTask_unlocked(task)
+proc newImageThreadPool*(poolName: string, numThreads: int32, priority: int32): ImageThreadPool =
+    result = ImageThreadPool()
+    initImageThreadPool(result, poolName, numThreads, priority)
 
-    def _runTask_unlocked(self, task: object) -> None:
-        super().runTask(task)
-    
+method runTask*(this: ImageThreadPool, task: Runnable) =
+        jSuperStatement(procCall ThreadPool(this).runTask(task))
 
-    def startTask(self, task: object) -> None:
-        pass
-    
+method startTask*(this: ImageThreadPool, task: Runnable) =
+        discard
 
-    def completedTask(self, task: object) -> None:
-        pass
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
+method completedTask*(this: ImageThreadPool, task: Runnable) =
+        discard
 
-
-def _ImageThreadPool_instance() -> object:
-    from org.allbinary.thread.ThreadPool import ThreadPool
-    return ImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
-
-lazy_static(ImageThreadPool, "instance", _ImageThreadPool_instance)
+when declared(newImageThreadPoolHook3):
+    newImageThreadPoolHook3 = proc (poolName: string, numThreads: int32, priority: int32): ThreadPool = newImageThreadPool(poolName, numThreads, priority)
 

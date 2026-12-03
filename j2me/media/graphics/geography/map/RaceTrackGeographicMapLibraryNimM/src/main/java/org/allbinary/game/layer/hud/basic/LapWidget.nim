@@ -1,59 +1,76 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.basic
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/game/graphics/hud/BasicHud as BasicHudModule
+export BasicHudModule
+import org/allbinary/game/layer/hud/LapInfo as LapInfoModule
+export LapInfoModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
 
-from org.allbinary.game.graphics.hud.BasicHud import BasicHud
+type
+    LapWidget* = ref object of BasicHud
+        LAP_STR*: string
+        OF_STR*: string
+        string*: string
+
+proc newLapWidget*(location: int32, direction: int32, basicColor: BasicColor): LapWidget
+proc initLapWidget*(this: LapWidget, location: int32, direction: int32, basicColor: BasicColor)
+method update*(this: LapWidget, lapInfo: LapInfo) {.base.}
+method paint*(this: LapWidget, graphics: Graphics) {.base.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class LapWidget(BasicHud):
+# Java field initializers run after the base initializer
+proc initFieldsLapWidget(this: LapWidget) =
+    this.LAP_STR = "Lap "
+    this.OF_STR = " of "
+    this.string = StringUtil.getInstance().EMPTY_STRING
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.LAP_STR: str = "Lap "
-        self.OF_STR: str = " of "
-        self.string: str = StringUtil.getInstance().EMPTY_STRING
-    
+proc initLapWidget*(this: LapWidget, location: int32, direction: int32, basicColor: BasicColor) =
+        initBasicHud(this, location, direction, 2, basicColor)
+        this.initFieldsLapWidget()
+        this.updateMaxHeight = 15
+        this.updateMaxWidth = 40
 
-    def __init__(self, location: int, direction: int, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().__init__(location, direction, 2, basicColor)
-        self._init_fields()
-        self.updateMaxHeight = 15
-        self.updateMaxWidth = 40
-    
+proc newLapWidget*(location: int32, direction: int32, basicColor: BasicColor): LapWidget =
+    result = LapWidget()
+    initLapWidget(result, location, direction, basicColor)
 
-    def update(self, lapInfo: LapInfo) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.game.layer.hud.LapInfo import LapInfo
-        stringBuffer: StringMaker = StringMaker()
+method update*(this: LapWidget, lapInfo: LapInfo) {.base.} =
+        var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.delete(0, stringBuffer.length())
-        stringBuffer.append(self.LAP_STR)
-        stringBuffer.appendint(int(lapInfo.getCurrentLap()))
-        stringBuffer.append(self.OF_STR)
-        stringBuffer.appendint(int(lapInfo.getTotalLaps()))
-        self.string = str(stringBuffer)
-    
+        stringBuffer.append(this.LAP_STR)
+        stringBuffer.appendint(lapInfo.getCurrentLap())
+        stringBuffer.append(this.OF_STR)
+        stringBuffer.appendint(lapInfo.getTotalLaps())
+        this.string = stringBuffer.toString()
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paintString(graphics, self.string)
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.game.layer.hud.LapInfo import LapInfo
-# from org.allbinary.graphics.color.BasicColor import BasicColor
+method paint*(this: LapWidget, graphics: Graphics) {.base.} =
+        jSuperStatement(procCall BasicHud(this).paintString(graphics, this.string))
 
+when declared(newLapWidgetHook3):
+    newLapWidgetHook3 = proc (location: int32, direction: int32, basicColor: BasicColor): BasicHud = newLapWidget(location, direction, basicColor)
 

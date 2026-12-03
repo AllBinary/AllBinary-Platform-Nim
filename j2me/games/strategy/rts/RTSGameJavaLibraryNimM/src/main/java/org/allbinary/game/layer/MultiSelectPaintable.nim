@@ -1,95 +1,123 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/SelectionHudPaintable as SelectionHudPaintableModule
+export SelectionHudPaintableModule
 
-from org.allbinary.game.layer.SelectionHudPaintable import SelectionHudPaintable
+type
+    MultiSelectPaintable* = ref object of SelectionHudPaintable
+        rootNameList*: BasicArrayList
+        totalCharArray*: JArray[uint16]
+        rootNamesString*: string
+        TOTAL*: string
+        backgroundColorOfMultiSelectPaintable*: int32
+        totalWidth*: int32
+        textLine2Y*: int32
+
+proc newMultiSelectPaintable*(): MultiSelectPaintable
+proc initMultiSelectPaintable*(this: MultiSelectPaintable)
+method updateMeasurement*(this: MultiSelectPaintable, graphics: Graphics)
+method update*(this: MultiSelectPaintable, list: BasicArrayList) {.base.}
+method clear*(this: MultiSelectPaintable) {.base.}
+method paint*(this: MultiSelectPaintable, graphics: Graphics)
+import javax/microedition/lcdui/Font as FontModule
+export FontModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
 
 
-class MultiSelectPaintable(SelectionHudPaintable):
+# Java field initializers run after the base initializer
+proc initFieldsMultiSelectPaintable(this: MultiSelectPaintable) =
+    this.rootNameList = newBasicArrayListD()
+    this.totalCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY
+    this.rootNamesString = StringUtil.getInstance().EMPTY_STRING
+    this.TOTAL = "Total Selected: "
+    this.backgroundColorOfMultiSelectPaintable = BasicColorFactory.getInstance().GREY.intValue()
+    this.totalWidth = 0
+    this.textLine2Y = 0
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.rootNameList: BasicArrayList = BasicArrayListD()
-        self.totalCharArray: list[str] = NullUtil.getInstance().NULL_CHAR_ARRAY
-        self.rootNamesString: str = StringUtil.getInstance().EMPTY_STRING
-        self.TOTAL: str = "Total Selected: "
-        self.backgroundColor: int = int(BasicColorFactory.getInstance().GREY)
-        self.totalWidth: int = 0
-        self.textLine2Y: int = 0
-    
+proc initMultiSelectPaintable*(this: MultiSelectPaintable) =
+        initSelectionHudPaintable(this)
+        this.initFieldsMultiSelectPaintable()
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newMultiSelectPaintable*(): MultiSelectPaintable =
+    result = MultiSelectPaintable()
+    initMultiSelectPaintable(result)
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().updateMeasurement(graphics)
-        font: Font = graphics.getFont()
-        self.totalWidth = font.stringWidth(self.TOTAL)
-        self.textLine2Y = (self.y + font.getHeight())
-    
+method updateMeasurement*(this: MultiSelectPaintable, graphics: Graphics) =
+        jSuperStatement(procCall SelectionHudPaintable(this).updateMeasurement(graphics))
+        let font: Font = graphics.getFont()
+        this.totalWidth = font.stringWidth(this.TOTAL)
+        this.textLine2Y = (this.y +% font.getHeight())
 
-    def update(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.clear()
-        size: int = list_.size()
-        self.totalCharArray = self.getPrimitiveLongUtil().getCharArray(size)
-        for index in range(list_.size() - 1, 0 - 1, -1):
-            rtsLayer: RTSLayer = list_.get(index)
-            if not self.rootNameList.contains(rtsLayer.getRootName()):
-                self.rootNameList.add(rtsLayer.getRootName())
-        COMMA_SEP: str = CommonSeps.getInstance().COMMA_SEP
-        stringBuffer: StringMaker = StringMaker()
-        for index in range(self.rootNameList.size() - 1, 0 - 1, -1):
-            rootName: str = self.rootNameList.get(index)
-            stringBuffer.append(rootName)
-            if index != 0:
-                stringBuffer.append(COMMA_SEP)
-        self.rootNamesString = str(stringBuffer)
-    
+method update*(this: MultiSelectPaintable, list: BasicArrayList) {.base.} =
+        this.clear()
+        var size: int32 = list.size()
+        this.totalCharArray = this.getPrimitiveLongUtil().getCharArray(size)
+        block:
+            var index: int32 = list.size() -% 1
+            while index >= 0:
+                defer: index = index -% 1
+                var rtsLayer: RTSLayer = RTSLayer(JObject(list.get(index)))
+                if (not this.rootNameList.contains(rtsLayer.getRootName())):
+                    this.rootNameList.add(rtsLayer.getRootName())
+        let COMMA_SEP: string = CommonSeps.getInstance().COMMA_SEP
+        let stringBuffer: StringMaker = newStringMaker()
+        block:
+            var index: int32 = this.rootNameList.size() -% 1
+            while index >= 0:
+                defer: index = index -% 1
+                var rootName: string = jstr(this.rootNameList.get(index))
+                stringBuffer.append(rootName)
+                if index != 0:
+                    stringBuffer.append(COMMA_SEP)
+        this.rootNamesString = stringBuffer.toString()
 
-    def clear(self) -> None:
-        self.rootNameList.clear()
-    
+method clear*(this: MultiSelectPaintable) {.base.} =
+        this.rootNameList.clear()
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        graphics.setColor(self.backgroundColor)
-        graphics.drawRect(self.getX(), self.y, self.getWidth(), self.getHeight())
-        graphics.setColor(self.getColor())
-        graphics.drawString(self.TOTAL, self.textX, self.y, 0)
-        graphics.drawChars(self.totalCharArray, 0, self.getPrimitiveLongUtil().getCurrentTotalDigits(), self.textX + self.totalWidth, self.y, 0)
-        graphics.drawString(self.rootNamesString, self.textX, self.textLine2Y, 0)
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.logic.NullUtil import NullUtil
+method paint*(this: MultiSelectPaintable, graphics: Graphics) =
+        graphics.setColor(this.backgroundColorOfMultiSelectPaintable)
+        graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight())
+        graphics.setColor(this.getColor())
+        graphics.drawString(this.TOTAL, this.textX, this.y, 0)
+        graphics.drawChars(this.totalCharArray, 0, this.getPrimitiveLongUtil().getCurrentTotalDigits(), this.textX +% this.totalWidth, this.y, 0)
+        graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0)
 
+when declared(newMultiSelectPaintableHook0):
+    newMultiSelectPaintableHook0 = proc (): SelectionHudPaintable = newMultiSelectPaintable()
 

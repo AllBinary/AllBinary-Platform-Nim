@@ -1,293 +1,311 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
+export GameFeatureFactoryModule
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
+import org/allbinary/graphics/opengles/OpenGLUtil as OpenGLUtilModule
+export OpenGLUtilModule
+import org/allbinary/image/opengles/OpenGLESImageExclusionUtil as OpenGLESImageExclusionUtilModule
+export OpenGLESImageExclusionUtilModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageCopyUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        gameFeatureFactory*: GameFeatureFactory
+        features*: Features
+        openGLFeatureFactory*: OpenGLFeatureFactory
+        openGLUtil*: OpenGLUtil
+        openGLESImageExclusionUtil*: OpenGLESImageExclusionUtil
+        NO_COPY*: string
+        UNABLE*: string
+        INFORMATION*: string
+        LEADERBOARD*: string
 
+proc newImageCopyUtil*(): ImageCopyUtil
+proc initImageCopyUtil*(this: ImageCopyUtil)
+proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.}
+method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
+method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
+method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.}
+method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.}
+method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.}
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
+import org/allbinary/image/opengles/OpenGLESDeviceImageTranslate as OpenGLESDeviceImageTranslateModule
+export OpenGLESDeviceImageTranslateModule
+import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
+export OpenGLESImageModule
+import org/allbinary/image/opengles/OpenGLESImageProperties as OpenGLESImagePropertiesModule
+export OpenGLESImagePropertiesModule
+import org/eclipse/swt/graphics/ImageData as ImageDataModule
+export ImageDataModule
+import org/microemu/app/ui/swt/SwtDeviceComponent as SwtDeviceComponentModule
+export SwtDeviceComponentModule
+import org/microemu/device/swt/PostLoadSwtImmutableImageProcessor as PostLoadSwtImmutableImageProcessorModule
+export PostLoadSwtImmutableImageProcessorModule
+import org/microemu/device/swt/PostLoadSwtMutableImageProcessor as PostLoadSwtMutableImageProcessorModule
+export PostLoadSwtMutableImageProcessorModule
+import org/microemu/device/swt/SwtImmutableImage as SwtImmutableImageModule
+export SwtImmutableImageModule
+import org/microemu/device/swt/SwtMutableImage as SwtMutableImageModule
+export SwtMutableImageModule
+import org/allbinary/media/image/SwtOpenGLESImageBridge as SwtOpenGLESImageBridgeModule
+export SwtOpenGLESImageBridgeModule
 
-class ImageCopyUtil:
-    instance: ImageCopyUtil = None
+var ImageCopyUtil_instanceValue: ImageCopyUtil
+var ImageCopyUtil_instanceSet = false
+proc instance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil =
+    if not ImageCopyUtil_instanceSet:
+        ImageCopyUtil_instanceSet = true
+        ImageCopyUtil_instanceValue = newImageCopyUtil()
+    ImageCopyUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.graphics.opengles.OpenGLUtil import OpenGLUtil
-        from org.allbinary.image.opengles.OpenGLESImageExclusionUtil import OpenGLESImageExclusionUtil
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()
-        self.features: Features = Features.getInstance()
-        self.openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        self.openGLUtil: OpenGLUtil = OpenGLUtil.getInstance()
-        self.openGLESImageExclusionUtil: OpenGLESImageExclusionUtil = OpenGLESImageExclusionUtil.getInstance()
-        self.NO_COPY: str = "SWT should not copy images after initial loading as the alpha is not honored"
-        self.UNABLE: str = "Unable to scale image without dimensions"
-        self.INFORMATION: str = "about_"
-        self.LEADERBOARD: str = "leaderboard"
-    
+# Java field initializers run after the base initializer
+proc initFieldsImageCopyUtil(this: ImageCopyUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.gameFeatureFactory = GameFeatureFactory.getInstance()
+    this.features = Features.getInstance()
+    this.openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+    this.openGLUtil = OpenGLUtil.getInstance()
+    this.openGLESImageExclusionUtil = OpenGLESImageExclusionUtil.getInstance()
+    this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored"
+    this.UNABLE = "Unable to scale image without dimensions"
+    this.INFORMATION = "about_"
+    this.LEADERBOARD = "leaderboard"
+    discard
 
-    @staticmethod
-    def getInstance() -> ImageCopyUtil:
+proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.} =
         return ImageCopyUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageCopyUtil*(this: ImageCopyUtil) =
+        this.initFieldsImageCopyUtil()
+        discard
 
-    # throws Exception
-    def createImageForRotation(self, originalImage: Image) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        if self.features.isFeature(self.openGLFeatureFactory.OPENGL):
-            image: Image = originalImage
-            image = self.openGLUtil.addImage(image)
+proc newImageCopyUtil*(): ImageCopyUtil =
+    result = ImageCopyUtil()
+    initImageCopyUtil(result)
+
+method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+        if this.features.isFeature(this.openGLFeatureFactory.OPENGL):
+            var image: Image = originalImage
+            image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
             return image
         else:
-            return self.createImage(originalImage)
-    
+            return this.createImage(originalImage)
 
-    # throws Exception
-    def createImage(self, originalImage: Image) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from org.microemu.app.ui.swt.SwtDeviceComponent import SwtDeviceComponent
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+        if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
+            this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        originalImage2: Image = originalImage
-        if self.features.isFeature(self.openGLFeatureFactory.OPENGL):
+        var originalImage2: Image = originalImage
+        if this.features.isFeature(this.openGLFeatureFactory.OPENGL):
             if originalImage.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (originalImage)
-                originalImage2 = openGLESImage.openGLBitmap.getImage()
-        image: Image = None
+                let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
+        var image: Image = nil
         if originalImage2.isMutable():
-            originalMutableImage: SwtMutableImage = originalImage2
-            image = SwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.image.getImageData()))
+            let originalMutableImage: SwtMutableImage = SwtMutableImage(JObject(originalImage2))
+            image = newSwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.image.getImageData()))
         else:
-            originalImmutableImage: SwtImmutableImage = originalImage2
-            image = SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.image.getImageData()))
-        image = self.openGLUtil.addImage(image)
+            let originalImmutableImage: SwtImmutableImage = SwtImmutableImage(JObject(originalImage2))
+            image = newSwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.image.getImageData()))
+        image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
-    
 
-    # throws Exception
-    def createImageWH(self, originalImage: Image, width: int, height: int, mutable: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.microemu.app.ui.swt.SwtDeviceComponent import SwtDeviceComponent
-        from org.microemu.device.swt.PostLoadSwtImmutableImageProcessor import PostLoadSwtImmutableImageProcessor
-        from org.microemu.device.swt.PostLoadSwtMutableImageProcessor import PostLoadSwtMutableImageProcessor
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        originalImage2: Image = originalImage
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.} =
+        var originalImage2: Image = originalImage
+        if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
+            this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        if self.features.isFeature(self.openGLFeatureFactory.OPENGL):
-            if self.openGLESImageExclusionUtil.isCustomScaling(originalImage):
-                return self.createImage2(originalImage, width, height, mutable)
+        if this.features.isFeature(this.openGLFeatureFactory.OPENGL):
+            if SwtOpenGLESImageBridge.isCustomScaling(this.openGLESImageExclusionUtil, originalImage):
+                return this.createImage2(originalImage, width, height, mutable)
             if originalImage.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (originalImage)
-                originalImage2 = openGLESImage.openGLBitmap.getImage()
-        image: Image = None
+                let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)
+        var image: Image = nil
         if originalImage2.isMutable() and mutable:
-            originalMutableImage: SwtMutableImage = originalImage2
-            if originalMutableImage.getImage() is not None:
-                imageData2: ImageData = originalMutableImage.image.getImageData()
-                imageData: ImageData = imageData2.scaledTo(width, height)
-                image = SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+            let originalMutableImage: SwtMutableImage = SwtMutableImage(JObject(originalImage2))
+            if (not jIsNil(originalMutableImage.getImage())):
+                let imageData2: ImageData = originalMutableImage.image.getImageData()
+                let imageData: ImageData = imageData2.scaledTo(width, height)
+                image = newSwtMutableImage(SwtDeviceComponent.createImage(imageData))
             else:
-                image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage))
+                image = newSwtMutableImage(originalMutableImage.getName(), newPostLoadSwtMutableImageProcessor(originalMutableImage))
         else:
-            originalImmutableImage: SwtImmutableImage = originalImage2
-            if originalImmutableImage.getImage() is not None:
-                imageData2: ImageData = originalImmutableImage.image.getImageData()
+            let originalImmutableImage: SwtImmutableImage = SwtImmutableImage(JObject(originalImage2))
+            if (not jIsNil(originalImmutableImage.getImage())):
+                let imageData2: ImageData = originalImmutableImage.image.getImageData()
                 if width > 0 and height > 0:
-                    imageData: ImageData = imageData2.scaledTo(width, height)
-                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    let imageData: ImageData = imageData2.scaledTo(width, height)
+                    image = newSwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
                 else:
-                    self.logUtil.putF(self.UNABLE, self, self.commonStrings.CONSTRUCTOR)
-                    image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage))
+                    this.logUtil.putF(this.UNABLE, this, this.commonStrings.CONSTRUCTOR)
+                    image = newSwtImmutableImage(originalImmutableImage.getName(), newPostLoadSwtImmutableImageProcessor(originalImmutableImage))
             else:
-                image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage))
-        image = self.openGLUtil.addImage(image)
+                image = newSwtImmutableImage(originalImmutableImage.getName(), newPostLoadSwtImmutableImageProcessor(originalImmutableImage))
+        image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
-    
 
-    # throws Exception
-    def createImage2(self, originalImage: Image, width: int, height: int, mutable: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.image.opengles.OpenGLESDeviceImageTranslate import OpenGLESDeviceImageTranslate
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from org.allbinary.image.opengles.OpenGLESImageProperties import OpenGLESImageProperties
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.microemu.app.ui.swt.SwtDeviceComponent import SwtDeviceComponent
-        from org.microemu.device.swt.PostLoadSwtImmutableImageProcessor import PostLoadSwtImmutableImageProcessor
-        from org.microemu.device.swt.PostLoadSwtMutableImageProcessor import PostLoadSwtMutableImageProcessor
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        originalImage2: Image = originalImage
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.} =
+        var originalImage2: Image = originalImage
+        if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
+            this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        image: Image = None
-        if self.features.isFeature(self.openGLFeatureFactory.OPENGL):
-            displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+        var image: Image = nil
+        if this.features.isFeature(this.openGLFeatureFactory.OPENGL):
+            let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
             if originalImage.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (originalImage)
-                openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
-                openGLWidth: int = openGLESImage.openGLBitmap.getWidth()
-                openGLHeight: int = openGLESImage.openGLBitmap.getHeight()
-                openGLESImageProperties.scaleX2 = ((float(width)) / float(openGLWidth))
+                let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)
+                let openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
+                let openGLWidth: int32 = openGLESImage.openGLBitmap.getWidth()
+                let openGLHeight: int32 = openGLESImage.openGLBitmap.getHeight()
+                openGLESImageProperties.scaleX2 = ((float32(width)) / float32(openGLWidth))
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = ((float(height)) / float(openGLHeight))
+                openGLESImageProperties.scaleY2 = ((float32(height)) / float32(openGLHeight))
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
-                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
-                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
-                if originalImage.getHeight() % 2 != 0:
-                    openGLESImageProperties.scaleX2 += 1.0 / float(openGLWidth)
-                    openGLESImageProperties.scaleY2 += 1.0 / float(openGLHeight)
-                image = openGLESImage
+                openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75'f32
+                openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75'f32
+                if originalImage.getHeight() mod 2 != 0:
+                    openGLESImageProperties.scaleX2 = openGLESImageProperties.scaleX2 + 1.0'f32 / float32(openGLWidth)
+                    openGLESImageProperties.scaleY2 = openGLESImageProperties.scaleY2 + 1.0'f32 / float32(openGLHeight)
+                image = SwtOpenGLESImageBridge.asImage(openGLESImage)
             else:
                 image = originalImage
-                openGLESImage: OpenGLESImage = self.openGLUtil.addImage(image)
-                openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
-                openGLESImageProperties.scaleX2 = float(((float(width)) / openGLESImage.getWidth()))
+                let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(this.openGLUtil, image))
+                let openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
+                openGLESImageProperties.scaleX2 = ((float32(width)) / float32(openGLESImage.getWidth()))
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = float(((float(height)) / openGLESImage.getHeight()))
+                openGLESImageProperties.scaleY2 = ((float32(height)) / float32(openGLESImage.getHeight()))
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
-                if image.getName().startsWith(self.INFORMATION):
-                    openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate()
-                    openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4 / openGLESImageProperties.scaleX
-                    openGLESDeviceImageTranslate.translateY = displayInfoSingleton.getLastHeight() / 4 / openGLESImageProperties.scaleY
-                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25
-                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25
+                if image.getName().startsWith(this.INFORMATION):
+                    openGLESImage.openGLESImageTranslate = newOpenGLESDeviceImageTranslate()
+                    let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = OpenGLESDeviceImageTranslate(JObject(openGLESImage.openGLESImageTranslate))
+                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4'f32 / openGLESImageProperties.scaleX
+                    openGLESDeviceImageTranslate.translateY = displayInfoSingleton.getLastHeight() div 4 / openGLESImageProperties.scaleY
+                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25'f32
+                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25'f32
                 else:
-                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75
-                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75
-                    if image.getName().startsWith(self.LEADERBOARD):
-                        openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate()
-                        openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                        openGLESDeviceImageTranslate.translateX = -displayInfoSingleton.getLastWidth() / 40 / openGLESImageProperties.scaleX
-                    if image.getName().startsWith(self.LEADERBOARD):
-                        pass
+                    openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75'f32
+                    openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75'f32
+                    if image.getName().startsWith(this.LEADERBOARD):
+                        openGLESImage.openGLESImageTranslate = newOpenGLESDeviceImageTranslate()
+                        let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = OpenGLESDeviceImageTranslate(JObject(openGLESImage.openGLESImageTranslate))
+                        openGLESDeviceImageTranslate.translateX = -displayInfoSingleton.getLastWidth() div 40 / openGLESImageProperties.scaleX
+                    if image.getName().startsWith(this.LEADERBOARD):
+                        discard
                     else:
-                        openGLESImageProperties.scaleX = 1.0
-                        openGLESImageProperties.scaleY = 1.0
-                image = openGLESImage
+                        openGLESImageProperties.scaleX = 1.0'f32
+                        openGLESImageProperties.scaleY = 1.0'f32
+                image = SwtOpenGLESImageBridge.asImage(openGLESImage)
         else:
             if originalImage2.isMutable() and mutable:
-                originalMutableImage: SwtMutableImage = originalImage2
-                if originalMutableImage.getImage() is not None:
-                    imageData2: ImageData = originalMutableImage.image.getImageData()
-                    imageData: ImageData = imageData2.scaledTo(width, height)
-                    image = SwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                let originalMutableImage: SwtMutableImage = SwtMutableImage(JObject(originalImage2))
+                if (not jIsNil(originalMutableImage.getImage())):
+                    let imageData2: ImageData = originalMutableImage.image.getImageData()
+                    let imageData: ImageData = imageData2.scaledTo(width, height)
+                    image = newSwtMutableImage(SwtDeviceComponent.createImage(imageData))
                 else:
-                    image = SwtMutableImage(originalMutableImage.getName(), PostLoadSwtMutableImageProcessor(originalMutableImage))
+                    image = newSwtMutableImage(originalMutableImage.getName(), newPostLoadSwtMutableImageProcessor(originalMutableImage))
             else:
-                originalImmutableImage: SwtImmutableImage = originalImage2
-                if originalImmutableImage.getImage() is not None:
-                    imageData2: ImageData = originalImmutableImage.image.getImageData()
-                    imageData: ImageData = imageData2.scaledTo(width, height)
-                    image = SwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                let originalImmutableImage: SwtImmutableImage = SwtImmutableImage(JObject(originalImage2))
+                if (not jIsNil(originalImmutableImage.getImage())):
+                    let imageData2: ImageData = originalImmutableImage.image.getImageData()
+                    let imageData: ImageData = imageData2.scaledTo(width, height)
+                    image = newSwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
                 else:
-                    image = SwtImmutableImage(originalImmutableImage.getName(), PostLoadSwtImmutableImageProcessor(originalImmutableImage))
-            image = self.openGLUtil.addImage(image)
+                    image = newSwtImmutableImage(originalImmutableImage.getName(), newPostLoadSwtImmutableImageProcessor(originalImmutableImage))
+            image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
         return image
-    
 
-    # throws Exception
-    def createImageScale(self, originalImage: Image, canvasScale: float, resize: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.} =
+        if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
+            this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        newWidth: int = int((originalImage.getWidth() * canvasScale))
-        newHeight: int = int((originalImage.getHeight() * canvasScale))
+        var newWidth: int32 = jToInt32(float64((float32(originalImage.getWidth()) * canvasScale)))
+        var newHeight: int32 = jToInt32(float64((float32(originalImage.getHeight()) * canvasScale)))
         if resize:
             if newWidth < newHeight:
                 newWidth = newHeight
             if newHeight < newWidth:
                 newHeight = newWidth
-        image: Image = self.createImageWH(originalImage, newWidth, newHeight, True)
+        let image: Image = this.createImageWH(originalImage, newWidth, newHeight, true)
         if image.isMutable():
-            originalImageData: ImageData = (originalImage.getImage()).getImageData()
-            mutableImage2: SwtMutableImage = image
-            halfWidthDelta: int = (newWidth - originalImage.getWidth()) / 2
-            halfHeightDelta: int = (newHeight - originalImage.getHeight()) / 2
-            originalPixelArray: list[int] = [0] * (originalImage.getWidth() * originalImage.getHeight())
-            newPixelArray: list[int] = [0] * (image.getWidth() * image.getHeight())
-            width: int = originalImage.getWidth()
-            height: int = originalImage.getHeight()
-            for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
-            for index in range(halfWidthDelta, width):
-                for index2 in range(halfHeightDelta, height):
-                    newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
-            (mutableImage2.getImage()).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
+            var originalImageData: ImageData = (Image(JObject(originalImage.getImage()))).getImageData()
+            let mutableImage2: SwtMutableImage = SwtMutableImage(JObject(image))
+            let halfWidthDelta: int32 = (newWidth -% originalImage.getWidth()) div 2
+            let halfHeightDelta: int32 = (newHeight -% originalImage.getHeight()) div 2
+            let originalPixelArray: JArray[int32] = newJArray[int32](originalImage.getWidth() *% originalImage.getHeight(), default(int32))
+            let newPixelArray: JArray[int32] = newJArray[int32](image.getWidth() *% image.getHeight(), default(int32))
+            let width: int32 = originalImage.getWidth()
+            let height: int32 = originalImage.getHeight()
+            block:
+                var i: int32 = 0
+                while i < height:
+                    defer: i = i +% 1
+                    originalImageData.getPixels(0, i, width, originalPixelArray, (i *% width))
+            block:
+                var index: int32 = halfWidthDelta
+                while index < width:
+                    defer: index = index +% 1
+                    block:
+                        var index2: int32 = halfHeightDelta
+                        while index2 < height:
+                            defer: index2 = index2 +% 1
+                            newPixelArray[index +% (index2 *% width)] = originalPixelArray[(index -% halfWidthDelta) +% ((index2 -% halfHeightDelta) *% width)]
+            (Image(JObject(mutableImage2.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
             return image
         else:
-            originalImmutableImage: SwtImmutableImage = image
-            originalImageData: ImageData = (originalImage.getImage()).getImageData()
-            halfWidthDelta: int = (newWidth - originalImage.getWidth()) / 2
-            halfHeightDelta: int = (newHeight - originalImage.getHeight()) / 2
-            originalPixelArray: list[int] = [0] * (originalImage.getWidth() * originalImage.getHeight())
-            newPixelArray: list[int] = [0] * (image.getWidth() * image.getHeight())
-            width: int = originalImage.getWidth()
-            height: int = originalImage.getHeight()
-            for i in range(0, height):
-                originalImageData.getPixels(0, i, width, originalPixelArray, (i * width))
-            for index in range(halfWidthDelta, width):
-                for index2 in range(halfHeightDelta, height):
-                    newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)]
-            (originalImmutableImage.getImage()).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
+            let originalImmutableImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
+            var originalImageData: ImageData = (Image(JObject(originalImage.getImage()))).getImageData()
+            let halfWidthDelta: int32 = (newWidth -% originalImage.getWidth()) div 2
+            let halfHeightDelta: int32 = (newHeight -% originalImage.getHeight()) div 2
+            let originalPixelArray: JArray[int32] = newJArray[int32](originalImage.getWidth() *% originalImage.getHeight(), default(int32))
+            let newPixelArray: JArray[int32] = newJArray[int32](image.getWidth() *% image.getHeight(), default(int32))
+            let width: int32 = originalImage.getWidth()
+            let height: int32 = originalImage.getHeight()
+            block:
+                var i: int32 = 0
+                while i < height:
+                    defer: i = i +% 1
+                    originalImageData.getPixels(0, i, width, originalPixelArray, (i *% width))
+            block:
+                var index: int32 = halfWidthDelta
+                while index < width:
+                    defer: index = index +% 1
+                    block:
+                        var index2: int32 = halfHeightDelta
+                        while index2 < height:
+                            defer: index2 = index2 +% 1
+                            newPixelArray[index +% (index2 *% width)] = originalPixelArray[(index -% halfWidthDelta) +% ((index2 -% halfHeightDelta) *% width)]
+            (Image(JObject(originalImmutableImage.getImage()))).getImageData().setPixels(0, 0, image.getWidth(), newPixelArray, 0)
             return image
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-# from org.allbinary.graphics.opengles.OpenGLUtil import OpenGLUtil
-# from org.allbinary.image.opengles.OpenGLESDeviceImageTranslate import OpenGLESDeviceImageTranslate
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-# from org.allbinary.image.opengles.OpenGLESImageExclusionUtil import OpenGLESImageExclusionUtil
-# from org.allbinary.image.opengles.OpenGLESImageProperties import OpenGLESImageProperties
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.eclipse.swt.graphics.ImageData import ImageData
-# from org.microemu.app.ui.swt.SwtDeviceComponent import SwtDeviceComponent
-# from org.microemu.device.swt.PostLoadSwtImmutableImageProcessor import PostLoadSwtImmutableImageProcessor
-# from org.microemu.device.swt.PostLoadSwtMutableImageProcessor import PostLoadSwtMutableImageProcessor
-# from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-# from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-
-
-def _ImageCopyUtil_instance() -> object:
-    return ImageCopyUtil()
-
-lazy_static(ImageCopyUtil, "instance", _ImageCopyUtil_instance)
 

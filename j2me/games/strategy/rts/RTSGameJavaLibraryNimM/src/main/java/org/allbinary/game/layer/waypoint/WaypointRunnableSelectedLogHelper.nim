@@ -1,61 +1,74 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-# 
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-# 
-# Created By: Travis Berthelot 
-#  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+  
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+  
+  Created By: Travis Berthelot 
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper as WaypointRunnableLogHelperModule
+export WaypointRunnableLogHelperModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
+type
+    WaypointRunnableSelectedLogHelper* = ref object of WaypointRunnableLogHelper
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
 
+proc newWaypointRunnableSelectedLogHelper*(): WaypointRunnableSelectedLogHelper
+proc getInstance*(t: typedesc[WaypointRunnableSelectedLogHelper]): WaypointRunnableSelectedLogHelper {.discardable.}
+method start*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface)
+method `end`*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface)
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
-class WaypointRunnableSelectedLogHelper(WaypointRunnableLogHelper):
-    instanceC: WaypointRunnableSelectedLogHelper = None
+var WaypointRunnableSelectedLogHelper_instanceCValue: WaypointRunnableSelectedLogHelper
+var WaypointRunnableSelectedLogHelper_instanceCSet = false
+proc instanceC*(t: typedesc[WaypointRunnableSelectedLogHelper]): WaypointRunnableSelectedLogHelper =
+    if not WaypointRunnableSelectedLogHelper_instanceCSet:
+        WaypointRunnableSelectedLogHelper_instanceCSet = true
+        WaypointRunnableSelectedLogHelper_instanceCValue = newWaypointRunnableSelectedLogHelper()
+    WaypointRunnableSelectedLogHelper_instanceCValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsWaypointRunnableSelectedLogHelper(this: WaypointRunnableSelectedLogHelper) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initWaypointRunnableSelectedLogHelper*(this: WaypointRunnableSelectedLogHelper) =
+    initWaypointRunnableLogHelper(this)
+    this.initFieldsWaypointRunnableSelectedLogHelper()
 
-    @staticmethod
-    def getInstance() -> WaypointRunnableSelectedLogHelper:
+proc newWaypointRunnableSelectedLogHelper*(): WaypointRunnableSelectedLogHelper =
+    result = WaypointRunnableSelectedLogHelper()
+    initWaypointRunnableSelectedLogHelper(result)
+
+proc getInstance*(t: typedesc[WaypointRunnableSelectedLogHelper]): WaypointRunnableSelectedLogHelper {.discardable.} =
         return WaypointRunnableSelectedLogHelper.instanceC
-    
 
-    def start(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(self.commonStrings.START_RUNNABLE)), self, self.commonStrings.RUN)
-    
+method start*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) =
+        this.logUtil.putF(newStringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.START_RUNNABLE).toString(), this, this.commonStrings.RUN)
 
-    def end(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        self.logUtil.putF(str(StringMaker().append(pathFindingLayerInterface.getName()).append(self.commonStrings.END_RUNNABLE)), self, self.commonStrings.RUN)
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
+method `end`*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) =
+        this.logUtil.putF(newStringMaker().append(pathFindingLayerInterface.getName()).append(this.commonStrings.END_RUNNABLE).toString(), this, this.commonStrings.RUN)
 
-
-def _WaypointRunnableSelectedLogHelper_instanceC() -> object:
-    return WaypointRunnableSelectedLogHelper()
-
-lazy_static(WaypointRunnableSelectedLogHelper, "instanceC", _WaypointRunnableSelectedLogHelper_instanceC)
+when declared(newWaypointRunnableSelectedLogHelperHook0):
+    newWaypointRunnableSelectedLogHelperHook0 = proc (): WaypointRunnableLogHelper = newWaypointRunnableSelectedLogHelper()
 

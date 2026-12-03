@@ -1,65 +1,75 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior as CollidableDestroyableDamageableBehaviorModule
+export CollidableDestroyableDamageableBehaviorModule
+import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule
+export CollidableCompositeLayerModule
 
-from org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
+type
+    CollidableRTSBehavior* = ref object of CollidableDestroyableDamageableBehavior
+
+proc newCollidableRTSBehavior*(collidable: bool): CollidableRTSBehavior
+proc initCollidableRTSBehavior*(this: CollidableRTSBehavior, collidable: bool)
+method isCollision*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): bool {.discardable.}
+method collide*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer)
+method collideNone*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableCompositeLayer) {.base.}
+import org/allbinary/game/collision/CollisionType as CollisionTypeModule
+export CollisionTypeModule
+import org/allbinary/game/collision/CollisionTypeFactory as CollisionTypeFactoryModule
+export CollisionTypeFactoryModule
 
 
-class CollidableRTSBehavior(CollidableDestroyableDamageableBehavior):
-    
+proc initCollidableRTSBehavior*(this: CollidableRTSBehavior, collidable: bool) =
+        initCollidableDestroyableDamageableBehavior(this, collidable)
 
-    def __init__(self, collidable: bool) -> None:
-        super().__init__(collidable)
-    
+proc newCollidableRTSBehavior*(collidable: bool): CollidableRTSBehavior =
+    result = CollidableRTSBehavior()
+    initCollidableRTSBehavior(result, collidable)
 
-    def isCollision(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> bool:
-        from org.allbinary.game.collision.CollisionType import CollisionType
-        from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
-        collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
-        collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
-            pass
-        elif collisionType == collisionTypeFactory.COLLISION:
-            return super().isCollision(ownerLayer, collidableInterfaceCompositeInterface)
+method isCollision*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): bool {.discardable.} =
+        let collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
+        let collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        if (jSame(collisionType, collisionTypeFactory.PICKUP)):
+            discard
+        elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
+            return procCall CollidableDestroyableDamageableBehavior(this).isCollision(ownerLayer, collidableInterfaceCompositeInterface)
         else:
             if collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP() or collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP() or collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2() or collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2():
-                return False
+                return false
             else:
-                return True
-        return False
-    
+                return true
+        return false
 
-    # throws Exception
-    def collide(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.collision.CollisionType import CollisionType
-        from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
-        collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
-        collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
-            pass
-        elif collisionType == collisionTypeFactory.COLLISION:
-            super().collide(ownerLayer, collidableInterfaceCompositeInterface)
+method collide*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =
+        let collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
+        let collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        if (jSame(collisionType, collisionTypeFactory.PICKUP)):
+            discard
+        elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
+            jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface))
         else:
-            self.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
-    
+            this.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
 
-    # throws Exception
-    def collideNone(self, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableCompositeLayer) -> None:
-        pass
-# from org.allbinary.game.collision.CollisionType import CollisionType
-# from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
+method collideNone*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableCompositeLayer) {.base.} =
+        discard
 
+when declared(newCollidableRTSBehaviorHook1):
+    newCollidableRTSBehaviorHook1 = proc (collidable: bool): CollidableDestroyableDamageableBehavior = newCollidableRTSBehavior(collidable)
 

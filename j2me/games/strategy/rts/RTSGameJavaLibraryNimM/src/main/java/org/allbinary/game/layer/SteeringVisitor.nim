@@ -1,39 +1,53 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/util/visitor/Visitor as VisitorModule
+export VisitorModule
 
-from org.allbinary.logic.util.visitor.Visitor import Visitor
+type
+    SteeringVisitor* = ref object of Visitor
+        list*: BasicArrayList
+
+proc newSteeringVisitor*(): SteeringVisitor
+method getList*(this: SteeringVisitor): BasicArrayList {.base, discardable.}
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
 
-class SteeringVisitor(Visitor):
+# Java field initializers run after the base initializer
+proc initFieldsSteeringVisitor(this: SteeringVisitor) =
+    this.list = newBasicArrayListD()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.list_: BasicArrayList = BasicArrayListD()
+proc initSteeringVisitor*(this: SteeringVisitor) =
+    initVisitor(this)
+    this.initFieldsSteeringVisitor()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newSteeringVisitor*(): SteeringVisitor =
+    result = SteeringVisitor()
+    initSteeringVisitor(result)
 
-    def getList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.list_
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
+method getList*(this: SteeringVisitor): BasicArrayList {.base, discardable.} =
+        return this.list
 
+when declared(newSteeringVisitorHook0):
+    newSteeringVisitorHook0 = proc (): Visitor = newSteeringVisitor()
 

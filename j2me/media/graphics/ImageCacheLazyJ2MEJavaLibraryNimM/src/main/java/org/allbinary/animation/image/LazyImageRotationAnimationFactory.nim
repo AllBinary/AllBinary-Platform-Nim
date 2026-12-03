@@ -1,62 +1,77 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/animation/Animation as AnimationModule
+export AnimationModule
+import org/allbinary/animation/AnimationInterfaceFactoryInterface as AnimationInterfaceFactoryInterfaceModule
+export AnimationInterfaceFactoryInterfaceModule
+import org/allbinary/media/ScaleProperties as ScalePropertiesModule
+export ScalePropertiesModule
+import org/allbinary/animation/image/BaseImageAnimationFactory as BaseImageAnimationFactoryModule
+export BaseImageAnimationFactoryModule
 
-from org.allbinary.animation.AnimationInterfaceFactoryInterface import AnimationInterfaceFactoryInterface
+type
+    LazyImageRotationAnimationFactory* = ref object of AnimationInterfaceFactoryInterface
+        layoutIndex*: int32
+        animationInterfaceFactoryInterface*: BaseImageAnimationFactory
+        scaleProperties*: ScaleProperties
+
+proc newLazyImageRotationAnimationFactory*(layoutIndex: int32, associatedLazyAnimationId: int32, animationInterfaceFactoryInterface: BaseImageAnimationFactory): LazyImageRotationAnimationFactory
+proc initLazyImageRotationAnimationFactory*(this: LazyImageRotationAnimationFactory, layoutIndex: int32, associatedLazyAnimationId: int32, animationInterfaceFactoryInterface: BaseImageAnimationFactory)
+method getInstance*(this: LazyImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
+method setInitialScale*(this: LazyImageRotationAnimationFactory, scaleProperties: ScaleProperties)
+import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
+export AnimationBehaviorFactoryModule
+import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
+export ImageCacheFactoryModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/animation/image/LazyImageRotationAnimation as LazyImageRotationAnimationModule
+export LazyImageRotationAnimationModule
 
 
-class LazyImageRotationAnimationFactory(AnimationInterfaceFactoryInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.media.ScaleProperties import ScaleProperties
-        self.layoutIndex: int = None
-        self.animationInterfaceFactoryInterface: BaseImageAnimationFactory = None
-        self.scaleProperties: ScaleProperties = ScaleProperties.instance
+# Java field initializers run after the base initializer
+proc initFieldsLazyImageRotationAnimationFactory(this: LazyImageRotationAnimationFactory) =
     
-
-    def __init__(self, layoutIndex: int, associatedLazyAnimationId: int, animationInterfaceFactoryInterface: BaseImageAnimationFactory) -> None:
-        from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-        from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        self._init_fields()
-        self.layoutIndex = layoutIndex
-        self.animationInterfaceFactoryInterface = animationInterfaceFactoryInterface
-        ImageCacheFactory.getInstance().hasAnyLazyAnimationFactories = True
-        if self.animationInterfaceFactoryInterface.animationBehaviorFactory == AnimationBehaviorFactory.getInstance():
-            ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", self)
     
+    this.scaleProperties = ScaleProperties.instance
+    discard
 
-    # throws Exception
-    def getInstance(self, instanceId: int) -> Animation:
-        from org.allbinary.animation.image.LazyImageRotationAnimation import LazyImageRotationAnimation
-        from org.allbinary.animation.Animation import Animation
-        if self.animationInterfaceFactoryInterface.getImage().isReady():
-            self.animationInterfaceFactoryInterface.setInitialScale(self.scaleProperties)
-            return self.animationInterfaceFactoryInterface.getInstance(instanceId)
+proc initLazyImageRotationAnimationFactory*(this: LazyImageRotationAnimationFactory, layoutIndex: int32, associatedLazyAnimationId: int32, animationInterfaceFactoryInterface: BaseImageAnimationFactory) =
+        this.initFieldsLazyImageRotationAnimationFactory()
+        this.layoutIndex = layoutIndex
+        this.animationInterfaceFactoryInterface = animationInterfaceFactoryInterface
+        ImageCacheFactory.getInstance().hasAnyLazyAnimationFactories = true
+        if this.animationInterfaceFactoryInterface.animationBehaviorFactory == AnimationBehaviorFactory.getInstance():
+            ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
+
+proc newLazyImageRotationAnimationFactory*(layoutIndex: int32, associatedLazyAnimationId: int32, animationInterfaceFactoryInterface: BaseImageAnimationFactory): LazyImageRotationAnimationFactory =
+    result = LazyImageRotationAnimationFactory()
+    initLazyImageRotationAnimationFactory(result, layoutIndex, associatedLazyAnimationId, animationInterfaceFactoryInterface)
+
+method getInstance*(this: LazyImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =
+        if this.animationInterfaceFactoryInterface.getImage().isReady():
+            this.animationInterfaceFactoryInterface.setInitialScale(this.scaleProperties)
+            return this.animationInterfaceFactoryInterface.getInstance(instanceId)
         else:
-            return LazyImageRotationAnimation(self.layoutIndex, instanceId, self.scaleProperties, self.animationInterfaceFactoryInterface, self.animationInterfaceFactoryInterface.animationBehaviorFactory.getOrCreateInstance())
-    
+            return newLazyImageRotationAnimation(this.layoutIndex, instanceId, this.scaleProperties, this.animationInterfaceFactoryInterface, this.animationInterfaceFactoryInterface.animationBehaviorFactory.getOrCreateInstance())
 
-    def setInitialScale(self, scaleProperties: ScaleProperties) -> None:
-        from org.allbinary.media.ScaleProperties import ScaleProperties
-        self.scaleProperties = scaleProperties
-# from org.allbinary.animation.Animation import Animation
-# from org.allbinary.animation.AnimationBehaviorFactory import AnimationBehaviorFactory
-# from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.media.ScaleProperties import ScaleProperties
-
+method setInitialScale*(this: LazyImageRotationAnimationFactory, scaleProperties: ScaleProperties) =
+        this.scaleProperties = scaleProperties
 

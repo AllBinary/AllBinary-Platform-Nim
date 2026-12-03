@@ -1,71 +1,60 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    RTSInterface* = ref object of JObject
 
 
+method isSelfUpgradeable*(this: RTSInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isSelfUpgradeable")
 
-# Java interface
-class RTSInterface:
-    
+method isCompleted*(this: RTSInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isCompleted")
 
-    def isSelfUpgradeable(self) -> bool:
-        raise NotImplementedError()
-    
+method getPercentComplete*(this: RTSInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPercentComplete")
 
-    def isCompleted(self) -> bool:
-        raise NotImplementedError()
-    
+method getLevel*(this: RTSInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getLevel")
 
-    def getPercentComplete(self) -> int:
-        raise NotImplementedError()
-    
+method getMaxLevel*(this: RTSInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMaxLevel")
 
-    def getLevel(self) -> int:
-        raise NotImplementedError()
-    
+method getCost*(this: RTSInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCost")
 
-    def getMaxLevel(self) -> int:
-        raise NotImplementedError()
-    
+method downgrade*(this: RTSInterface) {.base.} =
+        raise newJException("AbstractMethodError", "downgrade")
 
-    def getCost(self) -> int:
-        raise NotImplementedError()
-    
+method getDowngradeCost*(this: RTSInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getDowngradeCost")
 
-    def downgrade(self) -> None:
-        raise NotImplementedError()
-    
+method isDowngradeable*(this: RTSInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isDowngradeable")
 
-    def getDowngradeCost(self) -> int:
-        raise NotImplementedError()
-    
+method getUpgradeCost*(this: RTSInterface): int32 {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getUpgradeCost")
 
-    def isDowngradeable(self) -> bool:
-        raise NotImplementedError()
-    
+method isUpgradeable*(this: RTSInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "isUpgradeable")
 
-    def getUpgradeCost(self) -> int:
-        raise NotImplementedError()
-    
-
-    def isUpgradeable(self) -> bool:
-        raise NotImplementedError()
-    
-
-    def upgrade(self) -> None:
-        raise NotImplementedError()
-
+method upgrade*(this: RTSInterface) {.base.} =
+        raise newJException("AbstractMethodError", "upgrade")
 

@@ -1,39 +1,54 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+type
+    RaceTrackGeographicMapCellType* = ref object of GeographicMapCellType
+        name*: string
+        travelCost*: int32
+
+proc newRaceTrackGeographicMapCellType*(name: string, `type`: int32, travelCost: int32, reset: int32): RaceTrackGeographicMapCellType
+proc initRaceTrackGeographicMapCellType*(this: RaceTrackGeographicMapCellType, name: string, `type`: int32, travelCost: int32, reset: int32)
+method getTravelCost*(this: RaceTrackGeographicMapCellType): int32 {.base, discardable.}
 
 
-class RaceTrackGeographicMapCellType(GeographicMapCellType):
-
-    def _init_fields(self) -> None:
-        self.name: str = None
-        self.travelCost: int = None
+# Java field initializers run after the base initializer
+proc initFieldsRaceTrackGeographicMapCellType(this: RaceTrackGeographicMapCellType) =
     
-
-    def __init__(self, name: str, type_: int, travelCost: int, reset: int) -> None:
-        super().__init__(type_, reset)
-        self._init_fields()
-        self.name = name
-        self.travelCost = travelCost
     
+    discard
 
-    def getTravelCost(self) -> int:
-        return self.travelCost
-# from org.allbinary.string.CommonStrings import CommonStrings
+proc initRaceTrackGeographicMapCellType*(this: RaceTrackGeographicMapCellType, name: string, `type`: int32, travelCost: int32, reset: int32) =
+        initGeographicMapCellType(this, `type`, reset)
+        this.initFieldsRaceTrackGeographicMapCellType()
+        this.name = name
+        this.travelCost = travelCost
 
+proc newRaceTrackGeographicMapCellType*(name: string, `type`: int32, travelCost: int32, reset: int32): RaceTrackGeographicMapCellType =
+    result = RaceTrackGeographicMapCellType()
+    initRaceTrackGeographicMapCellType(result, name, `type`, travelCost, reset)
+
+method getTravelCost*(this: RaceTrackGeographicMapCellType): int32 {.base, discardable.} =
+        return this.travelCost
+
+when declared(newRaceTrackGeographicMapCellTypeHook4):
+    newRaceTrackGeographicMapCellTypeHook4 = proc (name: string, `type`: int32, travelCost: int32, reset: int32): GeographicMapCellType = newRaceTrackGeographicMapCellType(name, `type`, travelCost, reset)
 

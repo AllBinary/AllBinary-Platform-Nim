@@ -1,44 +1,50 @@
 # Generated Code Do Not Modify
 # package org.platform.opengl
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/nio/ByteBuffer as ByteBufferModule
+export ByteBufferModule
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import org/allbinary/graphics/OpenGLBitmap as OpenGLBitmapModule
+export OpenGLBitmapModule
+import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
+export OpenGLESImageModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLGLUUtils* = ref object of JObject
 
+proc newOpenGLGLUUtils*(): OpenGLGLUUtils
+proc getInstance*(t: typedesc[OpenGLGLUUtils]): OpenGLGLUUtils {.discardable.}
+method makeByteBuffer*(this: OpenGLGLUUtils, bmp: OpenGLBitmap, flip: bool): ByteBuffer {.base, discardable.}
+method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: int32, level: int32, generateMipMap: bool, openGLESImage: OpenGLESImage, border: int32, flip: bool) {.base.}
+method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: int32, level: int32, generateMipMap: bool, bitmap: OpenGLBitmap, border: int32, flip: bool) {.base.}
 
-class OpenGLGLUUtils:
-    instance: OpenGLGLUUtils = None
-    
+var OpenGLGLUUtils_instanceValue: OpenGLGLUUtils
+var OpenGLGLUUtils_instanceSet = false
+proc instance*(t: typedesc[OpenGLGLUUtils]): OpenGLGLUUtils =
+    if not OpenGLGLUUtils_instanceSet:
+        OpenGLGLUUtils_instanceSet = true
+        OpenGLGLUUtils_instanceValue = newOpenGLGLUUtils()
+    OpenGLGLUUtils_instanceValue
 
-    @staticmethod
-    def getInstance() -> OpenGLGLUUtils:
+proc initOpenGLGLUUtils*(this: OpenGLGLUUtils) =
+    discard
+
+proc newOpenGLGLUUtils*(): OpenGLGLUUtils =
+    result = OpenGLGLUUtils()
+    initOpenGLGLUUtils(result)
+
+proc getInstance*(t: typedesc[OpenGLGLUUtils]): OpenGLGLUUtils {.discardable.} =
         return OpenGLGLUUtils.instance
-    
 
-    def makeByteBuffer(self, bmp: OpenGLBitmap, flip: bool) -> ByteBuffer:
-        from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-        raise RuntimeError()
-    
+method makeByteBuffer*(this: OpenGLGLUUtils, bmp: OpenGLBitmap, flip: bool): ByteBuffer {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def texImage2D(self, gl: GL10, glVersion: str, target: int, level: int, generateMipMap: bool, openGLESImage: OpenGLESImage, border: int, flip: bool) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        raise RuntimeError()
-    
+method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: int32, level: int32, generateMipMap: bool, openGLESImage: OpenGLESImage, border: int32, flip: bool) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    # Java overloaded method: Python keeps the last definition
-    def texImage2D(self, gl: GL10, glVersion: str, target: int, level: int, generateMipMap: bool, bitmap: OpenGLBitmap, border: int, flip: bool) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-        raise RuntimeError()
-# from java.nio.ByteBuffer import ByteBuffer
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from org.allbinary.graphics.OpenGLBitmap import OpenGLBitmap
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-
-
-def _OpenGLGLUUtils_instance() -> object:
-    return OpenGLGLUUtils()
-
-lazy_static(OpenGLGLUUtils, "instance", _OpenGLGLUUtils_instance)
+method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: int32, level: int32, generateMipMap: bool, bitmap: OpenGLBitmap, border: int32, flip: bool) {.base.} =
+        raise newJException("RuntimeException", "")
 

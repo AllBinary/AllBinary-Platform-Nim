@@ -1,207 +1,206 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/animation/caption/CaptionAnimationHelperBase as CaptionAnimationHelperBaseModule
+export CaptionAnimationHelperBaseModule
+import org/allbinary/game/identification/Group as GroupModule
+export GroupModule
+import org/allbinary/game/layer/waypoint/Waypoint2LogHelper as Waypoint2LogHelperModule
+export Waypoint2LogHelperModule
+import org/allbinary/game/layer/waypoint/WaypointLogHelper as WaypointLogHelperModule
+export WaypointLogHelperModule
+import org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper as WaypointRunnableLogHelperModule
+export WaypointRunnableLogHelperModule
+import org/allbinary/game/tracking/TrackingEvent as TrackingEventModule
+export TrackingEventModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/game/layer/GeographicMapCellPositionAreaBase as GeographicMapCellPositionAreaBaseModule
+export GeographicMapCellPositionAreaBaseModule
+import org/allbinary/game/layer/SelectionHudPaintable as SelectionHudPaintableModule
+export SelectionHudPaintableModule
+import org/allbinary/game/layer/RTSLayer2LogHelper as RTSLayer2LogHelperModule
+export RTSLayer2LogHelperModule
+import org/allbinary/game/layer/WaypointBehaviorBase as WaypointBehaviorBaseModule
+export WaypointBehaviorBaseModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
+type
+    NullPathFindingLayer* = ref object of PathFindingLayerInterface
 
+proc newNullPathFindingLayer*(): NullPathFindingLayer
+method getName*(this: NullPathFindingLayer): string {.discardable.}
+method getEndGeographicMapCellPositionList*(this: NullPathFindingLayer): BasicArrayList {.discardable.}
+method shouldHandleStartSameAsEnd*(this: NullPathFindingLayer): bool {.discardable.}
+method getGeographicMapCellPositionArea*(this: NullPathFindingLayer): GeographicMapCellPositionAreaBase {.discardable.}
+method getHudPaintable*(this: NullPathFindingLayer): SelectionHudPaintable {.discardable.}
+method handleCost*(this: NullPathFindingLayer, ownerLayer: PathFindingLayerInterface)
+method getParentLayer*(this: NullPathFindingLayer): PathFindingLayerInterface {.discardable.}
+method getRTSLayer2LogHelper*(this: NullPathFindingLayer): RTSLayer2LogHelper {.discardable.}
+method setTarget*(this: NullPathFindingLayer, targetGameLayer: PathFindingLayerInterface)
+method init*(this: NullPathFindingLayer, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPositionBasicArrayList: BasicArrayList)
+method getMoveOutOfBuildAreaPath*(this: NullPathFindingLayer, geographicMapCellPosition: GeographicMapCellPosition): BasicArrayList {.discardable.}
+method setClosestGeographicMapCellHistory*(this: NullPathFindingLayer, pathsList: BasicArrayList)
+method teleportTo*(this: NullPathFindingLayer, geographicMapCellPosition: GeographicMapCellPosition)
+method setLoad*(this: NullPathFindingLayer, resource: int32)
+method getSurroundingGeographicMapCellPositionList*(this: NullPathFindingLayer): BasicArrayList {.discardable.}
+method isSelected*(this: NullPathFindingLayer): bool {.discardable.}
+method shouldAddWaypointFromBuilding*(this: NullPathFindingLayer): bool {.discardable.}
+method isShowMoreCaptionStates*(this: NullPathFindingLayer): bool {.discardable.}
+method trackTo*(this: NullPathFindingLayer, reason: string)
+method trackToDXY*(this: NullPathFindingLayer, dx: int32, dy: int32)
+method buildingChase*(this: NullPathFindingLayer, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): bool {.discardable.}
+method getTrackingEvent*(this: NullPathFindingLayer): TrackingEvent {.discardable.}
+method allStop*(this: NullPathFindingLayer)
+method isWaypointListEmptyOrOnlyTargets*(this: NullPathFindingLayer): bool {.discardable.}
+method getCurrentGeographicMapCellPosition*(this: NullPathFindingLayer): GeographicMapCellPosition {.discardable.}
+method getTopLeftGeographicMapCellPosition*(this: NullPathFindingLayer): GeographicMapCellPosition {.discardable.}
+method getCaptionAnimationHelper*(this: NullPathFindingLayer): CaptionAnimationHelperBase {.discardable.}
+method getWaypointBehavior*(this: NullPathFindingLayer): WaypointBehaviorBase {.discardable.}
+method getWaypointLogHelper*(this: NullPathFindingLayer): WaypointLogHelper {.discardable.}
+method getWaypoint2LogHelper*(this: NullPathFindingLayer): Waypoint2LogHelper {.discardable.}
+method getWaypointRunnableLogHelper*(this: NullPathFindingLayer): WaypointRunnableLogHelper {.discardable.}
+method getGroupInterface*(this: NullPathFindingLayer): JArray[Group] {.discardable.}
+method isDestroyed*(this: NullPathFindingLayer): bool {.discardable.}
+method getSourceId*(this: NullPathFindingLayer): int32 {.discardable.}
 
-class NullPathFindingLayer(PathFindingLayerInterface):
-    NULL_PATH_FINDING_LAYER: NullPathFindingLayer = None
-    
+var NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue: NullPathFindingLayer
+var NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet = false
+proc NULL_PATH_FINDING_LAYERStatic*(t: typedesc[NullPathFindingLayer]): NullPathFindingLayer =
+    if not NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet:
+        NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet = true
+        NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue = newNullPathFindingLayer()
+    NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue
 
-    def getName(self) -> str:
-        raise RuntimeError()
-    
+proc initNullPathFindingLayer*(this: NullPathFindingLayer) =
+    discard
 
-    # throws Exception
-    def getEndGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+proc newNullPathFindingLayer*(): NullPathFindingLayer =
+    result = NullPathFindingLayer()
+    initNullPathFindingLayer(result)
 
-    def shouldHandleStartSameAsEnd(self) -> bool:
-        raise RuntimeError()
-    
+method getName*(this: NullPathFindingLayer): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getGeographicMapCellPositionArea(self) -> GeographicMapCellPositionAreaBase:
-        raise RuntimeError()
-    
+method getEndGeographicMapCellPositionList*(this: NullPathFindingLayer): BasicArrayList {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getHudPaintable(self) -> SelectionHudPaintable:
-        raise RuntimeError()
-    
+method shouldHandleStartSameAsEnd*(this: NullPathFindingLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def handleCost(self, ownerLayer: PathFindingLayerInterface) -> None:
-        raise RuntimeError()
-    
+method getGeographicMapCellPositionArea*(this: NullPathFindingLayer): GeographicMapCellPositionAreaBase {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getParentLayer(self) -> PathFindingLayerInterface:
-        raise RuntimeError()
-    
+method getHudPaintable*(this: NullPathFindingLayer): SelectionHudPaintable {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getRTSLayer2LogHelper(self) -> RTSLayer2LogHelper:
-        raise RuntimeError()
-    
+method handleCost*(this: NullPathFindingLayer, ownerLayer: PathFindingLayerInterface) =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def setTarget(self, targetGameLayer: PathFindingLayerInterface) -> None:
-        raise RuntimeError()
-    
+method getParentLayer*(this: NullPathFindingLayer): PathFindingLayerInterface {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def init(self, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPositionBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method getRTSLayer2LogHelper*(this: NullPathFindingLayer): RTSLayer2LogHelper {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getMoveOutOfBuildAreaPath(self, geographicMapCellPosition: GeographicMapCellPosition) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method setTarget*(this: NullPathFindingLayer, targetGameLayer: PathFindingLayerInterface) =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def setClosestGeographicMapCellHistory(self, pathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method init*(this: NullPathFindingLayer, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPositionBasicArrayList: BasicArrayList) =
+        raise newJException("RuntimeException", "")
 
-    def teleportTo(self, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+method getMoveOutOfBuildAreaPath*(this: NullPathFindingLayer, geographicMapCellPosition: GeographicMapCellPosition): BasicArrayList {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def setLoad(self, resource: int) -> None:
-        raise RuntimeError()
-    
+method setClosestGeographicMapCellHistory*(this: NullPathFindingLayer, pathsList: BasicArrayList) =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def getSurroundingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method teleportTo*(this: NullPathFindingLayer, geographicMapCellPosition: GeographicMapCellPosition) =
+        raise newJException("RuntimeException", "")
 
-    def isSelected(self) -> bool:
-        raise RuntimeError()
-    
+method setLoad*(this: NullPathFindingLayer, resource: int32) =
+        raise newJException("RuntimeException", "")
 
-    def shouldAddWaypointFromBuilding(self) -> bool:
-        raise RuntimeError()
-    
+method getSurroundingGeographicMapCellPositionList*(this: NullPathFindingLayer): BasicArrayList {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isShowMoreCaptionStates(self) -> bool:
-        raise RuntimeError()
-    
+method isSelected*(this: NullPathFindingLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def trackTo(self, reason: str) -> None:
-        raise RuntimeError()
-    
+method shouldAddWaypointFromBuilding*(this: NullPathFindingLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def trackToDXY(self, dx: int, dy: int) -> None:
-        raise RuntimeError()
-    
+method isShowMoreCaptionStates*(this: NullPathFindingLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def buildingChase(self, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition) -> bool:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+method trackTo*(this: NullPathFindingLayer, reason: string) =
+        raise newJException("RuntimeException", "")
 
-    def getTrackingEvent(self) -> TrackingEvent:
-        from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-        raise RuntimeError()
-    
+method trackToDXY*(this: NullPathFindingLayer, dx: int32, dy: int32) =
+        raise newJException("RuntimeException", "")
 
-    def allStop(self) -> None:
-        raise RuntimeError()
-    
+method buildingChase*(this: NullPathFindingLayer, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isWaypointListEmptyOrOnlyTargets(self) -> bool:
-        raise RuntimeError()
-    
+method getTrackingEvent*(this: NullPathFindingLayer): TrackingEvent {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def getCurrentGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+method allStop*(this: NullPathFindingLayer) =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def getTopLeftGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+method isWaypointListEmptyOrOnlyTargets*(this: NullPathFindingLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getCaptionAnimationHelper(self) -> CaptionAnimationHelperBase:
-        from org.allbinary.animation.caption.CaptionAnimationHelperBase import CaptionAnimationHelperBase
-        raise RuntimeError()
-    
+method getCurrentGeographicMapCellPosition*(this: NullPathFindingLayer): GeographicMapCellPosition {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getWaypointBehavior(self) -> WaypointBehaviorBase:
-        raise RuntimeError()
-    
+method getTopLeftGeographicMapCellPosition*(this: NullPathFindingLayer): GeographicMapCellPosition {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getWaypointLogHelper(self) -> WaypointLogHelper:
-        from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-        raise RuntimeError()
-    
+method getCaptionAnimationHelper*(this: NullPathFindingLayer): CaptionAnimationHelperBase {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getWaypoint2LogHelper(self) -> Waypoint2LogHelper:
-        from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-        raise RuntimeError()
-    
+method getWaypointBehavior*(this: NullPathFindingLayer): WaypointBehaviorBase {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getWaypointRunnableLogHelper(self) -> WaypointRunnableLogHelper:
-        from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-        raise RuntimeError()
-    
+method getWaypointLogHelper*(this: NullPathFindingLayer): WaypointLogHelper {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getGroupInterface(self) -> list[Group]:
-        from org.allbinary.game.identification.Group import Group
-        raise RuntimeError()
-    
+method getWaypoint2LogHelper*(this: NullPathFindingLayer): Waypoint2LogHelper {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def isDestroyed(self) -> bool:
-        raise RuntimeError()
-    
+method getWaypointRunnableLogHelper*(this: NullPathFindingLayer): WaypointRunnableLogHelper {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getSourceId(self) -> int:
-        raise RuntimeError()
-# from org.allbinary.animation.caption.CaptionAnimationHelperBase import CaptionAnimationHelperBase
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.waypoint.Waypoint2LogHelper import Waypoint2LogHelper
-# from org.allbinary.game.layer.waypoint.WaypointLogHelper import WaypointLogHelper
-# from org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper import WaypointRunnableLogHelper
-# from org.allbinary.game.tracking.TrackingEvent import TrackingEvent
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method getGroupInterface*(this: NullPathFindingLayer): JArray[Group] {.discardable.} =
+        raise newJException("RuntimeException", "")
 
+method isDestroyed*(this: NullPathFindingLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-def _NullPathFindingLayer_NULL_PATH_FINDING_LAYER() -> object:
-    return NullPathFindingLayer()
-
-lazy_static(NullPathFindingLayer, "NULL_PATH_FINDING_LAYER", _NullPathFindingLayer_NULL_PATH_FINDING_LAYER)
+method getSourceId*(this: NullPathFindingLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 

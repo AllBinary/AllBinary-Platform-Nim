@@ -1,74 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Canvas as CanvasModule
+export CanvasModule
+import javax/microedition/lcdui/CommandListener as CommandListenerModule
+export CommandListenerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    FullScreenUtil* = ref object of JObject
 
+proc newFullScreenUtil*(): FullScreenUtil
+proc getInstance*(t: typedesc[FullScreenUtil]): FullScreenUtil {.discardable.}
+method initOnRun*(this: FullScreenUtil, fullScreenInterface: Canvas, commandListener: CommandListener) {.base.}
+method init*(this: FullScreenUtil, fullScreenInterface: Canvas) {.base.}
+method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, discardable.}
+method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.}
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule
+export MainFeatureFactoryModule
+import org/allbinary/canvas/RunnableCanvas as RunnableCanvasModule
+export RunnableCanvasModule
 
-class FullScreenUtil:
-    instance: FullScreenUtil = None
-    
+var FullScreenUtil_instanceValue: FullScreenUtil
+var FullScreenUtil_instanceSet = false
+proc instance*(t: typedesc[FullScreenUtil]): FullScreenUtil =
+    if not FullScreenUtil_instanceSet:
+        FullScreenUtil_instanceSet = true
+        FullScreenUtil_instanceValue = newFullScreenUtil()
+    FullScreenUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> FullScreenUtil:
+proc initFullScreenUtil*(this: FullScreenUtil) =
+    discard
+
+proc newFullScreenUtil*(): FullScreenUtil =
+    result = FullScreenUtil()
+    initFullScreenUtil(result)
+
+proc getInstance*(t: typedesc[FullScreenUtil]): FullScreenUtil {.discardable.} =
         return FullScreenUtil.instance
-    
 
-    # throws Exception
-    def initOnRun(self, fullScreenInterface: Canvas, commandListener: CommandListener) -> None:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from javax.microedition.lcdui.CommandListener import CommandListener
-        (fullScreenInterface).waitOnNotify(0)
-        if commandListener is not None:
-            self.init(fullScreenInterface)
-    
+method initOnRun*(this: FullScreenUtil, fullScreenInterface: Canvas, commandListener: CommandListener) {.base.} =
+        (RunnableCanvas(JObject(fullScreenInterface))).waitOnNotify(0)
+        if (not jIsNil(commandListener)):
+            this.init(fullScreenInterface)
 
-    def init(self, fullScreenInterface: Canvas) -> None:
-        from javax.microedition.lcdui.Canvas import Canvas
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-        mainFeatureFactory: MainFeatureFactory = MainFeatureFactory.getInstance()
-        features: Features = Features.getInstance()
+method init*(this: FullScreenUtil, fullScreenInterface: Canvas) {.base.} =
+        let mainFeatureFactory: MainFeatureFactory = MainFeatureFactory.getInstance()
+        var features: Features = Features.getInstance()
         if features.isFeature(mainFeatureFactory.FULL_SCREEN):
-            fullScreenInterface.setFullScreenMode(True)
+            fullScreenInterface.setFullScreenMode(true)
         else:
-            fullScreenInterface.setFullScreenMode(False)
-    
+            fullScreenInterface.setFullScreenMode(false)
 
-    def isScreenChange(self, isFullScreen: bool) -> bool:
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-        mainFeatureFactory: MainFeatureFactory = MainFeatureFactory.getInstance()
-        features: Features = Features.getInstance()
+method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, discardable.} =
+        var mainFeatureFactory: MainFeatureFactory = MainFeatureFactory.getInstance()
+        var features: Features = Features.getInstance()
         if features.isFeature(mainFeatureFactory.FULL_SCREEN) != isFullScreen:
-            return True
-        return False
-    
+            return true
+        return false
 
-    def isScreenChangeCanvas(self, fullScreenInterface: Canvas) -> bool:
-        from javax.microedition.lcdui.Canvas import Canvas
-        return self.isScreenChange(fullScreenInterface.isFullScreenMode())
-# from javax.microedition.lcdui.Canvas import Canvas
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.MainFeatureFactory import MainFeatureFactory
-# from javax.microedition.lcdui.CommandListener import CommandListener
-
-
-def _FullScreenUtil_instance() -> object:
-    return FullScreenUtil()
-
-lazy_static(FullScreenUtil, "instance", _FullScreenUtil_instance)
+method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.} =
+        return this.isScreenChange(fullScreenInterface.isFullScreenMode())
 

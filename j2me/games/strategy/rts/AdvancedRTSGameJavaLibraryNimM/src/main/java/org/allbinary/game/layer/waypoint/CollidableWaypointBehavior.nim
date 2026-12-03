@@ -1,53 +1,59 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule
+export CollidableCompositeLayerModule
+import org/allbinary/game/layer/CollidableRTSBehavior as CollidableRTSBehaviorModule
+export CollidableRTSBehaviorModule
+import org/allbinary/game/collision/CollidableInterfaceCompositeInterface as CollidableInterfaceCompositeInterfaceModule
+export CollidableInterfaceCompositeInterfaceModule
 
-from org.allbinary.game.layer.CollidableRTSBehavior import CollidableRTSBehavior
+type
+    CollidableWaypointBehavior* = ref object of CollidableRTSBehavior
+
+proc newCollidableWaypointBehavior*(collidable: bool): CollidableWaypointBehavior
+proc initCollidableWaypointBehavior*(this: CollidableWaypointBehavior, collidable: bool)
+method isCollision*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer): bool {.discardable.}
+method collide*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer)
+method isCollisionInterface*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableInterfaceCompositeInterface): bool {.discardable.}
+method collideInterface*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableInterfaceCompositeInterface)
 
 
-class CollidableWaypointBehavior(CollidableRTSBehavior):
-    
+proc initCollidableWaypointBehavior*(this: CollidableWaypointBehavior, collidable: bool) =
+        initCollidableRTSBehavior(this, collidable)
 
-    def __init__(self, collidable: bool) -> None:
-        super().__init__(collidable)
-    
+proc newCollidableWaypointBehavior*(collidable: bool): CollidableWaypointBehavior =
+    result = CollidableWaypointBehavior()
+    initCollidableWaypointBehavior(result, collidable)
 
-    def isCollision(self, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer) -> bool:
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        return False
-    
+method isCollision*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer): bool {.discardable.} =
+        return false
 
-    # throws Exception
-    def collide(self, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        pass
-    
+method collide*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer) =
+        discard
 
-    def isCollisionInterface(self, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableInterfaceCompositeInterface) -> bool:
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
-        return False
-    
+method isCollisionInterface*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableInterfaceCompositeInterface): bool {.discardable.} =
+        return false
 
-    # throws Exception
-    def collideInterface(self, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableInterfaceCompositeInterface) -> None:
-        from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-        from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
-        pass
-# from org.allbinary.game.layer.CollidableCompositeLayer import CollidableCompositeLayer
-# from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
+method collideInterface*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableInterfaceCompositeInterface) =
+        discard
 
+when declared(newCollidableWaypointBehaviorHook1):
+    newCollidableWaypointBehaviorHook1 = proc (collidable: bool): CollidableRTSBehavior = newCollidableWaypointBehavior(collidable)
 

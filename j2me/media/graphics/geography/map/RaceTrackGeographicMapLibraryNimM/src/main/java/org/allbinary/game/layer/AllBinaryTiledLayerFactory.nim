@@ -1,59 +1,67 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface as AllBinaryTiledLayerFactoryInterfaceModule
+export AllBinaryTiledLayerFactoryInterfaceModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData as RaceTrackDataModule
+export RaceTrackDataModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo as RaceTrackInfoModule
+export RaceTrackInfoModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
 
-from org.allbinary.media.graphics.geography.map.racetrack.AllBinaryTiledLayerFactoryInterface import AllBinaryTiledLayerFactoryInterface
+type
+    AllBinaryTiledLayerFactory* = ref object of AllBinaryTiledLayerFactoryInterface
+
+proc newAllBinaryTiledLayerFactory*(): AllBinaryTiledLayerFactory
+method getInstance*(this: AllBinaryTiledLayerFactory, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.discardable.}
+method getMiniInstance*(this: AllBinaryTiledLayerFactory, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.discardable.}
+import javax/microedition/lcdui/game/TiledLayer as TiledLayerModule
+export TiledLayerModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/media/graphics/geography/map/racetrack/TiledLayerFactory as TiledLayerFactoryModule
+export TiledLayerFactoryModule
+import org/allbinary/game/layer/AllBinaryJ2METiledLayer as AllBinaryJ2METiledLayerModule
+export AllBinaryJ2METiledLayerModule
 
 
-class AllBinaryTiledLayerFactory(AllBinaryTiledLayerFactoryInterface):
-    
+proc initAllBinaryTiledLayerFactory*(this: AllBinaryTiledLayerFactory) =
+    discard
 
-    # throws Exception
-    def getInstance(self, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryJ2METiledLayer import AllBinaryJ2METiledLayer
-        from javax.microedition.lcdui.game.TiledLayer import TiledLayer
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo import RaceTrackInfo
-        from org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory import TiledLayerFactory
-        allbinaryTiledLayer: AllBinaryTiledLayer = None
-        tiledLayer: TiledLayer = TiledLayerFactory().getInstance(raceTrackData)
-        allbinaryTiledLayer = AllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), int(BasicColorFactory.getInstance().RED))
+proc newAllBinaryTiledLayerFactory*(): AllBinaryTiledLayerFactory =
+    result = AllBinaryTiledLayerFactory()
+    initAllBinaryTiledLayerFactory(result)
+
+method getInstance*(this: AllBinaryTiledLayerFactory, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.discardable.} =
+        var allbinaryTiledLayer: AllBinaryTiledLayer = nil
+        let tiledLayer: TiledLayer = newTiledLayerFactory().getInstance(raceTrackData)
+        allbinaryTiledLayer = newAllBinaryJ2METiledLayer(raceTrackData.getId(), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue())
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
         return allbinaryTiledLayer
-    
 
-    # throws Exception
-    def getMiniInstance(self, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryJ2METiledLayer import AllBinaryJ2METiledLayer
-        from javax.microedition.lcdui.game.TiledLayer import TiledLayer
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
-        from org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory import TiledLayerFactory
-        smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        tiledLayer: TiledLayer = TiledLayerFactory().getMiniInstance(raceTrackData)
-        allbinaryTiledLayer: AllBinaryTiledLayer = AllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt(int(raceTrackData.getId()) + 100 + 1), tiledLayer, raceTrackData.getMapArray(), int(BasicColorFactory.getInstance().RED))
+method getMiniInstance*(this: AllBinaryTiledLayerFactory, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.discardable.} =
+        let smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
+        let tiledLayer: TiledLayer = newTiledLayerFactory().getMiniInstance(raceTrackData)
+        let allbinaryTiledLayer: AllBinaryTiledLayer = newAllBinaryJ2METiledLayer(smallIntegerSingletonFactory.getAt(raceTrackData.getId().intValue() +% 100 +% 1), tiledLayer, raceTrackData.getMapArray(), BasicColorFactory.getInstance().RED.intValue())
         allbinaryTiledLayer.setCells(raceTrackData.getMapArray())
         return allbinaryTiledLayer
-# from javax.microedition.lcdui.game.TiledLayer import TiledLayer
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData import RaceTrackData
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo import RaceTrackInfo
-# from org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory import TiledLayerFactory
-
 

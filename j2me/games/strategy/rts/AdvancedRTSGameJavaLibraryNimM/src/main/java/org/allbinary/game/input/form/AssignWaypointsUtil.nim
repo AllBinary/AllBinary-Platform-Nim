@@ -1,80 +1,95 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AdvancedRTSGameLayer as AdvancedRTSGameLayerModule
+export AdvancedRTSGameLayerModule
+import org/allbinary/game/layer/RTSLayerEvent as RTSLayerEventModule
+export RTSLayerEventModule
+import org/allbinary/game/layer/unit/UnitLayer as UnitLayerModule
+export UnitLayerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AssignWaypointsUtil* = ref object of JObject
+        logUtil*: LogUtil
+        WAYPOINT_EVENT*: RTSLayerEvent
 
+proc newAssignWaypointsUtil*(): AssignWaypointsUtil
+proc getInstance*(t: typedesc[AssignWaypointsUtil]): AssignWaypointsUtil {.discardable.}
+method set*(this: AssignWaypointsUtil, unitLayer: UnitLayer, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer) {.base.}
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
+import org/allbinary/game/layer/unit/UnitWaypointBehavior as UnitWaypointBehaviorModule
+export UnitWaypointBehaviorModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/game/input/form/PrimaryWaypointHelper as PrimaryWaypointHelperModule
+export PrimaryWaypointHelperModule
 
-class AssignWaypointsUtil:
-    instance: AssignWaypointsUtil = None
+var AssignWaypointsUtil_instanceValue: AssignWaypointsUtil
+var AssignWaypointsUtil_instanceSet = false
+proc instance*(t: typedesc[AssignWaypointsUtil]): AssignWaypointsUtil =
+    if not AssignWaypointsUtil_instanceSet:
+        AssignWaypointsUtil_instanceSet = true
+        AssignWaypointsUtil_instanceValue = newAssignWaypointsUtil()
+    AssignWaypointsUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.WAYPOINT_EVENT: RTSLayerEvent = RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
+# Java field initializers run after the base initializer
+proc initFieldsAssignWaypointsUtil(this: AssignWaypointsUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.WAYPOINT_EVENT = newRTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic)
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initAssignWaypointsUtil*(this: AssignWaypointsUtil) =
+    this.initFieldsAssignWaypointsUtil()
 
-    @staticmethod
-    def getInstance() -> AssignWaypointsUtil:
+proc newAssignWaypointsUtil*(): AssignWaypointsUtil =
+    result = AssignWaypointsUtil()
+    initAssignWaypointsUtil(result)
+
+proc getInstance*(t: typedesc[AssignWaypointsUtil]): AssignWaypointsUtil {.discardable.} =
         return AssignWaypointsUtil.instance
-    
 
-    def set(self, unitLayer: UnitLayer, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer) -> None:
-        from org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-        from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.string.CommonStrings import CommonStrings
+method set*(this: AssignWaypointsUtil, unitLayer: UnitLayer, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer) {.base.} =
         try:
-            list_: BasicArrayList = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList()
-            unitWaypointBehavior: UnitWaypointBehavior = unitLayer.getWaypointBehavior()
-            for index in range(list_.size() - 1, 0 - 1, -1):
-                waypointLayer: RTSLayer = list_.get(index)
-                self.WAYPOINT_EVENT.setRtsLayer(waypointLayer)
-                unitWaypointBehavior.onWaypointEvent(self.WAYPOINT_EVENT)
-            waypointLayer: PathFindingLayerInterface = PrimaryWaypointHelper.getInstance().getWaypointLayer()
-            if waypointLayer != NullPathFindingLayer.NULL_PATH_FINDING_LAYER:
-                self.WAYPOINT_EVENT.setRtsLayer(waypointLayer)
-                unitWaypointBehavior.onWaypointEvent(self.WAYPOINT_EVENT)
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.put(commonStrings.EXCEPTION, self, "set", e)
-# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-# from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.game.layer.unit.UnitLayer import UnitLayer
-# from org.allbinary.game.layer.unit.UnitWaypointBehavior import UnitWaypointBehavior
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-
-
-def _AssignWaypointsUtil_instance() -> object:
-    return AssignWaypointsUtil()
-
-lazy_static(AssignWaypointsUtil, "instance", _AssignWaypointsUtil_instance)
+            var list: BasicArrayList = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList()
+            var unitWaypointBehavior: UnitWaypointBehavior = UnitWaypointBehavior(JObject(unitLayer.getWaypointBehavior()))
+            block:
+                var index: int32 = list.size() -% 1
+                while index >= 0:
+                    defer: index = index -% 1
+                    var ownedWaypointLayer: RTSLayer = RTSLayer(JObject(list.get(index)))
+                    this.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer)
+                    unitWaypointBehavior.onWaypointEvent(this.WAYPOINT_EVENT)
+            let waypointLayer: PathFindingLayerInterface = PrimaryWaypointHelper.getInstance().getWaypointLayer()
+            if (not jSame(waypointLayer, NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic)):
+                this.WAYPOINT_EVENT.setRtsLayer(waypointLayer)
+                unitWaypointBehavior.onWaypointEvent(this.WAYPOINT_EVENT)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.put(commonStrings.EXCEPTION, this, "set", e)
 

@@ -1,55 +1,68 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHudCompositeInterface as GameNotificationHudCompositeInterfaceModule
+export GameNotificationHudCompositeInterfaceModule
+import org/allbinary/game/input/BuildMenuCompositeInterface as BuildMenuCompositeInterfaceModule
+export BuildMenuCompositeInterfaceModule
+import org/allbinary/game/input/form/RTSFormInput as RTSFormInputModule
+export RTSFormInputModule
+import org/allbinary/game/layer/capital/Capital as CapitalModule
+export CapitalModule
+import org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface as DestroyedEventListenerInterfaceModule
+export DestroyedEventListenerInterfaceModule
+import org/allbinary/game/input/PlayerGameInputCompositeInterface as PlayerGameInputCompositeInterfaceModule
+export PlayerGameInputCompositeInterfaceModule
+import org/allbinary/game/tick/TickableInterface as TickableInterfaceModule
+export TickableInterfaceModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/game/layer/PlayerOwnedRTSLayers as PlayerOwnedRTSLayersModule
+export PlayerOwnedRTSLayersModule
 
-from org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface import GameNotificationHudCompositeInterface
-from org.allbinary.game.input.BuildMenuCompositeInterface import BuildMenuCompositeInterface
-from org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface import DestroyedEventListenerInterface
-from org.allbinary.game.input.PlayerGameInputCompositeInterface import PlayerGameInputCompositeInterface
-from org.allbinary.game.tick.TickableInterface import TickableInterface
-from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
+type
+    RTSPlayerLayerInterface* = ref object of GameNotificationHudCompositeInterface
 
+converter jAsBuildMenuCompositeInterface*(value: RTSPlayerLayerInterface): BuildMenuCompositeInterface = cast[BuildMenuCompositeInterface](value)
+converter jAsPlayerGameInputCompositeInterface*(value: RTSPlayerLayerInterface): PlayerGameInputCompositeInterface = cast[PlayerGameInputCompositeInterface](value)
+converter jAsDestroyedEventListenerInterface*(value: RTSPlayerLayerInterface): DestroyedEventListenerInterface = cast[DestroyedEventListenerInterface](value)
+converter jAsTickableInterface*(value: RTSPlayerLayerInterface): TickableInterface = cast[TickableInterface](value)
+converter jAsPathFindingLayerInterface*(value: RTSPlayerLayerInterface): PathFindingLayerInterface = cast[PathFindingLayerInterface](value)
+converter jAsWaypointLayerInterface*(value: RTSPlayerLayerInterface): WaypointLayerInterface = cast[WaypointLayerInterface](value)
+converter jAsGameKeyEventSourceInterface*(value: RTSPlayerLayerInterface): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
+converter jAsGroupInterfaceCompositeInterface*(value: RTSPlayerLayerInterface): GroupInterfaceCompositeInterface = cast[GroupInterfaceCompositeInterface](value)
+converter jAsDestroyableInterface*(value: RTSPlayerLayerInterface): DestroyableInterface = cast[DestroyableInterface](value)
 
-# Java interface
-class RTSPlayerLayerInterface(GameNotificationHudCompositeInterface, BuildMenuCompositeInterface, PlayerGameInputCompositeInterface, DestroyedEventListenerInterface, TickableInterface, PathFindingLayerInterface):
-    
+method getCapital*(this: RTSPlayerLayerInterface): Capital {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCapital")
 
-    def getCapital(self) -> Capital:
-        from org.allbinary.game.layer.capital.Capital import Capital
-        raise NotImplementedError()
-    
+method getRTSFormInput*(this: RTSPlayerLayerInterface): RTSFormInput {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRTSFormInput")
 
-    def getRTSFormInput(self) -> RTSFormInput:
-        from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-        raise NotImplementedError()
-    
+method add*(this: RTSPlayerLayerInterface, sound: Sound) {.base.} =
+        raise newJException("AbstractMethodError", "add")
 
-    def add(self, sound: Sound) -> None:
-        from org.allbinary.media.audio.Sound import Sound
-        raise NotImplementedError()
-    
+method getPlayerOwnedRTSLayers*(this: RTSPlayerLayerInterface): PlayerOwnedRTSLayers {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getPlayerOwnedRTSLayers")
 
-    def getPlayerOwnedRTSLayers(self) -> PlayerOwnedRTSLayers:
-        raise NotImplementedError()
-    
-
-    def implmentsArtificialIntelligenceCompositeInterface(self) -> bool:
-        raise NotImplementedError()
-# from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-# from org.allbinary.game.layer.capital.Capital import Capital
-# from org.allbinary.media.audio.Sound import Sound
-
+method implmentsArtificialIntelligenceCompositeInterface*(this: RTSPlayerLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "implmentsArtificialIntelligenceCompositeInterface")
 

@@ -1,81 +1,100 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/behavior/GameLayerBehavior as GameLayerBehaviorModule
+export GameLayerBehaviorModule
+import org/allbinary/game/physics/acceleration/BasicAccelerationProperties as BasicAccelerationPropertiesModule
+export BasicAccelerationPropertiesModule
+import org/allbinary/game/physics/velocity/VelocityProperties as VelocityPropertiesModule
+export VelocityPropertiesModule
+import org/allbinary/game/behavior/topview/InitialJumpBehavior as InitialJumpBehaviorModule
+export InitialJumpBehaviorModule
 
-from org.allbinary.game.layer.behavior.GameLayerBehavior import GameLayerBehavior
+type
+    TopViewGameLayerBehavior* = ref object of GameLayerBehavior
+        maxGravityActionIndex*: int32
+        isJumpAction*: bool
+        isJumpOver*: bool
+        isFallingWithoutJumpAttempt*: bool
+        gravityActionIndex*: int32
+
+proc newTopViewGameLayerBehavior*(maxGravityActionIndex: int32): TopViewGameLayerBehavior
+proc initTopViewGameLayerBehavior*(this: TopViewGameLayerBehavior, maxGravityActionIndex: int32)
+method gravity*(this: TopViewGameLayerBehavior) {.base.}
+method land*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties) {.base.}
+method landReset*(this: TopViewGameLayerBehavior) {.base.}
+method up*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties, acceleration: BasicAccelerationProperties, jumpBehavior: InitialJumpBehavior, accelerationMultiplier: int32) {.base.}
+method inputFrames*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties) {.base.}
 
 
-class TopViewGameLayerBehavior(GameLayerBehavior):
-
-    def _init_fields(self) -> None:
-        self.maxGravityActionIndex: int = None
-        self.isJumpAction: bool = True
-        self.isJumpOver: bool = False
-        self.isFallingWithoutJumpAttempt: bool = False
-        self.gravityActionIndex: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsTopViewGameLayerBehavior(this: TopViewGameLayerBehavior) =
     
+    this.isJumpAction = true
+    this.isJumpOver = false
+    this.isFallingWithoutJumpAttempt = false
+    this.gravityActionIndex = 0
+    discard
 
-    def __init__(self, maxGravityActionIndex: int) -> None:
-        super().__init__()
-        self._init_fields()
-        self.maxGravityActionIndex = maxGravityActionIndex
-    
+proc initTopViewGameLayerBehavior*(this: TopViewGameLayerBehavior, maxGravityActionIndex: int32) =
+        initGameLayerBehavior(this)
+        this.initFieldsTopViewGameLayerBehavior()
+        this.maxGravityActionIndex = maxGravityActionIndex
 
-    def gravity(self) -> None:
-        if self.gravityActionIndex == 0:
-            self.gravityActionIndex += 1
-            self.isFallingWithoutJumpAttempt = True
-    
+proc newTopViewGameLayerBehavior*(maxGravityActionIndex: int32): TopViewGameLayerBehavior =
+    result = TopViewGameLayerBehavior()
+    initTopViewGameLayerBehavior(result, maxGravityActionIndex)
 
-    def land(self, velocityProperties: VelocityProperties) -> None:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
+method gravity*(this: TopViewGameLayerBehavior) {.base.} =
+        if this.gravityActionIndex == 0:
+            this.gravityActionIndex = this.gravityActionIndex +% 1
+            this.isFallingWithoutJumpAttempt = true
+
+method land*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties) {.base.} =
         velocityProperties.getVelocityYBasicDecimalP().setint(0)
-        self.landReset()
-    
+        this.landReset()
 
-    def landReset(self) -> None:
-        self.gravityActionIndex = 0
-        self.isFallingWithoutJumpAttempt = False
-        self.isJumpAction = True
-        self.isJumpOver = False
-    
+method landReset*(this: TopViewGameLayerBehavior) {.base.} =
+        this.gravityActionIndex = 0
+        this.isFallingWithoutJumpAttempt = false
+        this.isJumpAction = true
+        this.isJumpOver = false
 
-    def up(self, velocityProperties: VelocityProperties, acceleration: BasicAccelerationProperties, jumpBehavior: InitialJumpBehavior, accelerationMultiplier: int) -> None:
-        from org.allbinary.game.physics.acceleration.BasicAccelerationProperties import BasicAccelerationProperties
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        if not self.isJumpOver:
-            if self.gravityActionIndex < self.maxGravityActionIndex:
-                acceleration2: int = -acceleration.getForward() * accelerationMultiplier
+method up*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties, acceleration: BasicAccelerationProperties, jumpBehavior: InitialJumpBehavior, accelerationMultiplier: int32) {.base.} =
+        if (not this.isJumpOver):
+            if this.gravityActionIndex < this.maxGravityActionIndex:
+                let acceleration2: int32 = -acceleration.getForward() *% accelerationMultiplier
                 velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2)
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity()
-                self.gravityActionIndex += 1
+                this.gravityActionIndex = this.gravityActionIndex +% 1
             else:
-                pass
+                discard
         else:
-            pass
-        if self.isJumpAction:
+            discard
+        if this.isJumpAction:
             jumpBehavior.process()
-            self.isJumpAction = False
-    
+            this.isJumpAction = false
 
-    def inputFrames(self, velocityProperties: VelocityProperties) -> None:
-        from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
-        if self.gravityActionIndex > 0 and velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0:
-            self.isJumpOver = True
-# from org.allbinary.game.physics.acceleration.BasicAccelerationProperties import BasicAccelerationProperties
-# from org.allbinary.game.physics.velocity.VelocityProperties import VelocityProperties
+method inputFrames*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties) {.base.} =
+        if this.gravityActionIndex > 0 and velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0:
+            this.isJumpOver = true
 
+when declared(newTopViewGameLayerBehaviorHook1):
+    newTopViewGameLayerBehaviorHook1 = proc (maxGravityActionIndex: int32): GameLayerBehavior = newTopViewGameLayerBehavior(maxGravityActionIndex)
 

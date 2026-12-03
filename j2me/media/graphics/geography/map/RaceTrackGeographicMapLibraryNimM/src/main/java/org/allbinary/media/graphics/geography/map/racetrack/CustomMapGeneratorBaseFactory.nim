@@ -1,44 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase as CustomMapGeneratorBaseModule
+export CustomMapGeneratorBaseModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap as RaceTrackGeographicMapModule
+export RaceTrackGeographicMapModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    CustomMapGeneratorBaseFactory* = ref object of JObject
 
+proc newCustomMapGeneratorBaseFactory*(): CustomMapGeneratorBaseFactory
+proc initCustomMapGeneratorBaseFactory*(this: CustomMapGeneratorBaseFactory)
+proc getInstance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBaseFactory {.discardable.}
+method create*(this: CustomMapGeneratorBaseFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.}
 
-class CustomMapGeneratorBaseFactory:
-    instance: CustomMapGeneratorBaseFactory = None
-    
+var CustomMapGeneratorBaseFactory_instanceValue: CustomMapGeneratorBaseFactory
+var CustomMapGeneratorBaseFactory_instanceSet = false
+proc instance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBaseFactory =
+    if not CustomMapGeneratorBaseFactory_instanceSet:
+        CustomMapGeneratorBaseFactory_instanceSet = true
+        CustomMapGeneratorBaseFactory_instanceValue = newCustomMapGeneratorBaseFactory()
+    CustomMapGeneratorBaseFactory_instanceValue
 
-    @staticmethod
-    def getInstance() -> CustomMapGeneratorBaseFactory:
+proc getInstance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBaseFactory {.discardable.} =
         return CustomMapGeneratorBaseFactory.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initCustomMapGeneratorBaseFactory*(this: CustomMapGeneratorBaseFactory) =
+        discard
+        discard
 
-    # throws Exception
-    def create(self, raceTrackGeographicMap: RaceTrackGeographicMap) -> CustomMapGeneratorBase:
-        from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase import CustomMapGeneratorBase
-        return CustomMapGeneratorBase()
+proc newCustomMapGeneratorBaseFactory*(): CustomMapGeneratorBaseFactory =
+    result = CustomMapGeneratorBaseFactory()
+    initCustomMapGeneratorBaseFactory(result)
 
-
-def _CustomMapGeneratorBaseFactory_instance() -> object:
-    return CustomMapGeneratorBaseFactory()
-
-lazy_static(CustomMapGeneratorBaseFactory, "instance", _CustomMapGeneratorBaseFactory_instance)
+method create*(this: CustomMapGeneratorBaseFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.} =
+        return newCustomMapGeneratorBase()
 

@@ -1,128 +1,152 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory as GeographicMapCellPositionBaseFactoryModule
+export GeographicMapCellPositionBaseFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface as GeographicMapCellPositionFactoryInterfaceModule
+export GeographicMapCellPositionFactoryInterfaceModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface as RaceTrackGeographicMapInterfaceModule
+export RaceTrackGeographicMapInterfaceModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo as RaceTrackInfoModule
+export RaceTrackInfoModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData as RaceTrackDataModule
+export RaceTrackDataModule
 
-from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface import RaceTrackGeographicMapInterface
+type
+    BaseRaceTrackGeographicMap* = ref object of BasicGeographicMap
+        logUtil*: LogUtil
+        raceTrackInfo*: RaceTrackInfo
+        raceTrackData*: RaceTrackData
+        miniGeographicMap*: BasicGeographicMap
+
+converter jAsRaceTrackGeographicMapInterface*(value: BaseRaceTrackGeographicMap): RaceTrackGeographicMapInterface = cast[RaceTrackGeographicMapInterface](value)
+converter jAsGeographicMapInterface*(value: BaseRaceTrackGeographicMap): GeographicMapInterface = cast[GeographicMapInterface](value)
+proc newBaseRaceTrackGeographicMap*(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BaseRaceTrackGeographicMap
+proc initBaseRaceTrackGeographicMap*(this: BaseRaceTrackGeographicMap, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory)
+method getRaceTrackInfo*(this: BaseRaceTrackGeographicMap): RaceTrackInfo {.discardable.}
+method setRaceTrackInfo*(this: BaseRaceTrackGeographicMap, aRaceTrackInfo: RaceTrackInfo)
+method setMiniBasicGeographicMap*(this: BaseRaceTrackGeographicMap, miniBasicGeographicMap: BasicGeographicMap) {.base.}
+method getMiniBasicGeographicMap*(this: BaseRaceTrackGeographicMap): BasicGeographicMap {.base, discardable.}
+method getRaceTrackData*(this: BaseRaceTrackGeographicMap): RaceTrackData {.discardable.}
+method setRaceTrackData*(this: BaseRaceTrackGeographicMap, raceTrackData: RaceTrackData)
+method getId*(this: BaseRaceTrackGeographicMap): int32 {.discardable.}
+method getName*(this: BaseRaceTrackGeographicMap): string {.discardable.}
+method reset*(this: BaseRaceTrackGeographicMap)
+method getAllBinaryTiledLayer*(this: BaseRaceTrackGeographicMap): AllBinaryTiledLayer {.discardable.}
+method getCellTypeFromMapCellTypeInt*(this: BaseRaceTrackGeographicMap, cellTypeId: int32): int32 {.discardable.}
+method getCellTypeAt*(this: BaseRaceTrackGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.}
+method getForegroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.}
+method getBackgroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.}
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
 
 
-class BaseRaceTrackGeographicMap(BasicGeographicMap, RaceTrackGeographicMapInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.raceTrackInfo: RaceTrackInfo = None
-        self.raceTrackData: RaceTrackData = None
-        self.miniGeographicMap: BasicGeographicMap = None
+# Java field initializers run after the base initializer
+proc initFieldsBaseRaceTrackGeographicMap(this: BaseRaceTrackGeographicMap) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory) -> None:
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        super().__init__(raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
-        self._init_fields()
-        self.raceTrackInfo = raceTrackInfo
-        self.raceTrackData = raceTrackData
-        self.miniGeographicMap = miniGeographicMap
-        miniTiledLayer: AllBinaryTiledLayer = self.miniGeographicMap.getAllBinaryTiledLayer()
-        if miniTiledLayer.getColumns() != self.getGeographicMapCellPositionFactory().getColumns():
-            error: str = str(StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(int(miniTiledLayer.getColumns())).append(" != ").appendint(int(self.getGeographicMapCellPositionFactory().getColumns())))
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR)
-            raise Exception(error)
-        if miniTiledLayer.getRows() != self.getGeographicMapCellPositionFactory().getRows():
-            error: str = "RaceTrackMap has incorrect Mini Map rows"
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            self.logUtil.putF(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR)
-            raise Exception(error)
     
-
-    def getRaceTrackInfo(self) -> RaceTrackInfo:
-        return self.raceTrackInfo
     
+    discard
 
-    def setRaceTrackInfo(self, aRaceTrackInfo: RaceTrackInfo) -> None:
-        self.raceTrackInfo = aRaceTrackInfo
-    
+proc initBaseRaceTrackGeographicMap*(this: BaseRaceTrackGeographicMap, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory) =
+        initBasicGeographicMap(this, raceTrackInfo.getId(), raceTrackInfo.getName(), raceTrackData.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo.getForegroundBasicColor(), raceTrackInfo.getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+        this.initFieldsBaseRaceTrackGeographicMap()
+        this.raceTrackInfo = raceTrackInfo
+        this.raceTrackData = raceTrackData
+        this.miniGeographicMap = miniGeographicMap
+        var miniTiledLayer: AllBinaryTiledLayer = this.miniGeographicMap.getAllBinaryTiledLayer()
+        if miniTiledLayer.getColumns() != this.getGeographicMapCellPositionFactory().getColumns():
+            let error: string = newStringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(miniTiledLayer.getColumns()).append(" != ").appendint(this.getGeographicMapCellPositionFactory().getColumns()).toString()
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR)
+            raise newJException("Exception", error)
+        if miniTiledLayer.getRows() != this.getGeographicMapCellPositionFactory().getRows():
+            var error: string = "RaceTrackMap has incorrect Mini Map rows"
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            this.logUtil.putF(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR)
+            raise newJException("Exception", error)
 
-    def setMiniBasicGeographicMap(self, miniBasicGeographicMap: BasicGeographicMap) -> None:
-        self.miniGeographicMap = miniBasicGeographicMap
-    
+proc newBaseRaceTrackGeographicMap*(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BaseRaceTrackGeographicMap =
+    result = BaseRaceTrackGeographicMap()
+    initBaseRaceTrackGeographicMap(result, raceTrackInfo, raceTrackData, tiledLayer, miniGeographicMap, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
 
-    def getMiniBasicGeographicMap(self) -> BasicGeographicMap:
-        return self.miniGeographicMap
-    
+method getRaceTrackInfo*(this: BaseRaceTrackGeographicMap): RaceTrackInfo {.discardable.} =
+        return this.raceTrackInfo
 
-    def getRaceTrackData(self) -> RaceTrackData:
-        return self.raceTrackData
-    
+method setRaceTrackInfo*(this: BaseRaceTrackGeographicMap, aRaceTrackInfo: RaceTrackInfo) =
+        this.raceTrackInfo = aRaceTrackInfo
 
-    def setRaceTrackData(self, raceTrackData: RaceTrackData) -> None:
-        self.raceTrackData = raceTrackData
-    
+method setMiniBasicGeographicMap*(this: BaseRaceTrackGeographicMap, miniBasicGeographicMap: BasicGeographicMap) {.base.} =
+        this.miniGeographicMap = miniBasicGeographicMap
 
-    def getId(self) -> int:
-        return super().getId()
-    
+method getMiniBasicGeographicMap*(this: BaseRaceTrackGeographicMap): BasicGeographicMap {.base, discardable.} =
+        return this.miniGeographicMap
 
-    def getName(self) -> str:
-        return super().getName()
-    
+method getRaceTrackData*(this: BaseRaceTrackGeographicMap): RaceTrackData {.discardable.} =
+        return this.raceTrackData
 
-    def reset(self) -> None:
-        super().reset()
-    
+method setRaceTrackData*(this: BaseRaceTrackGeographicMap, raceTrackData: RaceTrackData) =
+        this.raceTrackData = raceTrackData
 
-    def getAllBinaryTiledLayer(self) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        return super().getAllBinaryTiledLayer()
-    
+method getId*(this: BaseRaceTrackGeographicMap): int32 {.discardable.} =
+        return procCall BasicGeographicMap(this).getId()
 
-    def getCellTypeFromMapCellTypeInt(self, cellTypeId: int) -> int:
-        return super().getCellTypeFromMapCellTypeInt(cellTypeId)
-    
+method getName*(this: BaseRaceTrackGeographicMap): string {.discardable.} =
+        return procCall BasicGeographicMap(this).getName()
 
-    # throws Exception
-    def getCellTypeAt(self, cellPosition: GeographicMapCellPosition) -> GeographicMapCellType:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        return super().getCellTypeAt(cellPosition)
-    
+method reset*(this: BaseRaceTrackGeographicMap) =
+        jSuperStatement(procCall BasicGeographicMap(this).reset())
 
-    def getForegroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return super().getForegroundBasicColor()
-    
+method getAllBinaryTiledLayer*(this: BaseRaceTrackGeographicMap): AllBinaryTiledLayer {.discardable.} =
+        return procCall BasicGeographicMap(this).getAllBinaryTiledLayer()
 
-    def getBackgroundBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return super().getBackgroundBasicColor()
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
+method getCellTypeFromMapCellTypeInt*(this: BaseRaceTrackGeographicMap, cellTypeId: int32): int32 {.discardable.} =
+        return procCall BasicGeographicMap(this).getCellTypeFromMapCellTypeInt(cellTypeId)
 
+method getCellTypeAt*(this: BaseRaceTrackGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.} =
+        return procCall BasicGeographicMap(this).getCellTypeAt(cellPosition)
+
+method getForegroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.} =
+        return procCall BasicGeographicMap(this).getForegroundBasicColor()
+
+method getBackgroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.} =
+        return procCall BasicGeographicMap(this).getBackgroundBasicColor()
+
+when declared(newBaseRaceTrackGeographicMapHook7):
+    newBaseRaceTrackGeographicMapHook7 = proc (raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BasicGeographicMap = newBaseRaceTrackGeographicMap(raceTrackInfo, raceTrackData, tiledLayer, miniGeographicMap, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
 

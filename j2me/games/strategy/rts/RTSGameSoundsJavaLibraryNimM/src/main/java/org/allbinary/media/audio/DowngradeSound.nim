@@ -1,41 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/audio/CompositeSound as CompositeSoundModule
+export CompositeSoundModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.CompositeSound import CompositeSound
+type
+    DowngradeSound* = ref object of CompositeSound
 
+proc newDowngradeSound*(): DowngradeSound
+proc initDowngradeSound*(this: DowngradeSound)
+proc getInstance*(t: typedesc[DowngradeSound]): Sound {.discardable.}
 
-class DowngradeSound(CompositeSound):
-    soundInterface: Sound = None
-    
+var DowngradeSound_soundInterfaceValue: Sound
+var DowngradeSound_soundInterfaceSet = false
+proc soundInterface*(t: typedesc[DowngradeSound]): Sound =
+    if not DowngradeSound_soundInterfaceSet:
+        DowngradeSound_soundInterfaceSet = true
+        DowngradeSound_soundInterfaceValue = newDowngradeSound()
+    DowngradeSound_soundInterfaceValue
+proc `soundInterface=`*(t: typedesc[DowngradeSound], value: Sound) =
+    DowngradeSound_soundInterfaceSet = true
+    DowngradeSound_soundInterfaceValue = value
 
-    def __init__(self) -> None:
-        super().__init__("resource:/wav/downgrade.wav")
-    
+proc initDowngradeSound*(this: DowngradeSound) =
+        initCompositeSound(this, "resource:/wav/downgrade.wav")
 
-    @staticmethod
-    def getInstance() -> Sound:
-        from org.allbinary.media.audio.Sound import Sound
+proc newDowngradeSound*(): DowngradeSound =
+    result = DowngradeSound()
+    initDowngradeSound(result)
+
+proc getInstance*(t: typedesc[DowngradeSound]): Sound {.discardable.} =
         return DowngradeSound.soundInterface
-# from org.allbinary.media.audio.Sound import Sound
 
-
-def _DowngradeSound_soundInterface() -> object:
-    from org.allbinary.media.audio.Sound import Sound
-    return DowngradeSound()
-
-lazy_static(DowngradeSound, "soundInterface", _DowngradeSound_soundInterface)
+when declared(newDowngradeSoundHook0):
+    newDowngradeSoundHook0 = proc (): CompositeSound = newDowngradeSound()
 

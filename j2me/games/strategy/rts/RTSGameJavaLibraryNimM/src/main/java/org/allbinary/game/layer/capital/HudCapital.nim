@@ -1,49 +1,63 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/ag/layer/hud/basic/NumberStringHud as NumberStringHudModule
+export NumberStringHudModule
+import org/allbinary/game/layer/capital/Capital as CapitalModule
+export CapitalModule
 
-from org.allbinary.game.layer.capital.Capital import Capital
+type
+    HudCapital* = ref object of Capital
+        capitalGraphic*: NumberStringHud
+
+proc newHudCapital*(moneyGraphic: NumberStringHud): HudCapital
+proc initHudCapital*(this: HudCapital, moneyGraphic: NumberStringHud)
+method removeMoney*(this: HudCapital, points: int32)
+method getTotalMoney*(this: HudCapital): int32 {.discardable.}
+method addMoney*(this: HudCapital, points: int32)
 
 
-class HudCapital(Capital):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.ag.layer.hud.basic.NumberStringHud import NumberStringHud
-        self.capitalGraphic: NumberStringHud = None
+# Java field initializers run after the base initializer
+proc initFieldsHudCapital(this: HudCapital) =
     
+    discard
 
-    def __init__(self, moneyGraphic: NumberStringHud) -> None:
-        from org.allbinary.game.ag.layer.hud.basic.NumberStringHud import NumberStringHud
-        super().__init__()
-        self._init_fields()
-        self.capitalGraphic = moneyGraphic
-    
+proc initHudCapital*(this: HudCapital, moneyGraphic: NumberStringHud) =
+        initCapital(this)
+        this.initFieldsHudCapital()
+        this.capitalGraphic = moneyGraphic
 
-    def removeMoney(self, points: int) -> None:
-        super().removeMoney(points)
-        self.capitalGraphic.reduce(points)
-    
+proc newHudCapital*(moneyGraphic: NumberStringHud): HudCapital =
+    result = HudCapital()
+    initHudCapital(result, moneyGraphic)
 
-    def getTotalMoney(self) -> int:
-        return self.capitalGraphic.get()
-    
+method removeMoney*(this: HudCapital, points: int32) =
+        jSuperStatement(procCall Capital(this).removeMoney(points))
+        this.capitalGraphic.reduce(points)
 
-    def addMoney(self, points: int) -> None:
-        super().addMoney(points)
-        self.capitalGraphic.add(points)
-# from org.allbinary.game.ag.layer.hud.basic.NumberStringHud import NumberStringHud
+method getTotalMoney*(this: HudCapital): int32 {.discardable.} =
+        return this.capitalGraphic.get()
 
+method addMoney*(this: HudCapital, points: int32) =
+        jSuperStatement(procCall Capital(this).addMoney(points))
+        this.capitalGraphic.add(points)
+
+when declared(newHudCapitalHook1):
+    newHudCapitalHook1 = proc (moneyGraphic: NumberStringHud): Capital = newHudCapital(moneyGraphic)
 

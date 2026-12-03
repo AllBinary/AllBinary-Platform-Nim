@@ -1,351 +1,351 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/game/layer/AdvancedRTSGameLayer as AdvancedRTSGameLayerModule
+export AdvancedRTSGameLayerModule
+import org/allbinary/game/layer/RTSLayerEvent as RTSLayerEventModule
+export RTSLayerEventModule
+import org/allbinary/game/layer/SensorAction as SensorActionModule
+export SensorActionModule
+import org/allbinary/game/layer/WaypointBehaviorBase as WaypointBehaviorBaseModule
+export WaypointBehaviorBaseModule
+import org/allbinary/game/layer/building/BuildingLayer as BuildingLayerModule
+export BuildingLayerModule
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
+export CollidableDestroyableDamageableLayerModule
+import org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface as WaypointEventListenerInterfaceModule
+export WaypointEventListenerInterfaceModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
+export TimeDelayHelperModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/unit/UnitWaypointStrings as UnitWaypointStringsModule
+export UnitWaypointStringsModule
+import org/allbinary/game/layer/unit/UnitLayer as UnitLayerModule
+export UnitLayerModule
 
-from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-from org.allbinary.game.layer.waypoint.event.WaypointEventListenerInterface import WaypointEventListenerInterface
+type
+    UnitWaypointBehavior* = ref object of WaypointBehaviorBase
+        commonSeps*: CommonSeps
+        unitWaypointStrings*: UnitWaypointStrings
+        longWeaponRange*: int32
+        sensorAction*: SensorAction
+        completeTimeDelayHelper*: TimeDelayHelper
+        currentGeographicMapCellHistoryP*: GeographicMapCellHistory
+        lastPathGeographicMapCellPosition*: GeographicMapCellPosition
+        currentPathGeographicMapCellPosition*: GeographicMapCellPosition
+        FAKE_WAYPOINT_LAYER*: CollidableDestroyableDamageableLayer
+        targetList*: BasicArrayList
+        possibleTargetList*: BasicArrayList
+        associatedAdvancedRTSGameLayer*: UnitLayer
+        moving*: bool
+        movingFromStopped*: bool
+        waypointPathsListP*: BasicArrayList
+        currentTargetDistance*: int32
+        currentTargetLayerInterfaceP*: CollidableDestroyableDamageableLayer
+        trackingWaypoint*: bool
+        repeatedToLong*: TimeDelayHelper
+
+converter jAsWaypointEventListenerInterface*(value: UnitWaypointBehavior): WaypointEventListenerInterface = cast[WaypointEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: UnitWaypointBehavior): EventListenerInterface = cast[EventListenerInterface](value)
+proc newUnitWaypointBehavior*(associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer): UnitWaypointBehavior
+proc initUnitWaypointBehavior*(this: UnitWaypointBehavior, associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer)
+method initRange*(this: UnitWaypointBehavior, weaponRange: int32) {.base.}
+method onEvent*(this: UnitWaypointBehavior, eventObject: AllBinaryEventObject)
+method onWaypointEvent*(this: UnitWaypointBehavior, event: RTSLayerEvent)
+method addWaypointFromUser*(this: UnitWaypointBehavior, advancedRTSGameLayer: AdvancedRTSGameLayer) {.base.}
+method addWaypointFromBuilding*(this: UnitWaypointBehavior, advancedRTSGameLayer: AdvancedRTSGameLayer) {.base.}
+method isWaypointListEmptyOrOnlyTargets*(this: UnitWaypointBehavior): bool {.discardable.}
+method insertWaypoint*(this: UnitWaypointBehavior, index: int32, rtsLayer: CollidableDestroyableDamageableLayer): bool {.base, discardable.}
+method move*(this: UnitWaypointBehavior) {.base.}
+method setRandomGeographicMapCellHistory*(this: UnitWaypointBehavior, pathsList: BasicArrayList) {.base.}
+method setGeographicMapCellHistoryPath*(this: UnitWaypointBehavior, geographicMapCellPositionBasicArrayList: BasicArrayList) {.base.}
+method canInsertWaypoint*(this: UnitWaypointBehavior, index: int32, rtsLayer: CollidableDestroyableDamageableLayer): bool {.base, discardable.}
+method addBuildingChase*(this: UnitWaypointBehavior, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition) {.base.}
+method moveAwayFromBuilding*(this: UnitWaypointBehavior, buildingLayer: BuildingLayer) {.base.}
+method needToMove*(this: UnitWaypointBehavior): bool {.discardable.}
+method getMovementLogicAsString*(this: UnitWaypointBehavior): string {.discardable.}
+method isMovingFromStopped*(this: UnitWaypointBehavior): bool {.base, discardable.}
+method setMovingFromStopped*(this: UnitWaypointBehavior, movingFromStopped: bool) {.base.}
+method setWaypointPathsList*(this: UnitWaypointBehavior, waypointPathsList: BasicArrayList)
+method getWaypointPathsList*(this: UnitWaypointBehavior): BasicArrayList {.discardable.}
+method isMoving*(this: UnitWaypointBehavior): bool {.base, discardable.}
+method setMoving*(this: UnitWaypointBehavior, moving: bool) {.base.}
+method isTrackingWaypoint*(this: UnitWaypointBehavior): bool {.discardable.}
+method getPossibleTargetList*(this: UnitWaypointBehavior): BasicArrayList {.base, discardable.}
+method setLastPathGeographicMapCellPosition*(this: UnitWaypointBehavior, lastPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
+method getLastPathGeographicMapCellPosition*(this: UnitWaypointBehavior): GeographicMapCellPosition {.base, discardable.}
+method setCurrentPathGeographicMapCellPosition*(this: UnitWaypointBehavior, currentPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
+method getCurrentPathGeographicMapCellPosition*(this: UnitWaypointBehavior): GeographicMapCellPosition {.discardable.}
+method setSensorAction*(this: UnitWaypointBehavior, sensorAction: SensorAction) {.base.}
+method getSensorAction*(this: UnitWaypointBehavior): SensorAction {.base, discardable.}
+method setCurrentTargetLayerInterface*(this: UnitWaypointBehavior, currentTargetLayerInterface: CollidableDestroyableDamageableLayer) {.base.}
+method getCurrentTargetLayerInterface*(this: UnitWaypointBehavior): CollidableDestroyableDamageableLayer {.discardable.}
+method setCurrentTargetDistance*(this: UnitWaypointBehavior, currentTargetDistance: int32) {.base.}
+method getCurrentTargetDistance*(this: UnitWaypointBehavior): int32 {.base, discardable.}
+method getCompleteTimeDelayHelper*(this: UnitWaypointBehavior): TimeDelayHelper {.base, discardable.}
+method getCurrentGeographicMapCellHistory*(this: UnitWaypointBehavior): GeographicMapCellHistory {.discardable.}
+method setTrackingWaypoint*(this: UnitWaypointBehavior, trackingWaypoint: bool) {.base.}
+import org/allbinary/game/input/form/PrimaryWaypointHelper as PrimaryWaypointHelperModule
+export PrimaryWaypointHelperModule
+import org/allbinary/game/layer/SensorActionFactory as SensorActionFactoryModule
+export SensorActionFactoryModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+import org/allbinary/logic/util/event/EventStrings as EventStringsModule
+export EventStringsModule
+import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
+export SimpleGeographicMapCellPositionFactoryModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
+export BasicArrayListUtilModule
 
 
-class UnitWaypointBehavior(WaypointBehaviorBase, WaypointEventListenerInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.SensorAction import SensorAction
-        from org.allbinary.game.layer.SensorActionFactory import SensorActionFactory
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.unitWaypointStrings: UnitWaypointStrings = UnitWaypointStrings.getInstance()
-        self.longWeaponRange: int = 0
-        self.sensorAction: SensorAction = SensorActionFactory.getInstance().ATTACK
-        self.completeTimeDelayHelper: TimeDelayHelper = None
-        self.currentGeographicMapCellHistoryP: GeographicMapCellHistory = None
-        self.lastPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.currentPathGeographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        self.FAKE_WAYPOINT_LAYER: CollidableDestroyableDamageableLayer = None
-        self.targetList: BasicArrayList = None
-        self.possibleTargetList: BasicArrayList = None
-        self.associatedAdvancedRTSGameLayer: UnitLayer = None
-        self.moving: bool = False
-        self.movingFromStopped: bool = False
-        self.waypointPathsListP: BasicArrayList = BasicArrayListUtil.getInstance().getImmutableInstance()
-        self.currentTargetDistance: int = 2147483647
-        self.currentTargetLayerInterfaceP: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer.getNullInstance()
-        self.trackingWaypoint: bool = False
-        self.repeatedToLong: TimeDelayHelper = TimeDelayHelper(22000)
+# Java field initializers run after the base initializer
+proc initFieldsUnitWaypointBehavior(this: UnitWaypointBehavior) =
+    this.commonSeps = CommonSeps.getInstance()
+    this.unitWaypointStrings = UnitWaypointStrings.getInstance()
+    this.longWeaponRange = 0
+    this.sensorAction = SensorActionFactory.getInstance().ATTACK
     
-
-    def __init__(self, associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer) -> None:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        super().__init__()
-        self._init_fields()
-        self.associatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer
-        self.completeTimeDelayHelper = TimeDelayHelper(30000)
-        self.targetList = BasicArrayListD()
-        self.possibleTargetList = BasicArrayListD()
-        self.setWaypointPathsList(BasicArrayListUtil.getInstance().getImmutableInstance())
-        self.currentGeographicMapCellHistoryP = GeographicMapCellHistory()
-        self.FAKE_WAYPOINT_LAYER = fakeWaypoint
     
-
-    def initRange(self, weaponRange: int) -> None:
-        self.longWeaponRange = int(weaponRange / 2)
+    this.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    this.currentPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
     
-
-    def onEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
     
+    
+    
+    this.moving = false
+    this.movingFromStopped = false
+    this.waypointPathsListP = BasicArrayListUtil.getInstance().getImmutableInstance()
+    this.currentTargetDistance = Integer.MAX_VALUE
+    this.currentTargetLayerInterfaceP = CollidableDestroyableDamageableLayer.getNullInstance()
+    this.trackingWaypoint = false
+    this.repeatedToLong = newTimeDelayHelper(22000)
+    discard
 
-    # throws Exception
-    def onWaypointEvent(self, event: RTSLayerEvent) -> None:
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        advancedRTSGameLayer: AdvancedRTSGameLayer = event.getRtsLayer()
-        self.associatedAdvancedRTSGameLayer.waypointLogHelperP.onWaypointEvent(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-        if self.associatedAdvancedRTSGameLayer.isSelected():
-            self.addWaypointFromUser(advancedRTSGameLayer)
+proc initUnitWaypointBehavior*(this: UnitWaypointBehavior, associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer) =
+        initWaypointBehaviorBase(this)
+        this.initFieldsUnitWaypointBehavior()
+        this.associatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer
+        this.completeTimeDelayHelper = newTimeDelayHelper(30000)
+        this.targetList = newBasicArrayListD()
+        this.possibleTargetList = newBasicArrayListD()
+        this.setWaypointPathsList(BasicArrayListUtil.getInstance().getImmutableInstance())
+        this.currentGeographicMapCellHistoryP = newGeographicMapCellHistory()
+        this.FAKE_WAYPOINT_LAYER = fakeWaypoint
+
+proc newUnitWaypointBehavior*(associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer): UnitWaypointBehavior =
+    result = UnitWaypointBehavior()
+    initUnitWaypointBehavior(result, associatedAdvancedRTSGameLayer, fakeWaypoint)
+
+method initRange*(this: UnitWaypointBehavior, weaponRange: int32) {.base.} =
+        this.longWeaponRange = weaponRange div 2
+
+method onEvent*(this: UnitWaypointBehavior, eventObject: AllBinaryEventObject) =
+        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
+
+method onWaypointEvent*(this: UnitWaypointBehavior, event: RTSLayerEvent) =
+        let advancedRTSGameLayer: AdvancedRTSGameLayer = AdvancedRTSGameLayer(JObject(event.getRtsLayer()))
+        this.associatedAdvancedRTSGameLayer.waypointLogHelperP.onWaypointEvent(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+        if this.associatedAdvancedRTSGameLayer.isSelected():
+            this.addWaypointFromUser(advancedRTSGameLayer)
         elif advancedRTSGameLayer.shouldAddWaypointFromBuilding():
-            self.addWaypointFromBuilding(advancedRTSGameLayer)
-    
+            this.addWaypointFromBuilding(advancedRTSGameLayer)
 
-    # throws Exception
-    def addWaypointFromUser(self, advancedRTSGameLayer: AdvancedRTSGameLayer) -> None:
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        pass
-    
+method addWaypointFromUser*(this: UnitWaypointBehavior, advancedRTSGameLayer: AdvancedRTSGameLayer) {.base.} =
+        discard
 
-    # throws Exception
-    def addWaypointFromBuilding(self, advancedRTSGameLayer: AdvancedRTSGameLayer) -> None:
-        from org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
-        from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-        if advancedRTSGameLayer == PrimaryWaypointHelper.getInstance().getWaypointLayer() or advancedRTSGameLayer.getParentLayer() == self.associatedAdvancedRTSGameLayer.getParentLayer():
-            if not self.targetList.contains(advancedRTSGameLayer):
-                self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
+method addWaypointFromBuilding*(this: UnitWaypointBehavior, advancedRTSGameLayer: AdvancedRTSGameLayer) {.base.} =
+        if (jSame(advancedRTSGameLayer, PrimaryWaypointHelper.getInstance().getWaypointLayer())) or advancedRTSGameLayer.getParentLayer() == this.associatedAdvancedRTSGameLayer.getParentLayer():
+            if (not this.targetList.contains(advancedRTSGameLayer)):
+                this.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
                 if advancedRTSGameLayer.isDestroyed():
-                    raise Exception("Trying to add a dead: " + str(advancedRTSGameLayer))
-                self.targetList.add(advancedRTSGameLayer)
-                self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuildingList(self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer, self.targetList)
-    
+                    raise newJException("Exception", jstr("Trying to add a dead: ") & jstr(advancedRTSGameLayer))
+                this.targetList.add(advancedRTSGameLayer)
+                this.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuildingList(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer, this.targetList)
 
-    def isWaypointListEmptyOrOnlyTargets(self) -> bool:
-        return False
-    
+method isWaypointListEmptyOrOnlyTargets*(this: UnitWaypointBehavior): bool {.discardable.} =
+        return false
 
-    # throws Exception
-    def insertWaypoint(self, index: int, rtsLayer: CollidableDestroyableDamageableLayer) -> bool:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        if self.canInsertWaypoint(index, rtsLayer):
-            self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypoint(self.associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName())
+method insertWaypoint*(this: UnitWaypointBehavior, index: int32, rtsLayer: CollidableDestroyableDamageableLayer): bool {.base, discardable.} =
+        if this.canInsertWaypoint(index, rtsLayer):
+            this.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypoint(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName())
             if rtsLayer.isDestroyed():
-                raise Exception("Trying to add a dead: " + str(rtsLayer))
-            self.targetList.addAt(index, rtsLayer)
-            self.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypointList(self.associatedAdvancedRTSGameLayer, index, rtsLayer, self.getName(), self.targetList)
-            return True
-        return False
-    
+                raise newJException("Exception", jstr("Trying to add a dead: ") & jstr(rtsLayer))
+            this.targetList.addAt(index, rtsLayer)
+            this.associatedAdvancedRTSGameLayer.waypointLogHelperP.insertWaypointList(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName(), this.targetList)
+            return true
+        return false
 
-    def move(self) -> None:
-        if self.isMoving():
-            self.setMovingFromStopped(False)
+method move*(this: UnitWaypointBehavior) {.base.} =
+        if this.isMoving():
+            this.setMovingFromStopped(false)
         else:
-            self.setMovingFromStopped(True)
-        self.setMoving(False)
-    
+            this.setMovingFromStopped(true)
+        this.setMoving(false)
 
-    # throws Exception
-    def setRandomGeographicMapCellHistory(self, pathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        size: int = pathsList.size()
-        self.associatedAdvancedRTSGameLayer.waypointLogHelperP.setRandomGeographicMapCellHistoryList(self.associatedAdvancedRTSGameLayer, pathsList)
+method setRandomGeographicMapCellHistory*(this: UnitWaypointBehavior, pathsList: BasicArrayList) {.base.} =
+        let size: int32 = pathsList.size()
+        this.associatedAdvancedRTSGameLayer.waypointLogHelperP.setRandomGeographicMapCellHistoryList(this.associatedAdvancedRTSGameLayer, pathsList)
         if size > 0:
-            geographicMapCellPositionBasicArrayList: BasicArrayList = BasicArrayListUtil.getInstance().getRandom(pathsList)
-            self.setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)
-    
+            let geographicMapCellPositionBasicArrayList: BasicArrayList = BasicArrayList(JObject(BasicArrayListUtil.getInstance().getRandom(pathsList)))
+            this.setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)
 
-    # throws Exception
-    def setGeographicMapCellHistoryPath(self, geographicMapCellPositionBasicArrayList: BasicArrayList) -> None:
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        if self.associatedAdvancedRTSGameLayer.showMoreCaptionStates:
-            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(self.unitWaypointStrings.PATHING, BasicColorFactory.getInstance().GREEN)
-        self.currentGeographicMapCellHistoryP.init()
-        self.associatedAdvancedRTSGameLayer.init(self.currentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList)
-        self.setTrackingWaypoint(True)
-        self.getCompleteTimeDelayHelper().setStartTimeTNT()
-    
+method setGeographicMapCellHistoryPath*(this: UnitWaypointBehavior, geographicMapCellPositionBasicArrayList: BasicArrayList) {.base.} =
+        this.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        if this.associatedAdvancedRTSGameLayer.showMoreCaptionStates:
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.PATHING, BasicColorFactory.getInstance().GREEN)
+        this.currentGeographicMapCellHistoryP.init()
+        this.associatedAdvancedRTSGameLayer.init(this.currentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList)
+        this.setTrackingWaypoint(true)
+        this.getCompleteTimeDelayHelper().setStartTimeTNT()
 
-    def canInsertWaypoint(self, index: int, rtsLayer: CollidableDestroyableDamageableLayer) -> bool:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        if self.targetList.size() > 4:
-            pass
-        elif self.targetList.contains(rtsLayer):
-            pass
+method canInsertWaypoint*(this: UnitWaypointBehavior, index: int32, rtsLayer: CollidableDestroyableDamageableLayer): bool {.base, discardable.} =
+        if this.targetList.size() > 4:
+            discard
+        elif this.targetList.contains(rtsLayer):
+            discard
         else:
-            return True
-        return False
-    
+            return true
+        return false
 
-    # throws Exception
-    def addBuildingChase(self, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
+method addBuildingChase*(this: UnitWaypointBehavior, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition) {.base.} =
+        discard
 
-    # throws Exception
-    def moveAwayFromBuilding(self, buildingLayer: BuildingLayer) -> None:
-        from org.allbinary.game.layer.building.BuildingLayer import BuildingLayer
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        geographicMapCellPosition: GeographicMapCellPosition = self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
-        list_: BasicArrayList = buildingLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
-        if list_.contains(geographicMapCellPosition):
-            if self.insertWaypoint(0, self.FAKE_WAYPOINT_LAYER):
-                self.associatedAdvancedRTSGameLayer.waypointLogHelperP.moveAwayFromBuilding(self.associatedAdvancedRTSGameLayer)
-                self.setCurrentTargetLayerInterface(self.FAKE_WAYPOINT_LAYER)
-                pathsList: BasicArrayList = buildingLayer.getMoveOutOfBuildAreaPath(geographicMapCellPosition)
-                self.associatedAdvancedRTSGameLayer.setClosestGeographicMapCellHistory(pathsList)
-    
+method moveAwayFromBuilding*(this: UnitWaypointBehavior, buildingLayer: BuildingLayer) {.base.} =
+        let geographicMapCellPosition: GeographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
+        let list: BasicArrayList = buildingLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        if list.contains(geographicMapCellPosition):
+            if this.insertWaypoint(0, this.FAKE_WAYPOINT_LAYER):
+                this.associatedAdvancedRTSGameLayer.waypointLogHelperP.moveAwayFromBuilding(this.associatedAdvancedRTSGameLayer)
+                this.setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer(JObject(this.FAKE_WAYPOINT_LAYER)))
+                let pathsList: BasicArrayList = buildingLayer.getMoveOutOfBuildAreaPath(geographicMapCellPosition)
+                this.associatedAdvancedRTSGameLayer.setClosestGeographicMapCellHistory(pathsList)
 
-    def needToMove(self) -> bool:
-        from org.allbinary.game.layer.SensorActionFactory import SensorActionFactory
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        self.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove(self.associatedAdvancedRTSGameLayer, self)
-        if self.isTrackingWaypoint() or self.sensorAction == SensorActionFactory.getInstance().EVADE or (self.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() and self.getCurrentTargetDistance() >= self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight()):
-            self.repeatedToLong.setStartTimeTNT()
-            return True
-        if self.repeatedToLong.isTimeTNT():
-            message: str = "Repeating too long: " + str(self.getMovementLogicAsString())
-            ForcedLogUtil.log(message, self.associatedAdvancedRTSGameLayer)
-        return False
-    
+method needToMove*(this: UnitWaypointBehavior): bool {.discardable.} =
+        this.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove(this.associatedAdvancedRTSGameLayer, this)
+        if this.isTrackingWaypoint() or (jSame(this.sensorAction, SensorActionFactory.getInstance().EVADE)) or ((not jSame(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) and this.getCurrentTargetDistance() >= this.longWeaponRange +% this.currentTargetLayerInterfaceP.getHalfHeight()):
+            this.repeatedToLong.setStartTimeTNT()
+            return true
+        if this.repeatedToLong.isTimeTNT():
+            let message: string = jstr("Repeating too long: ") & jstr(this.getMovementLogicAsString())
+            ForcedLogUtil.log(message, this.associatedAdvancedRTSGameLayer)
+        return false
 
-    def getMovementLogicAsString(self) -> str:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringBuffer: StringMaker = StringMaker()
+method getMovementLogicAsString*(this: UnitWaypointBehavior): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("isTrackingWaypoint: ")
-        stringBuffer.appendboolean(self.isTrackingWaypoint())
+        stringBuffer.appendboolean(this.isTrackingWaypoint())
         stringBuffer.append(" sensorAction: ")
-        stringBuffer.append(self.sensorAction.name)
+        stringBuffer.append(this.sensorAction.name)
         stringBuffer.append(" getCurrentTargetLayerInterface: ")
-        stringBuffer.append(StringUtil.getInstance().toString(self.currentTargetLayerInterfaceP))
-        if self.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance():
+        stringBuffer.append(StringUtil.getInstance().toString(this.currentTargetLayerInterfaceP))
+        if (not jSame(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())):
             stringBuffer.append(" Target Range: ")
-            stringBuffer.appendint(self.getCurrentTargetDistance())
+            stringBuffer.appendint(this.getCurrentTargetDistance())
             stringBuffer.append(" >= ")
-            stringBuffer.appendint(int(self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight()))
-        return str(stringBuffer)
-    
+            stringBuffer.appendint(int32(this.longWeaponRange +% this.currentTargetLayerInterfaceP.getHalfHeight()))
+        return stringBuffer.toString()
 
-    def isMovingFromStopped(self) -> bool:
-        return self.movingFromStopped
-    
+method isMovingFromStopped*(this: UnitWaypointBehavior): bool {.base, discardable.} =
+        return this.movingFromStopped
 
-    def setMovingFromStopped(self, movingFromStopped: bool) -> None:
-        self.movingFromStopped = movingFromStopped
-    
+method setMovingFromStopped*(this: UnitWaypointBehavior, movingFromStopped: bool) {.base.} =
+        this.movingFromStopped = movingFromStopped
 
-    def setWaypointPathsList(self, waypointPathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.waypointPathsListP = waypointPathsList
-    
+method setWaypointPathsList*(this: UnitWaypointBehavior, waypointPathsList: BasicArrayList) =
+        this.waypointPathsListP = waypointPathsList
 
-    def getWaypointPathsList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.waypointPathsListP
-    
+method getWaypointPathsList*(this: UnitWaypointBehavior): BasicArrayList {.discardable.} =
+        return this.waypointPathsListP
 
-    def isMoving(self) -> bool:
-        return self.moving
-    
+method isMoving*(this: UnitWaypointBehavior): bool {.base, discardable.} =
+        return this.moving
 
-    def setMoving(self, moving: bool) -> None:
-        self.moving = moving
-    
+method setMoving*(this: UnitWaypointBehavior, moving: bool) {.base.} =
+        this.moving = moving
 
-    def isTrackingWaypoint(self) -> bool:
-        return self.trackingWaypoint
-    
+method isTrackingWaypoint*(this: UnitWaypointBehavior): bool {.discardable.} =
+        return this.trackingWaypoint
 
-    def getPossibleTargetList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.possibleTargetList
-    
+method getPossibleTargetList*(this: UnitWaypointBehavior): BasicArrayList {.base, discardable.} =
+        return this.possibleTargetList
 
-    def setLastPathGeographicMapCellPosition(self, lastPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.lastPathGeographicMapCellPosition = lastPathGeographicMapCellPosition
-    
+method setLastPathGeographicMapCellPosition*(this: UnitWaypointBehavior, lastPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        this.lastPathGeographicMapCellPosition = lastPathGeographicMapCellPosition
 
-    def getLastPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.lastPathGeographicMapCellPosition
-    
+method getLastPathGeographicMapCellPosition*(this: UnitWaypointBehavior): GeographicMapCellPosition {.base, discardable.} =
+        return this.lastPathGeographicMapCellPosition
 
-    def setCurrentPathGeographicMapCellPosition(self, currentPathGeographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.currentPathGeographicMapCellPosition = currentPathGeographicMapCellPosition
-    
+method setCurrentPathGeographicMapCellPosition*(this: UnitWaypointBehavior, currentPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        this.currentPathGeographicMapCellPosition = currentPathGeographicMapCellPosition
 
-    def getCurrentPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.currentPathGeographicMapCellPosition
-    
+method getCurrentPathGeographicMapCellPosition*(this: UnitWaypointBehavior): GeographicMapCellPosition {.discardable.} =
+        return this.currentPathGeographicMapCellPosition
 
-    def setSensorAction(self, sensorAction: SensorAction) -> None:
-        from org.allbinary.game.layer.SensorAction import SensorAction
-        self.sensorAction = sensorAction
-    
+method setSensorAction*(this: UnitWaypointBehavior, sensorAction: SensorAction) {.base.} =
+        this.sensorAction = sensorAction
 
-    def getSensorAction(self) -> SensorAction:
-        from org.allbinary.game.layer.SensorAction import SensorAction
-        return self.sensorAction
-    
+method getSensorAction*(this: UnitWaypointBehavior): SensorAction {.base, discardable.} =
+        return this.sensorAction
 
-    def setCurrentTargetLayerInterface(self, currentTargetLayerInterface: CollidableDestroyableDamageableLayer) -> None:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        self.currentTargetLayerInterfaceP = currentTargetLayerInterface
-    
+method setCurrentTargetLayerInterface*(this: UnitWaypointBehavior, currentTargetLayerInterface: CollidableDestroyableDamageableLayer) {.base.} =
+        this.currentTargetLayerInterfaceP = currentTargetLayerInterface
 
-    def getCurrentTargetLayerInterface(self) -> CollidableDestroyableDamageableLayer:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        return self.currentTargetLayerInterfaceP
-    
+method getCurrentTargetLayerInterface*(this: UnitWaypointBehavior): CollidableDestroyableDamageableLayer {.discardable.} =
+        return this.currentTargetLayerInterfaceP
 
-    def setCurrentTargetDistance(self, currentTargetDistance: int) -> None:
-        self.currentTargetDistance = currentTargetDistance
-    
+method setCurrentTargetDistance*(this: UnitWaypointBehavior, currentTargetDistance: int32) {.base.} =
+        this.currentTargetDistance = currentTargetDistance
 
-    def getCurrentTargetDistance(self) -> int:
-        return self.currentTargetDistance
-    
+method getCurrentTargetDistance*(this: UnitWaypointBehavior): int32 {.base, discardable.} =
+        return this.currentTargetDistance
 
-    def getCompleteTimeDelayHelper(self) -> TimeDelayHelper:
-        from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-        return self.completeTimeDelayHelper
-    
+method getCompleteTimeDelayHelper*(this: UnitWaypointBehavior): TimeDelayHelper {.base, discardable.} =
+        return this.completeTimeDelayHelper
 
-    def getCurrentGeographicMapCellHistory(self) -> GeographicMapCellHistory:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        return self.currentGeographicMapCellHistoryP
-    
+method getCurrentGeographicMapCellHistory*(this: UnitWaypointBehavior): GeographicMapCellHistory {.discardable.} =
+        return this.currentGeographicMapCellHistoryP
 
-    def setTrackingWaypoint(self, trackingWaypoint: bool) -> None:
-        self.trackingWaypoint = trackingWaypoint
-# from org.allbinary.game.input.form.PrimaryWaypointHelper import PrimaryWaypointHelper
-# from org.allbinary.game.layer.AdvancedRTSGameLayer import AdvancedRTSGameLayer
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.game.layer.SensorAction import SensorAction
-# from org.allbinary.game.layer.SensorActionFactory import SensorActionFactory
-# from org.allbinary.game.layer.building.BuildingLayer import BuildingLayer
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.time.TimeDelayHelper import TimeDelayHelper
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-from org.allbinary.game.layer.unit.UnitWaypointStrings import UnitWaypointStrings
+method setTrackingWaypoint*(this: UnitWaypointBehavior, trackingWaypoint: bool) {.base.} =
+        this.trackingWaypoint = trackingWaypoint
 
+when declared(newUnitWaypointBehaviorHook2):
+    newUnitWaypointBehaviorHook2 = proc (associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer): WaypointBehaviorBase = newUnitWaypointBehavior(associatedAdvancedRTSGameLayer, fakeWaypoint)
 

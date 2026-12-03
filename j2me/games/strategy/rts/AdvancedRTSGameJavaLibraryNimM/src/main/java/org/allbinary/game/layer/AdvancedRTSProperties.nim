@@ -1,67 +1,76 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/animation/transition/shake/ShakeAnimationListener as ShakeAnimationListenerModule
+export ShakeAnimationListenerModule
+import org/allbinary/game/tick/TickableInterface as TickableInterfaceModule
+export TickableInterfaceModule
+import org/allbinary/media/AllBinaryVibrationME as AllBinaryVibrationMEModule
+export AllBinaryVibrationMEModule
+
+type
+    AdvancedRTSProperties* = ref object of JObject
+        shakeListener*: ShakeAnimationListener
+        vibration*: AllBinaryVibrationME
+        duration*: int32
+        waypointBehaviorBase*: TickableInterface
+
+proc newAdvancedRTSProperties*(shakeListener: ShakeAnimationListener, vibration: AllBinaryVibrationME, duration: int32, waypointBehaviorBase: TickableInterface): AdvancedRTSProperties
+proc initAdvancedRTSProperties*(this: AdvancedRTSProperties, shakeListener: ShakeAnimationListener, vibration: AllBinaryVibrationME, duration: int32, waypointBehaviorBase: TickableInterface)
+proc createPropertiesSimulated*(t: typedesc[AdvancedRTSProperties]): AdvancedRTSProperties {.discardable.}
+proc createProperties*(t: typedesc[AdvancedRTSProperties]): AdvancedRTSProperties {.discardable.}
+import org/allbinary/animation/transition/shake/NoShakeAnimationListener as NoShakeAnimationListenerModule
+export NoShakeAnimationListenerModule
+import org/allbinary/animation/transition/shake/ShakeAnimationListenerFactory as ShakeAnimationListenerFactoryModule
+export ShakeAnimationListenerFactoryModule
+import org/allbinary/game/configuration/GameConfigurationCentral as GameConfigurationCentralModule
+export GameConfigurationCentralModule
+import org/allbinary/media/AllBinaryNoVibration as AllBinaryNoVibrationModule
+export AllBinaryNoVibrationModule
+import org/allbinary/media/AllBinaryVibration as AllBinaryVibrationModule
+export AllBinaryVibrationModule
+import org/allbinary/game/layer/WaypointBehaviorBase as WaypointBehaviorBaseModule
+export WaypointBehaviorBaseModule
 
 
-
-class AdvancedRTSProperties:
-
-    def _init_fields(self) -> None:
-        from org.allbinary.animation.transition.shake.ShakeAnimationListener import ShakeAnimationListener
-        from org.allbinary.game.tick.TickableInterface import TickableInterface
-        from org.allbinary.media.AllBinaryVibrationME import AllBinaryVibrationME
-        self.shakeListener: ShakeAnimationListener = None
-        self.vibration: AllBinaryVibrationME = None
-        self.duration: int = None
-        self.waypointBehaviorBase: TickableInterface = None
+# Java field initializers run after the base initializer
+proc initFieldsAdvancedRTSProperties(this: AdvancedRTSProperties) =
     
-
-    @staticmethod
-    def createPropertiesSimulated() -> AdvancedRTSProperties:
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.animation.transition.shake.NoShakeAnimationListener import NoShakeAnimationListener
-        from org.allbinary.media.AllBinaryNoVibration import AllBinaryNoVibration
-        return AdvancedRTSProperties(NoShakeAnimationListener.NO_SHAKE_ANIMATION_LISTENER, AllBinaryNoVibration.NO_VIBRATION, 0, WaypointBehaviorBase())
     
-
-    @staticmethod
-    def createProperties() -> AdvancedRTSProperties:
-        from org.allbinary.game.layer.WaypointBehaviorBase import WaypointBehaviorBase
-        from org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory import ShakeAnimationListenerFactory
-        from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
-        from org.allbinary.media.AllBinaryVibration import AllBinaryVibration
-        return AdvancedRTSProperties(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), int(GameConfigurationCentral.getInstance().VIBRATION.getValue()) * 100, WaypointBehaviorBase())
     
+    
+    discard
 
-    def __init__(self, shakeListener: ShakeAnimationListener, vibration: AllBinaryVibrationME, duration: int, waypointBehaviorBase: TickableInterface) -> None:
-        from org.allbinary.animation.transition.shake.ShakeAnimationListener import ShakeAnimationListener
-        from org.allbinary.game.tick.TickableInterface import TickableInterface
-        from org.allbinary.media.AllBinaryVibrationME import AllBinaryVibrationME
-        self._init_fields()
-        self.shakeListener = shakeListener
-        self.vibration = vibration
-        self.duration = duration
-        self.waypointBehaviorBase = waypointBehaviorBase
-# from org.allbinary.animation.transition.shake.NoShakeAnimationListener import NoShakeAnimationListener
-# from org.allbinary.animation.transition.shake.ShakeAnimationListener import ShakeAnimationListener
-# from org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory import ShakeAnimationListenerFactory
-# from org.allbinary.game.configuration.GameConfigurationCentral import GameConfigurationCentral
-# from org.allbinary.game.tick.TickableInterface import TickableInterface
-# from org.allbinary.media.AllBinaryNoVibration import AllBinaryNoVibration
-# from org.allbinary.media.AllBinaryVibration import AllBinaryVibration
-# from org.allbinary.media.AllBinaryVibrationME import AllBinaryVibrationME
+proc createPropertiesSimulated*(t: typedesc[AdvancedRTSProperties]): AdvancedRTSProperties {.discardable.} =
+        return newAdvancedRTSProperties(NoShakeAnimationListener.NO_SHAKE_ANIMATION_LISTENERStatic, AllBinaryNoVibration.NO_VIBRATION, 0, newWaypointBehaviorBase())
 
+proc createProperties*(t: typedesc[AdvancedRTSProperties]): AdvancedRTSProperties {.discardable.} =
+        return newAdvancedRTSProperties(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), GameConfigurationCentral.getInstance().VIBRATION.getValue().intValue() *% 100, newWaypointBehaviorBase())
+
+proc initAdvancedRTSProperties*(this: AdvancedRTSProperties, shakeListener: ShakeAnimationListener, vibration: AllBinaryVibrationME, duration: int32, waypointBehaviorBase: TickableInterface) =
+        this.initFieldsAdvancedRTSProperties()
+        this.shakeListener = shakeListener
+        this.vibration = vibration
+        this.duration = duration
+        this.waypointBehaviorBase = waypointBehaviorBase
+
+proc newAdvancedRTSProperties*(shakeListener: ShakeAnimationListener, vibration: AllBinaryVibrationME, duration: int32, waypointBehaviorBase: TickableInterface): AdvancedRTSProperties =
+    result = AdvancedRTSProperties()
+    initAdvancedRTSProperties(result, shakeListener, vibration, duration, waypointBehaviorBase)
 

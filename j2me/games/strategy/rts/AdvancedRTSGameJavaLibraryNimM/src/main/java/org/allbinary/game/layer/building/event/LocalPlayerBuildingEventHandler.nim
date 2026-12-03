@@ -1,50 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.building.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/EventListenerInterface as EventListenerInterfaceModule
+export EventListenerInterfaceModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+type
+    LocalPlayerBuildingEventHandler* = ref object of BasicEventHandler
 
+proc newLocalPlayerBuildingEventHandler*(): LocalPlayerBuildingEventHandler
+proc initLocalPlayerBuildingEventHandler*(this: LocalPlayerBuildingEventHandler)
+proc getInstance*(t: typedesc[LocalPlayerBuildingEventHandler]): LocalPlayerBuildingEventHandler {.discardable.}
+method process*(this: LocalPlayerBuildingEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+import org/allbinary/game/layer/RTSLayerEvent as RTSLayerEventModule
+export RTSLayerEventModule
+import org/allbinary/game/layer/building/event/BuildingEventListenerInterface as BuildingEventListenerInterfaceModule
+export BuildingEventListenerInterfaceModule
 
-class LocalPlayerBuildingEventHandler(BasicEventHandler):
-    eventHandler: LocalPlayerBuildingEventHandler = None
-    
+var LocalPlayerBuildingEventHandler_eventHandlerValue: LocalPlayerBuildingEventHandler
+var LocalPlayerBuildingEventHandler_eventHandlerSet = false
+proc eventHandler*(t: typedesc[LocalPlayerBuildingEventHandler]): LocalPlayerBuildingEventHandler =
+    if not LocalPlayerBuildingEventHandler_eventHandlerSet:
+        LocalPlayerBuildingEventHandler_eventHandlerSet = true
+        LocalPlayerBuildingEventHandler_eventHandlerValue = newLocalPlayerBuildingEventHandler()
+    LocalPlayerBuildingEventHandler_eventHandlerValue
+proc `eventHandler=`*(t: typedesc[LocalPlayerBuildingEventHandler], value: LocalPlayerBuildingEventHandler) =
+    LocalPlayerBuildingEventHandler_eventHandlerSet = true
+    LocalPlayerBuildingEventHandler_eventHandlerValue = value
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initLocalPlayerBuildingEventHandler*(this: LocalPlayerBuildingEventHandler) =
+        initBasicEventHandler(this)
+        discard
 
-    @staticmethod
-    def getInstance() -> LocalPlayerBuildingEventHandler:
+proc newLocalPlayerBuildingEventHandler*(): LocalPlayerBuildingEventHandler =
+    result = LocalPlayerBuildingEventHandler()
+    initLocalPlayerBuildingEventHandler(result)
+
+proc getInstance*(t: typedesc[LocalPlayerBuildingEventHandler]): LocalPlayerBuildingEventHandler {.discardable.} =
         return LocalPlayerBuildingEventHandler.eventHandler
-    
 
-    # throws Exception
-    def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        buildingEventListenerInterface: BuildingEventListenerInterface = (eventListenerInterface)
-        buildingEventListenerInterface.onBuildingEvent(eventObject)
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+method process*(this: LocalPlayerBuildingEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
+        let buildingEventListenerInterface: BuildingEventListenerInterface = (BuildingEventListenerInterface(JObject(eventListenerInterface)))
+        buildingEventListenerInterface.onBuildingEvent(RTSLayerEvent(JObject(eventObject)))
 
-
-def _LocalPlayerBuildingEventHandler_eventHandler() -> object:
-    return LocalPlayerBuildingEventHandler()
-
-lazy_static(LocalPlayerBuildingEventHandler, "eventHandler", _LocalPlayerBuildingEventHandler_eventHandler)
+when declared(newLocalPlayerBuildingEventHandlerHook0):
+    newLocalPlayerBuildingEventHandlerHook0 = proc (): BasicEventHandler = newLocalPlayerBuildingEventHandler()
 

@@ -1,59 +1,73 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geological.resources
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+
+type
+    GeologicalResource* = ref object of JObject
+        total*: int32
+        initTotal*: int32
+
+proc newGeologicalResource*(initTotal: int32): GeologicalResource
+proc initGeologicalResource*(this: GeologicalResource, initTotal: int32)
+method init*(this: GeologicalResource) {.base.}
+method add*(this: GeologicalResource, value: int32) {.base.}
+method remove*(this: GeologicalResource, value: int32) {.base.}
+method getTotal*(this: GeologicalResource): int32 {.base, discardable.}
+method setTotal*(this: GeologicalResource, total: int32) {.base.}
 
 
-
-class GeologicalResource:
-
-    def _init_fields(self) -> None:
-        self.total: int = 0
-        self.initTotal: int = None
+# Java field initializers run after the base initializer
+proc initFieldsGeologicalResource(this: GeologicalResource) =
+    this.total = 0
     
+    discard
 
-    def __init__(self, initTotal: int) -> None:
-        self._init_fields()
-        self.initTotal = initTotal
-        self.init()
-    
+proc initGeologicalResource*(this: GeologicalResource, initTotal: int32) =
+        this.initFieldsGeologicalResource()
+        this.initTotal = initTotal
+        this.init()
 
-    def init(self) -> None:
-        self.setTotal(self.initTotal)
-    
+proc newGeologicalResource*(initTotal: int32): GeologicalResource =
+    result = GeologicalResource()
+    initGeologicalResource(result, initTotal)
 
-    def add(self, value: int) -> None:
-        max: int = 2147483647
-        if self.getTotal() + value > max:
-            self.setTotal(max)
+method init*(this: GeologicalResource) {.base.} =
+        this.setTotal(this.initTotal)
+
+method add*(this: GeologicalResource, value: int32) {.base.} =
+        let max: int32 = Integer.MAX_VALUE
+        if this.getTotal() +% value > max:
+            this.setTotal(max)
         else:
-            self.setTotal(self.getTotal() + value)
-    
+            this.setTotal(this.getTotal() +% value)
 
-    def remove(self, value: int) -> None:
-        if self.getTotal() - value < 0:
-            self.setTotal(0)
+method remove*(this: GeologicalResource, value: int32) {.base.} =
+        if this.getTotal() -% value < 0:
+            this.setTotal(0)
         else:
-            self.setTotal(self.getTotal() - value)
-    
+            this.setTotal(this.getTotal() -% value)
 
-    def getTotal(self) -> int:
-        return self.total
-    
+method getTotal*(this: GeologicalResource): int32 {.base, discardable.} =
+        return this.total
 
-    def setTotal(self, total: int) -> None:
-        self.total = total
-
+method setTotal*(this: GeologicalResource, total: int32) {.base.} =
+        this.total = total
 

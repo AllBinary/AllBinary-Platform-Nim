@@ -1,85 +1,97 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/media/image/ImageSwtRotationUtil as ImageSwtRotationUtilModule
+export ImageSwtRotationUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageRotationUtil* = ref object of JObject
+        imageSwtRotationUtil*: ImageSwtRotationUtil
+        features*: Features
 
+proc newImageRotationUtil*(): ImageRotationUtil
+proc initImageRotationUtil*(this: ImageRotationUtil)
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
+method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32) {.base.}
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
+import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
+export OpenGLESImageModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/eclipse/swt/graphics/GC as GCModule
+export GCModule
+import org/microemu/device/swt/SwtMutableImage as SwtMutableImageModule
+export SwtMutableImageModule
+import org/allbinary/media/image/SwtOpenGLESImageBridge as SwtOpenGLESImageBridgeModule
+export SwtOpenGLESImageBridgeModule
 
-class ImageRotationUtil:
-    instance: ImageRotationUtil = None
+var ImageRotationUtil_instanceValue: ImageRotationUtil
+var ImageRotationUtil_instanceSet = false
+proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
+    if not ImageRotationUtil_instanceSet:
+        ImageRotationUtil_instanceSet = true
+        ImageRotationUtil_instanceValue = newImageRotationUtil()
+    ImageRotationUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.configuration.feature.Features import Features
-        self.imageSwtRotationUtil: ImageSwtRotationUtil = ImageSwtRotationUtil.getInstance()
-        self.features: Features = Features.getInstance()
-    
+# Java field initializers run after the base initializer
+proc initFieldsImageRotationUtil(this: ImageRotationUtil) =
+    this.imageSwtRotationUtil = ImageSwtRotationUtil.getInstance()
+    this.features = Features.getInstance()
+    discard
 
-    @staticmethod
-    def getInstance() -> ImageRotationUtil:
+proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.} =
         return ImageRotationUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageRotationUtil*(this: ImageRotationUtil) =
+        this.initFieldsImageRotationUtil()
+        discard
 
-    def rotateImage(self, originalImage: Image, image: Image, totalAngle: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        from org.eclipse.swt.graphics.GC import GC
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        originalImage2: Image = originalImage
-        if self.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
+proc newImageRotationUtil*(): ImageRotationUtil =
+    result = ImageRotationUtil()
+    initImageRotationUtil(result)
+
+method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32) {.base.} =
+        var originalImage2: Image = originalImage
+        if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
             if image.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (image)
+                let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
                 openGLESImage.openGLESImageProperties.angle = totalAngle
                 return
             else:
-                PreLogUtil.put("OpenGL but image is: " + str(image) + " type: " + str(image.getType()), self, "rotateImage")
-        originalSwtImage: Image = (originalImage2.getImage())
-        gc: GC = None
-        copySwtImage: Image = None
+                PreLogUtil.put(jstr(jstr(jstr("OpenGL but image is: ") & jstr(image)) & jstr(" type: ")) & jstr(image.getType()), this, "rotateImage")
+        let originalSwtImage: Image = (Image(JObject(originalImage2.getImage())))
+        var gc: GC = nil
+        var copySwtImage: Image = nil
         if image.isMutable():
-            swtImage: SwtMutableImage = image
-            copySwtImage = swtImage.getImage()
+            let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
+            copySwtImage = Image(JObject(swtImage.getImage()))
             gc = swtImage.getGc()
-            self.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
+            this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
         else:
-            PreLogUtil.put("No rotation for: " + str(image), self, "rotateImage")
-    
+            PreLogUtil.put(jstr("No rotation for: ") & jstr(image.toString()), this, "rotateImage")
 
-    # throws Exception
-    def createRotatedImage(self, originalImage: Image, rotationInDegrees: int) -> Image:
-        from javax.microedition.lcdui.Image import Image
+method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.} =
         return originalImage
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.eclipse.swt.graphics.GC import GC
-# from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-# from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-from org.allbinary.media.image.ImageSwtRotationUtil import ImageSwtRotationUtil
-
-
-def _ImageRotationUtil_instance() -> object:
-    return ImageRotationUtil()
-
-lazy_static(ImageRotationUtil, "instance", _ImageRotationUtil_instance)
 

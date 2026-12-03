@@ -1,35 +1,47 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/game/TiledLayer as TiledLayerModule
+export TiledLayerModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData as RaceTrackDataModule
+export RaceTrackDataModule
+
+type
+    TiledLayerFactory* = ref object of JObject
+
+proc newTiledLayerFactory*(): TiledLayerFactory
+method getInstance*(this: TiledLayerFactory, raceTrackData: RaceTrackData): TiledLayer {.base, discardable.}
+method getMiniInstance*(this: TiledLayerFactory, raceTrackData: RaceTrackData): TiledLayer {.base, discardable.}
 
 
+proc initTiledLayerFactory*(this: TiledLayerFactory) =
+    discard
 
-class TiledLayerFactory:
-    
+proc newTiledLayerFactory*(): TiledLayerFactory =
+    result = TiledLayerFactory()
+    initTiledLayerFactory(result)
 
-    def getInstance(self, raceTrackData: RaceTrackData) -> TiledLayer:
-        from javax.microedition.lcdui.game.TiledLayer import TiledLayer
-        mapArray: list[list[int]] = raceTrackData.getMapArray()
-        return TiledLayer(len(mapArray[0]), len(mapArray), raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight())
-    
+method getInstance*(this: TiledLayerFactory, raceTrackData: RaceTrackData): TiledLayer {.base, discardable.} =
+        let mapArray: JArray[JArray[int32]] = raceTrackData.getMapArray()
+        return newTiledLayer(mapArray[0].length, mapArray.length, raceTrackData.getTileSetImage(), raceTrackData.getCellWidth(), raceTrackData.getCellHeight())
 
-    def getMiniInstance(self, raceTrackData: RaceTrackData) -> TiledLayer:
-        from javax.microedition.lcdui.game.TiledLayer import TiledLayer
-        mapArray: list[list[int]] = raceTrackData.getMapArray()
-        return TiledLayer(len(mapArray[0]), len(mapArray), raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight())
-# from javax.microedition.lcdui.game.TiledLayer import TiledLayer
-
+method getMiniInstance*(this: TiledLayerFactory, raceTrackData: RaceTrackData): TiledLayer {.base, discardable.} =
+        let mapArray: JArray[JArray[int32]] = raceTrackData.getMapArray()
+        return newTiledLayer(mapArray[0].length, mapArray.length, raceTrackData.getMiniTileSetImage(), raceTrackData.getMiniCellWidth(), raceTrackData.getMiniCellHeight())
 

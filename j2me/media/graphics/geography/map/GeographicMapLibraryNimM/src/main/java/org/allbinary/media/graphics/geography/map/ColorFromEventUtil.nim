@@ -1,58 +1,72 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/displayable/canvas/AllBinaryGameCanvas as AllBinaryGameCanvasModule
+export AllBinaryGameCanvasModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ColorFromEventUtil* = ref object of JObject
+        YELLOW*: BasicColor
+        COLOR_INT*: int32
 
+proc newColorFromEventUtil*(): ColorFromEventUtil
+proc getInstance*(t: typedesc[ColorFromEventUtil]): ColorFromEventUtil {.discardable.}
+method getForegroundColor*(this: ColorFromEventUtil, gameCanvasInterface: AllBinaryGameCanvas): BasicColor {.base, discardable.}
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface as GeographicMapCompositeInterfaceModule
+export GeographicMapCompositeInterfaceModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
 
-class ColorFromEventUtil:
-    instance: ColorFromEventUtil = None
+var ColorFromEventUtil_instanceValue: ColorFromEventUtil
+var ColorFromEventUtil_instanceSet = false
+proc instance*(t: typedesc[ColorFromEventUtil]): ColorFromEventUtil =
+    if not ColorFromEventUtil_instanceSet:
+        ColorFromEventUtil_instanceSet = true
+        ColorFromEventUtil_instanceValue = newColorFromEventUtil()
+    ColorFromEventUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        self.YELLOW: BasicColor = BasicColorFactory.getInstance().YELLOW
-        self.COLOR_INT: int = int(self.YELLOW)
+# Java field initializers run after the base initializer
+proc initFieldsColorFromEventUtil(this: ColorFromEventUtil) =
+    this.YELLOW = BasicColorFactory.getInstance().YELLOW
+    this.COLOR_INT = this.YELLOW.intValue()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initColorFromEventUtil*(this: ColorFromEventUtil) =
+    this.initFieldsColorFromEventUtil()
 
-    @staticmethod
-    def getInstance() -> ColorFromEventUtil:
+proc newColorFromEventUtil*(): ColorFromEventUtil =
+    result = ColorFromEventUtil()
+    initColorFromEventUtil(result)
+
+proc getInstance*(t: typedesc[ColorFromEventUtil]): ColorFromEventUtil {.discardable.} =
         return ColorFromEventUtil.instance
-    
 
-    def getForegroundColor(self, gameCanvasInterface: AllBinaryGameCanvas) -> BasicColor:
-        from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        color: BasicColor = self.YELLOW
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = gameCanvasInterface.getLayerManager()
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        if geographicMapInterface is not None:
-            foregroundBasicColor: BasicColor = geographicMapInterface.getForegroundBasicColor()
+method getForegroundColor*(this: ColorFromEventUtil, gameCanvasInterface: AllBinaryGameCanvas): BasicColor {.base, discardable.} =
+        var color: BasicColor = this.YELLOW
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(gameCanvasInterface.getLayerManager()))
+        let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
+        if (not jIsNil(geographicMapInterface)):
+            let foregroundBasicColor: BasicColor = geographicMapInterface.getForegroundBasicColor()
             color = foregroundBasicColor
         return color
-# from org.allbinary.game.displayable.canvas.AllBinaryGameCanvas import AllBinaryGameCanvas
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-
-
-def _ColorFromEventUtil_instance() -> object:
-    return ColorFromEventUtil()
-
-lazy_static(ColorFromEventUtil, "instance", _ColorFromEventUtil_instance)
 

@@ -1,70 +1,89 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/input/motion/button/BaseTouchInput as BaseTouchInputModule
+export BaseTouchInputModule
 
-from org.allbinary.input.motion.button.BaseTouchInput import BaseTouchInput
+type
+    UpgradeDowngradeTouchButtonsBuilder* = ref object of BaseTouchInput
+        logUtil*: LogUtil
+
+proc newUpgradeDowngradeTouchButtonsBuilder*(): UpgradeDowngradeTouchButtonsBuilder
+method getList*(this: UpgradeDowngradeTouchButtonsBuilder): BasicArrayList {.discardable.}
+import org/allbinary/game/input/resource/TouchButtonDowngradeResource as TouchButtonDowngradeResourceModule
+export TouchButtonDowngradeResourceModule
+import org/allbinary/game/input/resource/TouchButtonUpgradeResource as TouchButtonUpgradeResourceModule
+export TouchButtonUpgradeResourceModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
+export BasicArrayListUtilModule
+import org/allbinary/graphics/CellPositionFactory as CellPositionFactoryModule
+export CellPositionFactoryModule
+import org/allbinary/input/motion/button/TouchButtonLocationHelper as TouchButtonLocationHelperModule
+export TouchButtonLocationHelperModule
+import org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory as BasicTouchButtonCellPositionFactoryModule
+export BasicTouchButtonCellPositionFactoryModule
+import org/allbinary/input/motion/button/CommonButtons as CommonButtonsModule
+export CommonButtonsModule
+import org/allbinary/input/motion/button/TouchButton as TouchButtonModule
+export TouchButtonModule
+import org/allbinary/input/motion/button/BasicTouchInputFactory as BasicTouchInputFactoryModule
+export BasicTouchInputFactoryModule
 
 
-class UpgradeDowngradeTouchButtonsBuilder(BaseTouchInput):
+# Java field initializers run after the base initializer
+proc initFieldsUpgradeDowngradeTouchButtonsBuilder(this: UpgradeDowngradeTouchButtonsBuilder) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initUpgradeDowngradeTouchButtonsBuilder*(this: UpgradeDowngradeTouchButtonsBuilder) =
+    initBaseTouchInput(this)
+    this.initFieldsUpgradeDowngradeTouchButtonsBuilder()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newUpgradeDowngradeTouchButtonsBuilder*(): UpgradeDowngradeTouchButtonsBuilder =
+    result = UpgradeDowngradeTouchButtonsBuilder()
+    initUpgradeDowngradeTouchButtonsBuilder(result)
 
-    def getList(self) -> BasicArrayList:
-        from org.allbinary.input.motion.button.TouchButtonLocationHelper import TouchButtonLocationHelper
-        from org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory import BasicTouchButtonCellPositionFactory
-        from org.allbinary.input.motion.button.CommonButtons import CommonButtons
-        from org.allbinary.input.motion.button.TouchButton import TouchButton
-        from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
-        from org.allbinary.input.motion.button.TouchButton import TouchButton
-        from org.allbinary.input.motion.button.BasicTouchInputFactory import BasicTouchInputFactory
-        from org.allbinary.game.input.resource.TouchButtonDowngradeResource import TouchButtonDowngradeResource
-        from org.allbinary.game.input.resource.TouchButtonUpgradeResource import TouchButtonUpgradeResource
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
+method getList*(this: UpgradeDowngradeTouchButtonsBuilder): BasicArrayList {.discardable.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            list_: BasicArrayList = BasicArrayListD()
-            touchButtonLocationHelper: TouchButtonLocationHelper = TouchButtonLocationHelper()
-            cellPositionFactory: CellPositionFactory = CellPositionFactory.getInstance()
-            basicTouchButtonCellPositionFactory: BasicTouchButtonCellPositionFactory = BasicTouchButtonCellPositionFactory()
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+            let list: BasicArrayList = newBasicArrayListD()
+            let touchButtonLocationHelper: TouchButtonLocationHelper = newTouchButtonLocationHelper()
+            let cellPositionFactory: CellPositionFactory = CellPositionFactory.getInstance()
+            let basicTouchButtonCellPositionFactory: BasicTouchButtonCellPositionFactory = newBasicTouchButtonCellPositionFactory()
             if basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_LEFT != cellPositionFactory.NONE and basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_RIGHT != cellPositionFactory.NONE:
-                commonButtons: CommonButtons = CommonButtons.getInstance()
-                UP: TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().SPECIAL_BUTTON_TWO, TouchButtonUpgradeResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_LEFT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
-                DOWN: TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().SPECIAL_BUTTON_ONE, TouchButtonDowngradeResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_RIGHT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
-                list_.add(UP)
-                list_.add(DOWN)
-            return list_
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+                var commonButtons: CommonButtons = CommonButtons.getInstance()
+                var UP: TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().SPECIAL_BUTTON_TWO, TouchButtonUpgradeResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_LEFT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
+                var DOWN: TouchButton = TouchButton.createButton(BasicTouchInputFactory.getInstance().SPECIAL_BUTTON_ONE, TouchButtonDowngradeResource.getInstance(), commonButtons.NORMAL_BUTTON, basicTouchButtonCellPositionFactory.SECOND_FROM_TOP_RIGHT, touchButtonLocationHelper.getColumnsRemainderHalf(), touchButtonLocationHelper.getRowsRemainderHalf())
+                list.add(UP)
+                list.add(DOWN)
+            return list
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
             return BasicArrayListUtil.getInstance().getImmutableInstance()
-# from org.allbinary.game.input.resource.TouchButtonDowngradeResource import TouchButtonDowngradeResource
-# from org.allbinary.game.input.resource.TouchButtonUpgradeResource import TouchButtonUpgradeResource
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
 
+when declared(newUpgradeDowngradeTouchButtonsBuilderHook0):
+    newUpgradeDowngradeTouchButtonsBuilderHook0 = proc (): BaseTouchInput = newUpgradeDowngradeTouchButtonsBuilder()
 

@@ -1,192 +1,202 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/animation/RotationAnimation as RotationAnimationModule
+export RotationAnimationModule
+import org/allbinary/game/identification/Group as GroupModule
+export GroupModule
+import org/allbinary/logic/math/BasicDecimal as BasicDecimalModule
+export BasicDecimalModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking as GeographicMapCellPositionTrackingModule
+export GeographicMapCellPositionTrackingModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/VehicleLayerInterface as VehicleLayerInterfaceModule
+export VehicleLayerInterfaceModule
+import org/allbinary/game/layer/VehicleProperties as VehiclePropertiesModule
+export VehiclePropertiesModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.VehicleLayerInterface import VehicleLayerInterface
+type
+    NullVehicleLayer* = ref object of VehicleLayerInterface
 
+proc newNullVehicleLayer*(): NullVehicleLayer
+method getName*(this: NullVehicleLayer): string {.discardable.}
+method getGroupInterface*(this: NullVehicleLayer): JArray[Group] {.discardable.}
+method setPosition*(this: NullVehicleLayer, x: int32, y: int32, z: int32)
+method getHeight*(this: NullVehicleLayer): int32 {.discardable.}
+method getWidth*(this: NullVehicleLayer): int32 {.discardable.}
+method getHalfHeight*(this: NullVehicleLayer): int32 {.discardable.}
+method getHalfWidth*(this: NullVehicleLayer): int32 {.discardable.}
+method getXP*(this: NullVehicleLayer): int32 {.discardable.}
+method getYP*(this: NullVehicleLayer): int32 {.discardable.}
+method getZP*(this: NullVehicleLayer): int32 {.discardable.}
+method getX2*(this: NullVehicleLayer): int32 {.discardable.}
+method getY2*(this: NullVehicleLayer): int32 {.discardable.}
+method getZ2*(this: NullVehicleLayer): int32 {.discardable.}
+method isVisible*(this: NullVehicleLayer): bool {.discardable.}
+method moveDXYZ*(this: NullVehicleLayer, dx: int32, dy: int32, dz: int32)
+method setVisible*(this: NullVehicleLayer, visible: bool)
+method implmentsTickableInterface*(this: NullVehicleLayer): bool {.discardable.}
+method implmentsCollidableInterface*(this: NullVehicleLayer): bool {.discardable.}
+method implmentsGameInputInterface*(this: NullVehicleLayer): bool {.discardable.}
+method implmentsArtificialIntelligenceCompositeInterface*(this: NullVehicleLayer): bool {.discardable.}
+method getType*(this: NullVehicleLayer): int32 {.discardable.}
+method getVehicleProperties*(this: NullVehicleLayer): VehicleProperties {.discardable.}
+method getGameKeyEventList*(this: NullVehicleLayer): BasicArrayList {.discardable.}
+method getSpeedBasicDecimal*(this: NullVehicleLayer): BasicDecimal {.discardable.}
+method isReadyForExplosion*(this: NullVehicleLayer): bool {.discardable.}
+method getRotationAnimationInterface*(this: NullVehicleLayer): RotationAnimation {.discardable.}
+method setRotationAnimationInterface*(this: NullVehicleLayer, animationInterface: RotationAnimation)
+method isDestroyed*(this: NullVehicleLayer): bool {.discardable.}
+method isFinish*(this: NullVehicleLayer): bool {.discardable.}
+method getFinalPosition*(this: NullVehicleLayer): int32 {.discardable.}
+method handleFinish*(this: NullVehicleLayer)
+method getGeographicMapCellPositionTracking*(this: NullVehicleLayer): GeographicMapCellPositionTracking {.discardable.}
+method getGeographicMapCellHistoryArray*(this: NullVehicleLayer): JArray[GeographicMapCellHistory] {.discardable.}
+method setGeographicMapCellHistoryArray*(this: NullVehicleLayer, geographicMapCellHistory: JArray[GeographicMapCellHistory])
+method paint*(this: NullVehicleLayer, graphics: Graphics)
+method paintThreed*(this: NullVehicleLayer, graphics: Graphics)
 
-class NullVehicleLayer(VehicleLayerInterface):
-    NULL_VEHICLE_LAYER: NullVehicleLayer = None
-    
+var NullVehicleLayer_NULL_VEHICLE_LAYERValue: NullVehicleLayer
+var NullVehicleLayer_NULL_VEHICLE_LAYERSet = false
+proc NULL_VEHICLE_LAYERStatic*(t: typedesc[NullVehicleLayer]): NullVehicleLayer =
+    if not NullVehicleLayer_NULL_VEHICLE_LAYERSet:
+        NullVehicleLayer_NULL_VEHICLE_LAYERSet = true
+        NullVehicleLayer_NULL_VEHICLE_LAYERValue = newNullVehicleLayer()
+    NullVehicleLayer_NULL_VEHICLE_LAYERValue
 
-    def getName(self) -> str:
-        raise RuntimeError()
-    
+proc initNullVehicleLayer*(this: NullVehicleLayer) =
+    discard
 
-    def getGroupInterface(self) -> list[Group]:
-        from org.allbinary.game.identification.Group import Group
-        raise RuntimeError()
-    
+proc newNullVehicleLayer*(): NullVehicleLayer =
+    result = NullVehicleLayer()
+    initNullVehicleLayer(result)
 
-    def setPosition(self, x: int, y: int, z: int) -> None:
-        raise RuntimeError()
-    
+method getName*(this: NullVehicleLayer): string {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getHeight(self) -> int:
-        raise RuntimeError()
-    
+method getGroupInterface*(this: NullVehicleLayer): JArray[Group] {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getWidth(self) -> int:
-        raise RuntimeError()
-    
+method setPosition*(this: NullVehicleLayer, x: int32, y: int32, z: int32) =
+        raise newJException("RuntimeException", "")
 
-    def getHalfHeight(self) -> int:
-        raise RuntimeError()
-    
+method getHeight*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getHalfWidth(self) -> int:
-        raise RuntimeError()
-    
+method getWidth*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getXP(self) -> int:
-        raise RuntimeError()
-    
+method getHalfHeight*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getYP(self) -> int:
-        raise RuntimeError()
-    
+method getHalfWidth*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getZP(self) -> int:
-        raise RuntimeError()
-    
+method getXP*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getX2(self) -> int:
-        raise RuntimeError()
-    
+method getYP*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getY2(self) -> int:
-        raise RuntimeError()
-    
+method getZP*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getZ2(self) -> int:
-        raise RuntimeError()
-    
+method getX2*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isVisible(self) -> bool:
-        raise RuntimeError()
-    
+method getY2*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def moveDXYZ(self, dx: int, dy: int, dz: int) -> None:
-        raise RuntimeError()
-    
+method getZ2*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def setVisible(self, visible: bool) -> None:
-        raise RuntimeError()
-    
+method isVisible*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def implmentsTickableInterface(self) -> bool:
-        raise RuntimeError()
-    
+method moveDXYZ*(this: NullVehicleLayer, dx: int32, dy: int32, dz: int32) =
+        raise newJException("RuntimeException", "")
 
-    def implmentsCollidableInterface(self) -> bool:
-        raise RuntimeError()
-    
+method setVisible*(this: NullVehicleLayer, visible: bool) =
+        raise newJException("RuntimeException", "")
 
-    def implmentsGameInputInterface(self) -> bool:
-        raise RuntimeError()
-    
+method implmentsTickableInterface*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def implmentsArtificialIntelligenceCompositeInterface(self) -> bool:
-        raise RuntimeError()
-    
+method implmentsCollidableInterface*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getType(self) -> int:
-        raise RuntimeError()
-    
+method implmentsGameInputInterface*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getVehicleProperties(self) -> VehicleProperties:
-        raise RuntimeError()
-    
+method implmentsArtificialIntelligenceCompositeInterface*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getGameKeyEventList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method getType*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getSpeedBasicDecimal(self) -> BasicDecimal:
-        from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-        raise RuntimeError()
-    
+method getVehicleProperties*(this: NullVehicleLayer): VehicleProperties {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isReadyForExplosion(self) -> bool:
-        raise RuntimeError()
-    
+method getGameKeyEventList*(this: NullVehicleLayer): BasicArrayList {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getRotationAnimationInterface(self) -> RotationAnimation:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        raise RuntimeError()
-    
+method getSpeedBasicDecimal*(this: NullVehicleLayer): BasicDecimal {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def setRotationAnimationInterface(self, animationInterface: RotationAnimation) -> None:
-        from org.allbinary.animation.RotationAnimation import RotationAnimation
-        raise RuntimeError()
-    
+method isReadyForExplosion*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isDestroyed(self) -> bool:
-        raise RuntimeError()
-    
+method getRotationAnimationInterface*(this: NullVehicleLayer): RotationAnimation {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isFinish(self) -> bool:
-        raise RuntimeError()
-    
+method setRotationAnimationInterface*(this: NullVehicleLayer, animationInterface: RotationAnimation) =
+        raise newJException("RuntimeException", "")
 
-    def getFinalPosition(self) -> int:
-        raise RuntimeError()
-    
+method isDestroyed*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def handleFinish(self) -> None:
-        raise RuntimeError()
-    
+method isFinish*(this: NullVehicleLayer): bool {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getGeographicMapCellPositionTracking(self) -> GeographicMapCellPositionTracking:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-        raise RuntimeError()
-    
+method getFinalPosition*(this: NullVehicleLayer): int32 {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getGeographicMapCellHistoryArray(self) -> list[GeographicMapCellHistory]:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise RuntimeError()
-    
+method handleFinish*(this: NullVehicleLayer) =
+        raise newJException("RuntimeException", "")
 
-    def setGeographicMapCellHistoryArray(self, geographicMapCellHistory: list[GeographicMapCellHistory]) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise RuntimeError()
-    
+method getGeographicMapCellPositionTracking*(this: NullVehicleLayer): GeographicMapCellPositionTracking {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
-    
+method getGeographicMapCellHistoryArray*(this: NullVehicleLayer): JArray[GeographicMapCellHistory] {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def paintThreed(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        pass
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.animation.RotationAnimation import RotationAnimation
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.logic.math.BasicDecimal import BasicDecimal
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking import GeographicMapCellPositionTracking
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method setGeographicMapCellHistoryArray*(this: NullVehicleLayer, geographicMapCellHistory: JArray[GeographicMapCellHistory]) =
+        raise newJException("RuntimeException", "")
 
+method paint*(this: NullVehicleLayer, graphics: Graphics) =
+        discard
 
-def _NullVehicleLayer_NULL_VEHICLE_LAYER() -> object:
-    return NullVehicleLayer()
-
-lazy_static(NullVehicleLayer, "NULL_VEHICLE_LAYER", _NullVehicleLayer_NULL_VEHICLE_LAYER)
+method paintThreed*(this: NullVehicleLayer, graphics: Graphics) =
+        discard
 

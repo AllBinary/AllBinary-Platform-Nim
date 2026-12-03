@@ -1,65 +1,78 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
+export ProgressCanvasModule
 
-from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
+type
+    LazyProgressCanvas* = ref object of ProgressCanvas
+
+proc newLazyProgressCanvas*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): LazyProgressCanvas
+proc initLazyProgressCanvas*(this: LazyProgressCanvas, title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
+method start*(this: LazyProgressCanvas)
+method `end`*(this: LazyProgressCanvas)
+method inGame*(this: LazyProgressCanvas)
+method endFromInitialLazyLoadingComplete*(this: LazyProgressCanvas)
+method endIfPaintedSinceStart*(this: LazyProgressCanvas)
+import org/allbinary/canvas/Processor as ProcessorModule
+export ProcessorModule
+import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule
+export NullPaintableModule
+import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
+export ImageCacheFactoryModule
 
 
-class LazyProgressCanvas(ProgressCanvas):
-    
+proc initLazyProgressCanvas*(this: LazyProgressCanvas, title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) =
+        initProgressCanvas(this, title, backgroundBasicColor, foregroundBasicColor)
 
-    def __init__(self, title: str, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        super().__init__(title, backgroundBasicColor, foregroundBasicColor)
-    
+proc newLazyProgressCanvas*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): LazyProgressCanvas =
+    result = LazyProgressCanvas()
+    initLazyProgressCanvas(result, title, backgroundBasicColor, foregroundBasicColor)
 
-    def start(self) -> None:
-        super().start()
-        self.hasPainted = False
-    
+method start*(this: LazyProgressCanvas) =
+        jSuperStatement(procCall ProgressCanvas(this).start())
+        this.hasPainted = false
 
-    def end(self) -> None:
-        from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
+method `end`*(this: LazyProgressCanvas) =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.END_METHOD_NAME)
-            self.endActual()
-            self.paintable = self.GAUGE_PAINTABLE
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.END_METHOD_NAME)
+            this.endActual()
+            this.paintable = this.GAUGE_PAINTABLE
             ImageCacheFactory.getInstance().runTask()
             ImageCacheFactory.getInstance().progressEnded()
-        except Exception as e:
-            self.logUtil.putF(self.commonStrings.EXCEPTION, self, self.commonStrings.END_METHOD_NAME)
-    
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.putF(this.commonStrings.EXCEPTION, this, this.commonStrings.END_METHOD_NAME)
 
-    def inGame(self) -> None:
-        from org.allbinary.canvas.Processor import Processor
-        self.inGameProcessor = Processor.getInstance()
-    
+method inGame*(this: LazyProgressCanvas) =
+        this.inGameProcessor = Processor.getInstance()
 
-    def endFromInitialLazyLoadingComplete(self) -> None:
-        from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-        super().endFromInitialLazyLoadingComplete()
-        self.paintable = NullPaintable.getInstance()
-    
+method endFromInitialLazyLoadingComplete*(this: LazyProgressCanvas) =
+        jSuperStatement(procCall ProgressCanvas(this).endFromInitialLazyLoadingComplete())
+        this.paintable = NullPaintable.getInstance()
 
-    def endIfPaintedSinceStart(self) -> None:
-        if self.paintable == self.GAUGE_PAINTABLE and self.hasPainted:
-            self.endFromInitialLazyLoadingComplete()
-# from org.allbinary.canvas.Processor import Processor
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.paint.NullPaintable import NullPaintable
-# from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
+method endIfPaintedSinceStart*(this: LazyProgressCanvas) =
+        if this.paintable == this.GAUGE_PAINTABLE and this.hasPainted:
+            this.endFromInitialLazyLoadingComplete()
 
+when declared(newLazyProgressCanvasHook3):
+    newLazyProgressCanvasHook3 = proc (title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ProgressCanvas = newLazyProgressCanvas(title, backgroundBasicColor, foregroundBasicColor)
 

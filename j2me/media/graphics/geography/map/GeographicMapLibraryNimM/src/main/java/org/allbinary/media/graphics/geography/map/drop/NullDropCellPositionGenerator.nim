@@ -1,38 +1,49 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator as BaseDropCellPositionGeneratorModule
+export BaseDropCellPositionGeneratorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator import BaseDropCellPositionGenerator
+type
+    NullDropCellPositionGenerator* = ref object of BaseDropCellPositionGenerator
 
+proc newNullDropCellPositionGenerator*(): NullDropCellPositionGenerator
+proc getInstance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator {.discardable.}
 
-class NullDropCellPositionGenerator(BaseDropCellPositionGenerator):
-    instance: NullDropCellPositionGenerator = None
+var NullDropCellPositionGenerator_instanceValue: NullDropCellPositionGenerator
+var NullDropCellPositionGenerator_instanceSet = false
+proc instance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator =
+    if not NullDropCellPositionGenerator_instanceSet:
+        NullDropCellPositionGenerator_instanceSet = true
+        NullDropCellPositionGenerator_instanceValue = newNullDropCellPositionGenerator()
+    NullDropCellPositionGenerator_instanceValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initNullDropCellPositionGenerator*(this: NullDropCellPositionGenerator) =
+    initBaseDropCellPositionGenerator(this)
 
-    @staticmethod
-    def getInstance() -> NullDropCellPositionGenerator:
+proc newNullDropCellPositionGenerator*(): NullDropCellPositionGenerator =
+    result = NullDropCellPositionGenerator()
+    initNullDropCellPositionGenerator(result)
+
+proc getInstance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator {.discardable.} =
         return NullDropCellPositionGenerator.instance
 
-
-def _NullDropCellPositionGenerator_instance() -> object:
-    return NullDropCellPositionGenerator()
-
-lazy_static(NullDropCellPositionGenerator, "instance", _NullDropCellPositionGenerator_instance)
+when declared(newNullDropCellPositionGeneratorHook0):
+    newNullDropCellPositionGeneratorHook0 = proc (): BaseDropCellPositionGenerator = newNullDropCellPositionGenerator()
 

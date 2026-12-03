@@ -1,47 +1,42 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    GeographicMapCellPositionAreaInterface* = ref object of JObject
 
 
+method getNextSurroundingGeographicMapCellPosition*(this: GeographicMapCellPositionAreaInterface): GeographicMapCellPosition {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getNextSurroundingGeographicMapCellPosition")
 
-# Java interface
-class GeographicMapCellPositionAreaInterface:
-    
+method getOccupyingGeographicMapCellPositionList*(this: GeographicMapCellPositionAreaInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getOccupyingGeographicMapCellPositionList")
 
-    def getNextSurroundingGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise NotImplementedError()
-    
+method getSurroundingGeographicMapCellPositionList*(this: GeographicMapCellPositionAreaInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getSurroundingGeographicMapCellPositionList")
 
-    def getOccupyingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
-
-    def getSurroundingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def update(self, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        raise NotImplementedError()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+method update*(this: GeographicMapCellPositionAreaInterface, geographicMapInterface: BasicGeographicMap) {.base.} =
+        raise newJException("AbstractMethodError", "update")
 

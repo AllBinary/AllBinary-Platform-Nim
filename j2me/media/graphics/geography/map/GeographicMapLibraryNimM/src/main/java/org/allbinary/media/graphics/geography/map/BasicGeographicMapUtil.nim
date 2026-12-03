@@ -1,123 +1,136 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/layer/Layer as LayerModule
+export LayerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    BasicGeographicMapUtil* = ref object of JObject
+        logUtil*: LogUtil
 
+proc newBasicGeographicMapUtil*(): BasicGeographicMapUtil
+proc getInstance*(t: typedesc[BasicGeographicMapUtil]): BasicGeographicMapUtil {.discardable.}
+method getBorderingRow*(this: BasicGeographicMapUtil, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): int32 {.base, discardable.}
+method getBorderingColumn*(this: BasicGeographicMapUtil, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): int32 {.base, discardable.}
+method isSameCellPosition*(this: BasicGeographicMapUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+method createAllBinaryTiledLayerArray*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap]): JArray[Layer] {.base, discardable.}
+method getAllBinaryTiledLayerArray*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], tiledLayerArray: JArray[Layer], startIndex: int32): JArray[Layer] {.base, discardable.}
+method move*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], dx: int32, dy: int32) {.base.}
+method setPosition*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32) {.base.}
 
-class BasicGeographicMapUtil:
-    instance: BasicGeographicMapUtil = None
+var BasicGeographicMapUtil_instanceValue: BasicGeographicMapUtil
+var BasicGeographicMapUtil_instanceSet = false
+proc instance*(t: typedesc[BasicGeographicMapUtil]): BasicGeographicMapUtil =
+    if not BasicGeographicMapUtil_instanceSet:
+        BasicGeographicMapUtil_instanceSet = true
+        BasicGeographicMapUtil_instanceValue = newBasicGeographicMapUtil()
+    BasicGeographicMapUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsBasicGeographicMapUtil(this: BasicGeographicMapUtil) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initBasicGeographicMapUtil*(this: BasicGeographicMapUtil) =
+    this.initFieldsBasicGeographicMapUtil()
 
-    @staticmethod
-    def getInstance() -> BasicGeographicMapUtil:
+proc newBasicGeographicMapUtil*(): BasicGeographicMapUtil =
+    result = BasicGeographicMapUtil()
+    initBasicGeographicMapUtil(result)
+
+proc getInstance*(t: typedesc[BasicGeographicMapUtil]): BasicGeographicMapUtil {.discardable.} =
         return BasicGeographicMapUtil.instance
-    
 
-    # throws Exception
-    def getBorderingRow(self, direction: int, oldGeographicMapCellPosition: GeographicMapCellPosition) -> int:
-        LOCATION_CHANGE: int = 1
-        switch_value = direction
-        if switch_value in (0,):
+method getBorderingRow*(this: BasicGeographicMapUtil, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): int32 {.base, discardable.} =
+        let LOCATION_CHANGE: int32 = 1
+        case direction
+        of 0:
                 return oldGeographicMapCellPosition.getRow()
-        elif switch_value in (1,):
+        of 1:
                 return oldGeographicMapCellPosition.getRow()
-        elif switch_value in (2,):
-                return oldGeographicMapCellPosition.getRow() + LOCATION_CHANGE
-        elif switch_value in (3,):
-                return oldGeographicMapCellPosition.getRow() - LOCATION_CHANGE
+        of 2:
+                return oldGeographicMapCellPosition.getRow() +% LOCATION_CHANGE
+        of 3:
+                return oldGeographicMapCellPosition.getRow() -% LOCATION_CHANGE
         else:
-                raise Exception("Only Four Directions")
-    
+                raise newJException("Exception", "Only Four Directions")
 
-    # throws Exception
-    def getBorderingColumn(self, direction: int, oldGeographicMapCellPosition: GeographicMapCellPosition) -> int:
-        LOCATION_CHANGE: int = 1
-        switch_value = direction
-        if switch_value in (0,):
-                return oldGeographicMapCellPosition.getColumn() - LOCATION_CHANGE
-        elif switch_value in (1,):
-                return oldGeographicMapCellPosition.getColumn() + LOCATION_CHANGE
-        elif switch_value in (2,):
+method getBorderingColumn*(this: BasicGeographicMapUtil, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): int32 {.base, discardable.} =
+        let LOCATION_CHANGE: int32 = 1
+        case direction
+        of 0:
+                return oldGeographicMapCellPosition.getColumn() -% LOCATION_CHANGE
+        of 1:
+                return oldGeographicMapCellPosition.getColumn() +% LOCATION_CHANGE
+        of 2:
                 return oldGeographicMapCellPosition.getColumn()
-        elif switch_value in (3,):
+        of 3:
                 return oldGeographicMapCellPosition.getColumn()
         else:
-                raise Exception("Only Four Directions")
-    
+                raise newJException("Exception", "Only Four Directions")
 
-    # throws Exception
-    def isSameCellPosition(self, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        fromColumn: int = fromGeographicMapCellPosition.getColumn()
-        fromRow: int = fromGeographicMapCellPosition.getRow()
-        goColumn: int = toGeographicMapCellPosition.getColumn()
-        goRow: int = toGeographicMapCellPosition.getRow()
+method isSameCellPosition*(this: BasicGeographicMapUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
+        let fromColumn: int32 = fromGeographicMapCellPosition.getColumn()
+        let fromRow: int32 = fromGeographicMapCellPosition.getRow()
+        let goColumn: int32 = toGeographicMapCellPosition.getColumn()
+        let goRow: int32 = toGeographicMapCellPosition.getRow()
         if fromColumn == goColumn and fromRow == goRow:
-            return True
+            return true
         else:
-            return False
-    
+            return false
 
-    def createAllBinaryTiledLayerArray(self, geographicMapInterfaceArray: list[BasicGeographicMap]) -> list[Layer]:
-        from org.allbinary.layer.Layer import Layer
-        tiledLayerArray: list[Layer] = [None] * (len(geographicMapInterfaceArray))
-        return self.getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0)
-    
+method createAllBinaryTiledLayerArray*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap]): JArray[Layer] {.base, discardable.} =
+        let tiledLayerArray: JArray[Layer] = newJArray[Layer](geographicMapInterfaceArray.length, default(Layer))
+        return this.getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0)
 
-    def getAllBinaryTiledLayerArray(self, geographicMapInterfaceArray: list[BasicGeographicMap], tiledLayerArray: list[Layer], startIndex: int) -> list[Layer]:
-        from org.allbinary.layer.Layer import Layer
-        geographicMapInterface: BasicGeographicMap = None
-        size: int = len(geographicMapInterfaceArray)
-        count: int = 0
-        index = size + startIndex
-        while (index := index - 1) >= startIndex:
-            geographicMapInterface = geographicMapInterfaceArray[index]
-            tiledLayerArray[((count := count + 1) - 1)] = geographicMapInterface.getAllBinaryTiledLayer()
+method getAllBinaryTiledLayerArray*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], tiledLayerArray: JArray[Layer], startIndex: int32): JArray[Layer] {.base, discardable.} =
+        var geographicMapInterface: BasicGeographicMap = nil
+        let size: int32 = geographicMapInterfaceArray.length
+        var count: int32 = 0
+        block:
+            var index: int32 = size +% startIndex
+            while jPreDecrement(index) >= startIndex:
+                geographicMapInterface = geographicMapInterfaceArray[index]
+                tiledLayerArray[jPostIncrement(count)] = geographicMapInterface.getAllBinaryTiledLayer()
         return tiledLayerArray
-    
 
-    def move(self, geographicMapInterfaceArray: list[BasicGeographicMap], dx: int, dy: int) -> None:
-        geographicMapInterface: BasicGeographicMap = None
-        size: int = len(geographicMapInterfaceArray)
-        index = size
-        while (index := index - 1) >= 0:
-            geographicMapInterface = geographicMapInterfaceArray[index]
-            geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy)
-    
+method move*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], dx: int32, dy: int32) {.base.} =
+        var geographicMapInterface: BasicGeographicMap = nil
+        let size: int32 = geographicMapInterfaceArray.length
+        block:
+            var index: int32 = size
+            while jPreDecrement(index) >= 0:
+                geographicMapInterface = geographicMapInterfaceArray[index]
+                geographicMapInterface.getAllBinaryTiledLayer().moveDXY(dx, dy)
 
-    def setPosition(self, geographicMapInterfaceArray: list[BasicGeographicMap], x: int, y: int) -> None:
-        geographicMapInterface: BasicGeographicMap = None
-        size: int = len(geographicMapInterfaceArray)
-        index = size
-        while (index := index - 1) >= 0:
-            geographicMapInterface = geographicMapInterfaceArray[index]
-            geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
-# from org.allbinary.layer.Layer import Layer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-
-
-def _BasicGeographicMapUtil_instance() -> object:
-    return BasicGeographicMapUtil()
-
-lazy_static(BasicGeographicMapUtil, "instance", _BasicGeographicMapUtil_instance)
+method setPosition*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32) {.base.} =
+        var geographicMapInterface: BasicGeographicMap = nil
+        let size: int32 = geographicMapInterfaceArray.length
+        block:
+            var index: int32 = size
+            while jPreDecrement(index) >= 0:
+                geographicMapInterface = geographicMapInterfaceArray[index]
+                geographicMapInterface.getAllBinaryTiledLayer().setPosition(x, y, geographicMapInterface.getAllBinaryTiledLayer().getZP())
 

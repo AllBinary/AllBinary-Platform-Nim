@@ -1,159 +1,163 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
+export CollidableDestroyableDamageableLayerModule
+import org/allbinary/game/layer/waypoint/WaypointBase as WaypointBaseModule
+export WaypointBaseModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/tick/TickableInterface as TickableInterfaceModule
+export TickableInterfaceModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
 
-from org.allbinary.game.tick.TickableInterface import TickableInterface
+type
+    WaypointBehaviorBase* = ref object of TickableInterface
+        ownedWaypointList*: BasicArrayList
+        waypointOverridesAttacking*: bool
+        waypoint*: WaypointBase
+        steeringVisitorList*: BasicArrayList
+
+proc newWaypointBehaviorBase*(): WaypointBehaviorBase
+proc initWaypointBehaviorBase*(this: WaypointBehaviorBase)
+method getName*(this: WaypointBehaviorBase): string {.discardable.}
+method isRunning*(this: WaypointBehaviorBase): bool {.base, discardable.}
+method processTick*(this: WaypointBehaviorBase, allBinaryLayerManager: AllBinaryLayerManager)
+method getOwnedWaypointList*(this: WaypointBehaviorBase): BasicArrayList {.base, discardable.}
+method getWaypoint*(this: WaypointBehaviorBase): WaypointBase {.base, discardable.}
+method setWaypoint*(this: WaypointBehaviorBase, waypoint: WaypointBase) {.base.}
+method getSteeringVisitorList*(this: WaypointBehaviorBase): BasicArrayList {.base, discardable.}
+method getMovementLogicAsString*(this: WaypointBehaviorBase): string {.base, discardable.}
+method isWaypointListEmptyOrOnlyTargets*(this: WaypointBehaviorBase): bool {.base, discardable.}
+method isInSensorRange*(this: WaypointBehaviorBase, layerInterface: CollidableDestroyableDamageableLayer, targetDistance: int32): bool {.base, discardable.}
+method getCurrentTargetLayerInterface*(this: WaypointBehaviorBase): CollidableDestroyableDamageableLayer {.base, discardable.}
+method getCurrentTargetingStateString*(this: WaypointBehaviorBase): string {.base, discardable.}
+method isTrackingWaypoint*(this: WaypointBehaviorBase): bool {.base, discardable.}
+method getCurrentPathGeographicMapCellPosition*(this: WaypointBehaviorBase): GeographicMapCellPosition {.base, discardable.}
+method getCurrentGeographicMapCellHistory*(this: WaypointBehaviorBase): GeographicMapCellHistory {.base, discardable.}
+method isWaypointOverridesAttacking*(this: WaypointBehaviorBase): bool {.base, discardable.}
+method getNextUnvisitedPathGeographicMapCellPosition*(this: WaypointBehaviorBase): GeographicMapCellPosition {.base, discardable.}
+method needToMove*(this: WaypointBehaviorBase): bool {.base, discardable.}
+method setWaypointPathsList*(this: WaypointBehaviorBase, waypointPathsList: BasicArrayList) {.base.}
+method getWaypointPathsList*(this: WaypointBehaviorBase): BasicArrayList {.base, discardable.}
+method setTarget*(this: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface) {.base.}
+method setTargetWithDistance*(this: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int32) {.base.}
+method clearTarget*(this: WaypointBehaviorBase) {.base.}
+method updatePathOnTargetMove*(this: WaypointBehaviorBase, reason: string) {.base.}
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
+export BasicArrayListSModule
 
 
-class WaypointBehaviorBase(TickableInterface):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.ownedWaypointList: BasicArrayList = None
-        self.waypointOverridesAttacking: bool = True
-        self.waypoint: WaypointBase = WaypointBase.NULL_WAYPOINT_BASE
-        self.steeringVisitorList: BasicArrayList = BasicArrayListD()
+# Java field initializers run after the base initializer
+proc initFieldsWaypointBehaviorBase(this: WaypointBehaviorBase) =
     
+    this.waypointOverridesAttacking = true
+    this.waypoint = WaypointBase.NULL_WAYPOINT_BASE
+    this.steeringVisitorList = newBasicArrayListD()
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        self._init_fields()
-        self.ownedWaypointList = BasicArrayListS(1)
-    
+proc initWaypointBehaviorBase*(this: WaypointBehaviorBase) =
+        this.initFieldsWaypointBehaviorBase()
+        this.ownedWaypointList = newBasicArrayListS(1)
 
-    def getName(self) -> str:
-        return type(self).__module__ + "." + type(self).__qualname__
-    
+proc newWaypointBehaviorBase*(): WaypointBehaviorBase =
+    result = WaypointBehaviorBase()
+    initWaypointBehaviorBase(result)
 
-    def isRunning(self) -> bool:
-        return False
-    
+method getName*(this: WaypointBehaviorBase): string {.discardable.} =
+        return jClassName(this)
 
-    # throws Exception
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-    
+method isRunning*(this: WaypointBehaviorBase): bool {.base, discardable.} =
+        return false
 
-    def getOwnedWaypointList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.ownedWaypointList
-    
+method processTick*(this: WaypointBehaviorBase, allBinaryLayerManager: AllBinaryLayerManager) =
+        discard
 
-    def getWaypoint(self) -> WaypointBase:
-        from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-        return self.waypoint
-    
+method getOwnedWaypointList*(this: WaypointBehaviorBase): BasicArrayList {.base, discardable.} =
+        return this.ownedWaypointList
 
-    def setWaypoint(self, waypoint: WaypointBase) -> None:
-        from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-        self.waypoint = waypoint
-    
+method getWaypoint*(this: WaypointBehaviorBase): WaypointBase {.base, discardable.} =
+        return this.waypoint
 
-    def getSteeringVisitorList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        return self.steeringVisitorList
-    
+method setWaypoint*(this: WaypointBehaviorBase, waypoint: WaypointBase) {.base.} =
+        this.waypoint = waypoint
 
-    def getMovementLogicAsString(self) -> str:
-        raise RuntimeError()
-    
+method getSteeringVisitorList*(this: WaypointBehaviorBase): BasicArrayList {.base, discardable.} =
+        return this.steeringVisitorList
 
-    def isWaypointListEmptyOrOnlyTargets(self) -> bool:
-        raise RuntimeError()
-    
+method getMovementLogicAsString*(this: WaypointBehaviorBase): string {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isInSensorRange(self, layerInterface: CollidableDestroyableDamageableLayer, targetDistance: int) -> bool:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        raise RuntimeError()
-    
+method isWaypointListEmptyOrOnlyTargets*(this: WaypointBehaviorBase): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getCurrentTargetLayerInterface(self) -> CollidableDestroyableDamageableLayer:
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        raise RuntimeError()
-    
+method isInSensorRange*(this: WaypointBehaviorBase, layerInterface: CollidableDestroyableDamageableLayer, targetDistance: int32): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getCurrentTargetingStateString(self) -> str:
-        raise RuntimeError()
-    
+method getCurrentTargetLayerInterface*(this: WaypointBehaviorBase): CollidableDestroyableDamageableLayer {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isTrackingWaypoint(self) -> bool:
-        raise RuntimeError()
-    
+method getCurrentTargetingStateString*(this: WaypointBehaviorBase): string {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getCurrentPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+method isTrackingWaypoint*(this: WaypointBehaviorBase): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getCurrentGeographicMapCellHistory(self) -> GeographicMapCellHistory:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        raise RuntimeError()
-    
+method getCurrentPathGeographicMapCellPosition*(this: WaypointBehaviorBase): GeographicMapCellPosition {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def isWaypointOverridesAttacking(self) -> bool:
-        return self.waypointOverridesAttacking
-    
+method getCurrentGeographicMapCellHistory*(this: WaypointBehaviorBase): GeographicMapCellHistory {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getNextUnvisitedPathGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+method isWaypointOverridesAttacking*(this: WaypointBehaviorBase): bool {.base, discardable.} =
+        return this.waypointOverridesAttacking
 
-    def needToMove(self) -> bool:
-        raise RuntimeError()
-    
+method getNextUnvisitedPathGeographicMapCellPosition*(this: WaypointBehaviorBase): GeographicMapCellPosition {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def setWaypointPathsList(self, waypointPathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method needToMove*(this: WaypointBehaviorBase): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    def getWaypointPathsList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method setWaypointPathsList*(this: WaypointBehaviorBase, waypointPathsList: BasicArrayList) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def setTarget(self, layerInterface: PathFindingLayerInterface) -> None:
-        raise RuntimeError()
-    
+method getWaypointPathsList*(this: WaypointBehaviorBase): BasicArrayList {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def setTargetWithDistance(self, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int) -> None:
-        raise RuntimeError()
-    
+method setTarget*(this: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def clearTarget(self) -> None:
-        raise RuntimeError()
-    
+method setTargetWithDistance*(this: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int32) {.base.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def updatePathOnTargetMove(self, reason: str) -> None:
-        pass
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-# from org.allbinary.game.layer.waypoint.WaypointBase import WaypointBase
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+method clearTarget*(this: WaypointBehaviorBase) {.base.} =
+        raise newJException("RuntimeException", "")
 
+method updatePathOnTargetMove*(this: WaypointBehaviorBase, reason: string) {.base.} =
+        discard
 

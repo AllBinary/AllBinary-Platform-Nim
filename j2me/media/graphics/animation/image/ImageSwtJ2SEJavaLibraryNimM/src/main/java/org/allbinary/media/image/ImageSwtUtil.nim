@@ -1,37 +1,44 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageSwtUtil* = ref object of JObject
 
+proc newImageSwtUtil*(): ImageSwtUtil
+proc getInstance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil {.discardable.}
 
-class ImageSwtUtil:
-    instance: ImageSwtUtil = None
-    
+var ImageSwtUtil_instanceValue: ImageSwtUtil
+var ImageSwtUtil_instanceSet = false
+proc instance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil =
+    if not ImageSwtUtil_instanceSet:
+        ImageSwtUtil_instanceSet = true
+        ImageSwtUtil_instanceValue = newImageSwtUtil()
+    ImageSwtUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> ImageSwtUtil:
+proc initImageSwtUtil*(this: ImageSwtUtil) =
+    discard
+
+proc newImageSwtUtil*(): ImageSwtUtil =
+    result = ImageSwtUtil()
+    initImageSwtUtil(result)
+
+proc getInstance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil {.discardable.} =
         return ImageSwtUtil.instance
-# from org.eclipse.swt.graphics.Color import Color
-# from org.eclipse.swt.graphics.RGB import RGB
-# from org.microemu.app.BareMain import BareMain
-
-
-def _ImageSwtUtil_instance() -> object:
-    return ImageSwtUtil()
-
-lazy_static(ImageSwtUtil, "instance", _ImageSwtUtil_instance)
 

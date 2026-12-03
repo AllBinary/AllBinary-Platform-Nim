@@ -1,56 +1,69 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/CellPosition as CellPositionModule
+export CellPositionModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
 
-from org.allbinary.graphics.CellPosition import CellPosition
+type
+    GeographicMapCellPosition* = ref object of CellPosition
+        point*: GPoint
+        midPoint*: GPoint
+
+proc newGeographicMapCellPosition*(column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition
+proc initGeographicMapCellPosition*(this: GeographicMapCellPosition, column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32)
+method getPoint*(this: GeographicMapCellPosition): GPoint {.base, discardable.}
+method getMidPoint*(this: GeographicMapCellPosition): GPoint {.base, discardable.}
+method setMidPoint*(this: GeographicMapCellPosition, midPoint: GPoint) {.base.}
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
 
 
-class GeographicMapCellPosition(CellPosition):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        self.point: GPoint = None
-        self.midPoint: GPoint = None
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellPosition(this: GeographicMapCellPosition) =
     
-
-    def __init__(self, column: int, row: int, columns: int, rows: int, width: int, height: int) -> None:
-        from org.allbinary.graphics.PointFactory import PointFactory
-        super().__init__(column, row, columns, rows)
-        self._init_fields()
-        x: int = self.getColumn() * width
-        y: int = self.getRow() * height
-        pointFactory: PointFactory = PointFactory.getInstance()
-        self.point = pointFactory.createXY(x, y)
-        self.midPoint = pointFactory.createXY(x + (width >> 1), y + (height >> 1))
     
+    discard
 
-    def getPoint(self) -> GPoint:
-        from org.allbinary.graphics.GPoint import GPoint
-        return self.point
-    
+proc initGeographicMapCellPosition*(this: GeographicMapCellPosition, column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32) =
+        initCellPosition(this, column, row, columns, rows)
+        this.initFieldsGeographicMapCellPosition()
+        var x: int32 = this.getColumn() *% width
+        var y: int32 = this.getRow() *% height
+        let pointFactory: PointFactory = PointFactory.getInstance()
+        this.point = pointFactory.createXY(x, y)
+        this.midPoint = pointFactory.createXY(x +% (ashr(width, 1)), y +% (ashr(height, 1)))
 
-    def getMidPoint(self) -> GPoint:
-        from org.allbinary.graphics.GPoint import GPoint
-        return self.midPoint
-    
+proc newGeographicMapCellPosition*(column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition =
+    result = GeographicMapCellPosition()
+    initGeographicMapCellPosition(result, column, row, columns, rows, width, height)
 
-    def setMidPoint(self, midPoint: GPoint) -> None:
-        from org.allbinary.graphics.GPoint import GPoint
-        self.midPoint = midPoint
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.graphics.PointFactory import PointFactory
+method getPoint*(this: GeographicMapCellPosition): GPoint {.base, discardable.} =
+        return this.point
 
+method getMidPoint*(this: GeographicMapCellPosition): GPoint {.base, discardable.} =
+        return this.midPoint
+
+method setMidPoint*(this: GeographicMapCellPosition, midPoint: GPoint) {.base.} =
+        this.midPoint = midPoint
+
+when declared(newGeographicMapCellPositionHook6):
+    newGeographicMapCellPositionHook6 = proc (column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32): CellPosition = newGeographicMapCellPosition(column, row, columns, rows, width, height)
 

@@ -1,28 +1,41 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase as PathFinderGraphVisitorBaseModule
+export PathFinderGraphVisitorBaseModule
+
+type
+    PathFinderGraphVisitorFactoryBase* = ref object of JObject
+
+proc newPathFinderGraphVisitorFactoryBase*(): PathFinderGraphVisitorFactoryBase
+method getInstance*(this: PathFinderGraphVisitorFactoryBase, geographicMapInterface: BasicGeographicMap): PathFinderGraphVisitorBase {.base, discardable.}
 
 
+proc initPathFinderGraphVisitorFactoryBase*(this: PathFinderGraphVisitorFactoryBase) =
+    discard
 
-class PathFinderGraphVisitorFactoryBase:
-    
+proc newPathFinderGraphVisitorFactoryBase*(): PathFinderGraphVisitorFactoryBase =
+    result = PathFinderGraphVisitorFactoryBase()
+    initPathFinderGraphVisitorFactoryBase(result)
 
-    def getInstance(self, geographicMapInterface: BasicGeographicMap) -> PathFinderGraphVisitorBase:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        raise RuntimeError()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-
+method getInstance*(this: PathFinderGraphVisitorFactoryBase, geographicMapInterface: BasicGeographicMap): PathFinderGraphVisitorBase {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

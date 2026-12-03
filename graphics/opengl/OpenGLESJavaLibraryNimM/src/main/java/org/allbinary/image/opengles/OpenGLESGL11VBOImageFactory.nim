@@ -1,37 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
+export PlatformBitmapBaseFactoryModule
+import org/allbinary/platform/opengles/PlatformTextureBaseFactory as PlatformTextureBaseFactoryModule
+export PlatformTextureBaseFactoryModule
+import org/allbinary/image/opengles/OpenGLImageFactory as OpenGLImageFactoryModule
+export OpenGLImageFactoryModule
 
-from org.allbinary.image.opengles.OpenGLImageFactory import OpenGLImageFactory
+type
+    OpenGLESGL11VBOImageFactory* = ref object of OpenGLImageFactory
+
+proc newOpenGLESGL11VBOImageFactory*(): OpenGLESGL11VBOImageFactory
+method getInstance*(this: OpenGLESGL11VBOImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.}
+import org/allbinary/image/opengles/OpenGLESGL10Image as OpenGLESGL10ImageModule
+export OpenGLESGL10ImageModule
 
 
-class OpenGLESGL11VBOImageFactory(OpenGLImageFactory):
+proc initOpenGLESGL11VBOImageFactory*(this: OpenGLESGL11VBOImageFactory) =
+    initOpenGLImageFactory(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newOpenGLESGL11VBOImageFactory*(): OpenGLESGL11VBOImageFactory =
+    result = OpenGLESGL11VBOImageFactory()
+    initOpenGLESGL11VBOImageFactory(result)
 
-    def getInstance(self, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) -> Image:
-        from org.allbinary.image.opengles.OpenGLESGL10Image import OpenGLESGL10Image
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-        from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-        return OpenGLESGL10Image(image, bitmapFactory, textureFactory)
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-# from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
+method getInstance*(this: OpenGLESGL11VBOImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.} =
+        return newOpenGLESGL10Image(image, bitmapFactory, textureFactory)
 
+when declared(newOpenGLESGL11VBOImageFactoryHook0):
+    newOpenGLESGL11VBOImageFactoryHook0 = proc (): OpenGLImageFactory = newOpenGLESGL11VBOImageFactory()
 

@@ -1,243 +1,275 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Double as DoubleModule
+export DoubleModule
+import org/allbinary/graphics/GraphicsStrings as GraphicsStringsModule
+export GraphicsStringsModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/json/me/JSONObject as JSONObjectModule
+export JSONObjectModule
+import org/allbinary/animation/ShapeTypeFactory as ShapeTypeFactoryModule
+export ShapeTypeFactoryModule
+import org/allbinary/animation/ShapeType as ShapeTypeModule
+export ShapeTypeModule
 
-import math
-import traceback
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    SVGAsJSONSimpleLoader* = ref object of JObject
+        graphicsStrings*: GraphicsStrings
+        shapeTypeFactory*: ShapeTypeFactory
+        KEY_SVG*: string
+        KEY_X1*: string
+        KEY_Y1*: string
+        KEY_X2*: string
+        KEY_Y2*: string
+        KEY_CX*: string
+        KEY_CY*: string
+        KEY_R*: string
+        KEY_X*: string
+        KEY_Y*: string
+        ERROR_PARSE_SVG_JSON*: string
+        ERROR_MISSING_KEY_PREFIX*: string
+        ERROR_INVALID_NUMBER_PREFIX*: string
+        ERROR_EXPECTED_OBJECT_PREFIX*: string
+        EMPTY_POINTS*: JArray[JArray[int32]]
+        SHAPE_SEPARATOR*: JArray[int32]
+        CIRCLE_SEGMENTS*: int32
 
+proc newSVGAsJSONSimpleLoader*(): SVGAsJSONSimpleLoader
+proc getInstance*(t: typedesc[SVGAsJSONSimpleLoader]): SVGAsJSONSimpleLoader {.discardable.}
+method load*(this: SVGAsJSONSimpleLoader, svgAsJson: string): JArray[JArray[int32]] {.base, discardable.}
+method addShapes*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, value: JObject, shapeType: ShapeType) {.base.}
+method addShape*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, value: JObject, shapeType: ShapeType) {.base.}
+method addLine*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, line: JSONObject) {.base.}
+method addCircle*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, circle: JSONObject) {.base.}
+method addRectangle*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, rectangle: JSONObject) {.base.}
+method addPoint*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, x: int32, y: int32) {.base.}
+method addSeparator*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList) {.base.}
+method readInt*(this: SVGAsJSONSimpleLoader, anyType: JSONObject, key: string): int32 {.base, discardable.}
+method readInt*(this: SVGAsJSONSimpleLoader, anyType: JSONObject, key: string, defaultValue: int32): int32 {.base, discardable.}
+method toInt*(this: SVGAsJSONSimpleLoader, value: JObject, key: string): int32 {.base, discardable.}
+method asObject*(this: SVGAsJSONSimpleLoader, value: JObject, name: string): JSONObject {.base, discardable.}
+method toPoints*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList): JArray[JArray[int32]] {.base, discardable.}
+proc main*(t: typedesc[SVGAsJSONSimpleLoader], args: JArray[string])
+import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
+export PrimitiveIntUtilModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/math/PositionStrings as PositionStringsModule
+export PositionStringsModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/json/me/JSONArray as JSONArrayModule
+export JSONArrayModule
+import org/json/me/JSONException as JSONExceptionModule
+export JSONExceptionModule
 
-class SVGAsJSONSimpleLoader:
-    instance: SVGAsJSONSimpleLoader = None
+var SVGAsJSONSimpleLoader_instanceValue: SVGAsJSONSimpleLoader
+var SVGAsJSONSimpleLoader_instanceSet = false
+proc instance*(t: typedesc[SVGAsJSONSimpleLoader]): SVGAsJSONSimpleLoader =
+    if not SVGAsJSONSimpleLoader_instanceSet:
+        SVGAsJSONSimpleLoader_instanceSet = true
+        SVGAsJSONSimpleLoader_instanceValue = newSVGAsJSONSimpleLoader()
+    SVGAsJSONSimpleLoader_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
-        from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-        from org.allbinary.math.PositionStrings import PositionStrings
-        self.graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()
-        self.shapeTypeFactory: ShapeTypeFactory = ShapeTypeFactory.getInstance()
-        self.KEY_SVG: str = "svg"
-        self.KEY_X1: str = "x1"
-        self.KEY_Y1: str = "y1"
-        self.KEY_X2: str = "x2"
-        self.KEY_Y2: str = "y2"
-        self.KEY_CX: str = "cx"
-        self.KEY_CY: str = "cy"
-        self.KEY_R: str = "r"
-        self.KEY_X: str = PositionStrings.getInstance().X
-        self.KEY_Y: str = PositionStrings.getInstance().Y
-        self.ERROR_PARSE_SVG_JSON: str = "Unable to parse SVG JSON"
-        self.ERROR_MISSING_KEY_PREFIX: str = "Missing key: "
-        self.ERROR_INVALID_NUMBER_PREFIX: str = "Invalid number for key: "
-        self.ERROR_EXPECTED_OBJECT_PREFIX: str = "Expected object for: "
-        self.EMPTY_POINTS: list[list[int]] = PrimitiveIntUtil.getTwoDimensionalArrayInstance()
-        self.SHAPE_SEPARATOR: list[int] = [1000, 1000]
-        self.CIRCLE_SEGMENTS: int = 16
+# Java field initializers run after the base initializer
+proc initFieldsSVGAsJSONSimpleLoader(this: SVGAsJSONSimpleLoader) =
+    this.graphicsStrings = GraphicsStrings.getInstance()
+    this.shapeTypeFactory = ShapeTypeFactory.getInstance()
+    this.KEY_SVG = "svg"
+    this.KEY_X1 = "x1"
+    this.KEY_Y1 = "y1"
+    this.KEY_X2 = "x2"
+    this.KEY_Y2 = "y2"
+    this.KEY_CX = "cx"
+    this.KEY_CY = "cy"
+    this.KEY_R = "r"
+    this.KEY_X = PositionStrings.getInstance().X
+    this.KEY_Y = PositionStrings.getInstance().Y
+    this.ERROR_PARSE_SVG_JSON = "Unable to parse SVG JSON"
+    this.ERROR_MISSING_KEY_PREFIX = "Missing key: "
+    this.ERROR_INVALID_NUMBER_PREFIX = "Invalid number for key: "
+    this.ERROR_EXPECTED_OBJECT_PREFIX = "Expected object for: "
+    this.EMPTY_POINTS = PrimitiveIntUtil.getTwoDimensionalArrayInstance()
+    this.SHAPE_SEPARATOR = newJArrayFrom[int32]([1000, 1000])
+    this.CIRCLE_SEGMENTS = 16
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initSVGAsJSONSimpleLoader*(this: SVGAsJSONSimpleLoader) =
+    this.initFieldsSVGAsJSONSimpleLoader()
 
-    @staticmethod
-    def getInstance() -> SVGAsJSONSimpleLoader:
+proc newSVGAsJSONSimpleLoader*(): SVGAsJSONSimpleLoader =
+    result = SVGAsJSONSimpleLoader()
+    initSVGAsJSONSimpleLoader(result)
+
+proc getInstance*(t: typedesc[SVGAsJSONSimpleLoader]): SVGAsJSONSimpleLoader {.discardable.} =
         return SVGAsJSONSimpleLoader.instance
-    
 
-    # throws Exception
-    def load(self, svgAsJson: str) -> list[list[int]]:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.json.me.JSONException import JSONException
-        from org.json.me.JSONObject import JSONObject
-        if svgAsJson is None:
-            return self.EMPTY_POINTS
+method load*(this: SVGAsJSONSimpleLoader, svgAsJson: string): JArray[JArray[int32]] {.base, discardable.} =
+        if (jIsNil(svgAsJson)):
+            return this.EMPTY_POINTS
         try:
-            root: JSONObject = JSONObject(svgAsJson)
-            svgValue: object = root.opt(self.KEY_SVG)
-            svg: JSONObject = (root if svgValue is None else self.asObject(svgValue, self.KEY_SVG))
-            pointVector: BasicArrayList = BasicArrayListD()
-            objectArray: list[object] = svg.keysAsArray()
-            size: int = len(objectArray)
-            for index in range(0, size):
-                key: str = objectArray[index]
-                value: object = svg.opt(key)
-                if self.shapeTypeFactory.KEY_LINE.equals(key):
-                    self.addShapes(pointVector, value, self.shapeTypeFactory.LINE)
-                elif self.shapeTypeFactory.equals(key):
-                    self.addShapes(pointVector, value, self.shapeTypeFactory.CIRCLE)
-                elif self.shapeTypeFactory.KEY_RECT.equals(key) or self.shapeTypeFactory.KEY_RECTANGLE.equals(key):
-                    self.addShapes(pointVector, value, self.shapeTypeFactory.RECTANGLE)
-            return self.toPoints(pointVector)
-        except JSONException as e:
-            raise ValueError(self.ERROR_PARSE_SVG_JSON, e)
-    
+            let root: JSONObject = newJSONObject(svgAsJson)
+            let svgValue: JObject = root.opt(this.KEY_SVG)
+            let svg: JSONObject = (if (jIsNil(svgValue)): root else: this.asObject(svgValue, this.KEY_SVG))
+            let pointVector: BasicArrayList = newBasicArrayListD()
+            let objectArray: JArray[JObject] = svg.keysAsArray()
+            let size: int32 = objectArray.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    let key: string = jstr(objectArray[index])
+                    let value: JObject = svg.opt(key)
+                    if this.shapeTypeFactory.KEY_LINE.equals(key):
+                        this.addShapes(pointVector, value, this.shapeTypeFactory.LINE)
+                    elif this.shapeTypeFactory.equals(key):
+                        this.addShapes(pointVector, value, this.shapeTypeFactory.CIRCLE)
+                    elif this.shapeTypeFactory.KEY_RECT.equals(key) or this.shapeTypeFactory.KEY_RECTANGLE.equals(key):
+                        this.addShapes(pointVector, value, this.shapeTypeFactory.RECTANGLE)
+            return this.toPoints(pointVector)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "JSONException"):
+                let e = jexception
+                raise newJException("IllegalArgumentException", this.ERROR_PARSE_SVG_JSON, e)
+            else:
+                raise jcaught
 
-    # throws Exception
-    def addShapes(self, pointVector: BasicArrayList, value: object, shapeType: ShapeType) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.json.me.JSONArray import JSONArray
-        if isinstance(value, JSONArray):
-            array: JSONArray = value
-            size: int = array.length()
-            for index in range(0, size):
-                self.addShape(pointVector, array.opt(index), shapeType)
+method addShapes*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, value: JObject, shapeType: ShapeType) {.base.} =
+        if (value of JSONArray):
+            let array: JSONArray = JSONArray(JObject(value))
+            let size: int32 = array.length()
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    this.addShape(pointVector, array.opt(index), shapeType)
         else:
-            self.addShape(pointVector, value, shapeType)
-    
+            this.addShape(pointVector, value, shapeType)
 
-    # throws Exception
-    def addShape(self, pointVector: BasicArrayList, value: object, shapeType: ShapeType) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.json.me.JSONObject import JSONObject
-        shape: JSONObject = self.asObject(value, shapeType.getName())
-        if shapeType == self.shapeTypeFactory.LINE:
-            self.addLine(pointVector, shape)
-        elif shapeType == self.shapeTypeFactory.CIRCLE:
-            self.addCircle(pointVector, shape)
+method addShape*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, value: JObject, shapeType: ShapeType) {.base.} =
+        let shape: JSONObject = this.asObject(value, shapeType.getName())
+        if (jSame(shapeType, this.shapeTypeFactory.LINE)):
+            this.addLine(pointVector, shape)
+        elif (jSame(shapeType, this.shapeTypeFactory.CIRCLE)):
+            this.addCircle(pointVector, shape)
         else:
-            self.addRectangle(pointVector, shape)
-    
+            this.addRectangle(pointVector, shape)
 
-    # throws Exception
-    def addLine(self, pointVector: BasicArrayList, line: JSONObject) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.json.me.JSONObject import JSONObject
-        self.addPoint(pointVector, self.readInt(line, self.KEY_X1), self.readInt(line, self.KEY_Y1))
-        self.addPoint(pointVector, self.readInt(line, self.KEY_X2), self.readInt(line, self.KEY_Y2))
-        self.addSeparator(pointVector)
-    
+method addLine*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, line: JSONObject) {.base.} =
+        this.addPoint(pointVector, this.readInt(line, this.KEY_X1), this.readInt(line, this.KEY_Y1))
+        this.addPoint(pointVector, this.readInt(line, this.KEY_X2), this.readInt(line, this.KEY_Y2))
+        this.addSeparator(pointVector)
 
-    # throws Exception
-    def addCircle(self, pointVector: BasicArrayList, circle: JSONObject) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.json.me.JSONObject import JSONObject
-        cx: int = self.readInt(circle, self.KEY_CX)
-        cy: int = self.readInt(circle, self.KEY_CY)
-        radius: int = self.readInt(circle, self.KEY_R)
-        for index in range(0, self.CIRCLE_SEGMENTS + 1):
-            angle: float = (Math.PI * 2.0 * index) / self.CIRCLE_SEGMENTS
-            x: int = int(int(math.floor(cx + (math.cos(angle) * radius) + 0.5)))
-            y: int = int(int(math.floor(cy + (math.sin(angle) * radius) + 0.5)))
-            self.addPoint(pointVector, x, y)
-        self.addSeparator(pointVector)
-    
+method addCircle*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, circle: JSONObject) {.base.} =
+        let cx: int32 = this.readInt(circle, this.KEY_CX)
+        let cy: int32 = this.readInt(circle, this.KEY_CY)
+        let radius: int32 = this.readInt(circle, this.KEY_R)
+        block:
+            var index: int32 = 0
+            while index <= this.CIRCLE_SEGMENTS:
+                defer: index = index +% 1
+                let angle: float64 = (Math.PI * 2.0 *% index) div this.CIRCLE_SEGMENTS
+                let x: int32 = int32(jround(float64(cx) + (jcos(angle) * float64(radius))))
+                let y: int32 = int32(jround(float64(cy) + (jsin(angle) * float64(radius))))
+                this.addPoint(pointVector, x, y)
+        this.addSeparator(pointVector)
 
-    # throws Exception
-    def addRectangle(self, pointVector: BasicArrayList, rectangle: JSONObject) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.json.me.JSONObject import JSONObject
-        x: int = self.readInt(rectangle, self.KEY_X, 0)
-        y: int = self.readInt(rectangle, self.KEY_Y, 0)
-        width: int = self.readInt(rectangle, self.graphicsStrings.WIDTH)
-        height: int = self.readInt(rectangle, self.graphicsStrings.HEIGHT)
-        self.addPoint(pointVector, x, y)
-        self.addPoint(pointVector, x + width, y)
-        self.addPoint(pointVector, x + width, y + height)
-        self.addPoint(pointVector, x, y + height)
-        self.addPoint(pointVector, x, y)
-        self.addSeparator(pointVector)
-    
+method addRectangle*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, rectangle: JSONObject) {.base.} =
+        let x: int32 = this.readInt(rectangle, this.KEY_X, 0)
+        let y: int32 = this.readInt(rectangle, this.KEY_Y, 0)
+        let width: int32 = this.readInt(rectangle, this.graphicsStrings.WIDTH)
+        let height: int32 = this.readInt(rectangle, this.graphicsStrings.HEIGHT)
+        this.addPoint(pointVector, x, y)
+        this.addPoint(pointVector, x +% width, y)
+        this.addPoint(pointVector, x +% width, y +% height)
+        this.addPoint(pointVector, x, y +% height)
+        this.addPoint(pointVector, x, y)
+        this.addSeparator(pointVector)
 
-    def addPoint(self, pointVector: BasicArrayList, x: int, y: int) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pointVector.add([x, y])
-    
+method addPoint*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, x: int32, y: int32) {.base.} =
+        pointVector.add(newJArrayFrom[int32]([x, y]))
 
-    def addSeparator(self, pointVector: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pointVector.add([self.SHAPE_SEPARATOR[0], self.SHAPE_SEPARATOR[1]])
-    
+method addSeparator*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList) {.base.} =
+        pointVector.add(newJArrayFrom[int32]([this.SHAPE_SEPARATOR[0], this.SHAPE_SEPARATOR[1]]))
 
-    # throws Exception
-    def readInt(self, anyType: JSONObject, key: str) -> int:
-        from org.json.me.JSONObject import JSONObject
-        value: object = anyType.get(key)
-        if value is None:
-            raise ValueError(self.ERROR_MISSING_KEY_PREFIX + key)
-        return self.toInt(value, key)
-    
+method readInt*(this: SVGAsJSONSimpleLoader, anyType: JSONObject, key: string): int32 {.base, discardable.} =
+        let value: JObject = anyType.get(key)
+        if (jIsNil(value)):
+            raise newJException("IllegalArgumentException", jstr(this.ERROR_MISSING_KEY_PREFIX) & jstr(key))
+        return this.toInt(value, key)
 
-    # Java overloaded method: Python keeps the last definition
-    def readInt(self, anyType: JSONObject, key: str, defaultValue: int) -> int:
-        from org.json.me.JSONObject import JSONObject
+method readInt*(this: SVGAsJSONSimpleLoader, anyType: JSONObject, key: string, defaultValue: int32): int32 {.base, discardable.} =
         try:
             if anyType.has(key):
-                value: object = anyType.get(key)
-                return self.toInt(value, key)
-        except Exception as e:
-            traceback.print_exception(e)
+                let value: JObject = anyType.get(key)
+                return this.toInt(value, key)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            e.printStackTrace()
         return defaultValue
-    
 
-    def toInt(self, value: object, key: str) -> int:
-        if isinstance(value, Number):
-            return int(int(math.floor(float((value)) + 0.5)))
-        if isinstance(value, str):
-            return int(int(math.floor(float(value) + 0.5)))
-        raise ValueError(self.ERROR_INVALID_NUMBER_PREFIX + key)
-    
+method toInt*(this: SVGAsJSONSimpleLoader, value: JObject, key: string): int32 {.base, discardable.} =
+        if (value of Number):
+            return int32(jround((Number(JObject(value))).doubleValue()))
+        if (value of string):
+            return int32(jround(jParseDouble(jstr(value))))
+        raise newJException("IllegalArgumentException", jstr(this.ERROR_INVALID_NUMBER_PREFIX) & jstr(key))
 
-    def asObject(self, value: object, name: str) -> JSONObject:
-        from org.json.me.JSONObject import JSONObject
-        if isinstance(value, JSONObject):
-            return value
-        raise ValueError(self.ERROR_EXPECTED_OBJECT_PREFIX + name)
-    
+method asObject*(this: SVGAsJSONSimpleLoader, value: JObject, name: string): JSONObject {.base, discardable.} =
+        if (value of JSONObject):
+            return JSONObject(JObject(value))
+        raise newJException("IllegalArgumentException", jstr(this.ERROR_EXPECTED_OBJECT_PREFIX) & jstr(name))
 
-    def toPoints(self, pointVector: BasicArrayList) -> list[list[int]]:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
+method toPoints*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList): JArray[JArray[int32]] {.base, discardable.} =
         if pointVector.size() == 0:
-            return self.EMPTY_POINTS
-        points: list[list[int]] = [[0] * (2) for _ in range(pointVector.size())]
-        for index in range(0, pointVector.size()):
-            point: list[int] = pointVector.get(index)
-            points[index] = point
+            return this.EMPTY_POINTS
+        let points: JArray[JArray[int32]] = newJArrayOf[JArray[int32]](pointVector.size(), proc (): JArray[int32] = newJArray[int32](2, default(int32)))
+        block:
+            var index: int32 = 0
+            while index < pointVector.size():
+                defer: index = index +% 1
+                let point: JArray[int32] = JArray[int32](pointVector.get(index))
+                points[index] = point
         return points
-    
 
-    # throws Exception
-    @staticmethod
-    def main(args: list[str]) -> None:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonSeps import CommonSeps
-        svgAsJson: str = "{\"svg\": {\n" + "    \"rect\": {\n" + "        \"width\": 20,\n" + "        \"fill\": \"#008c00\",\n" + "        \"height\": 20\n" + "    },\n" + "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" + "    \"width\": 20,\n" + "    \"height\": 20\n" + "}}\n"
-        points: list[list[int]] = SVGAsJSONSimpleLoader.getInstance().load(svgAsJson)
-        stringBuilder: StringMaker = StringMaker()
-        size: int = len(points)
-        for index in range(0, size):
-            size2: int = len(points[index])
-            for index2 in range(0, size2):
-                stringBuilder.appendint(int(points[index][index2]))
-                stringBuilder.append(CommonSeps.getInstance().COMMA)
-        print(str(stringBuilder))
-# from org.allbinary.graphics.GraphicsStrings import GraphicsStrings
-# from org.allbinary.logic.math.PrimitiveIntUtil import PrimitiveIntUtil
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.math.PositionStrings import PositionStrings
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.json.me.JSONArray import JSONArray
-# from org.json.me.JSONException import JSONException
-# from org.json.me.JSONObject import JSONObject
-from org.allbinary.animation.ShapeTypeFactory import ShapeTypeFactory
-
-
-def _SVGAsJSONSimpleLoader_instance() -> object:
-    return SVGAsJSONSimpleLoader()
-
-lazy_static(SVGAsJSONSimpleLoader, "instance", _SVGAsJSONSimpleLoader_instance)
+proc main*(t: typedesc[SVGAsJSONSimpleLoader], args: JArray[string]) =
+        let svgAsJson: string = jstr(jstr(jstr(jstr(jstr(jstr(jstr(jstr(jstr("{\"svg\": {\n") & jstr("    \"rect\": {\n")) & jstr("        \"width\": 20,\n")) & jstr("        \"fill\": \"#008c00\",\n")) & jstr("        \"height\": 20\n")) & jstr("    },\n")) & jstr("    \"xmlns\": \"http://www.w3.org/2000/svg\",\n")) & jstr("    \"width\": 20,\n")) & jstr("    \"height\": 20\n")) & jstr("}}\n")
+        let points: JArray[JArray[int32]] = SVGAsJSONSimpleLoader.getInstance().load(svgAsJson)
+        let stringBuilder: StringMaker = newStringMaker()
+        let size: int32 = points.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                let size2: int32 = points[index].length
+                block:
+                    var index2: int32 = 0
+                    while index2 < size2:
+                        defer: index2 = index2 +% 1
+                        stringBuilder.appendint(int32(points[index][index2]))
+                        stringBuilder.append(CommonSeps.getInstance().COMMA)
+        echo jstr(stringBuilder.toString())
 

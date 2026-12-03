@@ -1,69 +1,92 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geological.resources
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable as WaypointInfoHudPaintableModule
+export WaypointInfoHudPaintableModule
+import org/allbinary/graphics/draw/KeyValueDrawCharArray as KeyValueDrawCharArrayModule
+export KeyValueDrawCharArrayModule
 
-from org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable import WaypointInfoHudPaintable
+type
+    GeologicalResourceInfoHudPaintable* = ref object of WaypointInfoHudPaintable
+        keyvalueDrawStringOfGeologicalResourceInfoHudPaintable*: KeyValueDrawCharArray
+        fontHeight*: int32
 
+proc newGeologicalResourceInfoHudPaintable*(): GeologicalResourceInfoHudPaintable
+proc initGeologicalResourceInfoHudPaintable*(this: GeologicalResourceInfoHudPaintable)
+method updateMeasurement*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics)
+method updateSelectionInfo*(this: GeologicalResourceInfoHudPaintable)
+method paint*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics)
+import javax/microedition/lcdui/Font as FontModule
+export FontModule
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition as GeologicalGeographicMapCellPositionModule
+export GeologicalGeographicMapCellPositionModule
 
-class GeologicalResourceInfoHudPaintable(WaypointInfoHudPaintable):
-    RESOURCES: str = "Resources: "
+var GeologicalResourceInfoHudPaintable_RESOURCESValue: string
+var GeologicalResourceInfoHudPaintable_RESOURCESSet = false
+proc RESOURCES*(t: typedesc[GeologicalResourceInfoHudPaintable]): string =
+    if not GeologicalResourceInfoHudPaintable_RESOURCESSet:
+        GeologicalResourceInfoHudPaintable_RESOURCESSet = true
+        GeologicalResourceInfoHudPaintable_RESOURCESValue = "Resources: "
+    GeologicalResourceInfoHudPaintable_RESOURCESValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.draw.KeyValueDrawCharArray import KeyValueDrawCharArray
-        self.keyvalueDrawString: KeyValueDrawCharArray = None
-        self.fontHeight: int = 0
+# Java field initializers run after the base initializer
+proc initFieldsGeologicalResourceInfoHudPaintable(this: GeologicalResourceInfoHudPaintable) =
     
+    this.fontHeight = 0
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.graphics.draw.KeyValueDrawCharArray import KeyValueDrawCharArray
-        super().__init__()
-        self._init_fields()
-        self.keyvalueDrawString = KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, self.textX)
-    
+proc initGeologicalResourceInfoHudPaintable*(this: GeologicalResourceInfoHudPaintable) =
+        initWaypointInfoHudPaintable(this)
+        this.initFieldsGeologicalResourceInfoHudPaintable()
+        this.keyvalueDrawStringOfGeologicalResourceInfoHudPaintable = newKeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX)
 
-    def updateMeasurement(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Font import Font
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().updateMeasurement(graphics)
-        font: Font = graphics.getFont()
-        self.fontHeight = (2 * font.getHeight())
-    
+proc newGeologicalResourceInfoHudPaintable*(): GeologicalResourceInfoHudPaintable =
+    result = GeologicalResourceInfoHudPaintable()
+    initGeologicalResourceInfoHudPaintable(result)
 
-    def updateSelectionInfo(self) -> None:
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        super().updateSelectionInfo()
-        rtsLayer: RTSLayer = self.rtsLayerP
-        list_: BasicArrayList = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
-        total: int = 0
-        index = list_.size()
-        while (index := index - 1) >= 0:
-            geographicMapCellPosition: GeologicalGeographicMapCellPosition = list_.get(index)
-            total += geographicMapCellPosition.getGeologicalResource().getTotal()
-        self.keyvalueDrawString.update(self.getPrimitiveLongUtil().getCharArray(total), self.getPrimitiveLongUtil().getCurrentTotalDigits())
-    
+method updateMeasurement*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics) =
+        jSuperStatement(procCall WaypointInfoHudPaintable(this).updateMeasurement(graphics))
+        let font: Font = graphics.getFont()
+        this.fontHeight = (2 *% font.getHeight())
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        super().paint(graphics)
-        self.keyvalueDrawString.paint(graphics, (self.y + self.fontHeight))
-# from javax.microedition.lcdui.Font import Font
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.graphics.draw.KeyValueDrawCharArray import KeyValueDrawCharArray
+method updateSelectionInfo*(this: GeologicalResourceInfoHudPaintable) =
+        jSuperStatement(procCall WaypointInfoHudPaintable(this).updateSelectionInfo())
+        let rtsLayer: RTSLayer = RTSLayer(JObject(this.rtsLayerP))
+        let list: BasicArrayList = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
+        var total: int32 = 0
+        block:
+            var index: int32 = list.size()
+            while jPreDecrement(index) >= 0:
+                var geographicMapCellPosition: GeologicalGeographicMapCellPosition = GeologicalGeographicMapCellPosition(JObject(list.get(index)))
+                total = total +% geographicMapCellPosition.getGeologicalResource().getTotal()
+        this.keyvalueDrawStringOfGeologicalResourceInfoHudPaintable.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits())
 
+method paint*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics) =
+        jSuperStatement(procCall WaypointInfoHudPaintable(this).paint(graphics))
+        this.keyvalueDrawStringOfGeologicalResourceInfoHudPaintable.paint(graphics, (this.y +% this.fontHeight))
+
+when declared(newGeologicalResourceInfoHudPaintableHook0):
+    newGeologicalResourceInfoHudPaintableHook0 = proc (): WaypointInfoHudPaintable = newGeologicalResourceInfoHudPaintable()
 

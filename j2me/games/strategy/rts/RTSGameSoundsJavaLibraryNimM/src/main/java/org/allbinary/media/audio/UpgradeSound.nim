@@ -1,41 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/audio/CompositeSound as CompositeSoundModule
+export CompositeSoundModule
+import org/allbinary/media/audio/Sound as SoundModule
+export SoundModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.audio.CompositeSound import CompositeSound
+type
+    UpgradeSound* = ref object of CompositeSound
 
+proc newUpgradeSound*(): UpgradeSound
+proc initUpgradeSound*(this: UpgradeSound)
+proc getInstance*(t: typedesc[UpgradeSound]): Sound {.discardable.}
 
-class UpgradeSound(CompositeSound):
-    soundInterface: Sound = None
-    
+var UpgradeSound_soundInterfaceValue: Sound
+var UpgradeSound_soundInterfaceSet = false
+proc soundInterface*(t: typedesc[UpgradeSound]): Sound =
+    if not UpgradeSound_soundInterfaceSet:
+        UpgradeSound_soundInterfaceSet = true
+        UpgradeSound_soundInterfaceValue = newUpgradeSound()
+    UpgradeSound_soundInterfaceValue
+proc `soundInterface=`*(t: typedesc[UpgradeSound], value: Sound) =
+    UpgradeSound_soundInterfaceSet = true
+    UpgradeSound_soundInterfaceValue = value
 
-    def __init__(self) -> None:
-        super().__init__("resource:/wav/upgrade.wav")
-    
+proc initUpgradeSound*(this: UpgradeSound) =
+        initCompositeSound(this, "resource:/wav/upgrade.wav")
 
-    @staticmethod
-    def getInstance() -> Sound:
-        from org.allbinary.media.audio.Sound import Sound
+proc newUpgradeSound*(): UpgradeSound =
+    result = UpgradeSound()
+    initUpgradeSound(result)
+
+proc getInstance*(t: typedesc[UpgradeSound]): Sound {.discardable.} =
         return UpgradeSound.soundInterface
-# from org.allbinary.media.audio.Sound import Sound
 
-
-def _UpgradeSound_soundInterface() -> object:
-    from org.allbinary.media.audio.Sound import Sound
-    return UpgradeSound()
-
-lazy_static(UpgradeSound, "soundInterface", _UpgradeSound_soundInterface)
+when declared(newUpgradeSoundHook0):
+    newUpgradeSoundHook0 = proc (): CompositeSound = newUpgradeSound()
 

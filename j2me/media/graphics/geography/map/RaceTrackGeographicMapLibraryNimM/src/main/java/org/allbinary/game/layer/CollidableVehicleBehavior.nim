@@ -1,90 +1,114 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/collision/CollidableInterfaceCompositeInterface as CollidableInterfaceCompositeInterfaceModule
+export CollidableInterfaceCompositeInterfaceModule
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior as CollidableDestroyableDamageableBehaviorModule
+export CollidableDestroyableDamageableBehaviorModule
+import org/allbinary/game/layer/VehiclePropertiesCompositeInterface as VehiclePropertiesCompositeInterfaceModule
+export VehiclePropertiesCompositeInterfaceModule
+import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule
+export CollidableCompositeLayerModule
 
-from org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior import CollidableDestroyableDamageableBehavior
+type
+    CollidableVehicleBehavior* = ref object of CollidableDestroyableDamageableBehavior
+        totalImpactVelocity*: int64
+        halfImpactVelocityX*: int64
+        halfImpactVelocityY*: int64
+
+proc newCollidableVehicleBehavior*(collidable: bool): CollidableVehicleBehavior
+proc initCollidableVehicleBehavior*(this: CollidableVehicleBehavior, collidable: bool)
+method collide*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer)
+method collideInterface*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface)
+method collideVehicle*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) {.base.}
+method collideFriction*(this: CollidableVehicleBehavior, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) {.base.}
+import org/allbinary/game/layer/pickup/PickedUpLayerInterface as PickedUpLayerInterfaceModule
+export PickedUpLayerInterfaceModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/game/collision/CollisionType as CollisionTypeModule
+export CollisionTypeModule
+import org/allbinary/game/collision/CollisionTypeFactory as CollisionTypeFactoryModule
+export CollisionTypeFactoryModule
+import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
+export CollidableDestroyableDamageableLayerModule
+import org/allbinary/game/layer/VehicleProperties as VehiclePropertiesModule
+export VehiclePropertiesModule
+import org/allbinary/game/layer/VehicleFrictionProperties as VehicleFrictionPropertiesModule
+export VehicleFrictionPropertiesModule
 
 
-class CollidableVehicleBehavior(CollidableDestroyableDamageableBehavior):
+# Java field initializers run after the base initializer
+proc initFieldsCollidableVehicleBehavior(this: CollidableVehicleBehavior) =
+    this.totalImpactVelocity = 0'i64
+    this.halfImpactVelocityX = 0
+    this.halfImpactVelocityY = 0
+    discard
 
-    def _init_fields(self) -> None:
-        self.totalImpactVelocity: int = 0
-        self.halfImpactVelocityX: int = 0
-        self.halfImpactVelocityY: int = 0
-    
+proc initCollidableVehicleBehavior*(this: CollidableVehicleBehavior, collidable: bool) =
+        initCollidableDestroyableDamageableBehavior(this, collidable)
+        this.initFieldsCollidableVehicleBehavior()
 
-    def __init__(self, collidable: bool) -> None:
-        super().__init__(collidable)
-        self._init_fields()
-    
+proc newCollidableVehicleBehavior*(collidable: bool): CollidableVehicleBehavior =
+    result = CollidableVehicleBehavior()
+    initCollidableVehicleBehavior(result, collidable)
 
-    # throws Exception
-    def collide(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) -> None:
-        from org.allbinary.game.layer.pickup.PickedUpLayerInterface import PickedUpLayerInterface
-        from org.allbinary.game.collision.CollisionType import CollisionType
-        from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
-        from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
-        collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
-        collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
-        if collisionType == collisionTypeFactory.PICKUP:
-            collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = (ownerLayer)
-            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(collidableInterfaceCompositeInterface)
-        elif collisionType == collisionTypeFactory.COLLISION:
-            super().collide(ownerLayer, collidableInterfaceCompositeInterface)
+method collide*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =
+        let collisionTypeFactory: CollisionTypeFactory = CollisionTypeFactory.getInstance()
+        let collisionType: CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        if (jSame(collisionType, collisionTypeFactory.PICKUP)):
+            let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = (CollidableDestroyableDamageableLayer(JObject(ownerLayer)))
+            collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(PickedUpLayerInterface(JObject(collidableInterfaceCompositeInterface)))
+        elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
+            jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface))
         else:
-            self.collideVehicle(ownerLayer, collidableInterfaceCompositeInterface)
-    
+            this.collideVehicle(ownerLayer, VehiclePropertiesCompositeInterface(JObject(collidableInterfaceCompositeInterface)))
 
-    def collideInterface(self, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) -> None:
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
-        ForcedLogUtil.log("Don't Use Interface Version It Is Slower", self)
-    
+method collideInterface*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) =
+        ForcedLogUtil.log("Don't Use Interface Version It Is Slower", this)
 
-    def collideVehicle(self, ownerLayer: CollidableCompositeLayer, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) -> None:
-        ownerVehicleLayerInterface: VehiclePropertiesCompositeInterface = (ownerLayer)
-        ownerVehicleProperties: VehicleProperties = ownerVehicleLayerInterface.getVehicleProperties()
-        vehicleProperties: VehicleProperties = vehiclePropertiesCompositeInterface.getVehicleProperties()
-        impactVelocityX: int = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()
-        impactVelocityY: int = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled()
-        if impactVelocityX != 0:
-            self.halfImpactVelocityX = (impactVelocityX >> 1)
-            ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(self.halfImpactVelocityX)
-            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(self.halfImpactVelocityX)
+method collideVehicle*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) {.base.} =
+        let ownerVehicleLayerInterface: VehiclePropertiesCompositeInterface = (VehiclePropertiesCompositeInterface(JObject(ownerLayer)))
+        let ownerVehicleProperties: VehicleProperties = ownerVehicleLayerInterface.getVehicleProperties()
+        let vehicleProperties: VehicleProperties = vehiclePropertiesCompositeInterface.getVehicleProperties()
+        let impactVelocityX: int64 = ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()
+        let impactVelocityY: int64 = ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() - vehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled()
+        if impactVelocityX != 0'i64:
+            this.halfImpactVelocityX = (ashr(impactVelocityX, 1))
+            ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX)
+            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX)
         else:
-            pass
-        if impactVelocityY != 0:
-            self.halfImpactVelocityY = (impactVelocityY >> 1)
-            ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().addlong(self.halfImpactVelocityY)
-            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(self.halfImpactVelocityY)
+            discard
+        if impactVelocityY != 0'i64:
+            this.halfImpactVelocityY = (ashr(impactVelocityY, 1))
+            ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().addlong(this.halfImpactVelocityY)
+            vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityY)
         else:
-            pass
-        self.collideFriction(ownerVehicleLayerInterface)
-        self.collideFriction(vehiclePropertiesCompositeInterface)
-        self.totalImpactVelocity = impactVelocityX + impactVelocityY
-    
+            discard
+        this.collideFriction(ownerVehicleLayerInterface)
+        this.collideFriction(vehiclePropertiesCompositeInterface)
+        this.totalImpactVelocity = impactVelocityX +% impactVelocityY
 
-    def collideFriction(self, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) -> None:
-        vehicleFrictionProperties: VehicleFrictionProperties = vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties()
+method collideFriction*(this: CollidableVehicleBehavior, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) {.base.} =
+        let vehicleFrictionProperties: VehicleFrictionProperties = vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties()
         vehiclePropertiesCompositeInterface.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties.getCrashFrictionNominator())
-# from org.allbinary.game.layer.pickup.PickedUpLayerInterface import PickedUpLayerInterface
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.game.collision.CollidableInterfaceCompositeInterface import CollidableInterfaceCompositeInterface
-# from org.allbinary.game.collision.CollisionType import CollisionType
-# from org.allbinary.game.collision.CollisionTypeFactory import CollisionTypeFactory
-# from org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer import CollidableDestroyableDamageableLayer
 
+when declared(newCollidableVehicleBehaviorHook1):
+    newCollidableVehicleBehaviorHook1 = proc (collidable: bool): CollidableDestroyableDamageableBehavior = newCollidableVehicleBehavior(collidable)
 

@@ -1,63 +1,79 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/graphics/draw/CanvasDrawLineString as CanvasDrawLineStringModule
+export CanvasDrawLineStringModule
+import org/allbinary/graphics/paint/InitUpdatePaintable as InitUpdatePaintableModule
+export InitUpdatePaintableModule
+import org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm as PreGameScrollSelectionFormModule
+export PreGameScrollSelectionFormModule
 
-from org.allbinary.graphics.paint.InitUpdatePaintable import InitUpdatePaintable
+type
+    PreGameSelectorPaintable* = ref object of InitUpdatePaintable
+        title*: string
+        canvasDrawLineString*: CanvasDrawLineString
+        preGameScrollSelectionForm*: PreGameScrollSelectionForm
+
+proc newPreGameSelectorPaintable*(title: string, preGameScrollSelectionForm: PreGameScrollSelectionForm): PreGameSelectorPaintable
+proc initPreGameSelectorPaintable*(this: PreGameSelectorPaintable, title: string, preGameScrollSelectionForm: PreGameScrollSelectionForm)
+method update*(this: PreGameSelectorPaintable)
+method paint*(this: PreGameSelectorPaintable, graphics: Graphics)
+method getPreGameSelectionForm*(this: PreGameSelectorPaintable): PreGameScrollSelectionForm {.base, discardable.}
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
 
 
-class PreGameSelectorPaintable(InitUpdatePaintable):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
-        self.title: str = None
-        self.canvasDrawLineString: CanvasDrawLineString = None
-        self.preGameScrollSelectionForm: PreGameScrollSelectionForm = None
+# Java field initializers run after the base initializer
+proc initFieldsPreGameSelectorPaintable(this: PreGameSelectorPaintable) =
     
-
-    def __init__(self, title: str, preGameScrollSelectionForm: PreGameScrollSelectionForm) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
-        super().__init__()
-        self._init_fields()
-        self.title = title
-        displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
-        self.preGameScrollSelectionForm = preGameScrollSelectionForm
     
-
-    def update(self) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
-        displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
     
+    discard
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        graphics.setColor(int(BasicColorFactory.getInstance().WHITE))
-        self.canvasDrawLineString.paint(graphics, self.title, 0)
-        self.getPreGameSelectionForm().paint(graphics)
-    
+proc initPreGameSelectorPaintable*(this: PreGameSelectorPaintable, title: string, preGameScrollSelectionForm: PreGameScrollSelectionForm) =
+        initInitUpdatePaintable(this)
+        this.initFieldsPreGameSelectorPaintable()
+        this.title = title
+        var displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+        this.canvasDrawLineString = newCanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
+        this.preGameScrollSelectionForm = preGameScrollSelectionForm
 
-    def getPreGameSelectionForm(self) -> PreGameScrollSelectionForm:
-        return self.preGameScrollSelectionForm
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.draw.CanvasDrawLineString import CanvasDrawLineString
+proc newPreGameSelectorPaintable*(title: string, preGameScrollSelectionForm: PreGameScrollSelectionForm): PreGameSelectorPaintable =
+    result = PreGameSelectorPaintable()
+    initPreGameSelectorPaintable(result, title, preGameScrollSelectionForm)
 
+method update*(this: PreGameSelectorPaintable) =
+        var displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
+        this.canvasDrawLineString = newCanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
+
+method paint*(this: PreGameSelectorPaintable, graphics: Graphics) =
+        graphics.setColor(BasicColorFactory.getInstance().WHITE.intValue())
+        this.canvasDrawLineString.paint(graphics, this.title, 0)
+        this.getPreGameSelectionForm().paint(graphics)
+
+method getPreGameSelectionForm*(this: PreGameSelectorPaintable): PreGameScrollSelectionForm {.base, discardable.} =
+        return this.preGameScrollSelectionForm
+
+when declared(newPreGameSelectorPaintableHook2):
+    newPreGameSelectorPaintableHook2 = proc (title: string, preGameScrollSelectionForm: PreGameScrollSelectionForm): InitUpdatePaintable = newPreGameSelectorPaintable(title, preGameScrollSelectionForm)
 

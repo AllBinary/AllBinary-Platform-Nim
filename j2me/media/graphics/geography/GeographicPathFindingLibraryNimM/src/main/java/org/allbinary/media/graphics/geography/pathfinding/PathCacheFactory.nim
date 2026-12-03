@@ -1,78 +1,92 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
+export BasicArrayListUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PathCacheFactory* = ref object of JObject
+        basicArrayListUtil*: BasicArrayListUtil
+        hashtable*: ABHashtable
 
+proc newPathCacheFactory*(): PathCacheFactory
+proc initPathCacheFactory*(this: PathCacheFactory)
+proc getInstance*(t: typedesc[PathCacheFactory]): PathCacheFactory {.discardable.}
+method getSize*(this: PathCacheFactory): int32 {.base, discardable.}
+method add*(this: PathCacheFactory, pathId: int32, list: BasicArrayList) {.base.}
+method remove*(this: PathCacheFactory, pathId: int32) {.base.}
+method removeAll*(this: PathCacheFactory) {.base.}
+method getOrCreate*(this: PathCacheFactory, pathIdInteger: int32): BasicArrayList {.base, discardable.}
+import org/allbinary/logic/StdUtil as StdUtilModule
+export StdUtilModule
 
-class PathCacheFactory:
-    pathFactory: PathCacheFactory = None
+var PathCacheFactory_pathFactoryValue: PathCacheFactory
+var PathCacheFactory_pathFactorySet = false
+proc pathFactory*(t: typedesc[PathCacheFactory]): PathCacheFactory =
+    if not PathCacheFactory_pathFactorySet:
+        PathCacheFactory_pathFactorySet = true
+        PathCacheFactory_pathFactoryValue = newPathCacheFactory()
+    PathCacheFactory_pathFactoryValue
+proc `pathFactory=`*(t: typedesc[PathCacheFactory], value: PathCacheFactory) =
+    PathCacheFactory_pathFactorySet = true
+    PathCacheFactory_pathFactoryValue = value
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.StdUtil import StdUtil
-        from org.allbinary.util.ABHashtable import ABHashtable
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
-        self.hashtable: ABHashtable[object, object] = StdUtil.getInstance().createHashtable()
-    
+# Java field initializers run after the base initializer
+proc initFieldsPathCacheFactory(this: PathCacheFactory) =
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance()
+    this.hashtable = StdUtil.getInstance().createHashtable()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initPathCacheFactory*(this: PathCacheFactory) =
+        this.initFieldsPathCacheFactory()
+        discard
 
-    @staticmethod
-    def getInstance() -> PathCacheFactory:
+proc newPathCacheFactory*(): PathCacheFactory =
+    result = PathCacheFactory()
+    initPathCacheFactory(result)
+
+proc getInstance*(t: typedesc[PathCacheFactory]): PathCacheFactory {.discardable.} =
         return PathCacheFactory.pathFactory
-    
 
-    def getSize(self) -> int:
-        return self.hashtable.size()
-    
+method getSize*(this: PathCacheFactory): int32 {.base, discardable.} =
+        return this.hashtable.size()
 
-    def add(self, pathId: int, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self.hashtable.put(pathId, list_)
-    
+method add*(this: PathCacheFactory, pathId: int32, list: BasicArrayList) {.base.} =
+        this.hashtable.put(pathId, list)
 
-    def remove(self, pathId: int) -> None:
-        self.hashtable.remove(pathId)
-    
+method remove*(this: PathCacheFactory, pathId: int32) {.base.} =
+        this.hashtable.remove(pathId)
 
-    # throws Exception
-    def removeAll(self) -> None:
-        self.hashtable.clear()
-        if self.hashtable.size() > 0:
-            raise Exception("Did not clear")
-    
+method removeAll*(this: PathCacheFactory) {.base.} =
+        this.hashtable.clear()
+        if this.hashtable.size() > 0:
+            raise newJException("Exception", "Did not clear")
 
-    # throws Exception
-    def getOrCreate(self, pathIdInteger: int) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        listCanBeNull: object = self.hashtable.get(pathIdInteger)
-        if listCanBeNull is None:
-            listCanBeNull = self.basicArrayListUtil.getImmutableInstance()
-        return listCanBeNull
-# from org.allbinary.logic.StdUtil import StdUtil
-# from org.allbinary.util.ABHashtable import ABHashtable
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-
-
-def _PathCacheFactory_pathFactory() -> object:
-    return PathCacheFactory()
-
-lazy_static(PathCacheFactory, "pathFactory", _PathCacheFactory_pathFactory)
+method getOrCreate*(this: PathCacheFactory, pathIdInteger: int32): BasicArrayList {.base, discardable.} =
+        var listCanBeNull: JObject = this.hashtable.get(pathIdInteger)
+        if (jIsNil(listCanBeNull)):
+            listCanBeNull = this.basicArrayListUtil.getImmutableInstance()
+        return BasicArrayList(JObject(listCanBeNull))
 

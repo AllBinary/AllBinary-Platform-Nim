@@ -1,38 +1,47 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+
+type
+    CustomMapGeneratorBase* = ref object of JObject
+
+proc newCustomMapGeneratorBase*(): CustomMapGeneratorBase
+method copyMapIntoCustomMap*(this: CustomMapGeneratorBase) {.base.}
+method getCustomMapArray*(this: CustomMapGeneratorBase): JArray[JArray[int32]] {.base, discardable.}
+method getCustomType*(this: CustomMapGeneratorBase, column: int32, row: int32, currentType: int32): int32 {.base, discardable.}
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
 
 
+proc initCustomMapGeneratorBase*(this: CustomMapGeneratorBase) =
+    discard
 
-class CustomMapGeneratorBase:
-    
+proc newCustomMapGeneratorBase*(): CustomMapGeneratorBase =
+    result = CustomMapGeneratorBase()
+    initCustomMapGeneratorBase(result)
 
-    # throws Exception
-    def copyMapIntoCustomMap(self) -> None:
-        pass
-    
+method copyMapIntoCustomMap*(this: CustomMapGeneratorBase) {.base.} =
+        discard
 
-    def getCustomMapArray(self) -> list[list[int]]:
-        from org.allbinary.logic.NullUtil import NullUtil
+method getCustomMapArray*(this: CustomMapGeneratorBase): JArray[JArray[int32]] {.base, discardable.} =
         return NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
-    
 
-    # throws Exception
-    def getCustomType(self, column: int, row: int, currentType: int) -> int:
+method getCustomType*(this: CustomMapGeneratorBase, column: int32, row: int32, currentType: int32): int32 {.base, discardable.} =
         return -1
-# from org.allbinary.logic.NullUtil import NullUtil
-
 

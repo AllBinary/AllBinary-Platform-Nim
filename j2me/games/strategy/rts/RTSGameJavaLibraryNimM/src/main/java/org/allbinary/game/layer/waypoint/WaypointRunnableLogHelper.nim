@@ -1,45 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.waypoint
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    WaypointRunnableLogHelper* = ref object of JObject
 
+proc newWaypointRunnableLogHelper*(): WaypointRunnableLogHelper
+proc getInstance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHelper {.discardable.}
+method start*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
+method `end`*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
 
-class WaypointRunnableLogHelper:
-    instance: WaypointRunnableLogHelper = None
-    
+var WaypointRunnableLogHelper_instanceValue: WaypointRunnableLogHelper
+var WaypointRunnableLogHelper_instanceSet = false
+proc instance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHelper =
+    if not WaypointRunnableLogHelper_instanceSet:
+        WaypointRunnableLogHelper_instanceSet = true
+        WaypointRunnableLogHelper_instanceValue = newWaypointRunnableLogHelper()
+    WaypointRunnableLogHelper_instanceValue
 
-    @staticmethod
-    def getInstance() -> WaypointRunnableLogHelper:
+proc initWaypointRunnableLogHelper*(this: WaypointRunnableLogHelper) =
+    discard
+
+proc newWaypointRunnableLogHelper*(): WaypointRunnableLogHelper =
+    result = WaypointRunnableLogHelper()
+    initWaypointRunnableLogHelper(result)
+
+proc getInstance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHelper {.discardable.} =
         return WaypointRunnableLogHelper.instance
-    
 
-    def start(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-    
+method start*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def end(self, pathFindingLayerInterface: PathFindingLayerInterface) -> None:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        pass
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-
-
-def _WaypointRunnableLogHelper_instance() -> object:
-    return WaypointRunnableLogHelper()
-
-lazy_static(WaypointRunnableLogHelper, "instance", _WaypointRunnableLogHelper_instance)
+method `end`*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.} =
+        discard
 

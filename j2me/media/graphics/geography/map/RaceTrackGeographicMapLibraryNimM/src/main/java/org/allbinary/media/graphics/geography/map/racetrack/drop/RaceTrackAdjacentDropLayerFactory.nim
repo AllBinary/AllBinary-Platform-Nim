@@ -1,67 +1,81 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
+export BasicArrayListUtilModule
+import org/allbinary/layer/LayerInterfaceFactoryInterface as LayerInterfaceFactoryInterfaceModule
+export LayerInterfaceFactoryInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    RaceTrackAdjacentDropLayerFactory* = ref object of JObject
+        list*: BasicArrayList
+        basicArrayListUtil*: BasicArrayListUtil
 
+proc newRaceTrackAdjacentDropLayerFactory*(): RaceTrackAdjacentDropLayerFactory
+proc initRaceTrackAdjacentDropLayerFactory*(this: RaceTrackAdjacentDropLayerFactory)
+method clear*(this: RaceTrackAdjacentDropLayerFactory) {.base.}
+proc getInstance*(t: typedesc[RaceTrackAdjacentDropLayerFactory]): RaceTrackAdjacentDropLayerFactory {.discardable.}
+method getSize*(this: RaceTrackAdjacentDropLayerFactory): int32 {.base, discardable.}
+method getRandomInstance*(this: RaceTrackAdjacentDropLayerFactory): LayerInterfaceFactoryInterface {.base, discardable.}
+method add*(this: RaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) {.base.}
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
 
-class RaceTrackAdjacentDropLayerFactory:
-    DROP_LAYER_FACTORY: RaceTrackAdjacentDropLayerFactory = None
+var RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue: RaceTrackAdjacentDropLayerFactory
+var RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = false
+proc DROP_LAYER_FACTORY*(t: typedesc[RaceTrackAdjacentDropLayerFactory]): RaceTrackAdjacentDropLayerFactory =
+    if not RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet:
+        RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = true
+        RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue = newRaceTrackAdjacentDropLayerFactory()
+    RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue
+proc `DROP_LAYER_FACTORY=`*(t: typedesc[RaceTrackAdjacentDropLayerFactory], value: RaceTrackAdjacentDropLayerFactory) =
+    RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = true
+    RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue = value
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-        self.list_: BasicArrayList = BasicArrayListD()
-        self.basicArrayListUtil: BasicArrayListUtil = BasicArrayListUtil.getInstance()
-    
+# Java field initializers run after the base initializer
+proc initFieldsRaceTrackAdjacentDropLayerFactory(this: RaceTrackAdjacentDropLayerFactory) =
+    this.list = newBasicArrayListD()
+    this.basicArrayListUtil = BasicArrayListUtil.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initRaceTrackAdjacentDropLayerFactory*(this: RaceTrackAdjacentDropLayerFactory) =
+        this.initFieldsRaceTrackAdjacentDropLayerFactory()
+        discard
 
-    def clear(self) -> None:
-        self.list_.clear()
-    
+proc newRaceTrackAdjacentDropLayerFactory*(): RaceTrackAdjacentDropLayerFactory =
+    result = RaceTrackAdjacentDropLayerFactory()
+    initRaceTrackAdjacentDropLayerFactory(result)
 
-    @staticmethod
-    def getInstance() -> RaceTrackAdjacentDropLayerFactory:
+method clear*(this: RaceTrackAdjacentDropLayerFactory) {.base.} =
+        this.list.clear()
+
+proc getInstance*(t: typedesc[RaceTrackAdjacentDropLayerFactory]): RaceTrackAdjacentDropLayerFactory {.discardable.} =
         return RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY
-    
 
-    def getSize(self) -> int:
-        return self.list_.size()
-    
+method getSize*(this: RaceTrackAdjacentDropLayerFactory): int32 {.base, discardable.} =
+        return this.list.size()
 
-    def getRandomInstance(self) -> LayerInterfaceFactoryInterface:
-        from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-        return self.basicArrayListUtil.getRandom(self.list_)
-    
+method getRandomInstance*(this: RaceTrackAdjacentDropLayerFactory): LayerInterfaceFactoryInterface {.base, discardable.} =
+        return LayerInterfaceFactoryInterface(JObject(this.basicArrayListUtil.getRandom(this.list)))
 
-    def add(self, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) -> None:
-        from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-        self.list_.add(layerInterfaceFactoryInterface)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.util.BasicArrayListUtil import BasicArrayListUtil
-# from org.allbinary.layer.LayerInterfaceFactoryInterface import LayerInterfaceFactoryInterface
-
-
-def _RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY() -> object:
-    return RaceTrackAdjacentDropLayerFactory()
-
-lazy_static(RaceTrackAdjacentDropLayerFactory, "DROP_LAYER_FACTORY", _RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY)
+method add*(this: RaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) {.base.} =
+        this.list.add(layerInterfaceFactoryInterface)
 

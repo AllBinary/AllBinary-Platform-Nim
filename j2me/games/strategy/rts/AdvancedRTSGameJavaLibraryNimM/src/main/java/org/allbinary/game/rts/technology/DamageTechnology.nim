@@ -1,86 +1,100 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/RTSInterface as RTSInterfaceModule
+export RTSInterfaceModule
 
-from org.allbinary.game.layer.RTSInterface import RTSInterface
+type
+    DamageTechnology* = ref object of RTSInterface
+        level*: int32
+        maxLevel*: int32
+
+proc newDamageTechnology*(maxLevel: int32): DamageTechnology
+proc initDamageTechnology*(this: DamageTechnology, maxLevel: int32)
+method isCompleted*(this: DamageTechnology): bool {.discardable.}
+method getPercentComplete*(this: DamageTechnology): int32 {.discardable.}
+method getLevel*(this: DamageTechnology): int32 {.discardable.}
+method getMaxLevel*(this: DamageTechnology): int32 {.discardable.}
+method getCost*(this: DamageTechnology): int32 {.discardable.}
+method downgrade*(this: DamageTechnology)
+method getDowngradeCost*(this: DamageTechnology): int32 {.discardable.}
+method isDowngradeable*(this: DamageTechnology): bool {.discardable.}
+method getUpgradeCost*(this: DamageTechnology): int32 {.discardable.}
+method isUpgradeable*(this: DamageTechnology): bool {.discardable.}
+method upgrade*(this: DamageTechnology)
+method isSelfUpgradeable*(this: DamageTechnology): bool {.discardable.}
+import org/allbinary/game/rts/technology/UnitTechnologySingletonFactory as UnitTechnologySingletonFactoryModule
+export UnitTechnologySingletonFactoryModule
 
 
-class DamageTechnology(RTSInterface):
-
-    def _init_fields(self) -> None:
-        self.level: int = 0
-        self.maxLevel: int = None
+# Java field initializers run after the base initializer
+proc initFieldsDamageTechnology(this: DamageTechnology) =
+    this.level = 0
     
+    discard
 
-    def __init__(self, maxLevel: int) -> None:
-        self._init_fields()
-        self.maxLevel = maxLevel
-    
+proc initDamageTechnology*(this: DamageTechnology, maxLevel: int32) =
+        this.initFieldsDamageTechnology()
+        this.maxLevel = maxLevel
 
-    def isCompleted(self) -> bool:
-        return False
-    
+proc newDamageTechnology*(maxLevel: int32): DamageTechnology =
+    result = DamageTechnology()
+    initDamageTechnology(result, maxLevel)
 
-    def getPercentComplete(self) -> int:
+method isCompleted*(this: DamageTechnology): bool {.discardable.} =
+        return false
+
+method getPercentComplete*(this: DamageTechnology): int32 {.discardable.} =
         return 0
-    
 
-    def getLevel(self) -> int:
-        return self.level
-    
+method getLevel*(this: DamageTechnology): int32 {.discardable.} =
+        return this.level
 
-    def getMaxLevel(self) -> int:
-        return self.maxLevel
-    
+method getMaxLevel*(this: DamageTechnology): int32 {.discardable.} =
+        return this.maxLevel
 
-    def getCost(self) -> int:
+method getCost*(this: DamageTechnology): int32 {.discardable.} =
         return 0
-    
 
-    def downgrade(self) -> None:
-        pass
-    
+method downgrade*(this: DamageTechnology) =
+        discard
 
-    def getDowngradeCost(self) -> int:
+method getDowngradeCost*(this: DamageTechnology): int32 {.discardable.} =
         return 0
-    
 
-    def isDowngradeable(self) -> bool:
-        return False
-    
+method isDowngradeable*(this: DamageTechnology): bool {.discardable.} =
+        return false
 
-    def getUpgradeCost(self) -> int:
-        return (self.getLevel() * self.getLevel()) * 1000
-    
+method getUpgradeCost*(this: DamageTechnology): int32 {.discardable.} =
+        return (this.getLevel() *% this.getLevel()) *% 1000
 
-    def isUpgradeable(self) -> bool:
-        if self.getLevel() < self.getMaxLevel():
-            return True
+method isUpgradeable*(this: DamageTechnology): bool {.discardable.} =
+        if this.getLevel() < this.getMaxLevel():
+            return true
         else:
-            return False
-    
+            return false
 
-    def upgrade(self) -> None:
-        from org.allbinary.game.rts.technology.UnitTechnologySingletonFactory import UnitTechnologySingletonFactory
-        self.level += 1
-        unitTechnologySingletonFactory: UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory.setDamage(unitTechnologySingletonFactory.getDamage() + (self.getLevel() * 100))
-    
+method upgrade*(this: DamageTechnology) =
+        this.level = this.level +% 1
+        var unitTechnologySingletonFactory: UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
+        unitTechnologySingletonFactory.setDamage(unitTechnologySingletonFactory.getDamage() +% (this.getLevel() *% 100))
 
-    def isSelfUpgradeable(self) -> bool:
-        return False
-
+method isSelfUpgradeable*(this: DamageTechnology): bool {.discardable.} =
+        return false
 

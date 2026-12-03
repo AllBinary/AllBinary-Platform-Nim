@@ -1,69 +1,85 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.platform
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+
+type
+    BasicPlatormGeographicMapCellType* = ref object of JObject
+        types*: JArray[int32]
+
+proc newBasicPlatormGeographicMapCellType*(types: BasicArrayList): BasicPlatormGeographicMapCellType
+proc initBasicPlatormGeographicMapCellType*(this: BasicPlatormGeographicMapCellType, types: BasicArrayList)
+proc createType*(t: typedesc[BasicPlatormGeographicMapCellType], `type`: int32): BasicPlatormGeographicMapCellType {.discardable.}
+method isType*(this: BasicPlatormGeographicMapCellType, `type`: GeographicMapCellType): bool {.base, discardable.}
+method hasType*(this: BasicPlatormGeographicMapCellType, `type`: int32): bool {.base, discardable.}
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
+export BasicArrayListSModule
 
 
-
-class BasicPlatormGeographicMapCellType:
-
-    def _init_fields(self) -> None:
-        self.types: list[int] = None
+# Java field initializers run after the base initializer
+proc initFieldsBasicPlatormGeographicMapCellType(this: BasicPlatormGeographicMapCellType) =
     
+    discard
 
-    @staticmethod
-    def createType(type_: int) -> BasicPlatormGeographicMapCellType:
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        types: BasicArrayList = BasicArrayListS(1)
-        types.add(SmallIntegerSingletonFactory.getInstance().getAt(type_))
-        basicPlatormGeographicMapCellType: BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType(types)
+proc createType*(t: typedesc[BasicPlatormGeographicMapCellType], `type`: int32): BasicPlatormGeographicMapCellType {.discardable.} =
+        let types: BasicArrayList = newBasicArrayListS(1)
+        types.add(SmallIntegerSingletonFactory.getInstance().getAt(`type`))
+        let basicPlatormGeographicMapCellType: BasicPlatormGeographicMapCellType = newBasicPlatormGeographicMapCellType(types)
         return basicPlatormGeographicMapCellType
-    
 
-    def __init__(self, types: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        self._init_fields()
-        size: int = types.size()
-        typeArray: list[int] = [0] * (size)
-        typeAsInteger: int = None
-        type_: int = 0
-        for index in range(0, size):
-            typeAsInteger = (types.get(index))
-            type_ = int(typeAsInteger)
-            GeographicMapCellType(type_, 0)
-            typeArray[index] = type_
-        self.types = typeArray
-    
+proc initBasicPlatormGeographicMapCellType*(this: BasicPlatormGeographicMapCellType, types: BasicArrayList) =
+        this.initFieldsBasicPlatormGeographicMapCellType()
+        let size: int32 = types.size()
+        let typeArray: JArray[int32] = newJArray[int32](size, default(int32))
+        var typeAsInteger: int32 = 0
+        var `type`: int32 = 0
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                typeAsInteger = (jUnboxInteger(types.get(index)))
+                `type` = typeAsInteger.intValue()
+                newGeographicMapCellType(`type`, 0)
+                typeArray[index] = `type`
+        this.types = typeArray
 
-    def isType(self, type_: GeographicMapCellType) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        return self.hasType(type_.getType())
-    
+proc newBasicPlatormGeographicMapCellType*(types: BasicArrayList): BasicPlatormGeographicMapCellType =
+    result = BasicPlatormGeographicMapCellType()
+    initBasicPlatormGeographicMapCellType(result, types)
 
-    def hasType(self, type_: int) -> bool:
-        size: int = len(self.types)
-        for index in range(0, size):
-            if self.types[index] == type_:
-                return True
-        return False
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+method isType*(this: BasicPlatormGeographicMapCellType, `type`: GeographicMapCellType): bool {.base, discardable.} =
+        return this.hasType(`type`.getType())
 
+method hasType*(this: BasicPlatormGeographicMapCellType, `type`: int32): bool {.base, discardable.} =
+        let size: int32 = this.types.length
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                if this.types[index] == `type`:
+                    return true
+        return false
 

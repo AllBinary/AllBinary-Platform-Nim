@@ -1,94 +1,103 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
+export GameFeatureFactoryModule
+import org/allbinary/image/ImageCache as ImageCacheModule
+export ImageCacheModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
+export ImageCopyUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageScaleUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        imageCopyUtil*: ImageCopyUtil
+        gameFeatureFactory*: GameFeatureFactory
+        features*: Features
+        NO_COPY*: string
 
+proc newImageScaleUtil*(): ImageScaleUtil
+proc initImageScaleUtil*(this: ImageScaleUtil)
+proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.}
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.}
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.}
+method scale2*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.}
+method scale*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.}
 
-class ImageScaleUtil:
-    instance: ImageScaleUtil = None
+var ImageScaleUtil_instanceValue: ImageScaleUtil
+var ImageScaleUtil_instanceSet = false
+proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =
+    if not ImageScaleUtil_instanceSet:
+        ImageScaleUtil_instanceSet = true
+        ImageScaleUtil_instanceValue = newImageScaleUtil()
+    ImageScaleUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()
-        self.gameFeatureFactory: GameFeatureFactory = GameFeatureFactory.getInstance()
-        self.features: Features = Features.getInstance()
-        self.NO_COPY: str = "SWT should not copy images after initial loading as the alpha is not honored"
-    
+# Java field initializers run after the base initializer
+proc initFieldsImageScaleUtil(this: ImageScaleUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.imageCopyUtil = ImageCopyUtil.getInstance()
+    this.gameFeatureFactory = GameFeatureFactory.getInstance()
+    this.features = Features.getInstance()
+    this.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored"
+    discard
 
-    @staticmethod
-    def getInstance() -> ImageScaleUtil:
+proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.} =
         return ImageScaleUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageScaleUtil*(this: ImageScaleUtil) =
+        this.initFieldsImageScaleUtil()
+        discard
 
-    # throws Exception
-    def createImage2(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.ImageCache import ImageCache
-        return self.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, True)
-    
+proc newImageScaleUtil*(): ImageScaleUtil =
+    result = ImageScaleUtil()
+    initImageScaleUtil(result)
 
-    # throws Exception
-    def createImage3(self, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float, scaleDenominatorX: float, scaleNominatorY: float, scaleDenominatorY: float, cached: bool, mutable: bool) -> Image:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.ImageCache import ImageCache
-        if not self.features.isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION):
-            self.logUtil.putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.} =
+        return this.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
+
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.} =
+        if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
+            this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        width: int = originalImage.getWidth()
-        height: int = originalImage.getHeight()
-        scaleX: float = scaleNominatorX / scaleDenominatorX
-        scaleY: float = scaleNominatorY / scaleDenominatorY
-        scaledImage: Image = self.imageCopyUtil.createImageWH(originalImage, int((scaleX * float(width))), int((scaleY * float(height))), mutable)
+        let width: int32 = originalImage.getWidth()
+        let height: int32 = originalImage.getHeight()
+        let scaleX: float32 = scaleNominatorX / scaleDenominatorX
+        let scaleY: float32 = scaleNominatorY / scaleDenominatorY
+        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(width)))), jToInt32(float64((scaleY * float32(height)))), mutable)
         return scaledImage
-    
 
-    # throws Exception
-    def scale2(self, originalImage: Image, originalImageArray: list[Image], ximageToShowArray: list[Image], unused: int, scaleX: float, scaleY: float, maxScaleX: float, maxScaleY: float) -> None:
-        from javax.microedition.lcdui.Image import Image
-        self.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, True)
-    
+method scale2*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.} =
+        this.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
 
-    # throws Exception
-    def scale(self, originalImage: Image, originalImageArray: list[Image], ximageToShowArray: list[Image], unused: int, scaleX: float, scaleY: float, maxScaleX: float, maxScaleY: float, mutable: bool) -> None:
-        from javax.microedition.lcdui.Image import Image
-        width: int = originalImage.getWidth()
-        height: int = originalImage.getHeight()
-        scaledImage: Image = self.imageCopyUtil.createImageWH(originalImage, int((scaleX * float(width))), int((scaleY * float(height))), mutable)
+method scale*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.} =
+        let width: int32 = originalImage.getWidth()
+        let height: int32 = originalImage.getHeight()
+        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(width)))), jToInt32(float64((scaleY * float32(height)))), mutable)
         originalImageArray[0] = scaledImage
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.game.configuration.feature.GameFeatureFactory import GameFeatureFactory
-# from org.allbinary.image.ImageCache import ImageCache
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-
-
-def _ImageScaleUtil_instance() -> object:
-    return ImageScaleUtil()
-
-lazy_static(ImageScaleUtil, "instance", _ImageScaleUtil_instance)
 

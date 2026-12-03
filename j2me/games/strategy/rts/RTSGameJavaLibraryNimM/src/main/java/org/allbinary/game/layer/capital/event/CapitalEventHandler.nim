@@ -1,36 +1,52 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.capital.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/EventListenerInterface as EventListenerInterfaceModule
+export EventListenerInterfaceModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
 
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+type
+    CapitalEventHandler* = ref object of BasicEventHandler
+
+proc newCapitalEventHandler*(): CapitalEventHandler
+proc initCapitalEventHandler*(this: CapitalEventHandler)
+method process*(this: CapitalEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+import org/allbinary/game/layer/capital/event/CapitalEventListenerInterface as CapitalEventListenerInterfaceModule
+export CapitalEventListenerInterfaceModule
+import org/allbinary/game/layer/capital/event/CapitalEvent as CapitalEventModule
+export CapitalEventModule
 
 
-class CapitalEventHandler(BasicEventHandler):
-    
+proc initCapitalEventHandler*(this: CapitalEventHandler) =
+        initBasicEventHandler(this)
+        discard
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newCapitalEventHandler*(): CapitalEventHandler =
+    result = CapitalEventHandler()
+    initCapitalEventHandler(result)
 
-    # throws Exception
-    def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        capitalEventListenerInterface: CapitalEventListenerInterface = (eventListenerInterface)
-        capitalEventListenerInterface.onCapitalChangeEvent(eventObject)
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
+method process*(this: CapitalEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
+        let capitalEventListenerInterface: CapitalEventListenerInterface = (CapitalEventListenerInterface(JObject(eventListenerInterface)))
+        capitalEventListenerInterface.onCapitalChangeEvent(CapitalEvent(JObject(eventObject)))
 
+when declared(newCapitalEventHandlerHook0):
+    newCapitalEventHandlerHook0 = proc (): BasicEventHandler = newCapitalEventHandler()
 

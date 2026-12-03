@@ -1,44 +1,53 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
-
-from java.lang.JavaRuntimeStatic import lazy_static
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/image/ImageCache as ImageCacheModule
+export ImageCacheModule
 
 #ImageCacheOpenGLESJavaLibrary
-class OpenGLImageCacheFactory:
-    IMAGE_CACHE: ImageCache = None
-    
+type
+    OpenGLImageCacheFactory* = ref object of JObject
 
-    @staticmethod
-    def getInstance() -> ImageCache:
-        from org.allbinary.image.ImageCache import ImageCache
+proc newOpenGLImageCacheFactory*(): OpenGLImageCacheFactory
+proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardable.}
+proc init*(t: typedesc[OpenGLImageCacheFactory])
+import org/allbinary/image/opengles/OpenGLImageCache as OpenGLImageCacheModule
+export OpenGLImageCacheModule
+
+var OpenGLImageCacheFactory_IMAGE_CACHEValue: ImageCache
+var OpenGLImageCacheFactory_IMAGE_CACHESet = false
+proc IMAGE_CACHE*(t: typedesc[OpenGLImageCacheFactory]): ImageCache =
+    if not OpenGLImageCacheFactory_IMAGE_CACHESet:
+        OpenGLImageCacheFactory_IMAGE_CACHESet = true
+        OpenGLImageCacheFactory_IMAGE_CACHEValue = newOpenGLImageCache()
+    OpenGLImageCacheFactory_IMAGE_CACHEValue
+
+proc initOpenGLImageCacheFactory*(this: OpenGLImageCacheFactory) =
+    discard
+
+proc newOpenGLImageCacheFactory*(): OpenGLImageCacheFactory =
+    result = OpenGLImageCacheFactory()
+    initOpenGLImageCacheFactory(result)
+
+proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardable.} =
         return OpenGLImageCacheFactory.IMAGE_CACHE
-    
 
-    @staticmethod
-    def init() -> None:
-        pass
-# from org.allbinary.image.ImageCache import ImageCache
-
-
-def _OpenGLImageCacheFactory_IMAGE_CACHE() -> object:
-    from org.allbinary.image.opengles.OpenGLImageCache import OpenGLImageCache
-    from org.allbinary.image.ImageCache import ImageCache
-    return OpenGLImageCache()
-
-lazy_static(OpenGLImageCacheFactory, "IMAGE_CACHE", _OpenGLImageCacheFactory_IMAGE_CACHE)
+proc init*(t: typedesc[OpenGLImageCacheFactory]) =
+        discard
 

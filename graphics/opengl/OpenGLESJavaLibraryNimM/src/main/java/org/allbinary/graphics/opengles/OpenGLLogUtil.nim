@@ -1,80 +1,85 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLLogUtil* = ref object of JObject
+        MAX_TEXTURE*: string
+        LOG_ERROR*: string
+        IMAGE*: string
 
+proc newOpenGLLogUtil*(): OpenGLLogUtil
+proc getInstance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil {.discardable.}
+method logError*(this: OpenGLLogUtil, gl: GL10) {.base.}
+method logError*(this: OpenGLLogUtil, gl: GL10, image: Image) {.base.}
+import org/allbinary/image/opengles/OpenGLStrings as OpenGLStringsModule
+export OpenGLStringsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
+export ForcedLogUtilModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
 
-class OpenGLLogUtil:
-    instance: OpenGLLogUtil = None
+var OpenGLLogUtil_instanceValue: OpenGLLogUtil
+var OpenGLLogUtil_instanceSet = false
+proc instance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil =
+    if not OpenGLLogUtil_instanceSet:
+        OpenGLLogUtil_instanceSet = true
+        OpenGLLogUtil_instanceValue = newOpenGLLogUtil()
+    OpenGLLogUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        self.MAX_TEXTURE: str = " Max Texture Size: "
-        self.LOG_ERROR: str = "logError"
-        self.IMAGE: str = " Image: "
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLLogUtil(this: OpenGLLogUtil) =
+    this.MAX_TEXTURE = " Max Texture Size: "
+    this.LOG_ERROR = "logError"
+    this.IMAGE = " Image: "
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initOpenGLLogUtil*(this: OpenGLLogUtil) =
+    this.initFieldsOpenGLLogUtil()
 
-    @staticmethod
-    def getInstance() -> OpenGLLogUtil:
+proc newOpenGLLogUtil*(): OpenGLLogUtil =
+    result = OpenGLLogUtil()
+    initOpenGLLogUtil(result)
+
+proc getInstance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil {.discardable.} =
         return OpenGLLogUtil.instance
-    
 
-    def logError(self, gl: GL10) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from org.allbinary.image.opengles.OpenGLStrings import OpenGLStrings
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        error: int = gl.glGetError()
-        if error != self.GL10.GL_NO_ERROR:
-            stringBuffer: StringMaker = StringMaker()
+method logError*(this: OpenGLLogUtil, gl: GL10) {.base.} =
+        let error: int32 = gl.glGetError()
+        if error != GL10.GL_NO_ERROR:
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append(OpenGLStrings.getInstance().GL_ERROR_LABEL)
             stringBuffer.appendint(error)
             if error == 1281:
-                stringBuffer.append(self.MAX_TEXTURE)
-                maxTextureSize: list[int] = [0] * (1)
-                gl.glGetIntegerv(self.GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
+                stringBuffer.append(this.MAX_TEXTURE)
+                let maxTextureSize: JArray[int32] = newJArray[int32](1, default(int32))
+                gl.glGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
                 stringBuffer.appendint(maxTextureSize[0])
             if error == 1280:
-                PreLogUtil.put(str(stringBuffer), self, OpenGLStrings.getInstance().SET)
+                PreLogUtil.put(stringBuffer.toString(), this, OpenGLStrings.getInstance().SET)
             else:
-                ForcedLogUtil.log(str(stringBuffer), self)
-    
+                ForcedLogUtil.log(stringBuffer.toString(), this)
 
-    # Java overloaded method: Python keeps the last definition
-    def logError(self, gl: GL10, image: Image) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.image.opengles.OpenGLStrings import OpenGLStrings
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-        error: int = gl.glGetError()
-        if error != self.GL10.GL_NO_ERROR:
-            stringBuffer: StringMaker = StringMaker()
+method logError*(this: OpenGLLogUtil, gl: GL10, image: Image) {.base.} =
+        let error: int32 = gl.glGetError()
+        if error != GL10.GL_NO_ERROR:
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append(OpenGLStrings.getInstance().GL_ERROR_LABEL)
             stringBuffer.appendint(error)
             if error == 1281:
-                stringBuffer.append(self.MAX_TEXTURE)
-                maxTextureSize: list[int] = [0] * (1)
-                gl.glGetIntegerv(self.GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
+                stringBuffer.append(this.MAX_TEXTURE)
+                let maxTextureSize: JArray[int32] = newJArray[int32](1, default(int32))
+                gl.glGetIntegerv(GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
                 stringBuffer.appendint(maxTextureSize[0])
-            stringBuffer.append(self.IMAGE)
-            stringBuffer.append(str(image))
-            PreLogUtil.put(str(stringBuffer), self, self.LOG_ERROR)
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.image.opengles.OpenGLStrings import OpenGLStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.communication.log.ForcedLogUtil import ForcedLogUtil
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-
-
-def _OpenGLLogUtil_instance() -> object:
-    return OpenGLLogUtil()
-
-lazy_static(OpenGLLogUtil, "instance", _OpenGLLogUtil_instance)
+            stringBuffer.append(this.IMAGE)
+            stringBuffer.append(image.toString())
+            PreLogUtil.put(stringBuffer.toString(), this, this.LOG_ERROR)
 

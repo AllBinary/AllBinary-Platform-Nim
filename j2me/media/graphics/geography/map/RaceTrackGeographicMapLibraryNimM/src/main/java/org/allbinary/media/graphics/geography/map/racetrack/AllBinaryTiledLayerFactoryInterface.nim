@@ -1,24 +1,22 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo as RaceTrackInfoModule
+export RaceTrackInfoModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData as RaceTrackDataModule
+export RaceTrackDataModule
+
+type
+    AllBinaryTiledLayerFactoryInterface* = ref object of JObject
 
 
+method getInstance*(this: AllBinaryTiledLayerFactoryInterface, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getInstance")
 
-# Java interface
-class AllBinaryTiledLayerFactoryInterface:
-    
-
-    # throws Exception
-    def getInstance(self, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def getMiniInstance(self, raceTrackData: RaceTrackData) -> AllBinaryTiledLayer:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        raise NotImplementedError()
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-
+method getMiniInstance*(this: AllBinaryTiledLayerFactoryInterface, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getMiniInstance")
 

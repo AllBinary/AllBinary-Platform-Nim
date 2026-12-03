@@ -1,40 +1,50 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2007 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2007 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.resource
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/input/motion/button/TouchButtonResource as TouchButtonResourceModule
+export TouchButtonResourceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.input.motion.button.TouchButtonResource import TouchButtonResource
+type
+    TouchButtonDowngradeResource* = ref object of TouchButtonResource
 
+proc newTouchButtonDowngradeResource*(): TouchButtonDowngradeResource
+proc initTouchButtonDowngradeResource*(this: TouchButtonDowngradeResource)
+proc getInstance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource {.discardable.}
 
-class TouchButtonDowngradeResource(TouchButtonResource):
-    instance: TouchButtonResource = None
-    
+var TouchButtonDowngradeResource_instanceValue: TouchButtonResource
+var TouchButtonDowngradeResource_instanceSet = false
+proc instance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource =
+    if not TouchButtonDowngradeResource_instanceSet:
+        TouchButtonDowngradeResource_instanceSet = true
+        TouchButtonDowngradeResource_instanceValue = newTouchButtonDowngradeResource()
+    TouchButtonDowngradeResource_instanceValue
 
-    @staticmethod
-    def getInstance() -> TouchButtonResource:
+proc getInstance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource {.discardable.} =
         return TouchButtonDowngradeResource.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__("/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
-# from org.allbinary.input.motion.button.TouchButtonBlankResource import TouchButtonBlankResource
+proc initTouchButtonDowngradeResource*(this: TouchButtonDowngradeResource) =
+        initTouchButtonResource(this, "/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
 
+proc newTouchButtonDowngradeResource*(): TouchButtonDowngradeResource =
+    result = TouchButtonDowngradeResource()
+    initTouchButtonDowngradeResource(result)
 
-def _TouchButtonDowngradeResource_instance() -> object:
-    return TouchButtonDowngradeResource()
-
-lazy_static(TouchButtonDowngradeResource, "instance", _TouchButtonDowngradeResource_instance)
+when declared(newTouchButtonDowngradeResourceHook0):
+    newTouchButtonDowngradeResourceHook0 = proc (): TouchButtonResource = newTouchButtonDowngradeResource()
 

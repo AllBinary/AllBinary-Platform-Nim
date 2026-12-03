@@ -1,71 +1,82 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.behavior.topview
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/direction/Direction as DirectionModule
+export DirectionModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/game/behavior/topview/TopViewCharacterBehavior as TopViewCharacterBehaviorModule
+export TopViewCharacterBehaviorModule
 
-from org.allbinary.game.behavior.topview.TopViewCharacterBehavior import TopViewCharacterBehavior
+type
+    PlayerTopViewCharacterBehavior* = ref object of TopViewCharacterBehavior
+        logUtil*: LogUtil
+
+proc newPlayerTopViewCharacterBehavior*(): PlayerTopViewCharacterBehavior
+method terrainEvent*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, direction: Direction, x: int32, y: int32, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellPosition: GeographicMapCellPosition)
+method terrainMove*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32)
+method moveIfOnScreen*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, ax: int32, ay: int32) {.base.}
+method isTiledLayerMoveable*(this: PlayerTopViewCharacterBehavior, terrainTiledLayer: AllBinaryTiledLayer, x: int32, y: int32): bool {.base, discardable.}
+import org/allbinary/game/tracking/TrackingEventCircularStaticPool as TrackingEventCircularStaticPoolModule
+export TrackingEventCircularStaticPoolModule
+import org/allbinary/game/tracking/TrackingEventHandler as TrackingEventHandlerModule
+export TrackingEventHandlerModule
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil as BasicGeographicMapUtilModule
+export BasicGeographicMapUtilModule
 
 
-class PlayerTopViewCharacterBehavior(TopViewCharacterBehavior):
+# Java field initializers run after the base initializer
+proc initFieldsPlayerTopViewCharacterBehavior(this: PlayerTopViewCharacterBehavior) =
+    this.logUtil = LogUtil.getInstance()
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
+proc initPlayerTopViewCharacterBehavior*(this: PlayerTopViewCharacterBehavior) =
+    initTopViewCharacterBehavior(this)
+    this.initFieldsPlayerTopViewCharacterBehavior()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newPlayerTopViewCharacterBehavior*(): PlayerTopViewCharacterBehavior =
+    result = PlayerTopViewCharacterBehavior()
+    initPlayerTopViewCharacterBehavior(result)
 
-    # throws Exception
-    def terrainEvent(self, layer: AllBinaryLayer, direction: Direction, x: int, y: int, geographicMapInterfaceArray: list[BasicGeographicMap], geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.direction.Direction import Direction
-        from org.allbinary.game.tracking.TrackingEventCircularStaticPool import TrackingEventCircularStaticPool
-        from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+method terrainEvent*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, direction: Direction, x: int32, y: int32, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellPosition: GeographicMapCellPosition) =
         TrackingEventHandler.getInstance().fireEvent(TrackingEventCircularStaticPool.getInstance().getNextInstance(layer))
-    
 
-    def terrainMove(self, layer: AllBinaryLayer, geographicMapInterfaceArray: list[BasicGeographicMap], x: int, y: int) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil import BasicGeographicMapUtil
-        basicGeographicMapUtil: BasicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
+method terrainMove*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32) =
+        let basicGeographicMapUtil: BasicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
         basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y)
-    
 
-    def moveIfOnScreen(self, layer: AllBinaryLayer, ax: int, ay: int) -> None:
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        pass
-    
+method moveIfOnScreen*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, ax: int32, ay: int32) {.base.} =
+        discard
 
-    def isTiledLayerMoveable(self, terrainTiledLayer: AllBinaryTiledLayer, x: int, y: int) -> bool:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
+method isTiledLayerMoveable*(this: PlayerTopViewCharacterBehavior, terrainTiledLayer: AllBinaryTiledLayer, x: int32, y: int32): bool {.base, discardable.} =
         return (terrainTiledLayer.getXP() + DisplayInfoSingleton.getInstance().getLastWidth() < terrainTiledLayer.getWidth() or x < 0) and (terrainTiledLayer.getXP() > 0 or x > 0)
-# from org.allbinary.direction.Direction import Direction
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.tracking.TrackingEventCircularStaticPool import TrackingEventCircularStaticPool
-# from org.allbinary.game.tracking.TrackingEventHandler import TrackingEventHandler
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil import BasicGeographicMapUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
 
+when declared(newPlayerTopViewCharacterBehaviorHook0):
+    newPlayerTopViewCharacterBehaviorHook0 = proc (): TopViewCharacterBehavior = newPlayerTopViewCharacterBehavior()
 

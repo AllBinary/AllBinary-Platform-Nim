@@ -1,46 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    GeographicMapCellHistoryProgressBase* = ref object of JObject
 
+proc newGeographicMapCellHistoryProgressBase*(): GeographicMapCellHistoryProgressBase
+proc initGeographicMapCellHistoryProgressBase*(this: GeographicMapCellHistoryProgressBase)
+proc getInstance*(t: typedesc[GeographicMapCellHistoryProgressBase]): GeographicMapCellHistoryProgressBase {.discardable.}
+method init*(this: GeographicMapCellHistoryProgressBase) {.base.}
+method isAnyProgress*(this: GeographicMapCellHistoryProgressBase): bool {.base, discardable.}
 
-class GeographicMapCellHistoryProgressBase:
-    instance: GeographicMapCellHistoryProgressBase = None
-    
+var GeographicMapCellHistoryProgressBase_instanceValue: GeographicMapCellHistoryProgressBase
+var GeographicMapCellHistoryProgressBase_instanceSet = false
+proc instance*(t: typedesc[GeographicMapCellHistoryProgressBase]): GeographicMapCellHistoryProgressBase =
+    if not GeographicMapCellHistoryProgressBase_instanceSet:
+        GeographicMapCellHistoryProgressBase_instanceSet = true
+        GeographicMapCellHistoryProgressBase_instanceValue = newGeographicMapCellHistoryProgressBase()
+    GeographicMapCellHistoryProgressBase_instanceValue
 
-    @staticmethod
-    def getInstance() -> GeographicMapCellHistoryProgressBase:
+proc getInstance*(t: typedesc[GeographicMapCellHistoryProgressBase]): GeographicMapCellHistoryProgressBase {.discardable.} =
         return GeographicMapCellHistoryProgressBase.instance
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initGeographicMapCellHistoryProgressBase*(this: GeographicMapCellHistoryProgressBase) =
+        discard
+        discard
 
-    def init(self) -> None:
-        raise RuntimeError()
-    
+proc newGeographicMapCellHistoryProgressBase*(): GeographicMapCellHistoryProgressBase =
+    result = GeographicMapCellHistoryProgressBase()
+    initGeographicMapCellHistoryProgressBase(result)
 
-    def isAnyProgress(self) -> bool:
-        raise RuntimeError()
+method init*(this: GeographicMapCellHistoryProgressBase) {.base.} =
+        raise newJException("RuntimeException", "")
 
-
-def _GeographicMapCellHistoryProgressBase_instance() -> object:
-    return GeographicMapCellHistoryProgressBase()
-
-lazy_static(GeographicMapCellHistoryProgressBase, "instance", _GeographicMapCellHistoryProgressBase_instance)
+method isAnyProgress*(this: GeographicMapCellHistoryProgressBase): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

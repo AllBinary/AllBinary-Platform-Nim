@@ -1,140 +1,183 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/eclipse/swt/widgets/Canvas as CanvasModule
+export CanvasModule
+import org/eclipse/swt/widgets/Composite as CompositeModule
+export CompositeModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/eclipse/swt/graphics/Image as ImageModule
+export ImageModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageUtil* = ref object of JObject
+        logUtil*: LogUtil
+        commonStrings*: CommonStrings
+        commonSeps*: CommonSeps
+        IIOIMAGE_POOL_NAME*: string
+        CREATE_BUFFERED_IMAGE*: string
 
+proc newImageUtil*(): ImageUtil
+proc initImageUtil*(this: ImageUtil)
+proc getInstance*(t: typedesc[ImageUtil]): ImageUtil {.discardable.}
+method create*(this: ImageUtil, width: int32, height: int32): Image {.base, discardable.}
+method createBufferedImage*(this: ImageUtil, bufferedImageArray: JArray[Image], percent: int32, scale: bool): JArray[Image] {.base, discardable.}
+method createBufferedImage2*(this: ImageUtil, bufferedImageArray: JArray[Image], percent: float32, scale: bool): JArray[Image] {.base, discardable.}
+method createBufferedImage3*(this: ImageUtil, bufferedImageArray: JArray[Image], width: int32, height: int32, scale: bool): JArray[Image] {.base, discardable.}
+method createBufferedImage4*(this: ImageUtil, bufferedImage: Image, newWidth: int32, newHeight: int32): Image {.base, discardable.}
+method createBufferedImage5*(this: ImageUtil, bufferedImage: Image, newWidth: int32, newHeight: int32, scale: bool): Image {.base, discardable.}
+method createBufferedImage6*(this: ImageUtil, bufferedImage: Image, newWidth: int32, newHeight: int32, scale: bool, allowTranslate: bool): Image {.base, discardable.}
+method drawTransformedImage*(this: ImageUtil, image: Image, parent: Composite, dx: int32, dy: int32, width: int32, height: int32): Canvas {.base, discardable.}
+method toString*(this: ImageUtil, bufferedImage: Image): string {.base, discardable.}
+import org/eclipse/swt/SWT as SWTModule
+export SWTModule
+import org/eclipse/swt/graphics/GC as GCModule
+export GCModule
+import org/eclipse/swt/graphics/ImageData as ImageDataModule
+export ImageDataModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
+import org/eclipse/swt/events/PaintEvent as PaintEventModule
+export PaintEventModule
+import org/eclipse/swt/events/PaintListener as PaintListenerModule
+export PaintListenerModule
+import org/eclipse/swt/graphics/Transform as TransformModule
+export TransformModule
+import org/eclipse/swt/widgets/Display as DisplayModule
+export DisplayModule
+import org/microemu/app/BareMain as BareMainModule
+export BareMainModule
 
-class ImageUtil:
-    instance: ImageUtil = None
+var ImageUtil_instanceValue: ImageUtil
+var ImageUtil_instanceSet = false
+proc instance*(t: typedesc[ImageUtil]): ImageUtil =
+    if not ImageUtil_instanceSet:
+        ImageUtil_instanceSet = true
+        ImageUtil_instanceValue = newImageUtil()
+    ImageUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.string.CommonStrings import CommonStrings
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.commonStrings: CommonStrings = CommonStrings.getInstance()
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.IIOIMAGE_POOL_NAME: str = "IIOIMAGE_POOL_NAME"
-        self.CREATE_BUFFERED_IMAGE: str = "createBufferedImage"
-    
+# Java field initializers run after the base initializer
+proc initFieldsImageUtil(this: ImageUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.commonStrings = CommonStrings.getInstance()
+    this.commonSeps = CommonSeps.getInstance()
+    this.IIOIMAGE_POOL_NAME = "IIOIMAGE_POOL_NAME"
+    this.CREATE_BUFFERED_IMAGE = "createBufferedImage"
+    discard
 
-    @staticmethod
-    def getInstance() -> ImageUtil:
+proc getInstance*(t: typedesc[ImageUtil]): ImageUtil {.discardable.} =
         return ImageUtil.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initImageUtil*(this: ImageUtil) =
+        this.initFieldsImageUtil()
         try:
-            self.logUtil.putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
-    def create(self, width: int, height: int) -> Image:
-        from org.allbinary.media.image.Image import Image
-        from org.eclipse.swt.widgets.Display import Display
-        from org.microemu.app.BareMain import BareMain
-        display: Display = BareMain.shell.getDisplay()
-        return Image(display, width, height)
-    
+proc newImageUtil*(): ImageUtil =
+    result = ImageUtil()
+    initImageUtil(result)
 
-    # throws Exception
-    def createBufferedImage(self, bufferedImageArray: list[Image], percent: int, scale: bool) -> list[Image]:
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        size: int = len(bufferedImageArray)
-        scaledBufferedImageArray: list[Image] = [None] * (size)
-        bufferedImage: Image = None
-        imageData: ImageData = None
-        for index in range(0, size):
-            bufferedImage = bufferedImageArray[index]
-            imageData = bufferedImage.getImageData()
-            newWidth: int = int((imageData.width * percent / 100))
-            newHeight: int = int((imageData.height * percent / 100))
-            scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+method create*(this: ImageUtil, width: int32, height: int32): Image {.base, discardable.} =
+        let display: Display = BareMain.shell.getDisplay()
+        return newImage(display, width, height)
+
+method createBufferedImage*(this: ImageUtil, bufferedImageArray: JArray[Image], percent: int32, scale: bool): JArray[Image] {.base, discardable.} =
+        let size: int32 = bufferedImageArray.length
+        let scaledBufferedImageArray: JArray[Image] = newJArray[Image](size, default(Image))
+        var bufferedImage: Image = nil
+        var imageData: ImageData = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                bufferedImage = bufferedImageArray[index]
+                imageData = bufferedImage.getImageData()
+                let newWidth: int32 = (imageData.width *% percent div 100)
+                let newHeight: int32 = (imageData.height *% percent div 100)
+                scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         return scaledBufferedImageArray
-    
 
-    # throws Exception
-    def createBufferedImage2(self, bufferedImageArray: list[Image], percent: float, scale: bool) -> list[Image]:
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        size: int = len(bufferedImageArray)
-        scaledBufferedImageArray: list[Image] = [None] * (size)
-        bufferedImage: Image = None
-        imageData: ImageData = None
-        for index in range(0, size):
-            bufferedImage = bufferedImageArray[index]
-            imageData = bufferedImage.getImageData()
-            newWidth: int = int((imageData.width * percent))
-            newHeight: int = int((imageData.height * percent))
-            scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
+method createBufferedImage2*(this: ImageUtil, bufferedImageArray: JArray[Image], percent: float32, scale: bool): JArray[Image] {.base, discardable.} =
+        let size: int32 = bufferedImageArray.length
+        let scaledBufferedImageArray: JArray[Image] = newJArray[Image](size, default(Image))
+        var bufferedImage: Image = nil
+        var imageData: ImageData = nil
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                bufferedImage = bufferedImageArray[index]
+                imageData = bufferedImage.getImageData()
+                let newWidth: int32 = jToInt32(float64((float32(imageData.width) * percent)))
+                let newHeight: int32 = jToInt32(float64((float32(imageData.height) * percent)))
+                scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         return scaledBufferedImageArray
-    
 
-    # throws Exception
-    def createBufferedImage3(self, bufferedImageArray: list[Image], width: int, height: int, scale: bool) -> list[Image]:
-        size: int = len(bufferedImageArray)
-        scaledBufferedImageArray: list[Image] = [None] * (size)
-        for index in range(0, size):
-            scaledBufferedImageArray[index] = self.createBufferedImage5(bufferedImageArray[index], width, height, scale)
+method createBufferedImage3*(this: ImageUtil, bufferedImageArray: JArray[Image], width: int32, height: int32, scale: bool): JArray[Image] {.base, discardable.} =
+        let size: int32 = bufferedImageArray.length
+        let scaledBufferedImageArray: JArray[Image] = newJArray[Image](size, default(Image))
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImageArray[index], width, height, scale)
         return scaledBufferedImageArray
-    
 
-    # throws Exception
-    def createBufferedImage4(self, bufferedImage: Image, newWidth: int, newHeight: int) -> Image:
-        return self.createBufferedImage5(bufferedImage, newWidth, newHeight, True)
-    
+method createBufferedImage4*(this: ImageUtil, bufferedImage: Image, newWidth: int32, newHeight: int32): Image {.base, discardable.} =
+        return this.createBufferedImage5(bufferedImage, newWidth, newHeight, true)
 
-    # throws Exception
-    def createBufferedImage5(self, bufferedImage: Image, newWidth: int, newHeight: int, scale: bool) -> Image:
-        return self.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, False)
-    
+method createBufferedImage5*(this: ImageUtil, bufferedImage: Image, newWidth: int32, newHeight: int32, scale: bool): Image {.base, discardable.} =
+        return this.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false)
 
-    # throws Exception
-    def createBufferedImage6(self, bufferedImage: Image, newWidth: int, newHeight: int, scale: bool, allowTranslate: bool) -> Image:
-        from org.allbinary.media.image.Image import Image
-        from org.eclipse.swt.SWT import SWT
-        from org.eclipse.swt.graphics.GC import GC
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.eclipse.swt.graphics.Transform import Transform
-        from org.microemu.app.BareMain import BareMain
-        imageData: ImageData = bufferedImage.getImageData()
-        width: float = imageData.width
-        height: float = imageData.height
-        d_newWidth: float = float(newWidth)
-        d_newHeight: float = float(newHeight)
-        widthRatio: float = d_newWidth / width
-        heightRatio: float = d_newHeight / height
-        ratioX: float = 1.0
-        ratioY: float = 1.0
+method createBufferedImage6*(this: ImageUtil, bufferedImage: Image, newWidth: int32, newHeight: int32, scale: bool, allowTranslate: bool): Image {.base, discardable.} =
+        let imageData: ImageData = bufferedImage.getImageData()
+        let width: float32 = float32(imageData.width)
+        let height: float32 = float32(imageData.height)
+        let d_newWidth: float32 = float32(newWidth)
+        let d_newHeight: float32 = float32(newHeight)
+        let widthRatio: float32 = d_newWidth / width
+        let heightRatio: float32 = d_newHeight / height
+        var ratioX: float32 = 1.0'f32
+        var ratioY: float32 = 1.0'f32
         if scale:
             ratioX = widthRatio
             ratioY = heightRatio
-        self.logUtil.putF(str(StringMaker().appendfloat(width).append(self.commonSeps.FORWARD_SLASH).appendfloat(height).append(self.commonSeps.COLON).appendint(newWidth).append(self.commonSeps.FORWARD_SLASH).appendint(newHeight).append(self.commonSeps.COLON).appendfloat(widthRatio).append(self.commonSeps.FORWARD_SLASH).appendfloat(heightRatio)), self, self.CREATE_BUFFERED_IMAGE)
-        dx: float = 0.0
-        dy: float = 0.0
-        if not scale and allowTranslate:
-            dx = (float(newWidth) - width) / 2.0
-            dy = (float(newHeight) - height) / 2.0
-            self.logUtil.putF(str(StringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy)), self, self.CREATE_BUFFERED_IMAGE)
-        newBufferedImage: Image = Image(BareMain.shell.getDisplay(), newWidth, newHeight)
-        gc: GC = GC(newBufferedImage)
-        affineTransform: Transform = Transform(gc.getDevice())
+        this.logUtil.putF(newStringMaker().appendfloat(width).append(this.commonSeps.FORWARD_SLASH).appendfloat(height).append(this.commonSeps.COLON).appendint(newWidth).append(this.commonSeps.FORWARD_SLASH).appendint(newHeight).append(this.commonSeps.COLON).appendfloat(widthRatio).append(this.commonSeps.FORWARD_SLASH).appendfloat(heightRatio).toString(), this, this.CREATE_BUFFERED_IMAGE)
+        var dx: float32 = 0'f32
+        var dy: float32 = 0'f32
+        if (not scale) and allowTranslate:
+            dx = (float32(newWidth) - width) / 2'f32
+            dy = (float32(newHeight) - height) / 2'f32
+            this.logUtil.putF(newStringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).toString(), this, this.CREATE_BUFFERED_IMAGE)
+        let newBufferedImage: Image = newImage(BareMain.shell.getDisplay(), newWidth, newHeight)
+        let gc: GC = newGC(newBufferedImage)
+        let affineTransform: Transform = newTransform(gc.getDevice())
         affineTransform.scale(ratioX, ratioY)
         affineTransform.translate(dx, dy)
         gc.setTransform(affineTransform)
@@ -143,69 +186,30 @@ class ImageUtil:
         gc.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight)
         gc.dispose()
         return newBufferedImage
-    
 
-    def drawTransformedImage(self, image: Image, parent: Composite, dx: int, dy: int, width: int, height: int) -> Canvas:
-        from org.eclipse.swt.SWT import SWT
-        from org.eclipse.swt.widgets.Canvas import Canvas
-        from org.eclipse.swt.widgets.Composite import Composite
-        from org.eclipse.swt.graphics.GC import GC
-        from org.eclipse.swt.events.PaintEvent import PaintEvent
-        from org.eclipse.swt.events.PaintListener import PaintListener
-        from org.eclipse.swt.graphics.Transform import Transform
-        imageCanvas: Canvas = Canvas(parent, SWT.NONE)
-        imageCanvas.addPaintListener((PaintListener()  # Java anonymous class body:
-#             
-# 
-#             def paintControl(self, event: PaintEvent) -> None:
-#                 from org.eclipse.swt.SWT import SWT
-#                 from org.eclipse.swt.graphics.GC import GC
-#                 from org.eclipse.swt.events.PaintEvent import PaintEvent
-#                 from org.eclipse.swt.graphics.Transform import Transform
-#                 gc: GC = event.gc
-#                 affineTransform: Transform = Transform(gc.getDevice())
-#                 affineTransform.translate(dx, dy)
-#                 gc.setAntialias(SWT.ON)
-#                 gc.setInterpolation(SWT.HIGH)
-#                 gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height)
-))
+method drawTransformedImage*(this: ImageUtil, image: Image, parent: Composite, dx: int32, dy: int32, width: int32, height: int32): Canvas {.base, discardable.} =
+        let imageCanvas: Canvas = newCanvas(parent, SWT.NONE)
+        imageCanvas.addPaintListener(newPaintListener() #[ Java anonymous class body: implement it as a named subclass
+            
+method paintControl*(this: ImageUtil, event: PaintEvent) {.base.} =
+                let gc: GC = event.gc
+                let affineTransform: Transform = newTransform(gc.getDevice())
+                affineTransform.translate(dx, dy)
+                gc.setAntialias(SWT.ON)
+                gc.setInterpolation(SWT.HIGH)
+                gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height) ]#)
         return imageCanvas
-    
 
-    def toString(self, bufferedImage: Image) -> str:
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
-        commonLabels: CommonLabels = CommonLabels.getInstance()
-        stringBuffer: StringMaker = StringMaker()
-        imageData: ImageData = bufferedImage.getImageData()
+method toString*(this: ImageUtil, bufferedImage: Image): string {.base, discardable.} =
+        let commonLabels: CommonLabels = CommonLabels.getInstance()
+        let stringBuffer: StringMaker = newStringMaker()
+        let imageData: ImageData = bufferedImage.getImageData()
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ")
         stringBuffer.append(commonLabels.WIDTH_LABEL)
-        stringBuffer.appendint(int(imageData.width))
+        stringBuffer.appendint(imageData.width)
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
-        stringBuffer.appendint(int(imageData.height))
+        stringBuffer.appendint(imageData.height)
         stringBuffer.append(" Type: ")
-        stringBuffer.appendint(int(imageData.type_))
-        return str(stringBuffer)
-# from org.eclipse.swt.SWT import SWT
-# from org.eclipse.swt.widgets.Canvas import Canvas
-# from org.eclipse.swt.widgets.Composite import Composite
-# from org.eclipse.swt.graphics.GC import GC
-# from org.eclipse.swt.graphics.ImageData import ImageData
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonLabels import CommonLabels
-# from org.eclipse.swt.events.PaintEvent import PaintEvent
-# from org.eclipse.swt.events.PaintListener import PaintListener
-# from org.eclipse.swt.graphics.Transform import Transform
-# from org.eclipse.swt.widgets.Display import Display
-# from org.microemu.app.BareMain import BareMain
-
-
-def _ImageUtil_instance() -> object:
-    return ImageUtil()
-
-lazy_static(ImageUtil, "instance", _ImageUtil_instance)
+        stringBuffer.appendint(int32(imageData.`type`))
+        return stringBuffer.toString()
 

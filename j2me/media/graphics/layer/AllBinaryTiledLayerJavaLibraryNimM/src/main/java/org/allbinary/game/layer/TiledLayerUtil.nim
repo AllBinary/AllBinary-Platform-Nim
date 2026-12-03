@@ -1,74 +1,86 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    TiledLayerUtil* = ref object of JObject
 
+proc newTiledLayerUtil*(): TiledLayerUtil
+proc getInstance*(t: typedesc[TiledLayerUtil]): TiledLayerUtil {.discardable.}
+method keepOnBorderdMapX*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, x: int32, width: int32, mapBorderBufferWidth: int32): int32 {.base, discardable.}
+method keepOnBorderdMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, y: int32, height: int32, mapBorderBufferHeight: int32): int32 {.base, discardable.}
+method keepOnMapX*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, x: int32, width: int32): int32 {.base, discardable.}
+method keepOnMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, y: int32, height: int32): int32 {.base, discardable.}
 
-class TiledLayerUtil:
-    instance: TiledLayerUtil = None
-    
+var TiledLayerUtil_instanceValue: TiledLayerUtil
+var TiledLayerUtil_instanceSet = false
+proc instance*(t: typedesc[TiledLayerUtil]): TiledLayerUtil =
+    if not TiledLayerUtil_instanceSet:
+        TiledLayerUtil_instanceSet = true
+        TiledLayerUtil_instanceValue = newTiledLayerUtil()
+    TiledLayerUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> TiledLayerUtil:
+proc initTiledLayerUtil*(this: TiledLayerUtil) =
+    discard
+
+proc newTiledLayerUtil*(): TiledLayerUtil =
+    result = TiledLayerUtil()
+    initTiledLayerUtil(result)
+
+proc getInstance*(t: typedesc[TiledLayerUtil]): TiledLayerUtil {.discardable.} =
         return TiledLayerUtil.instance
-    
 
-    def keepOnBorderdMapX(self, terrainTiledLayer: AllBinaryTiledLayer, x: int, width: int, mapBorderBufferWidth: int) -> int:
-        newX: int = x
-        maxRight: int = terrainTiledLayer.getWidth() - width - mapBorderBufferWidth
-        if x + width > maxRight:
+method keepOnBorderdMapX*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, x: int32, width: int32, mapBorderBufferWidth: int32): int32 {.base, discardable.} =
+        var newX: int32 = x
+        var maxRight: int32 = terrainTiledLayer.getWidth() -% width -% mapBorderBufferWidth
+        if x +% width > maxRight:
             newX = maxRight
         if x < mapBorderBufferWidth:
             newX = mapBorderBufferWidth
         return newX
-    
 
-    def keepOnBorderdMapY(self, terrainTiledLayer: AllBinaryTiledLayer, y: int, height: int, mapBorderBufferHeight: int) -> int:
-        newY: int = y
-        maxBottom: int = terrainTiledLayer.getHeight() - height - mapBorderBufferHeight
-        if y + height > maxBottom:
+method keepOnBorderdMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, y: int32, height: int32, mapBorderBufferHeight: int32): int32 {.base, discardable.} =
+        var newY: int32 = y
+        var maxBottom: int32 = terrainTiledLayer.getHeight() -% height -% mapBorderBufferHeight
+        if y +% height > maxBottom:
             newY = maxBottom
         if y < mapBorderBufferHeight:
             newY = mapBorderBufferHeight
         return newY
-    
 
-    def keepOnMapX(self, terrainTiledLayer: AllBinaryTiledLayer, x: int, width: int) -> int:
-        newX: int = x
-        maxRight: int = terrainTiledLayer.getWidth() - width
+method keepOnMapX*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, x: int32, width: int32): int32 {.base, discardable.} =
+        var newX: int32 = x
+        var maxRight: int32 = terrainTiledLayer.getWidth() -% width
         if x >= maxRight:
             newX = maxRight
         if x < 0:
             newX = 0
         return newX
-    
 
-    def keepOnMapY(self, terrainTiledLayer: AllBinaryTiledLayer, y: int, height: int) -> int:
-        newY: int = y
-        maxBottom: int = terrainTiledLayer.getHeight() - height
+method keepOnMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, y: int32, height: int32): int32 {.base, discardable.} =
+        var newY: int32 = y
+        var maxBottom: int32 = terrainTiledLayer.getHeight() -% height
         if y >= maxBottom:
             newY = maxBottom
         if y < 0:
             newY = 0
         return newY
-
-
-def _TiledLayerUtil_instance() -> object:
-    return TiledLayerUtil()
-
-lazy_static(TiledLayerUtil, "instance", _TiledLayerUtil_instance)
 

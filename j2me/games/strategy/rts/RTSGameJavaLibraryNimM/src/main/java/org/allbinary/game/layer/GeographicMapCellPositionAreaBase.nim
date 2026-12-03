@@ -1,54 +1,64 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/GeographicMapCellPositionAreaInterface as GeographicMapCellPositionAreaInterfaceModule
+export GeographicMapCellPositionAreaInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.GeographicMapCellPositionAreaInterface import GeographicMapCellPositionAreaInterface
+type
+    GeographicMapCellPositionAreaBase* = ref object of GeographicMapCellPositionAreaInterface
 
+proc newGeographicMapCellPositionAreaBase*(): GeographicMapCellPositionAreaBase
+method getNextSurroundingGeographicMapCellPosition*(this: GeographicMapCellPositionAreaBase): GeographicMapCellPosition {.discardable.}
+method getOccupyingGeographicMapCellPositionList*(this: GeographicMapCellPositionAreaBase): BasicArrayList {.discardable.}
+method getSurroundingGeographicMapCellPositionList*(this: GeographicMapCellPositionAreaBase): BasicArrayList {.discardable.}
+method update*(this: GeographicMapCellPositionAreaBase, geographicMapInterface: BasicGeographicMap)
 
-class GeographicMapCellPositionAreaBase(GeographicMapCellPositionAreaInterface):
-    NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE: GeographicMapCellPositionAreaBase = None
-    
+var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue: GeographicMapCellPositionAreaBase
+var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet = false
+proc NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE*(t: typedesc[GeographicMapCellPositionAreaBase]): GeographicMapCellPositionAreaBase =
+    if not GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet:
+        GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet = true
+        GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue = newGeographicMapCellPositionAreaBase()
+    GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue
 
-    def getNextSurroundingGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        raise RuntimeError()
-    
+proc initGeographicMapCellPositionAreaBase*(this: GeographicMapCellPositionAreaBase) =
+    discard
 
-    def getOccupyingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+proc newGeographicMapCellPositionAreaBase*(): GeographicMapCellPositionAreaBase =
+    result = GeographicMapCellPositionAreaBase()
+    initGeographicMapCellPositionAreaBase(result)
 
-    def getSurroundingGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method getNextSurroundingGeographicMapCellPosition*(this: GeographicMapCellPositionAreaBase): GeographicMapCellPosition {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def update(self, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        raise RuntimeError()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
+method getOccupyingGeographicMapCellPositionList*(this: GeographicMapCellPositionAreaBase): BasicArrayList {.discardable.} =
+        raise newJException("RuntimeException", "")
 
+method getSurroundingGeographicMapCellPositionList*(this: GeographicMapCellPositionAreaBase): BasicArrayList {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-def _GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE() -> object:
-    return GeographicMapCellPositionAreaBase()
-
-lazy_static(GeographicMapCellPositionAreaBase, "NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE", _GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE)
+method update*(this: GeographicMapCellPositionAreaBase, geographicMapInterface: BasicGeographicMap) =
+        raise newJException("RuntimeException", "")
 

@@ -1,32 +1,48 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory as CustomMapGeneratorBaseFactoryModule
+export CustomMapGeneratorBaseFactoryModule
+import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase as CustomMapGeneratorBaseModule
+export CustomMapGeneratorBaseModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap as RaceTrackGeographicMapModule
+export RaceTrackGeographicMapModule
 
-from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory import CustomMapGeneratorBaseFactory
+type
+    CustomMapGeneratorFactory* = ref object of CustomMapGeneratorBaseFactory
+
+proc newCustomMapGeneratorFactory*(): CustomMapGeneratorFactory
+method create*(this: CustomMapGeneratorFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.discardable.}
+import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator as CustomMapGeneratorModule
+export CustomMapGeneratorModule
 
 
-class CustomMapGeneratorFactory(CustomMapGeneratorBaseFactory):
+proc initCustomMapGeneratorFactory*(this: CustomMapGeneratorFactory) =
+    initCustomMapGeneratorBaseFactory(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newCustomMapGeneratorFactory*(): CustomMapGeneratorFactory =
+    result = CustomMapGeneratorFactory()
+    initCustomMapGeneratorFactory(result)
 
-    # throws Exception
-    def create(self, raceTrackGeographicMap: RaceTrackGeographicMap) -> CustomMapGeneratorBase:
-        from org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator import CustomMapGenerator
-        return CustomMapGenerator(raceTrackGeographicMap)
+method create*(this: CustomMapGeneratorFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.discardable.} =
+        return newCustomMapGenerator(raceTrackGeographicMap)
 
+when declared(newCustomMapGeneratorFactoryHook0):
+    newCustomMapGeneratorFactoryHook0 = proc (): CustomMapGeneratorBaseFactory = newCustomMapGeneratorFactory()
 

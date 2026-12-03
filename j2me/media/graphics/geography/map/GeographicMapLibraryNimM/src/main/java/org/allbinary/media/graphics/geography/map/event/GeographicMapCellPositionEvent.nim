@@ -1,67 +1,77 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/CellPosition as CellPositionModule
+export CellPositionModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+type
+    GeographicMapCellPositionEvent* = ref object of AllBinaryEventObject
+        geographicMapCellPosition*: CellPosition
+
+proc newGeographicMapCellPositionEvent*(anyType: JObject, geographicMapCellPosition: CellPosition): GeographicMapCellPositionEvent
+proc initGeographicMapCellPositionEvent*(this: GeographicMapCellPositionEvent, anyType: JObject, geographicMapCellPosition: CellPosition)
+method init*(this: GeographicMapCellPositionEvent, anyType: JObject) {.base.}
+method setGeographicMapCellPosition*(this: GeographicMapCellPositionEvent, geographicMapCellPosition: GeographicMapCellPosition) {.base.}
+method getGeographicMapCellPosition*(this: GeographicMapCellPositionEvent): GeographicMapCellPosition {.base, discardable.}
+method toString*(this: GeographicMapCellPositionEvent): string {.discardable.}
+import org/allbinary/graphics/CellPositionFactory as CellPositionFactoryModule
+export CellPositionFactoryModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class GeographicMapCellPositionEvent(AllBinaryEventObject):
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellPositionEvent(this: GeographicMapCellPositionEvent) =
+    this.geographicMapCellPosition = CellPositionFactory.getInstance().NONE
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-        self.geographicMapCellPosition: CellPosition = CellPositionFactory.getInstance().NONE
-    
+proc initGeographicMapCellPositionEvent*(this: GeographicMapCellPositionEvent, anyType: JObject, geographicMapCellPosition: CellPosition) =
+        initAllBinaryEventObject(this, anyType)
+        this.initFieldsGeographicMapCellPositionEvent()
+        this.geographicMapCellPosition = geographicMapCellPosition
 
-    def __init__(self, anyType: object, geographicMapCellPosition: CellPosition) -> None:
-        from org.allbinary.graphics.CellPosition import CellPosition
-        super().__init__(anyType)
-        self._init_fields()
-        self.geographicMapCellPosition = geographicMapCellPosition
-    
+proc newGeographicMapCellPositionEvent*(anyType: JObject, geographicMapCellPosition: CellPosition): GeographicMapCellPositionEvent =
+    result = GeographicMapCellPositionEvent()
+    initGeographicMapCellPositionEvent(result, anyType, geographicMapCellPosition)
 
-    def init(self, anyType: object) -> None:
-        self.setSource(anyType)
-    
+method init*(this: GeographicMapCellPositionEvent, anyType: JObject) {.base.} =
+        this.setSource(anyType)
 
-    def setGeographicMapCellPosition(self, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.geographicMapCellPosition = geographicMapCellPosition
-    
+method setGeographicMapCellPosition*(this: GeographicMapCellPositionEvent, geographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        this.geographicMapCellPosition = geographicMapCellPosition
 
-    def getGeographicMapCellPosition(self) -> GeographicMapCellPosition:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.geographicMapCellPosition
-    
+method getGeographicMapCellPosition*(this: GeographicMapCellPositionEvent): GeographicMapCellPosition {.base, discardable.} =
+        return GeographicMapCellPosition(JObject(this.geographicMapCellPosition))
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        stringBuffer: StringMaker = StringMaker()
+method toString*(this: GeographicMapCellPositionEvent): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("CellPositionEvent: ")
         stringBuffer.append("\nGeographicMapCellPosition: ")
-        stringBuffer.append(StringUtil.getInstance().toString(self.getGeographicMapCellPosition()))
-        return str(stringBuffer)
+        stringBuffer.append(StringUtil.getInstance().toString(this.getGeographicMapCellPosition()))
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.graphics.CellPosition import CellPosition
-# from org.allbinary.graphics.CellPositionFactory import CellPositionFactory
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-
+when declared(newGeographicMapCellPositionEventHook2):
+    newGeographicMapCellPositionEventHook2 = proc (anyType: JObject, geographicMapCellPosition: CellPosition): AllBinaryEventObject = newGeographicMapCellPositionEvent(anyType, geographicMapCellPosition)
 

@@ -1,93 +1,108 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.rts.technology
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    UnitTechnologySingletonFactory* = ref object of JObject
+        damage*: int32
+        health*: int32
+        reload*: int32
+        repair*: int32
+        speed*: int32
 
+proc newUnitTechnologySingletonFactory*(): UnitTechnologySingletonFactory
+proc initUnitTechnologySingletonFactory*(this: UnitTechnologySingletonFactory)
+proc getInstance*(t: typedesc[UnitTechnologySingletonFactory]): UnitTechnologySingletonFactory {.discardable.}
+method init*(this: UnitTechnologySingletonFactory) {.base.}
+method getDamage*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.}
+method setDamage*(this: UnitTechnologySingletonFactory, damage: int32) {.base.}
+method getHealth*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.}
+method setHealth*(this: UnitTechnologySingletonFactory, health: int32) {.base.}
+method getReload*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.}
+method setReload*(this: UnitTechnologySingletonFactory, reload: int32) {.base.}
+method getRepair*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.}
+method setRepair*(this: UnitTechnologySingletonFactory, repair: int32) {.base.}
+method getSpeed*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.}
+method setSpeed*(this: UnitTechnologySingletonFactory, speed: int32) {.base.}
 
-class UnitTechnologySingletonFactory:
-    instance: UnitTechnologySingletonFactory = None
+var UnitTechnologySingletonFactory_instanceValue: UnitTechnologySingletonFactory
+var UnitTechnologySingletonFactory_instanceSet = false
+proc instance*(t: typedesc[UnitTechnologySingletonFactory]): UnitTechnologySingletonFactory =
+    if not UnitTechnologySingletonFactory_instanceSet:
+        UnitTechnologySingletonFactory_instanceSet = true
+        UnitTechnologySingletonFactory_instanceValue = newUnitTechnologySingletonFactory()
+    UnitTechnologySingletonFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.damage: int = 0
-        self.health: int = 0
-        self.reload: int = 0
-        self.repair: int = 0
-        self.speed: int = 0
-    
+# Java field initializers run after the base initializer
+proc initFieldsUnitTechnologySingletonFactory(this: UnitTechnologySingletonFactory) =
+    this.damage = 0
+    this.health = 0
+    this.reload = 0
+    this.repair = 0
+    this.speed = 0
+    discard
 
-    @staticmethod
-    def getInstance() -> UnitTechnologySingletonFactory:
+proc getInstance*(t: typedesc[UnitTechnologySingletonFactory]): UnitTechnologySingletonFactory {.discardable.} =
         return UnitTechnologySingletonFactory.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initUnitTechnologySingletonFactory*(this: UnitTechnologySingletonFactory) =
+        this.initFieldsUnitTechnologySingletonFactory()
+        discard
 
-    def init(self) -> None:
-        self.setDamage(0)
-        self.setHealth(0)
-        self.setReload(0)
-        self.setRepair(0)
-        self.setSpeed(0)
-    
+proc newUnitTechnologySingletonFactory*(): UnitTechnologySingletonFactory =
+    result = UnitTechnologySingletonFactory()
+    initUnitTechnologySingletonFactory(result)
 
-    def getDamage(self) -> int:
-        return self.damage
-    
+method init*(this: UnitTechnologySingletonFactory) {.base.} =
+        this.setDamage(0)
+        this.setHealth(0)
+        this.setReload(0)
+        this.setRepair(0)
+        this.setSpeed(0)
 
-    def setDamage(self, damage: int) -> None:
-        self.damage = damage
-    
+method getDamage*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.} =
+        return this.damage
 
-    def getHealth(self) -> int:
-        return self.health
-    
+method setDamage*(this: UnitTechnologySingletonFactory, damage: int32) {.base.} =
+        this.damage = damage
 
-    def setHealth(self, health: int) -> None:
-        self.health = health
-    
+method getHealth*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.} =
+        return this.health
 
-    def getReload(self) -> int:
-        return self.reload
-    
+method setHealth*(this: UnitTechnologySingletonFactory, health: int32) {.base.} =
+        this.health = health
 
-    def setReload(self, reload: int) -> None:
-        self.reload = reload
-    
+method getReload*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.} =
+        return this.reload
 
-    def getRepair(self) -> int:
-        return self.repair
-    
+method setReload*(this: UnitTechnologySingletonFactory, reload: int32) {.base.} =
+        this.reload = reload
 
-    def setRepair(self, repair: int) -> None:
-        self.repair = repair
-    
+method getRepair*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.} =
+        return this.repair
 
-    def getSpeed(self) -> int:
-        return self.speed
-    
+method setRepair*(this: UnitTechnologySingletonFactory, repair: int32) {.base.} =
+        this.repair = repair
 
-    def setSpeed(self, speed: int) -> None:
-        self.speed = speed
+method getSpeed*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.} =
+        return this.speed
 
-
-def _UnitTechnologySingletonFactory_instance() -> object:
-    return UnitTechnologySingletonFactory()
-
-lazy_static(UnitTechnologySingletonFactory, "instance", _UnitTechnologySingletonFactory_instance)
+method setSpeed*(this: UnitTechnologySingletonFactory, speed: int32) {.base.} =
+        this.speed = speed
 

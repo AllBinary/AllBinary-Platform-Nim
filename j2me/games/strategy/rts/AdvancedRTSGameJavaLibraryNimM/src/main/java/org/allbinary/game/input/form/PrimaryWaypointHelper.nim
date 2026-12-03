@@ -1,56 +1,66 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
+import org/allbinary/game/layer/waypoint/WaypointLayer as WaypointLayerModule
+export WaypointLayerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PrimaryWaypointHelper* = ref object of JObject
+        waypointLayer*: PathFindingLayerInterface
 
+proc newPrimaryWaypointHelper*(): PrimaryWaypointHelper
+proc initPrimaryWaypointHelper*(this: PrimaryWaypointHelper)
+proc getInstance*(t: typedesc[PrimaryWaypointHelper]): PrimaryWaypointHelper {.discardable.}
+method getWaypointLayer*(this: PrimaryWaypointHelper): PathFindingLayerInterface {.base, discardable.}
+method setWaypointLayer*(this: PrimaryWaypointHelper, waypointLayer: WaypointLayer) {.base.}
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
 
-class PrimaryWaypointHelper:
-    instance: PrimaryWaypointHelper = None
+var PrimaryWaypointHelper_instanceValue: PrimaryWaypointHelper
+var PrimaryWaypointHelper_instanceSet = false
+proc instance*(t: typedesc[PrimaryWaypointHelper]): PrimaryWaypointHelper =
+    if not PrimaryWaypointHelper_instanceSet:
+        PrimaryWaypointHelper_instanceSet = true
+        PrimaryWaypointHelper_instanceValue = newPrimaryWaypointHelper()
+    PrimaryWaypointHelper_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        self.waypointLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    
+# Java field initializers run after the base initializer
+proc initFieldsPrimaryWaypointHelper(this: PrimaryWaypointHelper) =
+    this.waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
+    discard
 
-    @staticmethod
-    def getInstance() -> PrimaryWaypointHelper:
+proc getInstance*(t: typedesc[PrimaryWaypointHelper]): PrimaryWaypointHelper {.discardable.} =
         return PrimaryWaypointHelper.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initPrimaryWaypointHelper*(this: PrimaryWaypointHelper) =
+        this.initFieldsPrimaryWaypointHelper()
+        discard
 
-    def getWaypointLayer(self) -> PathFindingLayerInterface:
-        from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-        return self.waypointLayer
-    
+proc newPrimaryWaypointHelper*(): PrimaryWaypointHelper =
+    result = PrimaryWaypointHelper()
+    initPrimaryWaypointHelper(result)
 
-    def setWaypointLayer(self, waypointLayer: WaypointLayer) -> None:
-        from org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
-        self.waypointLayer = waypointLayer
-# from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-# from org.allbinary.game.layer.PathFindingLayerInterface import PathFindingLayerInterface
-# from org.allbinary.game.layer.waypoint.WaypointLayer import WaypointLayer
+method getWaypointLayer*(this: PrimaryWaypointHelper): PathFindingLayerInterface {.base, discardable.} =
+        return this.waypointLayer
 
-
-def _PrimaryWaypointHelper_instance() -> object:
-    return PrimaryWaypointHelper()
-
-lazy_static(PrimaryWaypointHelper, "instance", _PrimaryWaypointHelper_instance)
+method setWaypointLayer*(this: PrimaryWaypointHelper, waypointLayer: WaypointLayer) {.base.} =
+        this.waypointLayer = waypointLayer
 

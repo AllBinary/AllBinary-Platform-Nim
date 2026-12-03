@@ -1,59 +1,86 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    UnitWaypointStrings* = ref object of JObject
+        PATHING*: string
+        WANDERING*: string
+        THINKING*: string
+        THINKING_ABOUT_TARGET*: string
+        TARGET*: string
+        KILL*: string
+        STOP*: string
+        WAYPOINT_DESTROYED_SHORT*: string
+        WAYPOINT_DESTROYED*: string
+        ALL_VISITED_SHORT*: string
+        ALL_VISITED*: string
+        ALREADY_THERE_SHORT*: string
+        ALREADY_THERE*: string
+        NEXT_PATH_NODE*: string
+        U_ALL_VISITED_SHORT*: string
+        U_ALREADY_THERE_SHORT*: string
+        VISITED_MOST_OF_THE_PATH*: string
+        RETURNING_AS_WAYPOINT_PATH_LIST*: string
 
+proc newUnitWaypointStrings*(): UnitWaypointStrings
+proc getInstance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings {.discardable.}
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
 
-class UnitWaypointStrings:
-    instance: UnitWaypointStrings = None
+var UnitWaypointStrings_instanceValue: UnitWaypointStrings
+var UnitWaypointStrings_instanceSet = false
+proc instance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings =
+    if not UnitWaypointStrings_instanceSet:
+        UnitWaypointStrings_instanceSet = true
+        UnitWaypointStrings_instanceValue = newUnitWaypointStrings()
+    UnitWaypointStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonLabels import CommonLabels
-        self.PATHING: str = "Pathing"
-        self.WANDERING: str = "Order?"
-        self.THINKING: str = "Thinking"
-        self.THINKING_ABOUT_TARGET: str = "Hmmm"
-        self.TARGET: str = "Target"
-        self.KILL: str = "Kill!"
-        self.STOP: str = "Stop"
-        self.WAYPOINT_DESTROYED_SHORT: str = "Uh Oh"
-        self.WAYPOINT_DESTROYED: str = "Waypoint Destroyed"
-        self.ALL_VISITED_SHORT: str = "Arrived"
-        self.ALL_VISITED: str = "All Visited"
-        self.ALREADY_THERE_SHORT: str = "Again?"
-        self.ALREADY_THERE: str = "Already There"
-        self.NEXT_PATH_NODE: str = str(CommonLabels.getInstance().NEXT) + " Path Node"
-        self._ALL_VISITED_SHORT: str = " Arrived"
-        self._ALREADY_THERE_SHORT: str = " Again?"
-        self.VISITED_MOST_OF_THE_PATH: str = " visited most of the path"
-        self.RETURNING_AS_WAYPOINT_PATH_LIST: str = " returning as waypointPathsList was runningWaypointPathList"
+# Java field initializers run after the base initializer
+proc initFieldsUnitWaypointStrings(this: UnitWaypointStrings) =
+    this.PATHING = "Pathing"
+    this.WANDERING = "Order?"
+    this.THINKING = "Thinking"
+    this.THINKING_ABOUT_TARGET = "Hmmm"
+    this.TARGET = "Target"
+    this.KILL = "Kill!"
+    this.STOP = "Stop"
+    this.WAYPOINT_DESTROYED_SHORT = "Uh Oh"
+    this.WAYPOINT_DESTROYED = "Waypoint Destroyed"
+    this.ALL_VISITED_SHORT = "Arrived"
+    this.ALL_VISITED = "All Visited"
+    this.ALREADY_THERE_SHORT = "Again?"
+    this.ALREADY_THERE = "Already There"
+    this.NEXT_PATH_NODE = jstr(CommonLabels.getInstance().NEXT) & jstr(" Path Node")
+    this.U_ALL_VISITED_SHORT = " Arrived"
+    this.U_ALREADY_THERE_SHORT = " Again?"
+    this.VISITED_MOST_OF_THE_PATH = " visited most of the path"
+    this.RETURNING_AS_WAYPOINT_PATH_LIST = " returning as waypointPathsList was runningWaypointPathList"
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initUnitWaypointStrings*(this: UnitWaypointStrings) =
+    this.initFieldsUnitWaypointStrings()
 
-    @staticmethod
-    def getInstance() -> UnitWaypointStrings:
+proc newUnitWaypointStrings*(): UnitWaypointStrings =
+    result = UnitWaypointStrings()
+    initUnitWaypointStrings(result)
+
+proc getInstance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings {.discardable.} =
         return UnitWaypointStrings.instance
-# from org.allbinary.string.CommonLabels import CommonLabels
-
-
-def _UnitWaypointStrings_instance() -> object:
-    return UnitWaypointStrings()
-
-lazy_static(UnitWaypointStrings, "instance", _UnitWaypointStrings_instance)
 

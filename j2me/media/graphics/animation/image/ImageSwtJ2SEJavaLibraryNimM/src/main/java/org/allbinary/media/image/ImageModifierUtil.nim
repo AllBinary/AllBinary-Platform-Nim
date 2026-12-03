@@ -1,201 +1,214 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
+export ImageCopyUtilModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ImageModifierUtil* = ref object of JObject
+        logUtil*: LogUtil
+        imageCopyUtil*: ImageCopyUtil
+        features*: Features
 
+proc newImageModifierUtil*(): ImageModifierUtil
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.}
+method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.}
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.}
+method setAlphaSWT*(this: ImageModifierUtil, image: Image, alphaInt: int32) {.base.}
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
+method reset*(this: ImageModifierUtil) {.base.}
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
+import org/allbinary/image/opengles/ModifierOpenGLESImageProcessor as ModifierOpenGLESImageProcessorModule
+export ModifierOpenGLESImageProcessorModule
+import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
+export OpenGLESImageModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
+export PreLogUtilModule
+import org/eclipse/swt/graphics/ImageData as ImageDataModule
+export ImageDataModule
+import org/microemu/device/swt/SwtImmutableImage as SwtImmutableImageModule
+export SwtImmutableImageModule
+import org/microemu/device/swt/SwtMutableImage as SwtMutableImageModule
+export SwtMutableImageModule
+import org/allbinary/media/image/SwtOpenGLESImageBridge as SwtOpenGLESImageBridgeModule
+export SwtOpenGLESImageBridgeModule
 
-class ImageModifierUtil:
-    instance: ImageModifierUtil = None
+var ImageModifierUtil_instanceValue: ImageModifierUtil
+var ImageModifierUtil_instanceSet = false
+proc instance*(t: typedesc[ImageModifierUtil]): ImageModifierUtil =
+    if not ImageModifierUtil_instanceSet:
+        ImageModifierUtil_instanceSet = true
+        ImageModifierUtil_instanceValue = newImageModifierUtil()
+    ImageModifierUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.configuration.feature.Features import Features
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()
-        self.features: Features = Features.getInstance()
+# Java field initializers run after the base initializer
+proc initFieldsImageModifierUtil(this: ImageModifierUtil) =
+    this.logUtil = LogUtil.getInstance()
+    this.imageCopyUtil = ImageCopyUtil.getInstance()
+    this.features = Features.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initImageModifierUtil*(this: ImageModifierUtil) =
+    this.initFieldsImageModifierUtil()
 
-    @staticmethod
-    def getInstanceOrCreate() -> ImageModifierUtil:
+proc newImageModifierUtil*(): ImageModifierUtil =
+    result = ImageModifierUtil()
+    initImageModifierUtil(result)
+
+proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.} =
         return ImageModifierUtil.instance
-    
 
-    def setBasicColorP(self, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        pass
-    
+method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.} =
+        discard
 
-    def setColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        newBufferedImage: Image = None
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        var newBufferedImage: Image = nil
         if image.isMutable():
-            swtImage: SwtMutableImage = image
-            newBufferedImage = swtImage.getImage()
+            let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
+            newBufferedImage = Image(JObject(swtImage.getImage()))
         else:
-            swtImage: SwtImmutableImage = image
-            newBufferedImage = swtImage.getImage()
-        r: int = basicColor.red
-        g: int = basicColor.green
-        b: int = basicColor.blue
-        width: int = image.getWidth()
-        height: int = image.getHeight()
-        imageData: ImageData = newBufferedImage.getImageData()
+            let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
+            newBufferedImage = Image(JObject(swtImage.getImage()))
+        let r: int16 = basicColor.red
+        let g: int16 = basicColor.green
+        let b: int16 = basicColor.blue
+        let width: int32 = image.getWidth()
+        let height: int32 = image.getHeight()
+        let imageData: ImageData = newBufferedImage.getImageData()
         if imageData.depth == 24:
-            rx: int = 0
-            gx: int = 0
-            bx: int = 0
-            index3: int = 0
-            for index in range(0, width):
-                for index2 in range(0, height):
-                    index3 = (index2 * imageData.bytesPerLine) + (index * 4)
-                    rx = (imageData.data[index3] & 0xFF) << 16
-                    gx = (imageData.data[index3 + 1] & 0xFF) << 8
-                    bx = (imageData.data[index3 + 2] & 0xFF)
-                    if rx != 0 or gx != 0 or bx != 0:
-                        imageData.data[index3] = ((int(r) + 128) % 256 - 128)
-                        imageData.data[index3 + 1] = ((int(g) + 128) % 256 - 128)
-                        imageData.data[index3 + 2] = ((int(b) + 128) % 256 - 128)
-    
+            var rx: int32 = 0
+            var gx: int32 = 0
+            var bx: int32 = 0
+            var index3: int32 = 0
+            block:
+                var index: int32 = 0
+                while index < width:
+                    defer: index = index +% 1
+                    block:
+                        var index2: int32 = 0
+                        while index2 < height:
+                            defer: index2 = index2 +% 1
+                            index3 = (index2 *% imageData.bytesPerLine) +% (index *% 4)
+                            rx = (imageData.data[index3] and 0xFF) shl 16
+                            gx = (imageData.data[index3 +% 1] and 0xFF) shl 8
+                            bx = (imageData.data[index3 +% 2] and 0xFF)
+                            if rx != 0 or gx != 0 or bx != 0:
+                                imageData.data[index3] = jToInt8(r)
+                                imageData.data[index3 +% 1] = jToInt8(g)
+                                imageData.data[index3 +% 2] = jToInt8(b)
 
-    def changeColor(self, unusedOriginalImage: Image, image: Image, imageIndex: int, basicColor: BasicColor) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.image.opengles.ModifierOpenGLESImageProcessor import ModifierOpenGLESImageProcessor
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        from org.eclipse.swt.graphics.ImageData import ImageData
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        if self.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+        if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
             if image.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (image)
+                let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
                 openGLESImage.openGLESImageProperties.redf = basicColor.getRedComponent()
                 openGLESImage.openGLESImageProperties.greenf = basicColor.getGreenComponent()
                 openGLESImage.openGLESImageProperties.bluef = basicColor.getBlueComponent()
                 return
-        newBufferedImage: Image = None
+        var newBufferedImage: Image = nil
         if image.isMutable():
-            swtImage: SwtMutableImage = image
-            newBufferedImage = swtImage.getImage()
+            let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
+            newBufferedImage = Image(JObject(swtImage.getImage()))
         else:
-            swtImage: SwtImmutableImage = image
-            newBufferedImage = swtImage.getImage()
-        MAX: float = 255.0
-        r: float = (float(basicColor.red)) / MAX
-        g: float = (float(basicColor.green)) / MAX
-        b: float = (float(basicColor.blue)) / MAX
-        rx: int = 0
-        gx: int = 0
-        bx: int = 0
-        imageData: ImageData = newBufferedImage.getImageData()
+            let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
+            newBufferedImage = Image(JObject(swtImage.getImage()))
+        let MAX: float32 = 255'f32
+        let r: float32 = (float32(basicColor.red)) / MAX
+        let g: float32 = (float32(basicColor.green)) / MAX
+        let b: float32 = (float32(basicColor.blue)) / MAX
+        var rx: int32 = 0
+        var gx: int32 = 0
+        var bx: int32 = 0
+        let imageData: ImageData = newBufferedImage.getImageData()
         if imageData.depth == 24:
-            size: int = len(imageData.data)
-            for index in range(0, size, 4):
-                rx = (imageData.data[index] & 0xFF) << 16
-                gx = (imageData.data[index + 1] & 0xFF) << 8
-                bx = (imageData.data[index + 2] & 0xFF)
-                rx = int(rx * r)
-                gx = int(gx * g)
-                bx = int(bx * b)
-                imageData.data[index] = ((int(rx) + 128) % 256 - 128)
-                imageData.data[index + 1] = ((int(gx) + 128) % 256 - 128)
-                imageData.data[index + 2] = ((int(bx) + 128) % 256 - 128)
-    
+            let size: int32 = imageData.data.length
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 4
+                    rx = (imageData.data[index] and 0xFF) shl 16
+                    gx = (imageData.data[index +% 1] and 0xFF) shl 8
+                    bx = (imageData.data[index +% 2] and 0xFF)
+                    rx = jToInt32(float64(rx * r))
+                    gx = jToInt32(float64(gx * g))
+                    bx = jToInt32(float64(bx * b))
+                    imageData.data[index] = jToInt8(rx)
+                    imageData.data[index +% 1] = jToInt8(gx)
+                    imageData.data[index +% 2] = jToInt8(bx)
 
-    def setAlpha(self, unusedOriginalImage: Image, image: Image, imageIndex: int, alphaInt: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.image.opengles.ModifierOpenGLESImageProcessor import ModifierOpenGLESImageProcessor
-        from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-        if self.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.} =
+        if this.features.isFeature(OpenGLFeatureFactory.getInstance().OPENGL):
             if image.getType() >= OpenGLESImage.TYPE:
-                openGLESImage: OpenGLESImage = (image)
+                let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)
                 openGLESImage.imageProcessor = ModifierOpenGLESImageProcessor.getInstance()
-                openGLESImage.openGLESImageProperties.alphaf = (float(alphaInt)) / 255.0
+                openGLESImage.openGLESImageProperties.alphaf = (float32(alphaInt)) / 255.0'f32
                 return
-        self.setAlphaSWT(image, alphaInt)
-    
+        this.setAlphaSWT(image, alphaInt)
 
-    def setAlphaSWT(self, image: Image, alphaInt: int) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-        from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-        alpha: int = ((int(alphaInt) + 128) % 256 - 128)
-        newBufferedImage: Image = None
+method setAlphaSWT*(this: ImageModifierUtil, image: Image, alphaInt: int32) {.base.} =
+        var alpha: int8 = jToInt8(alphaInt)
+        var newBufferedImage: Image = nil
         if image.isMutable():
-            swtImage: SwtMutableImage = image
-            newBufferedImage = swtImage.getImage()
+            let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
+            newBufferedImage = Image(JObject(swtImage.getImage()))
         else:
-            swtImage: SwtImmutableImage = image
-            newBufferedImage = swtImage.getImage()
+            let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
+            newBufferedImage = Image(JObject(swtImage.getImage()))
         newBufferedImage.getImageData().alpha = alpha
-    
 
-    def getImageArray(self, originalImageArray: list[Image]) -> list[Image]:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.string.CommonStrings import CommonStrings
-        from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.} =
         try:
-            newImageArray: list[Image] = [None] * (len(originalImageArray))
-            size: int = len(newImageArray)
-            originalImage: Image = None
-            for index in range(0, size):
-                originalImage = originalImageArray[index]
-                image: Image = self.imageCopyUtil.createImage(originalImage)
-                newImageArray[index] = image
+            let newImageArray: JArray[Image] = newJArray[Image](originalImageArray.length, default(Image))
+            let size: int32 = newImageArray.length
+            var originalImage: Image = nil
+            block:
+                var index: int32 = 0
+                while index < size:
+                    defer: index = index +% 1
+                    originalImage = originalImageArray[index]
+                    let image: Image = this.imageCopyUtil.createImage(originalImage)
+                    newImageArray[index] = image
             return newImageArray
-        except Exception as e:
-            commonStrings: CommonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.EXCEPTION, self, "getImageArray", e)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            let commonStrings: CommonStrings = CommonStrings.getInstance()
+            PreLogUtil.putOE(commonStrings.EXCEPTION, this, "getImageArray", e)
             return originalImageArray
-    
 
-    def handleImage(self, imageArray: list[Image], index: int, image: Image) -> None:
-        from javax.microedition.lcdui.Image import Image
-        pass
-    
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.} =
+        discard
 
-    def reset(self) -> None:
-        pass
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.game.configuration.feature.Features import Features
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-# from org.allbinary.image.opengles.ModifierOpenGLESImageProcessor import ModifierOpenGLESImageProcessor
-# from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
-# from org.allbinary.logic.communication.log.PreLogUtil import PreLogUtil
-# from org.eclipse.swt.graphics.ImageData import ImageData
-# from org.microemu.device.swt.SwtImmutableImage import SwtImmutableImage
-# from org.microemu.device.swt.SwtMutableImage import SwtMutableImage
-from org.allbinary.media.image.ImageCopyUtil import ImageCopyUtil
-
-
-def _ImageModifierUtil_instance() -> object:
-    return ImageModifierUtil()
-
-lazy_static(ImageModifierUtil, "instance", _ImageModifierUtil_instance)
+method reset*(this: ImageModifierUtil) {.base.} =
+        discard
 

@@ -1,27 +1,39 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/audio/Type as TypeModule
+export TypeModule
 
-# from javax.sound.sampled.Control import Control
+type
+    NullJ2SEControl* = ref object of Control
+
+proc newNullJ2SEControl*(`type`: Type): NullJ2SEControl
+proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type)
 
 
-class NullJ2SEControl(Control):
-    
+proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type) =
+        initControl(this, `type`)
 
-    def __init__(self, type_: Type) -> None:
-        super().__init__(type_)
+proc newNullJ2SEControl*(`type`: Type): NullJ2SEControl =
+    result = NullJ2SEControl()
+    initNullJ2SEControl(result, `type`)
 
+when declared(newNullJ2SEControlHook1):
+    newNullJ2SEControlHook1 = proc (`type`: Type): Control = newNullJ2SEControl(`type`)
 

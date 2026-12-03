@@ -1,64 +1,67 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/combat/destroy/DestroyableInterface as DestroyableInterfaceModule
+export DestroyableInterfaceModule
+import org/allbinary/game/identification/GroupInterfaceCompositeInterface as GroupInterfaceCompositeInterfaceModule
+export GroupInterfaceCompositeInterfaceModule
+import org/allbinary/game/input/GameKeyEventSourceInterface as GameKeyEventSourceInterfaceModule
+export GameKeyEventSourceInterfaceModule
+import org/allbinary/game/layer/waypoint/WaypointLayerInterface as WaypointLayerInterfaceModule
+export WaypointLayerInterfaceModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/GeographicMapCellPositionAreaBase as GeographicMapCellPositionAreaBaseModule
+export GeographicMapCellPositionAreaBaseModule
+import org/allbinary/game/layer/SelectionHudPaintable as SelectionHudPaintableModule
+export SelectionHudPaintableModule
+import org/allbinary/game/layer/RTSLayer2LogHelper as RTSLayer2LogHelperModule
+export RTSLayer2LogHelperModule
 
-from org.allbinary.game.combat.destroy.DestroyableInterface import DestroyableInterface
-from org.allbinary.game.identification.GroupInterfaceCompositeInterface import GroupInterfaceCompositeInterface
-from org.allbinary.game.input.GameKeyEventSourceInterface import GameKeyEventSourceInterface
-from org.allbinary.game.layer.waypoint.WaypointLayerInterface import WaypointLayerInterface
+type
+    PathFindingLayerInterface* = ref object of WaypointLayerInterface
 
+converter jAsGameKeyEventSourceInterface*(value: PathFindingLayerInterface): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
+converter jAsGroupInterfaceCompositeInterface*(value: PathFindingLayerInterface): GroupInterfaceCompositeInterface = cast[GroupInterfaceCompositeInterface](value)
+converter jAsDestroyableInterface*(value: PathFindingLayerInterface): DestroyableInterface = cast[DestroyableInterface](value)
 
-# Java interface
-class PathFindingLayerInterface(WaypointLayerInterface, GameKeyEventSourceInterface, GroupInterfaceCompositeInterface, DestroyableInterface):
-    
+method getEndGeographicMapCellPositionList*(this: PathFindingLayerInterface): BasicArrayList {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getEndGeographicMapCellPositionList")
 
-    # throws Exception
-    def getEndGeographicMapCellPositionList(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise NotImplementedError()
-    
+method shouldHandleStartSameAsEnd*(this: PathFindingLayerInterface): bool {.base, discardable.} =
+        raise newJException("AbstractMethodError", "shouldHandleStartSameAsEnd")
 
-    def shouldHandleStartSameAsEnd(self) -> bool:
-        raise NotImplementedError()
-    
+method getGeographicMapCellPositionArea*(this: PathFindingLayerInterface): GeographicMapCellPositionAreaBase {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getGeographicMapCellPositionArea")
 
-    def getGeographicMapCellPositionArea(self) -> GeographicMapCellPositionAreaBase:
-        raise NotImplementedError()
-    
+method getHudPaintable*(this: PathFindingLayerInterface): SelectionHudPaintable {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getHudPaintable")
 
-    def getHudPaintable(self) -> SelectionHudPaintable:
-        raise NotImplementedError()
-    
+method handleCost*(this: PathFindingLayerInterface, ownerLayer: PathFindingLayerInterface) {.base.} =
+        raise newJException("AbstractMethodError", "handleCost")
 
-    # throws Exception
-    def handleCost(self, ownerLayer: PathFindingLayerInterface) -> None:
-        raise NotImplementedError()
-    
+method getParentLayer*(this: PathFindingLayerInterface): PathFindingLayerInterface {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getParentLayer")
 
-    def getParentLayer(self) -> PathFindingLayerInterface:
-        raise NotImplementedError()
-    
+method getRTSLayer2LogHelper*(this: PathFindingLayerInterface): RTSLayer2LogHelper {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getRTSLayer2LogHelper")
 
-    def getRTSLayer2LogHelper(self) -> RTSLayer2LogHelper:
-        raise NotImplementedError()
-    
-
-    # throws Exception
-    def setTarget(self, targetGameLayer: PathFindingLayerInterface) -> None:
-        raise NotImplementedError()
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
+method setTarget*(this: PathFindingLayerInterface, targetGameLayer: PathFindingLayerInterface) {.base.} =
+        raise newJException("AbstractMethodError", "setTarget")
 

@@ -1,45 +1,54 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLESImageDraw* = ref object of JObject
 
+proc newOpenGLESImageDraw*(): OpenGLESImageDraw
+proc getInstance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw {.discardable.}
+method drawRegion*(this: OpenGLESImageDraw, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) {.base.}
+method draw*(this: OpenGLESImageDraw, gl: GL10, x: int32, y: int32, z: int32) {.base.}
 
-class OpenGLESImageDraw:
-    instance: OpenGLESImageDraw = None
-    
+var OpenGLESImageDraw_instanceValue: OpenGLESImageDraw
+var OpenGLESImageDraw_instanceSet = false
+proc instance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw =
+    if not OpenGLESImageDraw_instanceSet:
+        OpenGLESImageDraw_instanceSet = true
+        OpenGLESImageDraw_instanceValue = newOpenGLESImageDraw()
+    OpenGLESImageDraw_instanceValue
 
-    @staticmethod
-    def getInstance() -> OpenGLESImageDraw:
+proc initOpenGLESImageDraw*(this: OpenGLESImageDraw) =
+    discard
+
+proc newOpenGLESImageDraw*(): OpenGLESImageDraw =
+    result = OpenGLESImageDraw()
+    initOpenGLESImageDraw(result)
+
+proc getInstance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw {.discardable.} =
         return OpenGLESImageDraw.instance
-    
 
-    def drawRegion(self, gl: GL10, viewHeight: int, x_src: float, y_src: float, width: float, height: float, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        pass
-    
+method drawRegion*(this: OpenGLESImageDraw, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) {.base.} =
+        discard
 
-    def draw(self, gl: GL10, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        pass
-# from javax.microedition.khronos.opengles.GL10 import GL10
-
-
-def _OpenGLESImageDraw_instance() -> object:
-    return OpenGLESImageDraw()
-
-lazy_static(OpenGLESImageDraw, "instance", _OpenGLESImageDraw_instance)
+method draw*(this: OpenGLESImageDraw, gl: GL10, x: int32, y: int32, z: int32) {.base.} =
+        discard
 

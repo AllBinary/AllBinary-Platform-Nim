@@ -1,39 +1,35 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/graphics/form/ScrollSelectionForm as ScrollSelectionFormModule
+export ScrollSelectionFormModule
+
+type
+    BuildMenuCompositeInterface* = ref object of JObject
 
 
+method getCurrentScrollSelectionForm*(this: BuildMenuCompositeInterface): ScrollSelectionForm {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getCurrentScrollSelectionForm")
 
-# Java interface
-class BuildMenuCompositeInterface:
-    
+method setCurrentScrollSelectionForm*(this: BuildMenuCompositeInterface, currentScrollSelectionForm: ScrollSelectionForm) {.base.} =
+        raise newJException("AbstractMethodError", "setCurrentScrollSelectionForm")
 
-    def getCurrentScrollSelectionForm(self) -> ScrollSelectionForm:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        raise NotImplementedError()
-    
-
-    def setCurrentScrollSelectionForm(self, currentScrollSelectionForm: ScrollSelectionForm) -> None:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        raise NotImplementedError()
-    
-
-    def getBuildingScrollSelectionForm(self) -> ScrollSelectionForm:
-        from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-        raise NotImplementedError()
-# from org.allbinary.graphics.form.ScrollSelectionForm import ScrollSelectionForm
-
+method getBuildingScrollSelectionForm*(this: BuildMenuCompositeInterface): ScrollSelectionForm {.base, discardable.} =
+        raise newJException("AbstractMethodError", "getBuildingScrollSelectionForm")
 

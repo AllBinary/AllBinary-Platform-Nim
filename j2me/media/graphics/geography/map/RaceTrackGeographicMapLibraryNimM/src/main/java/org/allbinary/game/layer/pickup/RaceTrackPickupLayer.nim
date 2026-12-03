@@ -1,64 +1,83 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/view/event/ViewPositionEventHandler as ViewPositionEventHandlerModule
+export ViewPositionEventHandlerModule
+import org/allbinary/game/layer/pickup/PickupLayer as PickupLayerModule
+export PickupLayerModule
 
-from org.allbinary.game.layer.pickup.PickupLayer import PickupLayer
+type
+    RaceTrackPickupLayer* = ref object of PickupLayer
+        viewPositionEventHandler*: ViewPositionEventHandler
 
+proc newRaceTrackPickupLayer*(): RaceTrackPickupLayer
+proc initRaceTrackPickupLayer*(this: RaceTrackPickupLayer)
+method setTiledLayer*(this: RaceTrackPickupLayer, tiledLayer: AllBinaryTiledLayer) {.base.}
+method setDestroyed*(this: RaceTrackPickupLayer, destroyed: bool)
+import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
+export NullAnimationFactoryModule
+import org/allbinary/game/multiplayer/layer/RemoteInfo as RemoteInfoModule
+export RemoteInfoModule
+import org/allbinary/game/view/TileLayerPositionIntoViewPosition as TileLayerPositionIntoViewPositionModule
+export TileLayerPositionIntoViewPositionModule
+import org/allbinary/graphics/PointFactory as PointFactoryModule
+export PointFactoryModule
+import org/allbinary/graphics/Rectangle as RectangleModule
+export RectangleModule
+import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
+export AllBinaryLayerModule
+import org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory as CountedPickedUpLayerInterfaceFactoryModule
+export CountedPickedUpLayerInterfaceFactoryModule
 
-class RaceTrackPickupLayer(PickupLayer):
-    NAME: str = "RaceTrackPickupLayer"
+var RaceTrackPickupLayer_NAMEValue: string
+var RaceTrackPickupLayer_NAMESet = false
+proc NAME*(t: typedesc[RaceTrackPickupLayer]): string =
+    if not RaceTrackPickupLayer_NAMESet:
+        RaceTrackPickupLayer_NAMESet = true
+        RaceTrackPickupLayer_NAMEValue = "RaceTrackPickupLayer"
+    RaceTrackPickupLayer_NAMEValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.view.event.ViewPositionEventHandler import ViewPositionEventHandler
-        self.viewPositionEventHandler: ViewPositionEventHandler = ViewPositionEventHandler.getInstance()
-    
+# Java field initializers run after the base initializer
+proc initFieldsRaceTrackPickupLayer(this: RaceTrackPickupLayer) =
+    this.viewPositionEventHandler = ViewPositionEventHandler.getInstance()
+    discard
 
-    def __init__(self) -> None:
-        from org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory import CountedPickedUpLayerInterfaceFactory
-        from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-        from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.graphics.PointFactory import PointFactory
-        from org.allbinary.graphics.Rectangle import Rectangle
-        super().__init__(RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), TileLayerPositionIntoViewPosition())
-        self._init_fields()
-    
+proc initRaceTrackPickupLayer*(this: RaceTrackPickupLayer) =
+        initPickupLayer(this, RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFOStatic, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), newRectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), newTileLayerPositionIntoViewPosition())
+        this.initFieldsRaceTrackPickupLayer()
 
-    def setTiledLayer(self, tiledLayer: AllBinaryTiledLayer) -> None:
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-        from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-        viewPosition: TileLayerPositionIntoViewPosition = self.getViewPosition()
+proc newRaceTrackPickupLayer*(): RaceTrackPickupLayer =
+    result = RaceTrackPickupLayer()
+    initRaceTrackPickupLayer(result)
+
+method setTiledLayer*(this: RaceTrackPickupLayer, tiledLayer: AllBinaryTiledLayer) {.base.} =
+        let viewPosition: TileLayerPositionIntoViewPosition = TileLayerPositionIntoViewPosition(JObject(this.getViewPosition()))
         viewPosition.setTiledLayer(tiledLayer)
-        self.viewPositionEventHandler.addListener(self)
-    
+        this.viewPositionEventHandler.addListener(AllBinaryLayer(JObject(this)))
 
-    def setDestroyed(self, destroyed: bool) -> None:
-        super().setDestroyed(destroyed)
-        if self.isDestroyed():
-            self.viewPositionEventHandler.removeListener(self)
-# from org.allbinary.animation.NullAnimationFactory import NullAnimationFactory
-# from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.multiplayer.layer.RemoteInfo import RemoteInfo
-# from org.allbinary.game.view.TileLayerPositionIntoViewPosition import TileLayerPositionIntoViewPosition
-# from org.allbinary.graphics.PointFactory import PointFactory
-# from org.allbinary.graphics.Rectangle import Rectangle
-# from org.allbinary.layer.AllBinaryLayer import AllBinaryLayer
-# from org.allbinary.view.ViewPosition import ViewPosition
-# from org.allbinary.view.event.ViewPositionEventHandler import ViewPositionEventHandler
+method setDestroyed*(this: RaceTrackPickupLayer, destroyed: bool) =
+        jSuperStatement(procCall PickupLayer(this).setDestroyed(destroyed))
+        if this.isDestroyed():
+            this.viewPositionEventHandler.removeListener(this)
 
+when declared(newRaceTrackPickupLayerHook0):
+    newRaceTrackPickupLayerHook0 = proc (): PickupLayer = newRaceTrackPickupLayer()
 

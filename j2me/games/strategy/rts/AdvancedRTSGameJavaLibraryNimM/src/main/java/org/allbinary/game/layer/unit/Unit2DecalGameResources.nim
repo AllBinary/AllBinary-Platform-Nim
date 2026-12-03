@@ -1,71 +1,82 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.unit
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/resources/BasicGameResources as BasicGameResourcesModule
+export BasicGameResourcesModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.game.layer.resources.BasicGameResources import BasicGameResources
+type
+    Unit2DecalGameResources* = ref object of BasicGameResources
 
+proc newUnit2DecalGameResources*(): Unit2DecalGameResources
+proc initUnit2DecalGameResources*(this: Unit2DecalGameResources)
+proc getInstance*(t: typedesc[Unit2DecalGameResources]): BasicGameResources {.discardable.}
+method append*(this: Unit2DecalGameResources, ROOT: string, sizeString: string)
+method getString*(this: Unit2DecalGameResources): string {.discardable.}
+import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
+export GameGraphicsResourceUtilModule
+import org/allbinary/AndroidUtil as AndroidUtilModule
+export AndroidUtilModule
+import org/allbinary/game/configuration/feature/GraphicsFeatureFactory as GraphicsFeatureFactoryModule
+export GraphicsFeatureFactoryModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
 
-class Unit2DecalGameResources(BasicGameResources):
-    instance: object = None
-    
+var Unit2DecalGameResources_instanceValue: JObject
+var Unit2DecalGameResources_instanceSet = false
+proc instance*(t: typedesc[Unit2DecalGameResources]): JObject =
+    if not Unit2DecalGameResources_instanceSet:
+        Unit2DecalGameResources_instanceSet = true
+        Unit2DecalGameResources_instanceValue = NullUtil.getInstance().NULL_OBJECT
+    Unit2DecalGameResources_instanceValue
+proc `instance=`*(t: typedesc[Unit2DecalGameResources], value: JObject) =
+    Unit2DecalGameResources_instanceSet = true
+    Unit2DecalGameResources_instanceValue = value
 
-    @staticmethod
-    def getInstance() -> BasicGameResources:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc getInstance*(t: typedesc[Unit2DecalGameResources]): BasicGameResources {.discardable.} =
         if Unit2DecalGameResources.instance == NullUtil.getInstance().NULL_OBJECT:
-            Unit2DecalGameResources.instance = Unit2DecalGameResources()
-        return Unit2DecalGameResources.instance
-    
+            Unit2DecalGameResources.instance = newUnit2DecalGameResources()
+        return Unit2DecalGameResources(JObject(Unit2DecalGameResources.instance))
 
-    def __init__(self) -> None:
-        super().__init__()
-        ROOT: str = "/unit_decal"
-        SMALL: str = "_30_by_30.png"
-        MEDIUM: str = SMALL
-        SIZE_FOUR: str = SMALL
-        SIZE_FIVE: str = SMALL
-        SIZE_SIX: str = SMALL
-        SIZE: list[str] = [SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
-        super().init(ROOT, SIZE)
-    
+proc initUnit2DecalGameResources*(this: Unit2DecalGameResources) =
+        initBasicGameResources(this)
+        let ROOT: string = "/unit_decal"
+        let SMALL: string = "_30_by_30.png"
+        let MEDIUM: string = SMALL
+        let SIZE_FOUR: string = SMALL
+        let SIZE_FIVE: string = SMALL
+        let SIZE_SIX: string = SMALL
+        let SIZE: JArray[string] = newJArrayFrom[string]([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX])
+        jSuperStatement(procCall BasicGameResources(this).init(ROOT, SIZE))
 
-    # throws Exception
-    def append(self, ROOT: str, sizeString: str) -> None:
-        super().append(ROOT, sizeString)
-    
+proc newUnit2DecalGameResources*(): Unit2DecalGameResources =
+    result = Unit2DecalGameResources()
+    initUnit2DecalGameResources(result)
 
-    # throws Exception
-    def getString(self) -> str:
-        from org.allbinary.game.layer.resources.GameGraphicsResourceUtil import GameGraphicsResourceUtil
-        from org.allbinary.AndroidUtil import AndroidUtil
-        from org.allbinary.game.configuration.feature.GraphicsFeatureFactory import GraphicsFeatureFactory
+method append*(this: Unit2DecalGameResources, ROOT: string, sizeString: string) =
+        jSuperStatement(procCall BasicGameResources(this).append(ROOT, sizeString))
+
+method getString*(this: Unit2DecalGameResources): string {.discardable.} =
         if AndroidUtil.isAndroid():
             return GameGraphicsResourceUtil.getInstance().getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
         else:
-            return super().getString()
-# from org.allbinary.game.layer.resources.GameGraphicsResourceUtil import GameGraphicsResourceUtil
-# from org.allbinary.AndroidUtil import AndroidUtil
-# from org.allbinary.game.configuration.feature.GraphicsFeatureFactory import GraphicsFeatureFactory
-# from org.allbinary.logic.NullUtil import NullUtil
+            return procCall BasicGameResources(this).getString()
 
-
-def _Unit2DecalGameResources_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(Unit2DecalGameResources, "instance", _Unit2DecalGameResources_instance)
+when declared(newUnit2DecalGameResourcesHook0):
+    newUnit2DecalGameResourcesHook0 = proc (): BasicGameResources = newUnit2DecalGameResources()
 

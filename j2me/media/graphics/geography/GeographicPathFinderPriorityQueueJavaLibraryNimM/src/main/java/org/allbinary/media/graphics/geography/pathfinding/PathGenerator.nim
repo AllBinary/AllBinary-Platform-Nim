@@ -1,92 +1,93 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface as PathGeneratorInterfaceModule
+export PathGeneratorInterfaceModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo as PathFindingInfoModule
+export PathFindingInfoModule
+import org/allbinary/media/graphics/geography/pathfinding/MultipassState as MultipassStateModule
+export MultipassStateModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface import PathGeneratorInterface
+type
+    PathGenerator* = ref object of PathGeneratorInterface
 
+proc newPathGenerator*(): PathGenerator
+proc initPathGenerator*(this: PathGenerator)
+proc getInstance*(t: typedesc[PathGenerator]): PathGenerator {.discardable.}
+method init*(this: PathGenerator, geographicMapInterface: JObject, totalPaths: int32) {.base.}
+method getInstanceNoCache*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.base, discardable.}
+method createList*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.discardable.}
+method create*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.base, discardable.}
+method createN*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.base, discardable.}
+method isValid*(this: PathGenerator, pathList: BasicArrayList, geographicMapCellHistory: GeographicMapCellHistory): bool {.base, discardable.}
+import org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase as GeographicPathFinderBaseModule
+export GeographicPathFinderBaseModule
 
-class PathGenerator(PathGeneratorInterface):
-    SINGLETON: PathGenerator = None
-    
+var PathGenerator_SINGLETONValue: PathGenerator
+var PathGenerator_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[PathGenerator]): PathGenerator =
+    if not PathGenerator_SINGLETONSet:
+        PathGenerator_SINGLETONSet = true
+        PathGenerator_SINGLETONValue = newPathGenerator()
+    PathGenerator_SINGLETONValue
 
-    @staticmethod
-    def getInstance() -> PathGenerator:
+proc getInstance*(t: typedesc[PathGenerator]): PathGenerator {.discardable.} =
         return PathGenerator.SINGLETON
-    
 
-    def __init__(self) -> None:
-        pass
-    
+proc initPathGenerator*(this: PathGenerator) =
+        discard
+        discard
 
-    # throws Exception
-    def init(self, geographicMapInterface: object, totalPaths: int) -> None:
-        pass
-    
+proc newPathGenerator*(): PathGenerator =
+    result = PathGenerator()
+    initPathGenerator(result)
 
-    # throws Exception
-    def getInstanceNoCache(self, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        geographicMapCellPositionBasicArrayList: BasicArrayList = self.create(geographicMapInterface, pathFindingInfo, totalPaths)
+method init*(this: PathGenerator, geographicMapInterface: JObject, totalPaths: int32) {.base.} =
+        discard
+
+method getInstanceNoCache*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.base, discardable.} =
+        let geographicMapCellPositionBasicArrayList: BasicArrayList = this.create(geographicMapInterface, pathFindingInfo, totalPaths)
         return geographicMapCellPositionBasicArrayList
-    
 
-    # throws Exception
-    def createList(self, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-    
+method createList*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.discardable.} =
+        raise newJException("RuntimeException", "")
 
-    # throws Exception
-    def create(self, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        startPathFindingNodeList: BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
-        endPathFindingNodeList: BasicArrayList = pathFindingInfo.getEndPathFindingNodeList()
-        geographicPathFinderInterface: GeographicPathFinderBase = pathFindingInfo.getPathFinder()
-        geographicMapCellPositionBasicArrayList: BasicArrayList = geographicPathFinderInterface.searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
+method create*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.base, discardable.} =
+        let startPathFindingNodeList: BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
+        let endPathFindingNodeList: BasicArrayList = pathFindingInfo.getEndPathFindingNodeList()
+        let geographicPathFinderInterface: GeographicPathFinderBase = pathFindingInfo.getPathFinder()
+        let geographicMapCellPositionBasicArrayList: BasicArrayList = geographicPathFinderInterface.searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
         return geographicMapCellPositionBasicArrayList
-    
 
-    # throws Exception
-    def createN(self, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int, multipassState: MultipassState) -> BasicArrayList:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        startPathFindingNodeList: BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
-        endPathFindingNodeList: BasicArrayList = pathFindingInfo.getEndPathFindingNodeList()
-        geographicPathFinderInterface: GeographicPathFinderBase = pathFindingInfo.getPathFinder()
-        geographicMapCellPositionBasicArrayList: BasicArrayList = geographicPathFinderInterface.searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
+method createN*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.base, discardable.} =
+        let startPathFindingNodeList: BasicArrayList = pathFindingInfo.getStartPathFindingNodeList()
+        let endPathFindingNodeList: BasicArrayList = pathFindingInfo.getEndPathFindingNodeList()
+        let geographicPathFinderInterface: GeographicPathFinderBase = pathFindingInfo.getPathFinder()
+        let geographicMapCellPositionBasicArrayList: BasicArrayList = geographicPathFinderInterface.searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
         return geographicMapCellPositionBasicArrayList
-    
 
-    # throws Exception
-    def isValid(self, pathList: BasicArrayList, geographicMapCellHistory: GeographicMapCellHistory) -> bool:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        raise RuntimeError()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
-
-def _PathGenerator_SINGLETON() -> object:
-    return PathGenerator()
-
-lazy_static(PathGenerator, "SINGLETON", _PathGenerator_SINGLETON)
+method isValid*(this: PathGenerator, pathList: BasicArrayList, geographicMapCellHistory: GeographicMapCellHistory): bool {.base, discardable.} =
+        raise newJException("RuntimeException", "")
 

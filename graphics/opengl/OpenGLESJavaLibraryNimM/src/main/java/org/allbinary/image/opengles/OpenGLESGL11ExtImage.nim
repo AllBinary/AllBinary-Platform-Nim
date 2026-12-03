@@ -1,88 +1,102 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
-
-from org.allbinary.image.opengles.OpenGLESImage import OpenGLESImage
-
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL as GLModule
+export GLModule
+import javax/microedition/khronos/opengles/GL10 as GL10Module
+export GL10Module
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/graphics/displayable/event/DisplayChangeEvent as DisplayChangeEventModule
+export DisplayChangeEventModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
+export PlatformBitmapBaseFactoryModule
+import org/allbinary/platform/opengles/PlatformTextureBaseFactory as PlatformTextureBaseFactoryModule
+export PlatformTextureBaseFactoryModule
+import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
+export OpenGLESImageModule
 
 #Many devices don't support this even though it is supposed to
-class OpenGLESGL11ExtImage(OpenGLESImage):
+type
+    OpenGLESGL11ExtImage* = ref object of OpenGLESImage
+        logUtil*: LogUtil
+        a*: int32
+        rectangle*: JArray[int32]
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.a: int = 0
-        self.rectangle: list[int] = None
+proc newOpenGLESGL11ExtImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11ExtImage
+proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
+method onDisplayChangeEvent*(this: OpenGLESGL11ExtImage, displayChangeEvent: DisplayChangeEvent) {.base.}
+method set*(this: OpenGLESGL11ExtImage, gl: GL)
+method draw*(this: OpenGLESGL11ExtImage, gl: GL10, x: int32, y: int32, z: int32)
+import javax/microedition/khronos/opengles/GL11 as GL11Module
+export GL11Module
+import javax/microedition/khronos/opengles/GL11Ext as GL11ExtModule
+export GL11ExtModule
+import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
+export DisplayInfoSingletonModule
+import org/allbinary/graphics/opengles/OpenGLLogUtil as OpenGLLogUtilModule
+export OpenGLLogUtilModule
+
+
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLESGL11ExtImage(this: OpenGLESGL11ExtImage) =
+    this.logUtil = LogUtil.getInstance()
+    this.a = 0
     
+    discard
 
-    def __init__(self, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-        from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-        super().__init__(image, bitmapFactory, textureFactory)
-        self._init_fields()
-        self.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        self.rectangle = [0, self.getHeight(), self.getWidth(), -self.getHeight()]
-    
+proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
+        initOpenGLESImage(this, image, bitmapFactory, textureFactory)
+        this.initFieldsOpenGLESGL11ExtImage()
+        this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
+        this.rectangle = newJArrayFrom[int32]([0, this.getHeight(), this.getWidth(), -this.getHeight()])
 
-    def onDisplayChangeEvent(self, displayChangeEvent: DisplayChangeEvent) -> None:
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
+proc newOpenGLESGL11ExtImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11ExtImage =
+    result = OpenGLESGL11ExtImage()
+    initOpenGLESGL11ExtImage(result, image, bitmapFactory, textureFactory)
+
+method onDisplayChangeEvent*(this: OpenGLESGL11ExtImage, displayChangeEvent: DisplayChangeEvent) {.base.} =
         try:
-            self.logUtil.putF(self.commonStrings.START, self, "onResize")
-            self.a = DisplayInfoSingleton.getInstance().getLastHeight() - self.getHeight()
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, "onResize", e)
-    
+            this.logUtil.putF(this.commonStrings.START, this, "onResize")
+            this.a = DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight()
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onResize", e)
 
-    def set(self, gl: GL) -> None:
-        from javax.microedition.khronos.opengles.GL import GL
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.khronos.opengles.GL11 import GL11
-        from javax.microedition.khronos.opengles.GL11Ext import GL11Ext
-        from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-        from org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
-        self.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
-        gl11: GL11 = gl
-        if super().initTexture(gl11):
-            self.textureFactory.load(gl11, self.GL10.GL_TEXTURE_2D, 0, self, 0, True)
-            gl11.glTexParameteriv(self.GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, self.rectangle, 0)
-            gl11.glDisable(self.GL10.GL_TEXTURE_2D)
-            OpenGLLogUtil.getInstance().logError(gl11, self)
-    
+method set*(this: OpenGLESGL11ExtImage, gl: GL) =
+        this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
+        let gl11: GL11 = GL11(JObject(gl))
+        if procCall OpenGLESImage(this).initTexture(gl11):
+            this.textureFactory.load(gl11, GL10.GL_TEXTURE_2D, 0, this, 0, true)
+            gl11.glTexParameteriv(GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, this.rectangle, 0)
+            gl11.glDisable(GL10.GL_TEXTURE_2D)
+            OpenGLLogUtil.getInstance().logError(gl11, this)
 
-    def draw(self, gl: GL10, x: int, y: int, z: int) -> None:
-        from javax.microedition.khronos.opengles.GL10 import GL10
-        from javax.microedition.khronos.opengles.GL11Ext import GL11Ext
-        gl.glEnable(self.GL10.GL_TEXTURE_2D)
-        gl.glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-        gl11Ext: GL11Ext = gl
-        gl11Ext.glDrawTexfOES(float(x), float((self.a - y)), float(z), float(self.getWidth()), float(self.getHeight()))
-        gl.glDisable(self.GL10.GL_TEXTURE_2D)
-# from javax.microedition.khronos.opengles.GL import GL
-# from javax.microedition.khronos.opengles.GL10 import GL10
-# from javax.microedition.khronos.opengles.GL11 import GL11
-# from javax.microedition.khronos.opengles.GL11Ext import GL11Ext
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.graphics.displayable.DisplayInfoSingleton import DisplayInfoSingleton
-# from org.allbinary.graphics.displayable.event.DisplayChangeEvent import DisplayChangeEvent
-# from org.allbinary.graphics.opengles.OpenGLLogUtil import OpenGLLogUtil
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-# from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
+method draw*(this: OpenGLESGL11ExtImage, gl: GL10, x: int32, y: int32, z: int32) =
+        gl.glEnable(GL10.GL_TEXTURE_2D)
+        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.textureID)
+        let gl11Ext: GL11Ext = GL11Ext(JObject(gl))
+        gl11Ext.glDrawTexfOES(float32(x), float32((this.a -% y)), float32(z), float32(this.getWidth()), float32(this.getHeight()))
+        gl.glDisable(GL10.GL_TEXTURE_2D)
 
+when declared(newOpenGLESGL11ExtImageHook3):
+    newOpenGLESGL11ExtImageHook3 = proc (image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage = newOpenGLESGL11ExtImage(image, bitmapFactory, textureFactory)
 

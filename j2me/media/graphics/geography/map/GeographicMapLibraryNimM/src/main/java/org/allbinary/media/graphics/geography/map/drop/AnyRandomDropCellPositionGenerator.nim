@@ -1,75 +1,90 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.drop
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/AllBinaryGameLayerManager as AllBinaryGameLayerManagerModule
+export AllBinaryGameLayerManagerModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator as BaseDropCellPositionGeneratorModule
+export BaseDropCellPositionGeneratorModule
 
-from org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator import BaseDropCellPositionGenerator
+type
+    AnyRandomDropCellPositionGenerator* = ref object of BaseDropCellPositionGenerator
+        list*: BasicArrayList
+        geographicMapInterface*: JObject
+
+proc newAnyRandomDropCellPositionGenerator*(): AnyRandomDropCellPositionGenerator
+method update*(this: AnyRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap)
+method processTick*(this: AnyRandomDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager)
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/game/rand/MyRandomFactory as MyRandomFactoryModule
+export MyRandomFactoryModule
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory as BasicGeographicMapCellPositionFactoryModule
+export BasicGeographicMapCellPositionFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
 
 
-class AnyRandomDropCellPositionGenerator(BaseDropCellPositionGenerator):
+# Java field initializers run after the base initializer
+proc initFieldsAnyRandomDropCellPositionGenerator(this: AnyRandomDropCellPositionGenerator) =
+    this.list = newBasicArrayListD()
+    this.geographicMapInterface = NullUtil.getInstance().NULL_OBJECT
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        from org.allbinary.logic.NullUtil import NullUtil
-        self.list_: BasicArrayList = BasicArrayListD()
-        self.geographicMapInterface: object = NullUtil.getInstance().NULL_OBJECT
+proc initAnyRandomDropCellPositionGenerator*(this: AnyRandomDropCellPositionGenerator) =
+    initBaseDropCellPositionGenerator(this)
+    this.initFieldsAnyRandomDropCellPositionGenerator()
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc newAnyRandomDropCellPositionGenerator*(): AnyRandomDropCellPositionGenerator =
+    result = AnyRandomDropCellPositionGenerator()
+    initAnyRandomDropCellPositionGenerator(result)
 
-    # throws Exception
-    def update(self, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        self.geographicMapInterface = geographicMapInterface
-        basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        randomFactory: MyRandomFactory = MyRandomFactory.getInstance()
-        tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        total: int = tiledLayer.getColumns() * tiledLayer.getRows()
-        randomColumn: int = 0
-        randomRow: int = 0
-        geographicMapCellPosition: GeographicMapCellPosition = None
-        index = total
-        while (index := index - 1) >= 0:
-            randomColumn = randomFactory.getAbsoluteNextInt(tiledLayer.getColumns())
-            randomRow = randomFactory.getAbsoluteNextInt(tiledLayer.getRows())
-            geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt(randomColumn, randomRow)
-            if self.isDropAllowedAt(geographicMapCellPosition):
-                self.list_.add(geographicMapCellPosition)
-    
+method update*(this: AnyRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) =
+        this.geographicMapInterface = geographicMapInterface
+        let basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
+        let randomFactory: MyRandomFactory = MyRandomFactory.getInstance()
+        let tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        let total: int32 = tiledLayer.getColumns() *% tiledLayer.getRows()
+        var randomColumn: int32 = 0
+        var randomRow: int32 = 0
+        var geographicMapCellPosition: GeographicMapCellPosition = nil
+        block:
+            var index: int32 = total
+            while jPreDecrement(index) >= 0:
+                randomColumn = randomFactory.getAbsoluteNextInt(tiledLayer.getColumns())
+                randomRow = randomFactory.getAbsoluteNextInt(tiledLayer.getRows())
+                geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt(randomColumn, randomRow)
+                if this.isDropAllowedAt(geographicMapCellPosition):
+                    this.list.add(geographicMapCellPosition)
 
-    # throws Exception
-    def processTick(self, allBinaryLayerManager: AllBinaryLayerManager) -> None:
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        pass
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory import BasicGeographicMapCellPositionFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
+method processTick*(this: AnyRandomDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager) =
+        discard
 
+when declared(newAnyRandomDropCellPositionGeneratorHook0):
+    newAnyRandomDropCellPositionGeneratorHook0 = proc (): BaseDropCellPositionGenerator = newAnyRandomDropCellPositionGenerator()
 

@@ -1,47 +1,68 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2026 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2026 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/animation/ShapeType as ShapeTypeModule
+export ShapeTypeModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ShapeTypeFactory* = ref object of JObject
+        KEY_LINE*: string
+        KEY_CIRCLE*: string
+        KEY_RECTANGLE*: string
+        KEY_RECT*: string
+        LINE*: ShapeType
+        CIRCLE*: ShapeType
+        RECTANGLE*: ShapeType
 
+proc newShapeTypeFactory*(): ShapeTypeFactory
+proc initShapeTypeFactory*(this: ShapeTypeFactory)
+proc getInstance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory {.discardable.}
 
-class ShapeTypeFactory:
-    instance: ShapeTypeFactory = None
+var ShapeTypeFactory_instanceValue: ShapeTypeFactory
+var ShapeTypeFactory_instanceSet = false
+proc instance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory =
+    if not ShapeTypeFactory_instanceSet:
+        ShapeTypeFactory_instanceSet = true
+        ShapeTypeFactory_instanceValue = newShapeTypeFactory()
+    ShapeTypeFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.KEY_LINE: str = "line"
-        self.KEY_CIRCLE: str = "circle"
-        self.KEY_RECTANGLE: str = "rectangle"
-        self.KEY_RECT: str = "rect"
-        self.LINE: ShapeType = ShapeType(self.KEY_LINE)
-        self.CIRCLE: ShapeType = ShapeType(self.KEY_CIRCLE)
-        self.RECTANGLE: ShapeType = ShapeType(self.KEY_RECTANGLE)
-
-    def __init__(self) -> None:
-        self._init_fields()
+# Java field initializers run after the base initializer
+proc initFieldsShapeTypeFactory(this: ShapeTypeFactory) =
+    this.KEY_LINE = "line"
+    this.KEY_CIRCLE = "circle"
+    this.KEY_RECTANGLE = "rectangle"
+    this.KEY_RECT = "rect"
     
+    
+    
+    discard
 
-    @staticmethod
-    def getInstance() -> ShapeTypeFactory:
+proc getInstance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory {.discardable.} =
         return ShapeTypeFactory.instance
-from org.allbinary.animation.ShapeType import ShapeType
 
+proc initShapeTypeFactory*(this: ShapeTypeFactory) =
+        this.initFieldsShapeTypeFactory()
+        this.LINE = newShapeType(this.KEY_LINE)
+        this.CIRCLE = newShapeType(this.KEY_CIRCLE)
+        this.RECTANGLE = newShapeType(this.KEY_RECTANGLE)
 
-def _ShapeTypeFactory_instance() -> object:
-    return ShapeTypeFactory()
-
-lazy_static(ShapeTypeFactory, "instance", _ShapeTypeFactory_instance)
+proc newShapeTypeFactory*(): ShapeTypeFactory =
+    result = ShapeTypeFactory()
+    initShapeTypeFactory(result)
 

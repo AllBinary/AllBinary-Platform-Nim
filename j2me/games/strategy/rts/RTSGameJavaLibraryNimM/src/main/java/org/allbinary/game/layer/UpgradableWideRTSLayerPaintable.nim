@@ -1,56 +1,75 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/game/layer/RTSLayerCompositePaintable as RTSLayerCompositePaintableModule
+export RTSLayerCompositePaintableModule
+import org/allbinary/game/layer/UpgradableRTSLayerHudPaintable as UpgradableRTSLayerHudPaintableModule
+export UpgradableRTSLayerHudPaintableModule
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
 
-from org.allbinary.game.layer.RTSLayerCompositePaintable import RTSLayerCompositePaintable
+type
+    UpgradableWideRTSLayerPaintable* = ref object of RTSLayerCompositePaintable
+        cost*: string
+
+proc newUpgradableWideRTSLayerPaintable*(upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable): UpgradableWideRTSLayerPaintable
+proc initUpgradableWideRTSLayerPaintable*(this: UpgradableWideRTSLayerPaintable, upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable)
+method update*(this: UpgradableWideRTSLayerPaintable, rtsLayer: RTSLayer)
+method paint*(this: UpgradableWideRTSLayerPaintable, graphics: Graphics)
+method setCost*(this: UpgradableWideRTSLayerPaintable, cost: string) {.base.}
+method getCost*(this: UpgradableWideRTSLayerPaintable): string {.base, discardable.}
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
 
 
-class UpgradableWideRTSLayerPaintable(RTSLayerCompositePaintable):
+# Java field initializers run after the base initializer
+proc initFieldsUpgradableWideRTSLayerPaintable(this: UpgradableWideRTSLayerPaintable) =
+    this.cost = StringUtil.getInstance().EMPTY_STRING
+    discard
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.string.StringUtil import StringUtil
-        self.cost: str = StringUtil.getInstance().EMPTY_STRING
-    
+proc initUpgradableWideRTSLayerPaintable*(this: UpgradableWideRTSLayerPaintable, upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable) =
+        initRTSLayerCompositePaintable(this, upgradableRTSLayerHudPaintable)
+        this.initFieldsUpgradableWideRTSLayerPaintable()
 
-    def __init__(self, upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable) -> None:
-        super().__init__(upgradableRTSLayerHudPaintable)
-        self._init_fields()
-    
+proc newUpgradableWideRTSLayerPaintable*(upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable): UpgradableWideRTSLayerPaintable =
+    result = UpgradableWideRTSLayerPaintable()
+    initUpgradableWideRTSLayerPaintable(result, upgradableRTSLayerHudPaintable)
 
-    def update(self, rtsLayer: RTSLayer) -> None:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        super().update(rtsLayer)
-        self.setCost(str(StringMaker().append(self.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(self.getDownGradeCost())))
-    
+method update*(this: UpgradableWideRTSLayerPaintable, rtsLayer: RTSLayer) =
+        jSuperStatement(procCall RTSLayerCompositePaintable(this).update(rtsLayer))
+        this.setCost(newStringMaker().append(this.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(this.getDownGradeCost()).toString())
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        graphics.drawString(self.getCost(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY, 0)
-    
+method paint*(this: UpgradableWideRTSLayerPaintable, graphics: Graphics) =
+        graphics.drawString(this.getCost(), this.upgradableRTSLayerHudPaintable.textX, this.upgradableRTSLayerHudPaintable.costY, 0)
 
-    def setCost(self, cost: str) -> None:
-        self.cost = cost
-    
+method setCost*(this: UpgradableWideRTSLayerPaintable, cost: string) {.base.} =
+        this.cost = cost
 
-    def getCost(self) -> str:
-        return self.cost
-# from javax.microedition.lcdui.Graphics import Graphics
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.logic.string.StringUtil import StringUtil
+method getCost*(this: UpgradableWideRTSLayerPaintable): string {.base, discardable.} =
+        return this.cost
 
+when declared(newUpgradableWideRTSLayerPaintableHook1):
+    newUpgradableWideRTSLayerPaintableHook1 = proc (upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable): RTSLayerCompositePaintable = newUpgradableWideRTSLayerPaintable(upgradableRTSLayerHudPaintable)
 

@@ -1,69 +1,84 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
+import org/allbinary/game/layer/Aggression as AggressionModule
+export AggressionModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    Driver* = ref object of JObject
+        turnSpeed*: int32
+        trackPathSelectionSkill*: int32
+        aggression*: Aggression
 
+proc newDriver*(turnSpeed: int32, trackPathSelectionSkill: int32, aggression: Aggression): Driver
+proc initDriver*(this: Driver, turnSpeed: int32, trackPathSelectionSkill: int32, aggression: Aggression)
+method getTurnSpeed*(this: Driver): int32 {.base, discardable.}
+method setTurnSpeed*(this: Driver, turnSpeed: int32) {.base.}
+method getTrackPathSelectionSkill*(this: Driver): int32 {.base, discardable.}
+method setTrackPathSelectionSkill*(this: Driver, trackPathSelectionSkill: int32) {.base.}
+method getAggression*(this: Driver): Aggression {.base, discardable.}
+method setAggression*(this: Driver, aggression: Aggression) {.base.}
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
 
-class Driver:
-    NULL_DRIVER: Driver = None
+var Driver_NULL_DRIVERValue: Driver
+var Driver_NULL_DRIVERSet = false
+proc NULL_DRIVER*(t: typedesc[Driver]): Driver =
+    if not Driver_NULL_DRIVERSet:
+        Driver_NULL_DRIVERSet = true
+        Driver_NULL_DRIVERValue = newDriver(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), newAggression(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)))
+    Driver_NULL_DRIVERValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        self.turnSpeed: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-        self.trackPathSelectionSkill: int = SmallIntegerSingletonFactory.getInstance().getAt(0)
-        self.aggression: Aggression = None
+# Java field initializers run after the base initializer
+proc initFieldsDriver(this: Driver) =
+    this.turnSpeed = SmallIntegerSingletonFactory.getInstance().getAt(0)
+    this.trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance().getAt(0)
     
+    discard
 
-    def __init__(self, turnSpeed: int, trackPathSelectionSkill: int, aggression: Aggression) -> None:
-        self._init_fields()
-        self.setTurnSpeed(turnSpeed)
-        self.setTrackPathSelectionSkill(trackPathSelectionSkill)
-        self.aggression = aggression
-    
+proc initDriver*(this: Driver, turnSpeed: int32, trackPathSelectionSkill: int32, aggression: Aggression) =
+        this.initFieldsDriver()
+        this.setTurnSpeed(turnSpeed)
+        this.setTrackPathSelectionSkill(trackPathSelectionSkill)
+        this.aggression = aggression
 
-    def getTurnSpeed(self) -> int:
-        return self.turnSpeed
-    
+proc newDriver*(turnSpeed: int32, trackPathSelectionSkill: int32, aggression: Aggression): Driver =
+    result = Driver()
+    initDriver(result, turnSpeed, trackPathSelectionSkill, aggression)
 
-    def setTurnSpeed(self, turnSpeed: int) -> None:
-        self.turnSpeed = turnSpeed
-    
+method getTurnSpeed*(this: Driver): int32 {.base, discardable.} =
+        return this.turnSpeed
 
-    def getTrackPathSelectionSkill(self) -> int:
-        return self.trackPathSelectionSkill
-    
+method setTurnSpeed*(this: Driver, turnSpeed: int32) {.base.} =
+        this.turnSpeed = turnSpeed
 
-    def setTrackPathSelectionSkill(self, trackPathSelectionSkill: int) -> None:
-        self.trackPathSelectionSkill = trackPathSelectionSkill
-    
+method getTrackPathSelectionSkill*(this: Driver): int32 {.base, discardable.} =
+        return this.trackPathSelectionSkill
 
-    def getAggression(self) -> Aggression:
-        return self.aggression
-    
+method setTrackPathSelectionSkill*(this: Driver, trackPathSelectionSkill: int32) {.base.} =
+        this.trackPathSelectionSkill = trackPathSelectionSkill
 
-    def setAggression(self, aggression: Aggression) -> None:
-        self.aggression = aggression
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
+method getAggression*(this: Driver): Aggression {.base, discardable.} =
+        return this.aggression
 
-
-def _Driver_NULL_DRIVER() -> object:
-    from org.allbinary.game.layer.Aggression import Aggression
-    from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-    return Driver(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), Aggression(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)))
-
-lazy_static(Driver, "NULL_DRIVER", _Driver_NULL_DRIVER)
+method setAggression*(this: Driver, aggression: Aggression) {.base.} =
+        this.aggression = aggression
 

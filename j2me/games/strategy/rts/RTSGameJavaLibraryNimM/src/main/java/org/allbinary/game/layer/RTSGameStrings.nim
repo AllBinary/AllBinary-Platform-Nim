@@ -1,55 +1,80 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    RTSGameStrings* = ref object of JObject
+        DRAG_TO_SPOT*: string
+        NOT_YOURS*: string
+        NEW_UNIT*: string
+        NEW_WAYPOINT*: string
+        BUILDING*: string
+        UPGRADE*: string
+        DOWNGRADE*: string
+        NO_MONEY*: string
+        SPOT_TAKEN*: string
+        BUILDING_COLLISION*: string
+        STRUCTURE_TO_CLOSE*: string
+        MAP_EDGE*: string
+        ROAD_COLLISION*: string
+        SELECT_BUILD_SPOT*: string
+        BUILD_ON_PATH*: string
+        DRAGGABLE*: string
 
+proc newRTSGameStrings*(): RTSGameStrings
+proc getInstance*(t: typedesc[RTSGameStrings]): RTSGameStrings {.discardable.}
 
-class RTSGameStrings:
-    instance: RTSGameStrings = None
+var RTSGameStrings_instanceValue: RTSGameStrings
+var RTSGameStrings_instanceSet = false
+proc instance*(t: typedesc[RTSGameStrings]): RTSGameStrings =
+    if not RTSGameStrings_instanceSet:
+        RTSGameStrings_instanceSet = true
+        RTSGameStrings_instanceValue = newRTSGameStrings()
+    RTSGameStrings_instanceValue
 
-    def _init_fields(self) -> None:
-        self.DRAG_TO_SPOT: str = "Please Drag"
-        self.NOT_YOURS: str = "Not Yours"
-        self.NEW_UNIT: str = "New Unit"
-        self.NEW_WAYPOINT: str = "New Waypoint"
-        self.BUILDING: str = "Building"
-        self.UPGRADE: str = "Upgrading"
-        self.DOWNGRADE: str = "Downgrading"
-        self.NO_MONEY: str = "Not Enough Money"
-        self.SPOT_TAKEN: str = "Spot Taken"
-        self.BUILDING_COLLISION: str = "Building Collision"
-        self.STRUCTURE_TO_CLOSE: str = "Building To Close"
-        self.MAP_EDGE: str = "Map Edge"
-        self.ROAD_COLLISION: str = "Road Collision"
-        self.SELECT_BUILD_SPOT: str = "Select Build Spot"
-        self.BUILD_ON_PATH: str = "Not On Path"
-        self.DRAGGABLE: str = "Draggable"
+# Java field initializers run after the base initializer
+proc initFieldsRTSGameStrings(this: RTSGameStrings) =
+    this.DRAG_TO_SPOT = "Please Drag"
+    this.NOT_YOURS = "Not Yours"
+    this.NEW_UNIT = "New Unit"
+    this.NEW_WAYPOINT = "New Waypoint"
+    this.BUILDING = "Building"
+    this.UPGRADE = "Upgrading"
+    this.DOWNGRADE = "Downgrading"
+    this.NO_MONEY = "Not Enough Money"
+    this.SPOT_TAKEN = "Spot Taken"
+    this.BUILDING_COLLISION = "Building Collision"
+    this.STRUCTURE_TO_CLOSE = "Building To Close"
+    this.MAP_EDGE = "Map Edge"
+    this.ROAD_COLLISION = "Road Collision"
+    this.SELECT_BUILD_SPOT = "Select Build Spot"
+    this.BUILD_ON_PATH = "Not On Path"
+    this.DRAGGABLE = "Draggable"
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initRTSGameStrings*(this: RTSGameStrings) =
+    this.initFieldsRTSGameStrings()
 
-    @staticmethod
-    def getInstance() -> RTSGameStrings:
+proc newRTSGameStrings*(): RTSGameStrings =
+    result = RTSGameStrings()
+    initRTSGameStrings(result)
+
+proc getInstance*(t: typedesc[RTSGameStrings]): RTSGameStrings {.discardable.} =
         return RTSGameStrings.instance
-
-
-def _RTSGameStrings_instance() -> object:
-    return RTSGameStrings()
-
-lazy_static(RTSGameStrings, "instance", _RTSGameStrings_instance)
 

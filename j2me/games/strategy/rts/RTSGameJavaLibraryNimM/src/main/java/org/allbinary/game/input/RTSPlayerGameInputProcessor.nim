@@ -1,32 +1,49 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/GameInputProcessor as GameInputProcessorModule
+export GameInputProcessorModule
+import org/allbinary/game/input/RTSPlayerGameInput as RTSPlayerGameInputModule
+export RTSPlayerGameInputModule
 
-from org.allbinary.game.input.GameInputProcessor import GameInputProcessor
+type
+    RTSPlayerGameInputProcessor* = ref object of GameInputProcessor
+        rtsPlayerGameInput*: RTSPlayerGameInput
+
+proc newRTSPlayerGameInputProcessor*(rtsPlayerGameInput: RTSPlayerGameInput): RTSPlayerGameInputProcessor
+proc initRTSPlayerGameInputProcessor*(this: RTSPlayerGameInputProcessor, rtsPlayerGameInput: RTSPlayerGameInput)
 
 
-class RTSPlayerGameInputProcessor(GameInputProcessor):
-
-    def _init_fields(self) -> None:
-        self.rtsPlayerGameInput: RTSPlayerGameInput = None
+# Java field initializers run after the base initializer
+proc initFieldsRTSPlayerGameInputProcessor(this: RTSPlayerGameInputProcessor) =
     
+    discard
 
-    def __init__(self, rtsPlayerGameInput: RTSPlayerGameInput) -> None:
-        super().__init__()
-        self._init_fields()
-        self.rtsPlayerGameInput = rtsPlayerGameInput
+proc initRTSPlayerGameInputProcessor*(this: RTSPlayerGameInputProcessor, rtsPlayerGameInput: RTSPlayerGameInput) =
+        initGameInputProcessor(this)
+        this.initFieldsRTSPlayerGameInputProcessor()
+        this.rtsPlayerGameInput = rtsPlayerGameInput
 
+proc newRTSPlayerGameInputProcessor*(rtsPlayerGameInput: RTSPlayerGameInput): RTSPlayerGameInputProcessor =
+    result = RTSPlayerGameInputProcessor()
+    initRTSPlayerGameInputProcessor(result, rtsPlayerGameInput)
+
+when declared(newRTSPlayerGameInputProcessorHook1):
+    newRTSPlayerGameInputProcessorHook1 = proc (rtsPlayerGameInput: RTSPlayerGameInput): GameInputProcessor = newRTSPlayerGameInputProcessor(rtsPlayerGameInput)
 

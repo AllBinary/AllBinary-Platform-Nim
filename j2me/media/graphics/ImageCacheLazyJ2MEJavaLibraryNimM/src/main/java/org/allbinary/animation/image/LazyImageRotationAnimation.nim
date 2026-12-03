@@ -1,303 +1,327 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/khronos/opengles/GL as GLModule
+export GLModule
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
+export AnimationBehaviorModule
+import org/allbinary/animation/IndexedAnimation as IndexedAnimationModule
+export IndexedAnimationModule
+import org/allbinary/animation/RotationAnimation as RotationAnimationModule
+export RotationAnimationModule
+import org/allbinary/graphics/color/BasicColor as BasicColorModule
+export BasicColorModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/media/ScaleProperties as ScalePropertiesModule
+export ScalePropertiesModule
+import org/allbinary/animation/image/BaseImageAnimationFactory as BaseImageAnimationFactoryModule
+export BaseImageAnimationFactoryModule
 
-from org.allbinary.animation.RotationAnimation import RotationAnimation
+type
+    LazyImageRotationAnimation* = ref object of RotationAnimation
+        logUtil*: LogUtil
+        layoutIndex*: int32
+        instanceId*: int32
+        animationInterfaceFactoryInterface*: BaseImageAnimationFactory
+        NULL_INDEX_ANIMATION*: IndexedAnimation
+        animation*: IndexedAnimation
+        scaleProperties*: ScaleProperties
 
+proc newLazyImageRotationAnimation*(layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior): LazyImageRotationAnimation
+proc initLazyImageRotationAnimation*(this: LazyImageRotationAnimation, layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior)
+method setRealAnimation*(this: LazyImageRotationAnimation) {.base.}
+method setScale*(this: LazyImageRotationAnimation, scaleX: float32, scaleY: float32)
+method getAnimationBehavior*(this: LazyImageRotationAnimation): AnimationBehavior {.discardable.}
+method set*(this: LazyImageRotationAnimation, gl: GL)
+method setAlpha*(this: LazyImageRotationAnimation, alpha: int32)
+method setDx*(this: LazyImageRotationAnimation, dx: int32)
+method setDy*(this: LazyImageRotationAnimation, dy: int32)
+method setMaxScale*(this: LazyImageRotationAnimation, maxScaleX: float32, maxScaleY: float32)
+method nextRotation*(this: LazyImageRotationAnimation)
+method previousRotation*(this: LazyImageRotationAnimation)
+method nextRotationX*(this: LazyImageRotationAnimation)
+method previousRotationX*(this: LazyImageRotationAnimation)
+method nextRotationZ*(this: LazyImageRotationAnimation)
+method previousRotationZ*(this: LazyImageRotationAnimation)
+method changeBasicColor*(this: LazyImageRotationAnimation, basicColor: BasicColor)
+method getBasicColorP*(this: LazyImageRotationAnimation): BasicColor {.discardable.}
+method getChangeBasicColor*(this: LazyImageRotationAnimation): BasicColor {.discardable.}
+method getChangeColor*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method getColor*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method getDx*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method getDy*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method isThreed*(this: LazyImageRotationAnimation): bool {.discardable.}
+method nextFrame*(this: LazyImageRotationAnimation)
+method reset*(this: LazyImageRotationAnimation)
+method setFrame*(this: LazyImageRotationAnimation, index: int32)
+method getFrame*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method getAnimationSize*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method getSize*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method previousFrame*(this: LazyImageRotationAnimation)
+method isLastFrame*(this: LazyImageRotationAnimation): bool {.discardable.}
+method setSequence*(this: LazyImageRotationAnimation, sequence: JArray[int32])
+method getSequence*(this: LazyImageRotationAnimation): JArray[int32] {.discardable.}
+method getWidth*(this: LazyImageRotationAnimation): int32 {.discardable.}
+method paintXY*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, y: int32)
+method paintThreedXYZ*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
+method toString*(this: LazyImageRotationAnimation): string {.discardable.}
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/animation/NullRotationAnimationFactory as NullRotationAnimationFactoryModule
+export NullRotationAnimationFactoryModule
+import org/allbinary/image/ImageCache as ImageCacheModule
+export ImageCacheModule
+import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule
+export ImageCacheFactoryModule
+import org/allbinary/math/AngleFactory as AngleFactoryModule
+export AngleFactoryModule
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule
+export CircularIndexUtilModule
 
-class LazyImageRotationAnimation(RotationAnimation):
-    SET_REAL_ANIMATION: str = "setRealAnimation"
+var LazyImageRotationAnimation_SET_REAL_ANIMATIONValue: string
+var LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = false
+proc SET_REAL_ANIMATION*(t: typedesc[LazyImageRotationAnimation]): string =
+    if not LazyImageRotationAnimation_SET_REAL_ANIMATIONSet:
+        LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = true
+        LazyImageRotationAnimation_SET_REAL_ANIMATIONValue = "setRealAnimation"
+    LazyImageRotationAnimation_SET_REAL_ANIMATIONValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.animation.IndexedAnimation import IndexedAnimation
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.media.ScaleProperties import ScaleProperties
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.layoutIndex: int = None
-        self.instanceId: int = None
-        self.animationInterfaceFactoryInterface: BaseImageAnimationFactory = None
-        self.NULL_INDEX_ANIMATION: IndexedAnimation = None
-        self.animation: IndexedAnimation = None
-        self.scaleProperties: ScaleProperties = ScaleProperties.instance
+# Java field initializers run after the base initializer
+proc initFieldsLazyImageRotationAnimation(this: LazyImageRotationAnimation) =
+    this.logUtil = LogUtil.getInstance()
     
-
-    def __init__(self, layoutIndex: int, instanceId: int, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-        from org.allbinary.animation.IndexedAnimation import IndexedAnimation
-        from org.allbinary.animation.NullRotationAnimationFactory import NullRotationAnimationFactory
-        from org.allbinary.image.ImageCache import ImageCache
-        from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        from org.allbinary.math.AngleFactory import AngleFactory
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.media.ScaleProperties import ScaleProperties
-        from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-        super().__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
-        self._init_fields()
-        self.layoutIndex = layoutIndex
-        self.instanceId = instanceId
-        self.animationInterfaceFactoryInterface = animationInterfaceFactoryInterface
-        imageCache: ImageCache = ImageCacheFactory.getInstance()
-        imageCache.add(self)
-        self.scaleProperties = scaleProperties
-        self.NULL_INDEX_ANIMATION = NullRotationAnimationFactory.getFactoryInstance().getInstance(0)
-        class ActualRotationAnimation(RotationAnimation):
-
-            def _init_fields(self) -> None:
-                self.lazyImageRotationAnimation: LazyImageRotationAnimation = None
-                self.index: int = 0
-            
-
-            def __init__(self, lazyImageRotationAnimation: LazyImageRotationAnimation) -> None:
-                from org.allbinary.math.AngleFactory import AngleFactory
-                from org.allbinary.math.AngleInfo import AngleInfo
-                from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-                super().__init__(AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), self.animationBehavior)
-                self._init_fields()
-                self.lazyImageRotationAnimation = lazyImageRotationAnimation
-            
-
-            def setFrame(self, index: int) -> None:
-                self.index = index
-            
-
-            def getFrame(self) -> int:
-                return self.index
-            
-
-            def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
-                from javax.microedition.lcdui.Graphics import Graphics
-                from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-                from org.allbinary.logic.communication.log.LogUtil import LogUtil
-                try:
-                    ImageCacheFactory.getInstance().insertFirst(self)
-                    self.lazyImageRotationAnimation.animation = self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
-                except Exception as e:
-                    logUtil: LogUtil = LogUtil.getInstance()
-                    logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-            
-
-            def paintThreedXYZ(self, graphics: Graphics, x: int, y: int, z: int) -> None:
-                from javax.microedition.lcdui.Graphics import Graphics
-                from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-                from org.allbinary.logic.communication.log.LogUtil import LogUtil
-                try:
-                    ImageCacheFactory.getInstance().insertFirst(self)
-                    self.lazyImageRotationAnimation.animation = self.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
-                except Exception as e:
-                    logUtil: LogUtil = LogUtil.getInstance()
-                    logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-        self.animation = ActualRotationAnimation(self)
     
+    
+    
+    
+    this.scaleProperties = ScaleProperties.instance
+    discard
 
-    def setRealAnimation(self) -> None:
-        from org.allbinary.animation.IndexedAnimation import IndexedAnimation
+proc initLazyImageRotationAnimation*(this: LazyImageRotationAnimation, layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior) =
+        initRotationAnimation(this, AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior)
+        this.initFieldsLazyImageRotationAnimation()
+        this.layoutIndex = layoutIndex
+        this.instanceId = instanceId
+        this.animationInterfaceFactoryInterface = animationInterfaceFactoryInterface
+        let imageCache: ImageCache = ImageCacheFactory.getInstance()
+        imageCache.add(this)
+        this.scaleProperties = scaleProperties
+        this.NULL_INDEX_ANIMATION = IndexedAnimation(JObject(NullRotationAnimationFactory.getFactoryInstance().getInstance(0)))
+        #[ Java local class: move it to its own module
+type
+    ActualRotationAnimation* = ref object of RotationAnimation
+        lazyImageRotationAnimation*: LazyImageRotationAnimation
+        index*: int32
+
+proc newActualRotationAnimation*(lazyImageRotationAnimation: LazyImageRotationAnimation): ActualRotationAnimation
+proc initActualRotationAnimation*(this: ActualRotationAnimation, lazyImageRotationAnimation: LazyImageRotationAnimation)
+method setFrame*(this: ActualRotationAnimation, index: int32)
+method getFrame*(this: ActualRotationAnimation): int32 {.discardable.}
+method paintXY*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32)
+method paintThreedXYZ*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
+
+
+# Java field initializers run after the base initializer
+proc initFieldsActualRotationAnimation(this: ActualRotationAnimation) =
+            
+            this.index = 0
+    discard
+        
+proc initActualRotationAnimation*(this: ActualRotationAnimation, lazyImageRotationAnimation: LazyImageRotationAnimation) =
+                initRotationAnimation(this, AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), this.animationBehavior)
+                this.initFieldsActualRotationAnimation()
+                this.lazyImageRotationAnimation = lazyImageRotationAnimation
+
+proc newActualRotationAnimation*(lazyImageRotationAnimation: LazyImageRotationAnimation): ActualRotationAnimation =
+    result = ActualRotationAnimation()
+    initActualRotationAnimation(result, lazyImageRotationAnimation)
+        
+method setFrame*(this: ActualRotationAnimation, index: int32) =
+                this.index = index
+        
+method getFrame*(this: ActualRotationAnimation): int32 {.discardable.} =
+                return this.index
+        
+method paintXY*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32) =
+                try:
+                    ImageCacheFactory.getInstance().insertFirst(this)
+                    this.lazyImageRotationAnimation.animation = this.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    let logUtil: LogUtil = LogUtil.getInstance()
+                    logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+        
+method paintThreedXYZ*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32) =
+                try:
+                    ImageCacheFactory.getInstance().insertFirst(this)
+                    this.lazyImageRotationAnimation.animation = this.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    let logUtil: LogUtil = LogUtil.getInstance()
+                    logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+]#
+        this.animation = newActualRotationAnimation(this)
+
+proc newLazyImageRotationAnimation*(layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior): LazyImageRotationAnimation =
+    result = LazyImageRotationAnimation()
+    initLazyImageRotationAnimation(result, layoutIndex, instanceId, scaleProperties, animationInterfaceFactoryInterface, animationBehavior)
+
+method setRealAnimation*(this: LazyImageRotationAnimation) {.base.} =
         try:
-            animation: IndexedAnimation = self.animation
-            self.animationInterfaceFactoryInterface.setInitialScale(self.scaleProperties)
-            self.animation = self.animationInterfaceFactoryInterface.getInstance(self.instanceId)
-            self.animation.setState(animation)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, LazyImageRotationAnimation.SET_REAL_ANIMATION, e)
-    
+            let animation: IndexedAnimation = this.animation
+            this.animationInterfaceFactoryInterface.setInitialScale(this.scaleProperties)
+            this.animation = IndexedAnimation(JObject(this.animationInterfaceFactoryInterface.getInstance(this.instanceId)))
+            this.animation.setState(animation)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, LazyImageRotationAnimation.SET_REAL_ANIMATION, e)
 
-    def setScale(self, scaleX: float, scaleY: float) -> None:
-        self.animation.setScale(scaleX, scaleY)
-    
+method setScale*(this: LazyImageRotationAnimation, scaleX: float32, scaleY: float32) =
+        this.animation.setScale(scaleX, scaleY)
 
-    def getAnimationBehavior(self) -> AnimationBehavior:
-        from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-        return self.animation.getAnimationBehavior()
-    
+method getAnimationBehavior*(this: LazyImageRotationAnimation): AnimationBehavior {.discardable.} =
+        return this.animation.getAnimationBehavior()
 
-    # throws Exception
-    def set(self, gl: GL) -> None:
-        from javax.microedition.khronos.opengles.GL import GL
-        self.animation.set(gl)
-    
+method set*(this: LazyImageRotationAnimation, gl: GL) =
+        this.animation.set(gl)
 
-    def setAlpha(self, alpha: int) -> None:
-        self.animation.setAlpha(alpha)
-    
+method setAlpha*(this: LazyImageRotationAnimation, alpha: int32) =
+        this.animation.setAlpha(alpha)
 
-    def setDx(self, dx: int) -> None:
-        self.animation.setDx(dx)
-    
+method setDx*(this: LazyImageRotationAnimation, dx: int32) =
+        this.animation.setDx(dx)
 
-    def setDy(self, dy: int) -> None:
-        self.animation.setDy(dy)
-    
+method setDy*(this: LazyImageRotationAnimation, dy: int32) =
+        this.animation.setDy(dy)
 
-    def setMaxScale(self, maxScaleX: float, maxScaleY: float) -> None:
-        self.animation.setMaxScale(maxScaleX, maxScaleY)
-    
+method setMaxScale*(this: LazyImageRotationAnimation, maxScaleX: float32, maxScaleY: float32) =
+        this.animation.setMaxScale(maxScaleX, maxScaleY)
 
-    def nextRotation(self) -> None:
-        rotationAnimation: RotationAnimation = (self.animation)
+method nextRotation*(this: LazyImageRotationAnimation) =
+        let rotationAnimation: RotationAnimation = (RotationAnimation(JObject(this.animation)))
         rotationAnimation.nextRotation()
-    
 
-    def previousRotation(self) -> None:
-        rotationAnimation: RotationAnimation = (self.animation)
+method previousRotation*(this: LazyImageRotationAnimation) =
+        let rotationAnimation: RotationAnimation = (RotationAnimation(JObject(this.animation)))
         rotationAnimation.previousRotation()
-    
 
-    def nextRotationX(self) -> None:
-        rotationAnimation: RotationAnimation = (self.animation)
+method nextRotationX*(this: LazyImageRotationAnimation) =
+        let rotationAnimation: RotationAnimation = (RotationAnimation(JObject(this.animation)))
         rotationAnimation.nextRotationX()
-    
 
-    def previousRotationX(self) -> None:
-        rotationAnimation: RotationAnimation = (self.animation)
+method previousRotationX*(this: LazyImageRotationAnimation) =
+        let rotationAnimation: RotationAnimation = (RotationAnimation(JObject(this.animation)))
         rotationAnimation.previousRotationX()
-    
 
-    def nextRotationZ(self) -> None:
-        rotationAnimation: RotationAnimation = (self.animation)
+method nextRotationZ*(this: LazyImageRotationAnimation) =
+        let rotationAnimation: RotationAnimation = (RotationAnimation(JObject(this.animation)))
         rotationAnimation.nextRotationZ()
-    
 
-    def previousRotationZ(self) -> None:
-        rotationAnimation: RotationAnimation = (self.animation)
+method previousRotationZ*(this: LazyImageRotationAnimation) =
+        let rotationAnimation: RotationAnimation = (RotationAnimation(JObject(this.animation)))
         rotationAnimation.previousRotationZ()
-    
 
-    def changeBasicColor(self, basicColor: BasicColor) -> None:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        self.animation.changeBasicColor(basicColor)
-    
+method changeBasicColor*(this: LazyImageRotationAnimation, basicColor: BasicColor) =
+        this.animation.changeBasicColor(basicColor)
 
-    def getBasicColorP(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return self.animation.getBasicColorP()
-    
+method getBasicColorP*(this: LazyImageRotationAnimation): BasicColor {.discardable.} =
+        return this.animation.getBasicColorP()
 
-    def getChangeBasicColor(self) -> BasicColor:
-        from org.allbinary.graphics.color.BasicColor import BasicColor
-        return self.animation.getChangeBasicColor()
-    
+method getChangeBasicColor*(this: LazyImageRotationAnimation): BasicColor {.discardable.} =
+        return this.animation.getChangeBasicColor()
 
-    def getChangeColor(self) -> int:
-        return self.animation.getChangeColor()
-    
+method getChangeColor*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getChangeColor()
 
-    def getColor(self) -> int:
-        return self.animation.getColor()
-    
+method getColor*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getColor()
 
-    def getDx(self) -> int:
-        return self.animation.getDx()
-    
+method getDx*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getDx()
 
-    def getDy(self) -> int:
-        return self.animation.getDy()
-    
+method getDy*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getDy()
 
-    def isThreed(self) -> bool:
-        return self.animation.isThreed()
-    
+method isThreed*(this: LazyImageRotationAnimation): bool {.discardable.} =
+        return this.animation.isThreed()
 
-    # throws Exception
-    def nextFrame(self) -> None:
-        self.animation.nextFrame()
-    
+method nextFrame*(this: LazyImageRotationAnimation) =
+        this.animation.nextFrame()
 
-    def reset(self) -> None:
-        self.animation.reset()
-    
+method reset*(this: LazyImageRotationAnimation) =
+        this.animation.reset()
 
-    def setFrame(self, index: int) -> None:
-        self.animation.setFrame(index)
-    
+method setFrame*(this: LazyImageRotationAnimation, index: int32) =
+        this.animation.setFrame(index)
 
-    def getFrame(self) -> int:
-        return self.animation.getFrame()
-    
+method getFrame*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getFrame()
 
-    # throws Exception
-    def getAnimationSize(self) -> int:
-        return self.animation.getAnimationSize()
-    
+method getAnimationSize*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getAnimationSize()
 
-    def getSize(self) -> int:
-        return self.animation.getSize()
-    
+method getSize*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getSize()
 
-    def previousFrame(self) -> None:
-        self.animation.previousFrame()
-    
+method previousFrame*(this: LazyImageRotationAnimation) =
+        this.animation.previousFrame()
 
-    def isLastFrame(self) -> bool:
-        return self.animation.isLastFrame()
-    
+method isLastFrame*(this: LazyImageRotationAnimation): bool {.discardable.} =
+        return this.animation.isLastFrame()
 
-    def setSequence(self, sequence: list[int]) -> None:
-        self.animation.setSequence(sequence)
-    
+method setSequence*(this: LazyImageRotationAnimation, sequence: JArray[int32]) =
+        this.animation.setSequence(sequence)
 
-    def getSequence(self) -> list[int]:
-        return self.animation.getSequence()
-    
+method getSequence*(this: LazyImageRotationAnimation): JArray[int32] {.discardable.} =
+        return this.animation.getSequence()
 
-    def getWidth(self) -> int:
-        return self.animation.getWidth()
-    
+method getWidth*(this: LazyImageRotationAnimation): int32 {.discardable.} =
+        return this.animation.getWidth()
 
-    def paintXY(self, graphics: Graphics, x: int, y: int) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
+method paintXY*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, y: int32) =
         try:
-            self.animation.paintXY(graphics, x, y)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-    
+            this.animation.paintXY(graphics, x, y)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
 
-    def paintThreedXYZ(self, graphics: Graphics, x: int, y: int, z: int) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
+method paintThreedXYZ*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32) =
         try:
-            self.animation.paintThreedXYZ(graphics, x, y, z)
-        except Exception as e:
-            self.logUtil.put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-    
+            this.animation.paintThreedXYZ(graphics, x, y, z)
+        except CatchableError as jcaught:
+            let e = jToException(jcaught)
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
 
-    def toString(self) -> str:
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        commonSeps: CommonSeps = CommonSeps.getInstance()
-        image: Image = self.animationInterfaceFactoryInterface.getImage()
-        return str(StringMaker().append(str(super())).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(int(image.getWidth())).append(commonSeps.SPACE).appendint(int(image.getHeight())))
+method toString*(this: LazyImageRotationAnimation): string {.discardable.} =
+        let commonSeps: CommonSeps = CommonSeps.getInstance()
+        let image: Image = this.animationInterfaceFactoryInterface.getImage()
+        return newStringMaker().append(procCall RotationAnimation(this).toString()).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(int32(image.getWidth())).append(commonSeps.SPACE).appendint(image.getHeight()).toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-# from javax.microedition.khronos.opengles.GL import GL
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.animation.AnimationBehavior import AnimationBehavior
-# from org.allbinary.animation.IndexedAnimation import IndexedAnimation
-# from org.allbinary.animation.NullRotationAnimationFactory import NullRotationAnimationFactory
-# from org.allbinary.graphics.color.BasicColor import BasicColor
-# from org.allbinary.image.ImageCache import ImageCache
-# from org.allbinary.image.ImageCacheFactory import ImageCacheFactory
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.math.AngleFactory import AngleFactory
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.ScaleProperties import ScaleProperties
-# from org.allbinary.util.CircularIndexUtil import CircularIndexUtil
-
+when declared(newLazyImageRotationAnimationHook5):
+    newLazyImageRotationAnimationHook5 = proc (layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior): RotationAnimation = newLazyImageRotationAnimation(layoutIndex, instanceId, scaleProperties, animationInterfaceFactoryInterface, animationBehavior)
 

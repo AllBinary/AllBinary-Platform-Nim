@@ -1,36 +1,53 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2006 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2006 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geological.resources
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/game/layer/geological/resources/GeologicalResource as GeologicalResourceModule
+export GeologicalResourceModule
 
-from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+type
+    GeologicalGeographicMapCellPosition* = ref object of GeographicMapCellPosition
+        geologicalResource*: GeologicalResource
+
+proc newGeologicalGeographicMapCellPosition*(column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32, geologicalResource: GeologicalResource): GeologicalGeographicMapCellPosition
+proc initGeologicalGeographicMapCellPosition*(this: GeologicalGeographicMapCellPosition, column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32, geologicalResource: GeologicalResource)
+method getGeologicalResource*(this: GeologicalGeographicMapCellPosition): GeologicalResource {.base, discardable.}
 
 
-class GeologicalGeographicMapCellPosition(GeographicMapCellPosition):
-
-    def _init_fields(self) -> None:
-        self.geologicalResource: GeologicalResource = None
+# Java field initializers run after the base initializer
+proc initFieldsGeologicalGeographicMapCellPosition(this: GeologicalGeographicMapCellPosition) =
     
+    discard
 
-    def __init__(self, column: int, row: int, columns: int, rows: int, width: int, height: int, geologicalResource: GeologicalResource) -> None:
-        super().__init__(column, row, columns, rows, width, height)
-        self._init_fields()
-        self.geologicalResource = geologicalResource
-    
+proc initGeologicalGeographicMapCellPosition*(this: GeologicalGeographicMapCellPosition, column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32, geologicalResource: GeologicalResource) =
+        initGeographicMapCellPosition(this, column, row, columns, rows, width, height)
+        this.initFieldsGeologicalGeographicMapCellPosition()
+        this.geologicalResource = geologicalResource
 
-    def getGeologicalResource(self) -> GeologicalResource:
-        return self.geologicalResource
+proc newGeologicalGeographicMapCellPosition*(column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32, geologicalResource: GeologicalResource): GeologicalGeographicMapCellPosition =
+    result = GeologicalGeographicMapCellPosition()
+    initGeologicalGeographicMapCellPosition(result, column, row, columns, rows, width, height, geologicalResource)
 
+method getGeologicalResource*(this: GeologicalGeographicMapCellPosition): GeologicalResource {.base, discardable.} =
+        return this.geologicalResource
+
+when declared(newGeologicalGeographicMapCellPositionHook7):
+    newGeologicalGeographicMapCellPositionHook7 = proc (column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32, geologicalResource: GeologicalResource): GeographicMapCellPosition = newGeologicalGeographicMapCellPosition(column, row, columns, rows, width, height, geologicalResource)
 

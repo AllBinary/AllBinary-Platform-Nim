@@ -1,52 +1,67 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
 
-from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
+type
+    RTSLayerEvent* = ref object of AllBinaryEventObject
+        rtsLayer*: PathFindingLayerInterface
+
+proc newRTSLayerEvent*(rtsLayer: PathFindingLayerInterface): RTSLayerEvent
+proc initRTSLayerEvent*(this: RTSLayerEvent, rtsLayer: PathFindingLayerInterface)
+method toString*(this: RTSLayerEvent): string {.discardable.}
+method getRtsLayer*(this: RTSLayerEvent): PathFindingLayerInterface {.base, discardable.}
+method setRtsLayer*(this: RTSLayerEvent, rtsLayer: PathFindingLayerInterface) {.base.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
 
 
-class RTSLayerEvent(AllBinaryEventObject):
+# Java field initializers run after the base initializer
+proc initFieldsRTSLayerEvent(this: RTSLayerEvent) =
+    this.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
+    discard
 
-    def _init_fields(self) -> None:
-        self.rtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    
+proc initRTSLayerEvent*(this: RTSLayerEvent, rtsLayer: PathFindingLayerInterface) =
+        initAllBinaryEventObject(this, rtsLayer)
+        this.initFieldsRTSLayerEvent()
 
-    def __init__(self, rtsLayer: PathFindingLayerInterface) -> None:
-        super().__init__(rtsLayer)
-        self._init_fields()
-    
+proc newRTSLayerEvent*(rtsLayer: PathFindingLayerInterface): RTSLayerEvent =
+    result = RTSLayerEvent()
+    initRTSLayerEvent(result, rtsLayer)
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        stringBuffer: StringMaker = StringMaker()
+method toString*(this: RTSLayerEvent): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append("RTSLayerEvent: \n")
         stringBuffer.append("RTSLayer: ")
-        stringBuffer.append(str(self.getRtsLayer()))
-        return str(stringBuffer)
+        stringBuffer.append(this.getRtsLayer().toString())
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-    
+method getRtsLayer*(this: RTSLayerEvent): PathFindingLayerInterface {.base, discardable.} =
+        return this.rtsLayer
 
-    def getRtsLayer(self) -> PathFindingLayerInterface:
-        return self.rtsLayer
-    
+method setRtsLayer*(this: RTSLayerEvent, rtsLayer: PathFindingLayerInterface) {.base.} =
+        this.rtsLayer = rtsLayer
 
-    def setRtsLayer(self, rtsLayer: PathFindingLayerInterface) -> None:
-        self.rtsLayer = rtsLayer
-# from org.allbinary.logic.string.StringMaker import StringMaker
-from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-
+when declared(newRTSLayerEventHook1):
+    newRTSLayerEventHook1 = proc (rtsLayer: PathFindingLayerInterface): AllBinaryEventObject = newRTSLayerEvent(rtsLayer)
 

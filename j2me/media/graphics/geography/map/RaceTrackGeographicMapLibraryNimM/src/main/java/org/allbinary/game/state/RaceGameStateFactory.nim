@@ -1,48 +1,65 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.state
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/state/GameState as GameStateModule
+export GameStateModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    RaceGameStateFactory* = ref object of JObject
+        START_GAME_STATE*: GameState
+        YELLOW_LIGHT_GAME_STATE*: GameState
+        RED_LIGHT_GAME_STATE*: GameState
 
+proc newRaceGameStateFactory*(): RaceGameStateFactory
+proc getInstance*(t: typedesc[RaceGameStateFactory]): RaceGameStateFactory {.discardable.}
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/game/state/GameStateFactory as GameStateFactoryModule
+export GameStateFactoryModule
 
-class RaceGameStateFactory:
-    instance: object = None
+var RaceGameStateFactory_instanceValue: JObject
+var RaceGameStateFactory_instanceSet = false
+proc instance*(t: typedesc[RaceGameStateFactory]): JObject =
+    if not RaceGameStateFactory_instanceSet:
+        RaceGameStateFactory_instanceSet = true
+        RaceGameStateFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+    RaceGameStateFactory_instanceValue
+proc `instance=`*(t: typedesc[RaceGameStateFactory], value: JObject) =
+    RaceGameStateFactory_instanceSet = true
+    RaceGameStateFactory_instanceValue = value
 
-    def _init_fields(self) -> None:
-        self.START_GAME_STATE: GameState = GameStateFactory.getInstance().createGameState("START_GAME_STATE")
-        self.YELLOW_LIGHT_GAME_STATE: GameState = GameStateFactory.getInstance().createGameState("YELLOW_LIGHT_GAME_STATE")
-        self.RED_LIGHT_GAME_STATE: GameState = GameStateFactory.getInstance().createGameState("RED_LIGHT_GAME_STATE")
+# Java field initializers run after the base initializer
+proc initFieldsRaceGameStateFactory(this: RaceGameStateFactory) =
+    this.START_GAME_STATE = GameStateFactory.getInstance().createGameState("START_GAME_STATE")
+    this.YELLOW_LIGHT_GAME_STATE = GameStateFactory.getInstance().createGameState("YELLOW_LIGHT_GAME_STATE")
+    this.RED_LIGHT_GAME_STATE = GameStateFactory.getInstance().createGameState("RED_LIGHT_GAME_STATE")
+    discard
 
-    def __init__(self) -> None:
-        self._init_fields()
-    
+proc initRaceGameStateFactory*(this: RaceGameStateFactory) =
+    this.initFieldsRaceGameStateFactory()
 
-    @staticmethod
-    def getInstance() -> RaceGameStateFactory:
-        from org.allbinary.logic.NullUtil import NullUtil
+proc newRaceGameStateFactory*(): RaceGameStateFactory =
+    result = RaceGameStateFactory()
+    initRaceGameStateFactory(result)
+
+proc getInstance*(t: typedesc[RaceGameStateFactory]): RaceGameStateFactory {.discardable.} =
         if RaceGameStateFactory.instance == NullUtil.getInstance().NULL_OBJECT:
-            RaceGameStateFactory.instance = RaceGameStateFactory()
-        return RaceGameStateFactory.instance
-# from org.allbinary.logic.NullUtil import NullUtil
-from org.allbinary.game.state.GameStateFactory import GameStateFactory
-
-
-def _RaceGameStateFactory_instance() -> object:
-    from org.allbinary.logic.NullUtil import NullUtil
-    return NullUtil.getInstance().NULL_OBJECT
-
-lazy_static(RaceGameStateFactory, "instance", _RaceGameStateFactory_instance)
+            RaceGameStateFactory.instance = newRaceGameStateFactory()
+        return RaceGameStateFactory(JObject(RaceGameStateFactory.instance))
 

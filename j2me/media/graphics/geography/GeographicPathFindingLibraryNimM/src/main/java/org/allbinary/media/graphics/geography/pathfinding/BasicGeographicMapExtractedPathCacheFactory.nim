@@ -1,58 +1,73 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/logic/util/cache/BaseBasicArrayListCache as BaseBasicArrayListCacheModule
+export BaseBasicArrayListCacheModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.cache.BaseBasicArrayListCache import BaseBasicArrayListCache
+type
+    BasicGeographicMapExtractedPathCacheFactory* = ref object of BaseBasicArrayListCache
+        maxConcurrentPaths*: int32
+        maxPaths*: int32
 
+proc newBasicGeographicMapExtractedPathCacheFactory*(): BasicGeographicMapExtractedPathCacheFactory
+proc initBasicGeographicMapExtractedPathCacheFactory*(this: BasicGeographicMapExtractedPathCacheFactory)
+proc getInstance*(t: typedesc[BasicGeographicMapExtractedPathCacheFactory]): BasicGeographicMapExtractedPathCacheFactory {.discardable.}
+method init*(this: BasicGeographicMapExtractedPathCacheFactory, maxConcurrentPaths: int32, maxPaths: int32) {.base.}
+method getPath*(this: BasicGeographicMapExtractedPathCacheFactory): BasicArrayList {.base, discardable.}
+method release*(this: BasicGeographicMapExtractedPathCacheFactory, list: BasicArrayList) {.base.}
+import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
+export BasicArrayListSModule
 
-class BasicGeographicMapExtractedPathCacheFactory(BaseBasicArrayListCache):
-    instance: BasicGeographicMapExtractedPathCacheFactory = None
+var BasicGeographicMapExtractedPathCacheFactory_instanceValue: BasicGeographicMapExtractedPathCacheFactory
+var BasicGeographicMapExtractedPathCacheFactory_instanceSet = false
+proc instance*(t: typedesc[BasicGeographicMapExtractedPathCacheFactory]): BasicGeographicMapExtractedPathCacheFactory =
+    if not BasicGeographicMapExtractedPathCacheFactory_instanceSet:
+        BasicGeographicMapExtractedPathCacheFactory_instanceSet = true
+        BasicGeographicMapExtractedPathCacheFactory_instanceValue = newBasicGeographicMapExtractedPathCacheFactory()
+    BasicGeographicMapExtractedPathCacheFactory_instanceValue
 
-    def _init_fields(self) -> None:
-        self.maxConcurrentPaths: int = 0
-        self.maxPaths: int = 0
-    
+# Java field initializers run after the base initializer
+proc initFieldsBasicGeographicMapExtractedPathCacheFactory(this: BasicGeographicMapExtractedPathCacheFactory) =
+    this.maxConcurrentPaths = 0
+    this.maxPaths = 0
+    discard
 
-    @staticmethod
-    def getInstance() -> BasicGeographicMapExtractedPathCacheFactory:
+proc getInstance*(t: typedesc[BasicGeographicMapExtractedPathCacheFactory]): BasicGeographicMapExtractedPathCacheFactory {.discardable.} =
         return BasicGeographicMapExtractedPathCacheFactory.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initBasicGeographicMapExtractedPathCacheFactory*(this: BasicGeographicMapExtractedPathCacheFactory) =
+        initBaseBasicArrayListCache(this)
+        this.initFieldsBasicGeographicMapExtractedPathCacheFactory()
+        discard
 
-    def init(self, maxConcurrentPaths: int, maxPaths: int) -> None:
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        if maxConcurrentPaths != self.maxConcurrentPaths:
-            for index in range(maxConcurrentPaths, self.maxConcurrentPaths - 1, -1):
-                self.list_.add(BasicArrayListS(maxPaths))
-            self.maxConcurrentPaths = maxConcurrentPaths
-        self.maxPaths = maxPaths
-    
+proc newBasicGeographicMapExtractedPathCacheFactory*(): BasicGeographicMapExtractedPathCacheFactory =
+    result = BasicGeographicMapExtractedPathCacheFactory()
+    initBasicGeographicMapExtractedPathCacheFactory(result)
 
-    def getPath(self) -> BasicArrayList:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListS import BasicArrayListS
-        if self.list_.size() > 0:
-            return self.list_.removeAt(0)
+method init*(this: BasicGeographicMapExtractedPathCacheFactory, maxConcurrentPaths: int32, maxPaths: int32) {.base.} =
+        if maxConcurrentPaths != this.maxConcurrentPaths:
+            block:
+                var index: int32 = maxConcurrentPaths
+                while index >= this.maxConcurrentPaths:
+                    defer: index = index -% 1
+                    this.list.add(newBasicArrayListS(maxPaths))
+            this.maxConcurrentPaths = maxConcurrentPaths
+        this.maxPaths = maxPaths
+
+method getPath*(this: BasicGeographicMapExtractedPathCacheFactory): BasicArrayList {.base, discardable.} =
+        if this.list.size() > 0:
+            return BasicArrayList(JObject(this.list.removeAt(0)))
         else:
-            return BasicArrayListS(self.maxPaths)
-    
+            return newBasicArrayListS(this.maxPaths)
 
-    def release(self, list_: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        list_.clear()
-        self.list_.add(list_)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListS import BasicArrayListS
+method release*(this: BasicGeographicMapExtractedPathCacheFactory, list: BasicArrayList) {.base.} =
+        list.clear()
+        this.list.add(list)
 
-
-def _BasicGeographicMapExtractedPathCacheFactory_instance() -> object:
-    return BasicGeographicMapExtractedPathCacheFactory()
-
-lazy_static(BasicGeographicMapExtractedPathCacheFactory, "instance", _BasicGeographicMapExtractedPathCacheFactory_instance)
+when declared(newBasicGeographicMapExtractedPathCacheFactoryHook0):
+    newBasicGeographicMapExtractedPathCacheFactoryHook0 = proc (): BaseBasicArrayListCache = newBasicGeographicMapExtractedPathCacheFactory()
 

@@ -1,69 +1,78 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2006 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2006 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase as PathFindingNodeCostInfoFactoryBaseModule
+export PathFindingNodeCostInfoFactoryBaseModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo as PathFindingNodeCostInfoModule
+export PathFindingNodeCostInfoModule
 
-from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
+type
+    PathFindingNodeCostInfoFactory* = ref object of PathFindingNodeCostInfoFactoryBase
+        pathFindingNodeCostInfoAdjacencyList*: JArray[JArray[PathFindingNodeCostInfo]]
+
+proc newPathFindingNodeCostInfoFactory*(max: int32): PathFindingNodeCostInfoFactory
+proc initPathFindingNodeCostInfoFactory*(this: PathFindingNodeCostInfoFactory, max: int32)
+method create*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64)
+method getInstance*(this: PathFindingNodeCostInfoFactory, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64): PathFindingNodeCostInfo {.base, discardable.}
+method getInstance*(this: PathFindingNodeCostInfoFactory, goingToFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): PathFindingNodeCostInfo {.base, discardable.}
+method getTotalCost*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.}
 
 
-class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
-
-    def _init_fields(self) -> None:
-        self.pathFindingNodeCostInfoAdjacencyList: list[list[PathFindingNodeCostInfo]] = None
+# Java field initializers run after the base initializer
+proc initFieldsPathFindingNodeCostInfoFactory(this: PathFindingNodeCostInfoFactory) =
     
+    discard
 
-    def __init__(self, max: int) -> None:
-        super().__init__()
-        self._init_fields()
-        self.pathFindingNodeCostInfoAdjacencyList = [[None] * (max) for _ in range(max)]
-    
+proc initPathFindingNodeCostInfoFactory*(this: PathFindingNodeCostInfoFactory, max: int32) =
+        initPathFindingNodeCostInfoFactoryBase(this)
+        this.initFieldsPathFindingNodeCostInfoFactory()
+        this.pathFindingNodeCostInfoAdjacencyList = newJArrayOf[JArray[PathFindingNodeCostInfo]](max, proc (): JArray[PathFindingNodeCostInfo] = newJArray[PathFindingNodeCostInfo](max, default(PathFindingNodeCostInfo)))
 
-    # throws Exception
-    def create(self, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int, costToEnd: int) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-    
+proc newPathFindingNodeCostInfoFactory*(max: int32): PathFindingNodeCostInfoFactory =
+    result = PathFindingNodeCostInfoFactory()
+    initPathFindingNodeCostInfoFactory(result, max)
 
-    # throws Exception
-    def getInstance(self, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int, costToEnd: int) -> PathFindingNodeCostInfo:
-        from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfo import PathFindingNodeCostInfo
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pathFindingNodeCostInfo: PathFindingNodeCostInfo = self.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition)
-        if pathFindingNodeCostInfo is None:
-            pathFindingNodeCostInfo = PathFindingNodeCostInfo(costFromStart, costToEnd)
+method create*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64) =
+        this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
+
+method getInstance*(this: PathFindingNodeCostInfoFactory, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64): PathFindingNodeCostInfo {.base, discardable.} =
+        var pathFindingNodeCostInfo: PathFindingNodeCostInfo = this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition)
+        if (jIsNil(pathFindingNodeCostInfo)):
+            pathFindingNodeCostInfo = newPathFindingNodeCostInfo(costFromStart, costToEnd)
             pathFindingNodeCostInfo.setCalculatedTotalCost()
-            self.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo
+            this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo
         else:
             pathFindingNodeCostInfo.setCostFromStart(costFromStart)
             pathFindingNodeCostInfo.setCostToEnd(costToEnd)
             pathFindingNodeCostInfo.setCalculatedTotalCost()
         return pathFindingNodeCostInfo
-    
 
-    # Java overloaded method: Python keeps the last definition
-    def getInstance(self, goingToFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition) -> PathFindingNodeCostInfo:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToFromGeographicMapCellPosition.getId()]
-    
+method getInstance*(this: PathFindingNodeCostInfoFactory, goingToFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): PathFindingNodeCostInfo {.base, discardable.} =
+        return this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToFromGeographicMapCellPosition.getId()]
 
-    def getTotalCost(self, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition) -> int:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        return self.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
+method getTotalCost*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.} =
+        return this.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP
 
+when declared(newPathFindingNodeCostInfoFactoryHook1):
+    newPathFindingNodeCostInfoFactoryHook1 = proc (max: int32): PathFindingNodeCostInfoFactoryBase = newPathFindingNodeCostInfoFactory(max)
 

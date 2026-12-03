@@ -1,38 +1,48 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    ModelViewProjection* = ref object of JObject
 
+proc newModelViewProjection*(): ModelViewProjection
+proc getInstance*(t: typedesc[ModelViewProjection]): ModelViewProjection {.discardable.}
+method get*(this: ModelViewProjection): JArray[float32] {.base, discardable.}
 
-class ModelViewProjection:
-    instance: ModelViewProjection = None
-    
+var ModelViewProjection_instanceValue: ModelViewProjection
+var ModelViewProjection_instanceSet = false
+proc instance*(t: typedesc[ModelViewProjection]): ModelViewProjection =
+    if not ModelViewProjection_instanceSet:
+        ModelViewProjection_instanceSet = true
+        ModelViewProjection_instanceValue = newModelViewProjection()
+    ModelViewProjection_instanceValue
 
-    @staticmethod
-    def getInstance() -> ModelViewProjection:
+proc initModelViewProjection*(this: ModelViewProjection) =
+    discard
+
+proc newModelViewProjection*(): ModelViewProjection =
+    result = ModelViewProjection()
+    initModelViewProjection(result)
+
+proc getInstance*(t: typedesc[ModelViewProjection]): ModelViewProjection {.discardable.} =
         return ModelViewProjection.instance
-    
 
-    def get(self) -> list[float]:
-        return None
-
-
-def _ModelViewProjection_instance() -> object:
-    return ModelViewProjection()
-
-lazy_static(ModelViewProjection, "instance", _ModelViewProjection_instance)
+method get*(this: ModelViewProjection): JArray[float32] {.base, discardable.} =
+        return nil
 

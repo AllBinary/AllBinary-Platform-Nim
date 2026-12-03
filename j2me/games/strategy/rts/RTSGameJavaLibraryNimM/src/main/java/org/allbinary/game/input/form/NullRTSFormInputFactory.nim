@@ -1,37 +1,48 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/form/RTSFormInput as RTSFormInputModule
+export RTSFormInputModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    NullRTSFormInputFactory* = ref object of JObject
 
+proc newNullRTSFormInputFactory*(): NullRTSFormInputFactory
+proc getInstance*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput {.discardable.}
+import org/allbinary/game/identification/BasicGroupFactory as BasicGroupFactoryModule
+export BasicGroupFactoryModule
 
-class NullRTSFormInputFactory:
-    SINGLETON: RTSFormInput = None
-    
+var NullRTSFormInputFactory_SINGLETONValue: RTSFormInput
+var NullRTSFormInputFactory_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput =
+    if not NullRTSFormInputFactory_SINGLETONSet:
+        NullRTSFormInputFactory_SINGLETONSet = true
+        NullRTSFormInputFactory_SINGLETONValue = newRTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY)
+    NullRTSFormInputFactory_SINGLETONValue
 
-    @staticmethod
-    def getInstance() -> RTSFormInput:
+proc initNullRTSFormInputFactory*(this: NullRTSFormInputFactory) =
+    discard
+
+proc newNullRTSFormInputFactory*(): NullRTSFormInputFactory =
+    result = NullRTSFormInputFactory()
+    initNullRTSFormInputFactory(result)
+
+proc getInstance*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput {.discardable.} =
         return NullRTSFormInputFactory.SINGLETON
-# from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
-
-
-def _NullRTSFormInputFactory_SINGLETON() -> object:
-    from org.allbinary.game.input.form.RTSFormInput import RTSFormInput
-    from org.allbinary.game.identification.BasicGroupFactory import BasicGroupFactory
-    return RTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY)
-
-lazy_static(NullRTSFormInputFactory, "SINGLETON", _NullRTSFormInputFactory_SINGLETON)
 

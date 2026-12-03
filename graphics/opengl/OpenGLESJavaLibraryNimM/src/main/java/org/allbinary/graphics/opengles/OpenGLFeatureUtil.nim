@@ -1,53 +1,65 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    OpenGLFeatureUtil* = ref object of JObject
+        anyThreed*: bool
 
+proc newOpenGLFeatureUtil*(): OpenGLFeatureUtil
+proc initOpenGLFeatureUtil*(this: OpenGLFeatureUtil)
+proc getInstance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil {.discardable.}
+method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.}
+import org/allbinary/game/configuration/feature/Features as FeaturesModule
+export FeaturesModule
+import org/allbinary/graphics/opengles/OpenGLConfiguration as OpenGLConfigurationModule
+export OpenGLConfigurationModule
+import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
+export OpenGLFeatureFactoryModule
 
-class OpenGLFeatureUtil:
-    instance: OpenGLFeatureUtil = None
+var OpenGLFeatureUtil_instanceValue: OpenGLFeatureUtil
+var OpenGLFeatureUtil_instanceSet = false
+proc instance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil =
+    if not OpenGLFeatureUtil_instanceSet:
+        OpenGLFeatureUtil_instanceSet = true
+        OpenGLFeatureUtil_instanceValue = newOpenGLFeatureUtil()
+    OpenGLFeatureUtil_instanceValue
 
-    def _init_fields(self) -> None:
-        self.anyThreed: bool = None
+# Java field initializers run after the base initializer
+proc initFieldsOpenGLFeatureUtil(this: OpenGLFeatureUtil) =
     
+    discard
 
-    @staticmethod
-    def getInstance() -> OpenGLFeatureUtil:
+proc getInstance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil {.discardable.} =
         return OpenGLFeatureUtil.instance
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.graphics.opengles.OpenGLConfiguration import OpenGLConfiguration
-        from org.allbinary.graphics.opengles.OpenGLFeatureFactory import OpenGLFeatureFactory
-        from org.allbinary.game.configuration.feature.Features import Features
-        self._init_fields()
-        openGLConfiguration: OpenGLConfiguration = OpenGLConfiguration.getInstance()
-        features: Features = Features.getInstance()
-        openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        self.anyThreed = openGLConfiguration.isOpenGL() and (features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) or features.isFeature(openGLFeatureFactory.OPENGL_3D))
-    
+proc initOpenGLFeatureUtil*(this: OpenGLFeatureUtil) =
+        this.initFieldsOpenGLFeatureUtil()
+        let openGLConfiguration: OpenGLConfiguration = OpenGLConfiguration.getInstance()
+        let features: Features = Features.getInstance()
+        let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
+        this.anyThreed = openGLConfiguration.isOpenGL() and (features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) or features.isFeature(openGLFeatureFactory.OPENGL_3D))
 
-    def isAnyThreed(self) -> bool:
-        return self.anyThreed
-# from org.allbinary.game.configuration.feature.Features import Features
+proc newOpenGLFeatureUtil*(): OpenGLFeatureUtil =
+    result = OpenGLFeatureUtil()
+    initOpenGLFeatureUtil(result)
 
-
-def _OpenGLFeatureUtil_instance() -> object:
-    return OpenGLFeatureUtil()
-
-lazy_static(OpenGLFeatureUtil, "instance", _OpenGLFeatureUtil_instance)
+method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.} =
+        return this.anyThreed
 

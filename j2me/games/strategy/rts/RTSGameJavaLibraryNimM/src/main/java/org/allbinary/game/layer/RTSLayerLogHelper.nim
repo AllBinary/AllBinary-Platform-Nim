@@ -1,111 +1,120 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/math/AngleInfo as AngleInfoModule
+export AngleInfoModule
+import org/allbinary/math/NamedAngle as NamedAngleModule
+export NamedAngleModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellHistory as GeographicMapCellHistoryModule
+export GeographicMapCellHistoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule
+export PathFindingLayerInterfaceModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    RTSLayerLogHelper* = ref object of JObject
 
+proc newRTSLayerLogHelper*(): RTSLayerLogHelper
+proc getInstance*(t: typedesc[RTSLayerLogHelper]): RTSLayerLogHelper {.discardable.}
+method setClosestGeographicMapCellHistory*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) {.base.}
+method trackTo*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, dx: int32, dy: int32, reason: string) {.base.}
+method turnTo*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int32, dy: int32, angleInfo: AngleInfo, angle: int32, movementAngle: NamedAngle, evading: bool, targetAngle: int32) {.base.}
+method doneMoving*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method closeEnough*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method movingLeft*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method movingRight*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method movingUp*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method movingDown*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method currentMoveEnded*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method evade*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method rotateLeft*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method rotateRight*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method handle*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, movementAngle: NamedAngle) {.base.}
+method noRotation*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
+method notOnPath*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList) {.base.}
 
-class RTSLayerLogHelper:
-    instance: RTSLayerLogHelper = None
-    
+var RTSLayerLogHelper_instanceValue: RTSLayerLogHelper
+var RTSLayerLogHelper_instanceSet = false
+proc instance*(t: typedesc[RTSLayerLogHelper]): RTSLayerLogHelper =
+    if not RTSLayerLogHelper_instanceSet:
+        RTSLayerLogHelper_instanceSet = true
+        RTSLayerLogHelper_instanceValue = newRTSLayerLogHelper()
+    RTSLayerLogHelper_instanceValue
 
-    @staticmethod
-    def getInstance() -> RTSLayerLogHelper:
+proc initRTSLayerLogHelper*(this: RTSLayerLogHelper) =
+    discard
+
+proc newRTSLayerLogHelper*(): RTSLayerLogHelper =
+    result = RTSLayerLogHelper()
+    initRTSLayerLogHelper(result)
+
+proc getInstance*(t: typedesc[RTSLayerLogHelper]): RTSLayerLogHelper {.discardable.} =
         return RTSLayerLogHelper.instance
-    
 
-    def setClosestGeographicMapCellHistory(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-    
+method setClosestGeographicMapCellHistory*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, pathsList: BasicArrayList) {.base.} =
+        discard
 
-    def trackTo(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, dx: int, dy: int, reason: str) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
+method trackTo*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, dx: int32, dy: int32, reason: string) {.base.} =
+        discard
 
-    def turnTo(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int, dy: int, angleInfo: AngleInfo, angle: int, movementAngle: NamedAngle, evading: bool, targetAngle: int) -> None:
-        from org.allbinary.math.AngleInfo import AngleInfo
-        from org.allbinary.math.NamedAngle import NamedAngle
-        pass
-    
+method turnTo*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, dx: int32, dy: int32, angleInfo: AngleInfo, angle: int32, movementAngle: NamedAngle, evading: bool, targetAngle: int32) {.base.} =
+        discard
 
-    def doneMoving(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method doneMoving*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def closeEnough(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method closeEnough*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def movingLeft(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method movingLeft*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def movingRight(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method movingRight*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def movingUp(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method movingUp*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def movingDown(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method movingDown*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def currentMoveEnded(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method currentMoveEnded*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def evade(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method evade*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def rotateLeft(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method rotateLeft*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def rotateRight(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method rotateRight*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def handle(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, movementAngle: NamedAngle) -> None:
-        from org.allbinary.math.NamedAngle import NamedAngle
-        pass
-    
+method handle*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, movementAngle: NamedAngle) {.base.} =
+        discard
 
-    def noRotation(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) -> None:
-        pass
-    
+method noRotation*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.} =
+        discard
 
-    def notOnPath(self, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        pass
-# from org.allbinary.math.AngleInfo import AngleInfo
-# from org.allbinary.math.NamedAngle import NamedAngle
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellHistory import GeographicMapCellHistory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-
-
-def _RTSLayerLogHelper_instance() -> object:
-    return RTSLayerLogHelper()
-
-lazy_static(RTSLayerLogHelper, "instance", _RTSLayerLogHelper_instance)
+method notOnPath*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList) {.base.} =
+        discard
 

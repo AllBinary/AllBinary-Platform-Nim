@@ -1,124 +1,137 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.event
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/util/BasicArrayList as BasicArrayListModule
+export BasicArrayListModule
+import org/allbinary/game/layer/geographic/map/MiniMapLayer as MiniMapLayerModule
+export MiniMapLayerModule
+import org/allbinary/logic/util/event/AllBinaryEventObject as AllBinaryEventObjectModule
+export AllBinaryEventObjectModule
+import org/allbinary/logic/util/event/EventListenerInterface as EventListenerInterfaceModule
+export EventListenerInterfaceModule
+import org/allbinary/logic/util/event/handler/BasicEventHandler as BasicEventHandlerModule
+export BasicEventHandlerModule
 
-import threading
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.logic.util.event.handler.BasicEventHandler import BasicEventHandler
+type
+    GeographicMapCellPositionEventHandler* = ref object of BasicEventHandler
+        list*: BasicArrayList
 
+proc newGeographicMapCellPositionEventHandler*(): GeographicMapCellPositionEventHandler
+proc initGeographicMapCellPositionEventHandler*(this: GeographicMapCellPositionEventHandler)
+proc getInstance*(t: typedesc[GeographicMapCellPositionEventHandler]): GeographicMapCellPositionEventHandler {.discardable.}
+method addListener*(this: GeographicMapCellPositionEventHandler, miniMapLayer: MiniMapLayer) {.base.}
+method removeAllListeners*(this: GeographicMapCellPositionEventHandler)
+method removeListener*(this: GeographicMapCellPositionEventHandler, eventListenerInterface: EventListenerInterface)
+method fireEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject)
+method fireRemoveEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject) {.base.}
+method process*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
+export BasicArrayListDModule
+import org/allbinary/logic/util/event/EventStrings as EventStringsModule
+export EventStringsModule
+import org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent as GeographicMapCellPositionEventModule
+export GeographicMapCellPositionEventModule
+import org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface as GeographicMapCellPositionEventListenerInterfaceModule
+export GeographicMapCellPositionEventListenerInterfaceModule
 
-class GeographicMapCellPositionEventHandler(BasicEventHandler):
-    instance: GeographicMapCellPositionEventHandler = None
-    _lock = threading.RLock()
+var GeographicMapCellPositionEventHandler_instanceValue: GeographicMapCellPositionEventHandler
+var GeographicMapCellPositionEventHandler_instanceSet = false
+proc instance*(t: typedesc[GeographicMapCellPositionEventHandler]): GeographicMapCellPositionEventHandler =
+    if not GeographicMapCellPositionEventHandler_instanceSet:
+        GeographicMapCellPositionEventHandler_instanceSet = true
+        GeographicMapCellPositionEventHandler_instanceValue = newGeographicMapCellPositionEventHandler()
+    GeographicMapCellPositionEventHandler_instanceValue
+proc `instance=`*(t: typedesc[GeographicMapCellPositionEventHandler], value: GeographicMapCellPositionEventHandler) =
+    GeographicMapCellPositionEventHandler_instanceSet = true
+    GeographicMapCellPositionEventHandler_instanceValue = value
 
-    def _init_fields(self) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.util.BasicArrayListD import BasicArrayListD
-        self.list_: BasicArrayList = BasicArrayListD()
-    
+# Java field initializers run after the base initializer
+proc initFieldsGeographicMapCellPositionEventHandler(this: GeographicMapCellPositionEventHandler) =
+    this.list = newBasicArrayListD()
+    discard
 
-    @staticmethod
-    def getInstance() -> GeographicMapCellPositionEventHandler:
+proc getInstance*(t: typedesc[GeographicMapCellPositionEventHandler]): GeographicMapCellPositionEventHandler {.discardable.} =
         return GeographicMapCellPositionEventHandler.instance
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initGeographicMapCellPositionEventHandler*(this: GeographicMapCellPositionEventHandler) =
+        initBasicEventHandler(this)
+        this.initFieldsGeographicMapCellPositionEventHandler()
+        discard
 
-    def addListener(self, miniMapLayer: MiniMapLayer) -> None:
-        from org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
-        if not self.list_.contains(miniMapLayer):
-            self.list_.add(miniMapLayer)
-    
+proc newGeographicMapCellPositionEventHandler*(): GeographicMapCellPositionEventHandler =
+    result = GeographicMapCellPositionEventHandler()
+    initGeographicMapCellPositionEventHandler(result)
 
-    def removeAllListeners(self) -> None:
-        self.list_.clear()
-        super().removeAllListeners()
-    
+method addListener*(this: GeographicMapCellPositionEventHandler, miniMapLayer: MiniMapLayer) {.base.} =
+        if (not this.list.contains(miniMapLayer)):
+            this.list.add(miniMapLayer)
 
-    def removeListener(self, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        self.list_.remove(eventListenerInterface)
-        super().removeListener(eventListenerInterface)
-    
+method removeAllListeners*(this: GeographicMapCellPositionEventHandler) =
+        this.list.clear()
+        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
 
-    # throws Exception
-    def fireEvent(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        index = self.list_.size()
-        while (index := index - 1) >= 0:
-            try:
-                miniMapLayer: MiniMapLayer = self.list_.get(index)
-                miniMapLayer.onGeographicMapCellPositionEvent(eventObject)
-            except Exception as e:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-        super().fireEvent(eventObject)
-    
+method removeListener*(this: GeographicMapCellPositionEventHandler, eventListenerInterface: EventListenerInterface) =
+        this.list.remove(eventListenerInterface)
+        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
 
-    # throws Exception
-    def fireRemoveEvent(self, eventObject: AllBinaryEventObject) -> None:
-        with self._lock:
-            return self._fireRemoveEvent_unlocked(eventObject)
+method fireEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject) =
+        block:
+            var index: int32 = this.list.size()
+            while jPreDecrement(index) >= 0:
+                try:
+                    var miniMapLayer: MiniMapLayer = MiniMapLayer(JObject(this.list.get(index)))
+                    miniMapLayer.onGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(JObject(eventObject)))
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
+        jSuperStatement(procCall BasicEventHandler(this).fireEvent(eventObject))
 
-    def _fireRemoveEvent_unlocked(self, eventObject: AllBinaryEventObject) -> None:
-        from org.allbinary.util.BasicArrayList import BasicArrayList
-        from org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        from org.allbinary.logic.util.event.EventStrings import EventStrings
-        list_: BasicArrayList = self.eventListenerInterfaceList
-        index = self.list_.size()
-        while (index := index - 1) >= 0:
-            try:
-                miniMapLayer: MiniMapLayer = self.list_.get(index)
-                miniMapLayer.onRemoveGeographicMapCellPositionEvent(eventObject)
-            except Exception as e:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-        eventListenerInterface: EventListenerInterface = None
-        geographicMapCellPositionEventListenerInterface: GeographicMapCellPositionEventListenerInterface = None
-        size: int = list_.size()
-        for index in range(0, size):
-            try:
-                eventListenerInterface = list_.get(index)
-                geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
-                geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(eventObject)
-            except Exception as e:
-                self.logUtil.put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-    
+method fireRemoveEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject) {.base.} =
+        var list: BasicArrayList = this.eventListenerInterfaceList
+        block:
+            var index: int32 = this.list.size()
+            while jPreDecrement(index) >= 0:
+                try:
+                    var miniMapLayer: MiniMapLayer = MiniMapLayer(JObject(this.list.get(index)))
+                    miniMapLayer.onRemoveGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(JObject(eventObject)))
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
+        var eventListenerInterface: EventListenerInterface = nil
+        var geographicMapCellPositionEventListenerInterface: GeographicMapCellPositionEventListenerInterface = nil
+        let size: int32 = list.size()
+        block:
+            var index: int32 = 0
+            while index < size:
+                defer: index = index +% 1
+                try:
+                    eventListenerInterface = EventListenerInterface(JObject(list.get(index)))
+                    geographicMapCellPositionEventListenerInterface = (GeographicMapCellPositionEventListenerInterface(JObject(eventListenerInterface)))
+                    geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(JObject(eventObject)))
+                except CatchableError as jcaught:
+                    let e = jToException(jcaught)
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
 
-    # throws Exception
-    def process(self, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) -> None:
-        from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-        from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-        geographicMapCellPositionEventListenerInterface: GeographicMapCellPositionEventListenerInterface = (eventListenerInterface)
-        geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent(eventObject)
-# from org.allbinary.util.BasicArrayList import BasicArrayList
-# from org.allbinary.util.BasicArrayListD import BasicArrayListD
-# from org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
-# from org.allbinary.logic.util.event.AllBinaryEventObject import AllBinaryEventObject
-# from org.allbinary.logic.util.event.EventListenerInterface import EventListenerInterface
-# from org.allbinary.logic.util.event.EventStrings import EventStrings
+method process*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
+        var geographicMapCellPositionEventListenerInterface: GeographicMapCellPositionEventListenerInterface = (GeographicMapCellPositionEventListenerInterface(JObject(eventListenerInterface)))
+        geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(JObject(eventObject)))
 
-
-def _GeographicMapCellPositionEventHandler_instance() -> object:
-    return GeographicMapCellPositionEventHandler()
-
-lazy_static(GeographicMapCellPositionEventHandler, "instance", _GeographicMapCellPositionEventHandler_instance)
+when declared(newGeographicMapCellPositionEventHandlerHook0):
+    newGeographicMapCellPositionEventHandlerHook0 = proc (): BasicEventHandler = newGeographicMapCellPositionEventHandler()
 

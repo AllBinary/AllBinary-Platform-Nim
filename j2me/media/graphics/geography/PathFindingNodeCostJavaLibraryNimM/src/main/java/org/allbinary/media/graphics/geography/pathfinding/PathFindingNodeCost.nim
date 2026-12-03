@@ -1,76 +1,97 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2006 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2006 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNode as PathFindingNodeModule
+export PathFindingNodeModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo as PathFindingNodeCostInfoModule
+export PathFindingNodeCostInfoModule
 
-from org.allbinary.media.graphics.geography.pathfinding.PathFindingNode import PathFindingNode
+type
+    PathFindingNodeCost* = ref object of PathFindingNode
+        commonSeps*: CommonSeps
+        pathFindingNodeCostInfoP*: PathFindingNodeCostInfo
 
+proc newPathFindingNodeCost*(parent: JObject, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo): PathFindingNodeCost
+proc initPathFindingNodeCost*(this: PathFindingNodeCost, parent: JObject, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo)
+method getPathFindingNodeCostInfo*(this: PathFindingNodeCost): PathFindingNodeCostInfo {.base, discardable.}
+method setPathFindingNodeCostInfo*(this: PathFindingNodeCost, pathFindingNodeCostInfo: PathFindingNodeCostInfo) {.base.}
+method compareTo*(this: PathFindingNodeCost, pathFindingNodeCost: PathFindingNodeCost): int32 {.discardable.}
+method toString*(this: PathFindingNodeCost): string {.discardable.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
 
-class PathFindingNodeCost(PathFindingNode, object):
-    NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY: list[list[PathFindingNodeCost]] = [[None] * (0) for _ in range(0)]
+var PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue: JArray[JArray[PathFindingNodeCost]]
+var PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet = false
+proc NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY*(t: typedesc[PathFindingNodeCost]): JArray[JArray[PathFindingNodeCost]] =
+    if not PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet:
+        PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet = true
+        PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue = newJArrayOf[JArray[PathFindingNodeCost]](0, proc (): JArray[PathFindingNodeCost] = newJArray[PathFindingNodeCost](0, default(PathFindingNodeCost)))
+    PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue
 
-    def _init_fields(self) -> None:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        self.commonSeps: CommonSeps = CommonSeps.getInstance()
-        self.pathFindingNodeCostInfoP: PathFindingNodeCostInfo = None
+# Java field initializers run after the base initializer
+proc initFieldsPathFindingNodeCost(this: PathFindingNodeCost) =
+    this.commonSeps = CommonSeps.getInstance()
     
+    discard
 
-    def __init__(self, parent: object, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        super().__init__(parent, geographicMapCellPosition)
-        self._init_fields()
-        self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
-        if self.geographicMapCellPosition is None:
-            raise Exception("No GeographicMapCellPosition")
-        if self.getPathFindingNodeCostInfo() is None:
-            raise Exception("No PathFindingNodeCostInfo")
-    
+proc initPathFindingNodeCost*(this: PathFindingNodeCost, parent: JObject, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo) =
+        initPathFindingNode(this, parent, geographicMapCellPosition)
+        this.initFieldsPathFindingNodeCost()
+        this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
+        if (jIsNil(this.geographicMapCellPosition)):
+            raise newJException("Exception", "No GeographicMapCellPosition")
+        if (jIsNil(this.getPathFindingNodeCostInfo())):
+            raise newJException("Exception", "No PathFindingNodeCostInfo")
 
-    def getPathFindingNodeCostInfo(self) -> PathFindingNodeCostInfo:
-        return self.pathFindingNodeCostInfoP
-    
+proc newPathFindingNodeCost*(parent: JObject, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo): PathFindingNodeCost =
+    result = PathFindingNodeCost()
+    initPathFindingNodeCost(result, parent, geographicMapCellPosition, pathFindingNodeCostInfo)
 
-    def setPathFindingNodeCostInfo(self, pathFindingNodeCostInfo: PathFindingNodeCostInfo) -> None:
-        self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
-    
+method getPathFindingNodeCostInfo*(this: PathFindingNodeCost): PathFindingNodeCostInfo {.base, discardable.} =
+        return this.pathFindingNodeCostInfoP
 
-    def compareTo(self, pathFindingNodeCost: PathFindingNodeCost) -> int:
-        return self.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
-    
+method setPathFindingNodeCostInfo*(this: PathFindingNodeCost, pathFindingNodeCostInfo: PathFindingNodeCostInfo) {.base.} =
+        this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
 
-    def toString(self) -> str:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(type(self).__module__ + "." + type(self).__qualname__)
+method compareTo*(this: PathFindingNodeCost, pathFindingNodeCost: PathFindingNodeCost): int32 {.discardable.} =
+        return this.pathFindingNodeCostInfoP.compareTo(pathFindingNodeCost.pathFindingNodeCostInfoP)
+
+method toString*(this: PathFindingNodeCost): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(jClassName(this))
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP)
-        stringBuffer.append(str(self.getPathFindingNodeCostInfo()))
+        stringBuffer.append(this.getPathFindingNodeCostInfo().toString())
         stringBuffer.append(" Path: ")
-        stringBuffer.append(str(self.geographicMapCellPosition))
-        pathFindingNode: PathFindingNode = self.parent
-        while pathFindingNode is not None:
-            stringBuffer.append(str(pathFindingNode.geographicMapCellPosition))
-            stringBuffer.append(self.commonSeps.SPACE)
-            pathFindingNode = pathFindingNode.parent
-        return str(stringBuffer)
+        stringBuffer.append(this.geographicMapCellPosition.toString())
+        var pathFindingNode: PathFindingNode = PathFindingNode(JObject(this.parent))
+        while (not jIsNil(pathFindingNode)):
+            stringBuffer.append(pathFindingNode.geographicMapCellPosition.toString())
+            stringBuffer.append(this.commonSeps.SPACE)
+            pathFindingNode = PathFindingNode(JObject(pathFindingNode.parent))
+        return stringBuffer.toString()
 
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.string.CommonLabels import CommonLabels
-
+when declared(newPathFindingNodeCostHook3):
+    newPathFindingNodeCostHook3 = proc (parent: JObject, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo): PathFindingNode = newPathFindingNodeCost(parent, geographicMapCellPosition, pathFindingNodeCostInfo)
 

@@ -1,43 +1,55 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory as RaceTrackGeographicMapCellTypeFactoryModule
+export RaceTrackGeographicMapCellTypeFactoryModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory import RaceTrackGeographicMapCellTypeFactory
+type
+    NormalRaceTrackGeographicMapCellTypeFactory* = ref object of RaceTrackGeographicMapCellTypeFactory
 
+proc newNormalRaceTrackGeographicMapCellTypeFactory*(): NormalRaceTrackGeographicMapCellTypeFactory
+proc initNormalRaceTrackGeographicMapCellTypeFactory*(this: NormalRaceTrackGeographicMapCellTypeFactory)
+proc getInstance*(t: typedesc[NormalRaceTrackGeographicMapCellTypeFactory]): NormalRaceTrackGeographicMapCellTypeFactory {.discardable.}
+import org/allbinary/media/graphics/geography/map/racetrack/EmptyRaceRaceTrackGeographicMapCellTypeFactory as EmptyRaceRaceTrackGeographicMapCellTypeFactoryModule
+export EmptyRaceRaceTrackGeographicMapCellTypeFactoryModule
 
-class NormalRaceTrackGeographicMapCellTypeFactory(RaceTrackGeographicMapCellTypeFactory):
-    instanceC: NormalRaceTrackGeographicMapCellTypeFactory = None
-    
+var NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue: NormalRaceTrackGeographicMapCellTypeFactory
+var NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet = false
+proc instanceC*(t: typedesc[NormalRaceTrackGeographicMapCellTypeFactory]): NormalRaceTrackGeographicMapCellTypeFactory =
+    if not NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet:
+        NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet = true
+        NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue = newNormalRaceTrackGeographicMapCellTypeFactory()
+    NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
-    @staticmethod
-    def getInstance() -> NormalRaceTrackGeographicMapCellTypeFactory:
+proc getInstance*(t: typedesc[NormalRaceTrackGeographicMapCellTypeFactory]): NormalRaceTrackGeographicMapCellTypeFactory {.discardable.} =
         return NormalRaceTrackGeographicMapCellTypeFactory.instanceC
-    
 
-    def __init__(self) -> None:
-        from org.allbinary.media.graphics.geography.map.racetrack.EmptyRaceRaceTrackGeographicMapCellTypeFactory import EmptyRaceRaceTrackGeographicMapCellTypeFactory
-        super().__init__()
-        self.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE
-        self.EASY_CELL_TYPE = self.EMPTY_CELL_TYPE
-        self.FINISH_LINE_ROAD_CELL_TYPE = self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
+proc initNormalRaceTrackGeographicMapCellTypeFactory*(this: NormalRaceTrackGeographicMapCellTypeFactory) =
+        initRaceTrackGeographicMapCellTypeFactory(this)
+        this.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE
+        this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE
+        this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
 
+proc newNormalRaceTrackGeographicMapCellTypeFactory*(): NormalRaceTrackGeographicMapCellTypeFactory =
+    result = NormalRaceTrackGeographicMapCellTypeFactory()
+    initNormalRaceTrackGeographicMapCellTypeFactory(result)
 
-def _NormalRaceTrackGeographicMapCellTypeFactory_instanceC() -> object:
-    return NormalRaceTrackGeographicMapCellTypeFactory()
-
-lazy_static(NormalRaceTrackGeographicMapCellTypeFactory, "instanceC", _NormalRaceTrackGeographicMapCellTypeFactory_instanceC)
+when declared(newNormalRaceTrackGeographicMapCellTypeFactoryHook0):
+    newNormalRaceTrackGeographicMapCellTypeFactoryHook0 = proc (): RaceTrackGeographicMapCellTypeFactory = newNormalRaceTrackGeographicMapCellTypeFactory()
 

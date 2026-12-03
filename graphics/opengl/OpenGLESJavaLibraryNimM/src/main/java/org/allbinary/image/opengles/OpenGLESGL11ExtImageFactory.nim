@@ -1,37 +1,50 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
+export PlatformBitmapBaseFactoryModule
+import org/allbinary/platform/opengles/PlatformTextureBaseFactory as PlatformTextureBaseFactoryModule
+export PlatformTextureBaseFactoryModule
+import org/allbinary/image/opengles/OpenGLImageFactory as OpenGLImageFactoryModule
+export OpenGLImageFactoryModule
 
-from org.allbinary.image.opengles.OpenGLImageFactory import OpenGLImageFactory
+type
+    OpenGLESGL11ExtImageFactory* = ref object of OpenGLImageFactory
+
+proc newOpenGLESGL11ExtImageFactory*(): OpenGLESGL11ExtImageFactory
+method getInstance*(this: OpenGLESGL11ExtImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.}
+import org/allbinary/image/opengles/OpenGLESGL11ExtImage as OpenGLESGL11ExtImageModule
+export OpenGLESGL11ExtImageModule
 
 
-class OpenGLESGL11ExtImageFactory(OpenGLImageFactory):
+proc initOpenGLESGL11ExtImageFactory*(this: OpenGLESGL11ExtImageFactory) =
+    initOpenGLImageFactory(this)
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc newOpenGLESGL11ExtImageFactory*(): OpenGLESGL11ExtImageFactory =
+    result = OpenGLESGL11ExtImageFactory()
+    initOpenGLESGL11ExtImageFactory(result)
 
-    def getInstance(self, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) -> Image:
-        from org.allbinary.image.opengles.OpenGLESGL11ExtImage import OpenGLESGL11ExtImage
-        from javax.microedition.lcdui.Image import Image
-        from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-        from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
-        return OpenGLESGL11ExtImage(image, bitmapFactory, textureFactory)
-# from javax.microedition.lcdui.Image import Image
-# from org.allbinary.platform.graphics.PlatformBitmapBaseFactory import PlatformBitmapBaseFactory
-# from org.allbinary.platform.opengles.PlatformTextureBaseFactory import PlatformTextureBaseFactory
+method getInstance*(this: OpenGLESGL11ExtImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.} =
+        return newOpenGLESGL11ExtImage(image, bitmapFactory, textureFactory)
 
+when declared(newOpenGLESGL11ExtImageFactoryHook0):
+    newOpenGLESGL11ExtImageFactoryHook0 = proc (): OpenGLImageFactory = newOpenGLESGL11ExtImageFactory()
 

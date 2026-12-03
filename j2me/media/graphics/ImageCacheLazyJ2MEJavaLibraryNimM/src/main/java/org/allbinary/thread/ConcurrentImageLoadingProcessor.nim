@@ -1,80 +1,70 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2022 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2022 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/image/ImageCache as ImageCacheModule
+export ImageCacheModule
+import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
+export LogUtilModule
+import org/allbinary/thread/ImageCacheRunnable as ImageCacheRunnableModule
+export ImageCacheRunnableModule
+import org/allbinary/thread/BaseImageLoadingProcessor as BaseImageLoadingProcessorModule
+export BaseImageLoadingProcessorModule
+import org/allbinary/thread/ABRunnable as ABRunnableModule
+export ABRunnableModule
 
-from org.allbinary.thread.BaseImageLoadingProcessor import BaseImageLoadingProcessor
-from org.allbinary.thread.ABRunnable import ABRunnable
+type
+    ConcurrentImageLoadingProcessor* = ref object of BaseImageLoadingProcessor
+        logUtil*: LogUtil
+        runnable*: ABRunnable
+
+proc newConcurrentImageLoadingProcessor*(imageCache: ImageCache): ConcurrentImageLoadingProcessor
+proc initConcurrentImageLoadingProcessor*(this: ConcurrentImageLoadingProcessor, imageCache: ImageCache)
+method runTask*(this: ConcurrentImageLoadingProcessor)
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
+export ProgressCanvasModule
+import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
+export ProgressCanvasFactoryModule
+import org/allbinary/string/CommonStrings as CommonStringsModule
+export CommonStringsModule
+import org/allbinary/thread/ImageThreadPool as ImageThreadPoolModule
+export ImageThreadPoolModule
 
 
-class ConcurrentImageLoadingProcessor(BaseImageLoadingProcessor):
-    class ImageCacheRunnable(ABRunnable):
-
-        def _init_fields(self) -> None:
-            from org.allbinary.image.ImageCache import ImageCache
-            self.imageCache: ImageCache = None
-        
-
-        def __init__(self, imageCache: ImageCache) -> None:
-            from org.allbinary.image.ImageCache import ImageCache
-            super().__init__()
-            self._init_fields()
-            self.imageCache = imageCache
-        
-
-        def run(self) -> None:
-            from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
-            from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-            from org.allbinary.logic.communication.log.LogUtil import LogUtil
-            from org.allbinary.string.CommonStrings import CommonStrings
-            logUtil: LogUtil = LogUtil.getInstance()
-            try:
-                self.setRunning(True)
-                self.imageCache.waitForLoadNow()
-                self.imageCache.loadImages()
-                self.imageCache.loadRemainingAnimations()
-                self.setRunning(False)
-                progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
-                if not progressCanvas.inProgress:
-                    progressCanvas.endFromInitialLazyLoadingComplete()
-            except Exception as e:
-                self.setRunning(False)
-                commonStrings: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.communication.log.LogUtil import LogUtil
-        self.logUtil: LogUtil = LogUtil.getInstance()
-        self.runnable: ABRunnable = None
+# Java field initializers run after the base initializer
+proc initFieldsConcurrentImageLoadingProcessor(this: ConcurrentImageLoadingProcessor) =
+    this.logUtil = LogUtil.getInstance()
     
+    discard
 
-    def __init__(self, imageCache: ImageCache) -> None:
-        from org.allbinary.image.ImageCache import ImageCache
-        super().__init__()
-        self._init_fields()
-        self.runnable = ImageCacheRunnable(imageCache)
-    
+proc initConcurrentImageLoadingProcessor*(this: ConcurrentImageLoadingProcessor, imageCache: ImageCache) =
+        initBaseImageLoadingProcessor(this)
+        this.initFieldsConcurrentImageLoadingProcessor()
+        this.runnable = newImageCacheRunnable(imageCache)
 
-    def runTask(self) -> None:
-        from org.allbinary.thread.ImageThreadPool import ImageThreadPool
-        if not self.runnable.isRunning():
-            ImageThreadPool.getInstance().runTask(self.runnable)
-# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvas import ProgressCanvas
-# from org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory import ProgressCanvasFactory
-# from org.allbinary.image.ImageCache import ImageCache
-# from org.allbinary.logic.communication.log.LogUtil import LogUtil
-# from org.allbinary.string.CommonStrings import CommonStrings
+proc newConcurrentImageLoadingProcessor*(imageCache: ImageCache): ConcurrentImageLoadingProcessor =
+    result = ConcurrentImageLoadingProcessor()
+    initConcurrentImageLoadingProcessor(result, imageCache)
 
+method runTask*(this: ConcurrentImageLoadingProcessor) =
+        if (not this.runnable.isRunning()):
+            ImageThreadPool.getInstance().runTask(this.runnable)
+
+when declared(newConcurrentImageLoadingProcessorHook1):
+    newConcurrentImageLoadingProcessorHook1 = proc (imageCache: ImageCache): BaseImageLoadingProcessor = newConcurrentImageLoadingProcessor(imageCache)
 

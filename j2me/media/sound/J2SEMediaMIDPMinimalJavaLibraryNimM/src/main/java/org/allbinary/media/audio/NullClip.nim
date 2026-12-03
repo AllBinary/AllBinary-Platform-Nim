@@ -1,167 +1,166 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2025 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2025 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/io/IOException as IOExceptionModule
+export IOExceptionModule
+import org/allbinary/media/audio/NullJ2SEControl as NullJ2SEControlModule
+export NullJ2SEControlModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-# from javax.sound.sampled.Clip import Clip
+type
+    NullClip* = ref object of Clip
 
+proc newNullClip*(): NullClip
+method open*(this: NullClip, format: AudioFormat, data: JArray[int8], offset: int32, bufferSize: int32)
+method open*(this: NullClip, stream: AudioInputStream)
+method getFrameLength*(this: NullClip): int32 {.discardable.}
+method getMicrosecondLength*(this: NullClip): int64 {.discardable.}
+method setFramePosition*(this: NullClip, frames: int32)
+method setMicrosecondPosition*(this: NullClip, microseconds: int64)
+method setLoopPoints*(this: NullClip, start: int32, `end`: int32)
+method loop*(this: NullClip, count: int32)
+method drain*(this: NullClip)
+method flush*(this: NullClip)
+method start*(this: NullClip)
+method stop*(this: NullClip)
+method isRunning*(this: NullClip): bool {.discardable.}
+method isActive*(this: NullClip): bool {.discardable.}
+method getFormat*(this: NullClip): AudioFormat {.discardable.}
+method getBufferSize*(this: NullClip): int32 {.discardable.}
+method available*(this: NullClip): int32 {.discardable.}
+method getFramePosition*(this: NullClip): int32 {.discardable.}
+method getLongFramePosition*(this: NullClip): int64 {.discardable.}
+method getMicrosecondPosition*(this: NullClip): int64 {.discardable.}
+method getLevel*(this: NullClip): float32 {.discardable.}
+method getLineInfo*(this: NullClip): Info {.discardable.}
+method open*(this: NullClip)
+method close*(this: NullClip)
+method isOpen*(this: NullClip): bool {.discardable.}
+method getControls*(this: NullClip): JArray[Control] {.discardable.}
+method isControlSupported*(this: NullClip, control: Type): bool {.discardable.}
+method getControl*(this: NullClip, control: Type): Control {.discardable.}
+method addLineListener*(this: NullClip, listener: LineListener)
+method removeLineListener*(this: NullClip, listener: LineListener)
+import org/allbinary/media/audio/NullAudioFormat as NullAudioFormatModule
+export NullAudioFormatModule
 
-class NullClip(Clip):
-    NULL_CONTROL: NullJ2SEControl = None
-    
+var NullClip_NULL_CONTROLValue: NullJ2SEControl
+var NullClip_NULL_CONTROLSet = false
+proc NULL_CONTROL*(t: typedesc[NullClip]): NullJ2SEControl =
+    if not NullClip_NULL_CONTROLSet:
+        NullClip_NULL_CONTROLSet = true
+        NullClip_NULL_CONTROLValue = newNullJ2SEControl(BooleanControl.Type.MUTE)
+    NullClip_NULL_CONTROLValue
 
-    # throws LineUnavailableException
-    def open(self, format: AudioFormat, data: list[int], offset: int, bufferSize: int) -> None:
-        pass
-    
+proc initNullClip*(this: NullClip) =
+    discard
 
-    # throws LineUnavailableException, IOException
-    # Java overloaded method: Python keeps the last definition
-    def open(self, stream: AudioInputStream) -> None:
-        pass
-    
+proc newNullClip*(): NullClip =
+    result = NullClip()
+    initNullClip(result)
 
-    def getFrameLength(self) -> int:
+method open*(this: NullClip, format: AudioFormat, data: JArray[int8], offset: int32, bufferSize: int32) =
+        discard
+
+method open*(this: NullClip, stream: AudioInputStream) =
+        discard
+
+method getFrameLength*(this: NullClip): int32 {.discardable.} =
         return 0
-    
 
-    def getMicrosecondLength(self) -> int:
+method getMicrosecondLength*(this: NullClip): int64 {.discardable.} =
+        return 0'i64
+
+method setFramePosition*(this: NullClip, frames: int32) =
+        discard
+
+method setMicrosecondPosition*(this: NullClip, microseconds: int64) =
+        discard
+
+method setLoopPoints*(this: NullClip, start: int32, `end`: int32) =
+        discard
+
+method loop*(this: NullClip, count: int32) =
+        discard
+
+method drain*(this: NullClip) =
+        discard
+
+method flush*(this: NullClip) =
+        discard
+
+method start*(this: NullClip) =
+        discard
+
+method stop*(this: NullClip) =
+        discard
+
+method isRunning*(this: NullClip): bool {.discardable.} =
+        return false
+
+method isActive*(this: NullClip): bool {.discardable.} =
+        return false
+
+method getFormat*(this: NullClip): AudioFormat {.discardable.} =
+        return NullAudioFormat.NULL_AUDIO_FORMATStatic
+
+method getBufferSize*(this: NullClip): int32 {.discardable.} =
         return 0
-    
 
-    def setFramePosition(self, frames: int) -> None:
-        pass
-    
-
-    def setMicrosecondPosition(self, microseconds: int) -> None:
-        pass
-    
-
-    def setLoopPoints(self, start: int, end: int) -> None:
-        pass
-    
-
-    def loop(self, count: int) -> None:
-        pass
-    
-
-    def drain(self) -> None:
-        pass
-    
-
-    def flush(self) -> None:
-        pass
-    
-
-    def start(self) -> None:
-        pass
-    
-
-    def stop(self) -> None:
-        pass
-    
-
-    def isRunning(self) -> bool:
-        return False
-    
-
-    def isActive(self) -> bool:
-        return False
-    
-
-    def getFormat(self) -> AudioFormat:
-        from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
-        return NullAudioFormat.NULL_AUDIO_FORMAT
-    
-
-    def getBufferSize(self) -> int:
+method available*(this: NullClip): int32 {.discardable.} =
         return 0
-    
 
-    def available(self) -> int:
+method getFramePosition*(this: NullClip): int32 {.discardable.} =
         return 0
-    
 
-    def getFramePosition(self) -> int:
-        return 0
-    
+method getLongFramePosition*(this: NullClip): int64 {.discardable.} =
+        return 0'i64
 
-    def getLongFramePosition(self) -> int:
-        return 0
-    
+method getMicrosecondPosition*(this: NullClip): int64 {.discardable.} =
+        return 0'i64
 
-    def getMicrosecondPosition(self) -> int:
-        return 0
-    
+method getLevel*(this: NullClip): float32 {.discardable.} =
+        return 0.0'f32
 
-    def getLevel(self) -> float:
-        return 0.0
-    
+method getLineInfo*(this: NullClip): Info {.discardable.} =
+        return newInfo(jClassName(this), NullAudioFormat.NULL_AUDIO_FORMATStatic)
 
-    def getLineInfo(self) -> Info:
-        from org.allbinary.media.audio.NullAudioFormat import NullAudioFormat
-        return Info(type(self), NullAudioFormat.NULL_AUDIO_FORMAT)
-    
+method open*(this: NullClip) =
+        discard
 
-    # throws LineUnavailableException
-    # Java overloaded method: Python keeps the last definition
-    def open(self) -> None:
-        pass
-    
+method close*(this: NullClip) =
+        discard
 
-    def close(self) -> None:
-        pass
-    
+method isOpen*(this: NullClip): bool {.discardable.} =
+        return false
 
-    def isOpen(self) -> bool:
-        return False
-    
+method getControls*(this: NullClip): JArray[Control] {.discardable.} =
+        return newJArray[Control](0, default(Control))
 
-    def getControls(self) -> list[Control]:
-        return [None] * (0)
-    
+method isControlSupported*(this: NullClip, control: Type): bool {.discardable.} =
+        return false
 
-    def isControlSupported(self, control: Type) -> bool:
-        return False
-    
-
-    def getControl(self, control: Type) -> Control:
+method getControl*(this: NullClip, control: Type): Control {.discardable.} =
         return NullClip.NULL_CONTROL
-    
 
-    def addLineListener(self, listener: LineListener) -> None:
-        pass
-    
+method addLineListener*(this: NullClip, listener: LineListener) =
+        discard
 
-    def removeLineListener(self, listener: LineListener) -> None:
-        pass
-# from java.io.IOException import IOException
-# from javax.sound.sampled.AudioFormat import AudioFormat
-# from javax.sound.sampled.AudioInputStream import AudioInputStream
-# from javax.sound.sampled.BooleanControl import BooleanControl
-# from javax.sound.sampled.Control import Control
-# from javax.sound.sampled.Control.Type import Type
-# from javax.sound.sampled.Line.Info import Info
-# from javax.sound.sampled.LineListener import LineListener
-# from javax.sound.sampled.LineUnavailableException import LineUnavailableException
-
-
-def _NullClip_NULL_CONTROL() -> object:
-    from org.allbinary.media.audio.NullJ2SEControl import NullJ2SEControl
-    return NullJ2SEControl(BooleanControl.Type.MUTE)
-
-lazy_static(NullClip, "NULL_CONTROL", _NullClip_NULL_CONTROL)
+method removeLineListener*(this: NullClip, listener: LineListener) =
+        discard
 

@@ -1,26 +1,35 @@
 # Generated Code Do Not Modify
 # package org.platform.graphics
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/image/opengles/OpenGLImageUtilBase as OpenGLImageUtilBaseModule
+export OpenGLImageUtilBaseModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.image.opengles.OpenGLImageUtilBase import OpenGLImageUtilBase
+type
+    OpenGLImageUtil* = ref object of OpenGLImageUtilBase
 
+proc newOpenGLImageUtil*(): OpenGLImageUtil
+proc getInstance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil {.discardable.}
 
-class OpenGLImageUtil(OpenGLImageUtilBase):
-    instance: OpenGLImageUtil = None
+var OpenGLImageUtil_instanceValue: OpenGLImageUtil
+var OpenGLImageUtil_instanceSet = false
+proc instance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil =
+    if not OpenGLImageUtil_instanceSet:
+        OpenGLImageUtil_instanceSet = true
+        OpenGLImageUtil_instanceValue = newOpenGLImageUtil()
+    OpenGLImageUtil_instanceValue
 
-    def __init__(self) -> None:
-        super().__init__()
-    
+proc initOpenGLImageUtil*(this: OpenGLImageUtil) =
+    initOpenGLImageUtilBase(this)
 
-    @staticmethod
-    def getInstance() -> OpenGLImageUtil:
+proc newOpenGLImageUtil*(): OpenGLImageUtil =
+    result = OpenGLImageUtil()
+    initOpenGLImageUtil(result)
+
+proc getInstance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil {.discardable.} =
         return OpenGLImageUtil.instance
 
-
-def _OpenGLImageUtil_instance() -> object:
-    return OpenGLImageUtil()
-
-lazy_static(OpenGLImageUtil, "instance", _OpenGLImageUtil_instance)
+when declared(newOpenGLImageUtilHook0):
+    newOpenGLImageUtilHook0 = proc (): OpenGLImageUtilBase = newOpenGLImageUtil()
 

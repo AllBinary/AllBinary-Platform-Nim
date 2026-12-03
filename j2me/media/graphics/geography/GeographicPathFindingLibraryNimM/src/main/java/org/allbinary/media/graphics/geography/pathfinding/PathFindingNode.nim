@@ -1,74 +1,80 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+
+type
+    PathFindingNode* = ref object of JObject
+        parent*: JObject
+        geographicMapCellPosition*: GeographicMapCellPosition
+
+proc newPathFindingNode*(parent: JObject, geographicMapCellPosition: GeographicMapCellPosition): PathFindingNode
+proc initPathFindingNode*(this: PathFindingNode, parent: JObject, geographicMapCellPosition: GeographicMapCellPosition)
+method getParentP*(this: PathFindingNode): PathFindingNode {.base, discardable.}
+method setGeographicMapCellPositionP*(this: PathFindingNode, geographicMapCellPosition: GeographicMapCellPosition) {.base.}
+method toString*(this: PathFindingNode): string {.discardable.}
+import org/allbinary/logic/NullUtil as NullUtilModule
+export NullUtilModule
+import org/allbinary/string/CommonSeps as CommonSepsModule
+export CommonSepsModule
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
+export SimpleGeographicMapCellPositionFactoryModule
+import org/allbinary/string/CommonLabels as CommonLabelsModule
+export CommonLabelsModule
 
 
+# Java field initializers run after the base initializer
+proc initFieldsPathFindingNode(this: PathFindingNode) =
+    this.parent = NullUtil.getInstance().NULL_OBJECT
+    this.geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    discard
 
-class PathFindingNode:
+proc initPathFindingNode*(this: PathFindingNode, parent: JObject, geographicMapCellPosition: GeographicMapCellPosition) =
+        this.initFieldsPathFindingNode()
+        this.parent = parent
+        this.setGeographicMapCellPositionP(geographicMapCellPosition)
+        if (jSame(this.geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
+            raise newJException("Exception", "No GeographicMapCellPosition")
 
-    def _init_fields(self) -> None:
-        from org.allbinary.logic.NullUtil import NullUtil
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        self.parent: object = NullUtil.getInstance().NULL_OBJECT
-        self.geographicMapCellPosition: GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    
+proc newPathFindingNode*(parent: JObject, geographicMapCellPosition: GeographicMapCellPosition): PathFindingNode =
+    result = PathFindingNode()
+    initPathFindingNode(result, parent, geographicMapCellPosition)
 
-    def __init__(self, parent: object, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-        self._init_fields()
-        self.parent = parent
-        self.setGeographicMapCellPositionP(geographicMapCellPosition)
-        if self.geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION:
-            raise Exception("No GeographicMapCellPosition")
-    
+method getParentP*(this: PathFindingNode): PathFindingNode {.base, discardable.} =
+        return PathFindingNode(JObject(this.parent))
 
-    def getParentP(self) -> PathFindingNode:
-        return self.parent
-    
+method setGeographicMapCellPositionP*(this: PathFindingNode, geographicMapCellPosition: GeographicMapCellPosition) {.base.} =
+        this.geographicMapCellPosition = geographicMapCellPosition
 
-    def setGeographicMapCellPositionP(self, geographicMapCellPosition: GeographicMapCellPosition) -> None:
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        self.geographicMapCellPosition = geographicMapCellPosition
-    
-
-    def toString(self) -> str:
-        from org.allbinary.string.CommonSeps import CommonSeps
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.string.CommonLabels import CommonLabels
-        stringBuffer: StringMaker = StringMaker()
-        stringBuffer.append(type(self).__module__ + "." + type(self).__qualname__)
+method toString*(this: PathFindingNode): string {.discardable.} =
+        let stringBuffer: StringMaker = newStringMaker()
+        stringBuffer.append(jClassName(this))
         stringBuffer.append(CommonLabels.getInstance().COLON_SEP)
         stringBuffer.append(" Path: ")
-        stringBuffer.append(str(self.geographicMapCellPosition))
-        pathFindingNode: PathFindingNode = self.getParentP()
-        while pathFindingNode is not None:
-            stringBuffer.append(str(pathFindingNode.geographicMapCellPosition))
+        stringBuffer.append(this.geographicMapCellPosition.toString())
+        var pathFindingNode: PathFindingNode = this.getParentP()
+        while (not jIsNil(pathFindingNode)):
+            stringBuffer.append(pathFindingNode.geographicMapCellPosition.toString())
             stringBuffer.append(CommonSeps.getInstance().SPACE)
             pathFindingNode = pathFindingNode.getParentP()
-        return str(stringBuffer)
-
-    def __str__(self) -> str:
-        return self.toString()
-# from org.allbinary.logic.NullUtil import NullUtil
-# from org.allbinary.string.CommonSeps import CommonSeps
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory import SimpleGeographicMapCellPositionFactory
-# from org.allbinary.string.CommonLabels import CommonLabels
-
+        return stringBuffer.toString()
 

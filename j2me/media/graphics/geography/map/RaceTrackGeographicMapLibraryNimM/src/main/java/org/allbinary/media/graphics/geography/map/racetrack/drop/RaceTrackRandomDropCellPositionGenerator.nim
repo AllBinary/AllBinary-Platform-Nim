@@ -1,96 +1,117 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/AllBinaryGameLayerManager as AllBinaryGameLayerManagerModule
+export AllBinaryGameLayerManagerModule
+import org/allbinary/game/rand/MyRandomFactory as MyRandomFactoryModule
+export MyRandomFactoryModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator as RaceTrackDropCellPositionGeneratorModule
+export RaceTrackDropCellPositionGeneratorModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
-from org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator import RaceTrackDropCellPositionGenerator
+type
+    RaceTrackRandomDropCellPositionGenerator* = ref object of RaceTrackDropCellPositionGenerator
+        myRandomFactory*: MyRandomFactory
+        cellsPerRowOrColumn*: int32
+        totalCells*: int32
+        rowArray*: JArray[int32]
+        columnArray*: JArray[int32]
+        cellWidth*: int32
+        cellHeight*: int32
 
+proc newRaceTrackRandomDropCellPositionGenerator*(): RaceTrackRandomDropCellPositionGenerator
+proc initRaceTrackRandomDropCellPositionGenerator*(this: RaceTrackRandomDropCellPositionGenerator)
+proc getInstance*(t: typedesc[RaceTrackRandomDropCellPositionGenerator]): RaceTrackRandomDropCellPositionGenerator {.discardable.}
+method update*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap)
+method drop*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager, index: int32)
+import org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface as PickedUpLayerInterfaceFactoryInterfaceModule
+export PickedUpLayerInterfaceFactoryInterfaceModule
+import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
+export AllBinaryTiledLayerModule
+import org/allbinary/game/layer/drop/DropLayerFactory as DropLayerFactoryModule
+export DropLayerFactoryModule
+import org/allbinary/game/layer/pickup/PickupLayerCircularStaticPool as PickupLayerCircularStaticPoolModule
+export PickupLayerCircularStaticPoolModule
+import org/allbinary/game/layer/pickup/RaceTrackPickupLayer as RaceTrackPickupLayerModule
+export RaceTrackPickupLayerModule
+import org/allbinary/graphics/GPoint as GPointModule
+export GPointModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
 
-class RaceTrackRandomDropCellPositionGenerator(RaceTrackDropCellPositionGenerator):
-    SINGLETON: RaceTrackRandomDropCellPositionGenerator = None
+var RaceTrackRandomDropCellPositionGenerator_SINGLETONValue: RaceTrackRandomDropCellPositionGenerator
+var RaceTrackRandomDropCellPositionGenerator_SINGLETONSet = false
+proc SINGLETON*(t: typedesc[RaceTrackRandomDropCellPositionGenerator]): RaceTrackRandomDropCellPositionGenerator =
+    if not RaceTrackRandomDropCellPositionGenerator_SINGLETONSet:
+        RaceTrackRandomDropCellPositionGenerator_SINGLETONSet = true
+        RaceTrackRandomDropCellPositionGenerator_SINGLETONValue = newRaceTrackRandomDropCellPositionGenerator()
+    RaceTrackRandomDropCellPositionGenerator_SINGLETONValue
+proc `SINGLETON=`*(t: typedesc[RaceTrackRandomDropCellPositionGenerator], value: RaceTrackRandomDropCellPositionGenerator) =
+    RaceTrackRandomDropCellPositionGenerator_SINGLETONSet = true
+    RaceTrackRandomDropCellPositionGenerator_SINGLETONValue = value
 
-    def _init_fields(self) -> None:
-        from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
-        self.myRandomFactory: MyRandomFactory = MyRandomFactory.getInstance()
-        self.cellsPerRowOrColumn: int = 3
-        self.totalCells: int = self.cellsPerRowOrColumn * self.cellsPerRowOrColumn
-        self.rowArray: list[int] = [0, 1, 2, 0, 1, 2, 0, 1, 2]
-        self.columnArray: list[int] = [0, 0, 0, 1, 1, 1, 2, 2, 2]
-        self.cellWidth: int = 0
-        self.cellHeight: int = 0
-    
+# Java field initializers run after the base initializer
+proc initFieldsRaceTrackRandomDropCellPositionGenerator(this: RaceTrackRandomDropCellPositionGenerator) =
+    this.myRandomFactory = MyRandomFactory.getInstance()
+    this.cellsPerRowOrColumn = 3
+    this.totalCells = this.cellsPerRowOrColumn *% this.cellsPerRowOrColumn
+    this.rowArray = newJArrayFrom[int32]([0, 1, 2, 0, 1, 2, 0, 1, 2])
+    this.columnArray = newJArrayFrom[int32]([0, 0, 0, 1, 1, 1, 2, 2, 2])
+    this.cellWidth = 0
+    this.cellHeight = 0
+    discard
 
-    @staticmethod
-    def getInstance() -> RaceTrackRandomDropCellPositionGenerator:
+proc getInstance*(t: typedesc[RaceTrackRandomDropCellPositionGenerator]): RaceTrackRandomDropCellPositionGenerator {.discardable.} =
         return RaceTrackRandomDropCellPositionGenerator.SINGLETON
-    
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._init_fields()
-    
+proc initRaceTrackRandomDropCellPositionGenerator*(this: RaceTrackRandomDropCellPositionGenerator) =
+        initRaceTrackDropCellPositionGenerator(this)
+        this.initFieldsRaceTrackRandomDropCellPositionGenerator()
+        discard
 
-    # throws Exception
-    def update(self, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        super().update(allBinaryGameLayerManager, geographicMapInterface)
-        tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        self.cellWidth = tiledLayer.getCellWidth() / self.cellsPerRowOrColumn
-        self.cellHeight = tiledLayer.getCellHeight() / self.cellsPerRowOrColumn
-    
+proc newRaceTrackRandomDropCellPositionGenerator*(): RaceTrackRandomDropCellPositionGenerator =
+    result = RaceTrackRandomDropCellPositionGenerator()
+    initRaceTrackRandomDropCellPositionGenerator(result)
 
-    # throws Exception
-    def drop(self, allBinaryLayerManager: AllBinaryLayerManager, index: int) -> None:
-        from org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
-        from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-        from org.allbinary.game.layer.drop.DropLayerFactory import DropLayerFactory
-        from org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool import PickupLayerCircularStaticPool
-        from org.allbinary.game.layer.pickup.RaceTrackPickupLayer import RaceTrackPickupLayer
-        from org.allbinary.graphics.GPoint import GPoint
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        geographicMapCellPosition: GeographicMapCellPosition = self.list_.get(index)
-        point: GPoint = geographicMapCellPosition.getPoint()
-        randomCell: int = self.myRandomFactory.getAbsoluteNextInt(self.totalCells)
-        row: int = self.rowArray[randomCell]
-        column: int = self.columnArray[randomCell]
-        x: int = point.getX() + (row * self.cellWidth)
-        y: int = point.getY() + (column * self.cellHeight)
-        pickedUpLayerInterfaceFactory: PickedUpLayerInterfaceFactoryInterface = DropLayerFactory.getInstance().getRandomInstance()
-        tiledLayer: AllBinaryTiledLayer = self.raceTrackGeographicMap.getAllBinaryTiledLayer()
-        pickupLayer: RaceTrackPickupLayer = PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3)
+method update*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) =
+        jSuperStatement(procCall RaceTrackDropCellPositionGenerator(this).update(allBinaryGameLayerManager, geographicMapInterface))
+        var tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
+        this.cellWidth = tiledLayer.getCellWidth() div this.cellsPerRowOrColumn
+        this.cellHeight = tiledLayer.getCellHeight() div this.cellsPerRowOrColumn
+
+method drop*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager, index: int32) =
+        var geographicMapCellPosition: GeographicMapCellPosition = GeographicMapCellPosition(JObject(this.list.get(index)))
+        var point: GPoint = geographicMapCellPosition.getPoint()
+        var randomCell: int32 = this.myRandomFactory.getAbsoluteNextInt(this.totalCells)
+        var row: int32 = this.rowArray[randomCell]
+        var column: int32 = this.columnArray[randomCell]
+        var x: int32 = point.getX() +% (row *% this.cellWidth)
+        var y: int32 = point.getY() +% (column *% this.cellHeight)
+        var pickedUpLayerInterfaceFactory: PickedUpLayerInterfaceFactoryInterface = DropLayerFactory.getInstance().getRandomInstance()
+        var tiledLayer: AllBinaryTiledLayer = this.raceTrackGeographicMap.getAllBinaryTiledLayer()
+        var pickupLayer: RaceTrackPickupLayer = RaceTrackPickupLayer(JObject(PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() +% 3)))
         pickupLayer.setTiledLayer(tiledLayer)
         allBinaryLayerManager.append(pickupLayer)
-# from org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface import PickedUpLayerInterfaceFactoryInterface
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.AllBinaryTiledLayer import AllBinaryTiledLayer
-# from org.allbinary.game.layer.drop.DropLayerFactory import DropLayerFactory
-# from org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool import PickupLayerCircularStaticPool
-# from org.allbinary.game.layer.pickup.RaceTrackPickupLayer import RaceTrackPickupLayer
-# from org.allbinary.game.rand.MyRandomFactory import MyRandomFactory
-# from org.allbinary.graphics.GPoint import GPoint
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
 
-
-def _RaceTrackRandomDropCellPositionGenerator_SINGLETON() -> object:
-    return RaceTrackRandomDropCellPositionGenerator()
-
-lazy_static(RaceTrackRandomDropCellPositionGenerator, "SINGLETON", _RaceTrackRandomDropCellPositionGenerator_SINGLETON)
+when declared(newRaceTrackRandomDropCellPositionGeneratorHook0):
+    newRaceTrackRandomDropCellPositionGeneratorHook0 = proc (): RaceTrackDropCellPositionGenerator = newRaceTrackRandomDropCellPositionGenerator()
 

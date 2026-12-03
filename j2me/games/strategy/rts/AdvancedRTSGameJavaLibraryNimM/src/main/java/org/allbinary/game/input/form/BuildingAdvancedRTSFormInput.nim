@@ -1,116 +1,125 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.form
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/layer/RTSLayer as RTSLayerModule
+export RTSLayerModule
+import org/allbinary/game/layer/RTSLayerEvent as RTSLayerEventModule
+export RTSLayerEventModule
+import org/allbinary/game/layer/RTSPlayerLayerInterface as RTSPlayerLayerInterfaceModule
+export RTSPlayerLayerInterfaceModule
+import org/allbinary/game/identification/Group as GroupModule
+export GroupModule
+import org/allbinary/game/layer/AllBinaryGameLayerManager as AllBinaryGameLayerManagerModule
+export AllBinaryGameLayerManagerModule
+import org/allbinary/game/layer/hud/event/GameNotificationEvent as GameNotificationEventModule
+export GameNotificationEventModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/game/input/form/BuildingRTSFormInput as BuildingRTSFormInputModule
+export BuildingRTSFormInputModule
 
-from org.allbinary.game.input.form.BuildingRTSFormInput import BuildingRTSFormInput
+type
+    BuildingAdvancedRTSFormInput* = ref object of BuildingRTSFormInput
+        atLeastOneHouseGameNotificationEvent*: GameNotificationEvent
+        BUILD_BUILDING_RTS_LAYER_EVENT*: RTSLayerEvent
+
+proc newBuildingAdvancedRTSFormInput*(groupInterface: JArray[Group], isUnitProducer: bool): BuildingAdvancedRTSFormInput
+proc initBuildingAdvancedRTSFormInput*(this: BuildingAdvancedRTSFormInput, groupInterface: JArray[Group], isUnitProducer: bool)
+method setAllBinaryGameLayerManager*(this: BuildingAdvancedRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager)
+method isPositionBlocked*(this: BuildingAdvancedRTSFormInput): bool {.discardable.}
+method isBuildAttemptValid*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerInterface: RTSLayer): bool {.discardable.}
+method add*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer)
+import org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers as AdvancedPlayerOwnedRTSLayersModule
+export AdvancedPlayerOwnedRTSLayersModule
+import org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface as AdvancedRTSPlayerLayerInterfaceModule
+export AdvancedRTSPlayerLayerInterfaceModule
+import org/allbinary/game/layer/building/event/BuildingEventHandler as BuildingEventHandlerModule
+export BuildingEventHandlerModule
+import org/allbinary/game/layer/building/event/LocalPlayerBuildingEventHandler as LocalPlayerBuildingEventHandlerModule
+export LocalPlayerBuildingEventHandlerModule
+import org/allbinary/game/layer/waypoint/WaypointCellPositionHistory as WaypointCellPositionHistoryModule
+export WaypointCellPositionHistoryModule
+import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
+export BooleanFactoryModule
+import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
+export NullPathFindingLayerModule
+import org/allbinary/game/layer/hud/event/GameNotificationEventHandler as GameNotificationEventHandlerModule
+export GameNotificationEventHandlerModule
+import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
+export BasicColorFactoryModule
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/media/audio/ErrorSound as ErrorSoundModule
+export ErrorSoundModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface as GeographicMapCompositeInterfaceModule
+export GeographicMapCompositeInterfaceModule
+import org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory as DropCellPositionHistoryModule
+export DropCellPositionHistoryModule
 
 
-class BuildingAdvancedRTSFormInput(BuildingRTSFormInput):
-
-    def _init_fields(self) -> None:
-        from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-        from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        self.atLeastOneHouseGameNotificationEvent: GameNotificationEvent = None
-        self.BUILD_BUILDING_RTS_LAYER_EVENT: RTSLayerEvent = RTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
+# Java field initializers run after the base initializer
+proc initFieldsBuildingAdvancedRTSFormInput(this: BuildingAdvancedRTSFormInput) =
     
+    this.BUILD_BUILDING_RTS_LAYER_EVENT = newRTSLayerEvent(NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic)
+    discard
 
-    def __init__(self, groupInterface: list[Group], isUnitProducer: bool) -> None:
-        from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-        from org.allbinary.game.identification.Group import Group
-        from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-        from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        super().__init__(groupInterface, isUnitProducer)
-        self._init_fields()
-        basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
-        self.atLeastOneHouseGameNotificationEvent = GameNotificationEvent(self, "Build At Least One House First", SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-    
+proc initBuildingAdvancedRTSFormInput*(this: BuildingAdvancedRTSFormInput, groupInterface: JArray[Group], isUnitProducer: bool) =
+        initBuildingRTSFormInput(this, groupInterface, isUnitProducer)
+        this.initFieldsBuildingAdvancedRTSFormInput()
+        let basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
+        this.atLeastOneHouseGameNotificationEvent = newGameNotificationEvent(this, "Build At Least One House First", SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
 
-    # throws Exception
-    def setAllBinaryGameLayerManager(self, allBinaryGameLayerManager: AllBinaryGameLayerManager) -> None:
-        from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-        super().setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        geographicMapCompositeInterface: GeographicMapCompositeInterface = allBinaryGameLayerManager
-        geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        self.atLeastOneHouseGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-    
+proc newBuildingAdvancedRTSFormInput*(groupInterface: JArray[Group], isUnitProducer: bool): BuildingAdvancedRTSFormInput =
+    result = BuildingAdvancedRTSFormInput()
+    initBuildingAdvancedRTSFormInput(result, groupInterface, isUnitProducer)
 
-    def isPositionBlocked(self) -> bool:
-        from org.allbinary.game.layer.waypoint.WaypointCellPositionHistory import WaypointCellPositionHistory
-        from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
-        if DropCellPositionHistory.getInstance().isCellPositionWithDrop(self.getSelectedGeographicCellPosition()) or WaypointCellPositionHistory.getInstance().isCellPositionWithDrop(self.getSelectedGeographicCellPosition()):
-            return True
+method setAllBinaryGameLayerManager*(this: BuildingAdvancedRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
+        jSuperStatement(procCall BuildingRTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(allBinaryGameLayerManager))
+        let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
+        this.atLeastOneHouseGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
+
+method isPositionBlocked*(this: BuildingAdvancedRTSFormInput): bool {.discardable.} =
+        if DropCellPositionHistory.getInstance().isCellPositionWithDrop(this.getSelectedGeographicCellPosition()) or WaypointCellPositionHistory.getInstance().isCellPositionWithDrop(this.getSelectedGeographicCellPosition()):
+            return true
         else:
-            return False
-    
+            return false
 
-    # throws Exception
-    def isBuildAttemptValid(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerInterface: RTSLayer) -> bool:
-        from org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers import AdvancedPlayerOwnedRTSLayers
-        from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-        from org.allbinary.media.audio.ErrorSound import ErrorSound
-        advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-        advancedPlayerOwnedRTSLayers: AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers()
-        totalHouses: int = advancedPlayerOwnedRTSLayers.getHouseList().size()
+method isBuildAttemptValid*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerInterface: RTSLayer): bool {.discardable.} =
+        var advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = AdvancedRTSPlayerLayerInterface(JObject(rtsPlayerLayerInterface))
+        var advancedPlayerOwnedRTSLayers: AdvancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers()
+        var totalHouses: int32 = advancedPlayerOwnedRTSLayers.getHouseList().size()
         if totalHouses < 1 and layerInterface.getName().indexOf(" House") < 0:
             rtsPlayerLayerInterface.add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface():
-                GameNotificationEventHandler.getInstance().fireEvent(self.atLeastOneHouseGameNotificationEvent)
-            return False
-        return super().isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)
-    
+            if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
+                GameNotificationEventHandler.getInstance().fireEvent(this.atLeastOneHouseGameNotificationEvent)
+            return false
+        return procCall BuildingRTSFormInput(this).isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)
 
-    # throws Exception
-    def add(self, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer) -> None:
-        from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-        from org.allbinary.game.layer.RTSLayer import RTSLayer
-        from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-        from org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
-        from org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler import LocalPlayerBuildingEventHandler
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer(layerInterface)
-        BuildingEventHandler.getInstance().fireEvent(self.BUILD_BUILDING_RTS_LAYER_EVENT)
-        if (rtsPlayerLayerInterface).isLocalPlayer():
-            LocalPlayerBuildingEventHandler.getInstance().fireEvent(self.BUILD_BUILDING_RTS_LAYER_EVENT)
-        super().add(rtsPlayerLayerInterface, layerManager, layerInterface)
-# from org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers import AdvancedPlayerOwnedRTSLayers
-# from org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface import AdvancedRTSPlayerLayerInterface
-# from org.allbinary.game.layer.RTSLayer import RTSLayer
-# from org.allbinary.game.layer.RTSLayerEvent import RTSLayerEvent
-# from org.allbinary.game.layer.RTSPlayerLayerInterface import RTSPlayerLayerInterface
-# from org.allbinary.game.layer.building.event.BuildingEventHandler import BuildingEventHandler
-# from org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler import LocalPlayerBuildingEventHandler
-# from org.allbinary.game.layer.waypoint.WaypointCellPositionHistory import WaypointCellPositionHistory
-# from org.allbinary.logic.java.bool.BooleanFactory import BooleanFactory
-# from org.allbinary.game.identification.Group import Group
-# from org.allbinary.game.layer.AllBinaryGameLayerManager import AllBinaryGameLayerManager
-# from org.allbinary.game.layer.NullPathFindingLayer import NullPathFindingLayer
-# from org.allbinary.game.layer.hud.event.GameNotificationEvent import GameNotificationEvent
-# from org.allbinary.game.layer.hud.event.GameNotificationEventHandler import GameNotificationEventHandler
-# from org.allbinary.graphics.color.BasicColorFactory import BasicColorFactory
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.audio.ErrorSound import ErrorSound
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface import GeographicMapCompositeInterface
-# from org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory import DropCellPositionHistory
+method add*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer) =
+        this.BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer(layerInterface)
+        BuildingEventHandler.getInstance().fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT)
+        if (AdvancedRTSPlayerLayerInterface(JObject(rtsPlayerLayerInterface))).isLocalPlayer():
+            LocalPlayerBuildingEventHandler.getInstance().fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT)
+        jSuperStatement(procCall BuildingRTSFormInput(this).add(rtsPlayerLayerInterface, layerManager, layerInterface))
 
+when declared(newBuildingAdvancedRTSFormInputHook2):
+    newBuildingAdvancedRTSFormInputHook2 = proc (groupInterface: JArray[Group], isUnitProducer: bool): BuildingRTSFormInput = newBuildingAdvancedRTSFormInput(groupInterface, isUnitProducer)
 

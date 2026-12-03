@@ -1,48 +1,59 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2002 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot  
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2002 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot  
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap as BaseRaceTrackGeographicMapModule
+export BaseRaceTrackGeographicMapModule
+import org/allbinary/util/ABHashtable as ABHashtableModule
+export ABHashtableModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    AdvancedRTSLayerUtil* = ref object of JObject
 
+proc newAdvancedRTSLayerUtil*(): AdvancedRTSLayerUtil
+proc getInstance*(t: typedesc[AdvancedRTSLayerUtil]): AdvancedRTSLayerUtil {.discardable.}
+method createFakeRTSLayerHashtable*(this: AdvancedRTSLayerUtil, baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap): ABHashtable {.base, discardable.}
+import org/allbinary/game/layer/waypoint/WorkWaypoint as WorkWaypointModule
+export WorkWaypointModule
+import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
+export SmallIntegerSingletonFactoryModule
+import org/allbinary/game/layer/RTSLayerUtil as RTSLayerUtilModule
+export RTSLayerUtilModule
 
-class AdvancedRTSLayerUtil:
-    instance: AdvancedRTSLayerUtil = None
-    
+var AdvancedRTSLayerUtil_instanceValue: AdvancedRTSLayerUtil
+var AdvancedRTSLayerUtil_instanceSet = false
+proc instance*(t: typedesc[AdvancedRTSLayerUtil]): AdvancedRTSLayerUtil =
+    if not AdvancedRTSLayerUtil_instanceSet:
+        AdvancedRTSLayerUtil_instanceSet = true
+        AdvancedRTSLayerUtil_instanceValue = newAdvancedRTSLayerUtil()
+    AdvancedRTSLayerUtil_instanceValue
 
-    @staticmethod
-    def getInstance() -> AdvancedRTSLayerUtil:
+proc initAdvancedRTSLayerUtil*(this: AdvancedRTSLayerUtil) =
+    discard
+
+proc newAdvancedRTSLayerUtil*(): AdvancedRTSLayerUtil =
+    result = AdvancedRTSLayerUtil()
+    initAdvancedRTSLayerUtil(result)
+
+proc getInstance*(t: typedesc[AdvancedRTSLayerUtil]): AdvancedRTSLayerUtil {.discardable.} =
         return AdvancedRTSLayerUtil.instance
-    
 
-    def createFakeRTSLayerHashtable(self, baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap) -> ABHashtable[object, object]:
-        from org.allbinary.game.layer.RTSLayerUtil import RTSLayerUtil
-        from org.allbinary.game.layer.waypoint.WorkWaypoint import WorkWaypoint
-        from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-        from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-        from org.allbinary.util.ABHashtable import ABHashtable
-        hashtable: ABHashtable[object, object] = RTSLayerUtil.getInstance().createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
+method createFakeRTSLayerHashtable*(this: AdvancedRTSLayerUtil, baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap): ABHashtable {.base, discardable.} =
+        let hashtable: ABHashtable = RTSLayerUtil.getInstance().createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
         hashtable.put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance().getAt(50))
         return hashtable
-# from org.allbinary.game.layer.waypoint.WorkWaypoint import WorkWaypoint
-# from org.allbinary.logic.math.SmallIntegerSingletonFactory import SmallIntegerSingletonFactory
-# from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
-# from org.allbinary.util.ABHashtable import ABHashtable
-
-
-def _AdvancedRTSLayerUtil_instance() -> object:
-    return AdvancedRTSLayerUtil()
-
-lazy_static(AdvancedRTSLayerUtil, "instance", _AdvancedRTSLayerUtil_instance)
 

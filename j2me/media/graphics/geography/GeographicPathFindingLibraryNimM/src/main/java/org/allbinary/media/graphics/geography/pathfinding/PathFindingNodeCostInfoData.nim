@@ -1,42 +1,56 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import java/lang/Integer as IntegerModule
+export IntegerModule
 
-from java.lang.JavaRuntimeStatic import lazy_static
+type
+    PathFindingNodeCostInfoData* = ref object of JObject
+        MAX_TOTAL_COST*: int32
+        MAX_NODE_COST*: int32
 
+proc newPathFindingNodeCostInfoData*(): PathFindingNodeCostInfoData
+proc initPathFindingNodeCostInfoData*(this: PathFindingNodeCostInfoData)
+proc getInstance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCostInfoData {.discardable.}
 
-class PathFindingNodeCostInfoData:
-    instance: PathFindingNodeCostInfoData = None
+var PathFindingNodeCostInfoData_instanceValue: PathFindingNodeCostInfoData
+var PathFindingNodeCostInfoData_instanceSet = false
+proc instance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCostInfoData =
+    if not PathFindingNodeCostInfoData_instanceSet:
+        PathFindingNodeCostInfoData_instanceSet = true
+        PathFindingNodeCostInfoData_instanceValue = newPathFindingNodeCostInfoData()
+    PathFindingNodeCostInfoData_instanceValue
 
-    def _init_fields(self) -> None:
-        self.MAX_TOTAL_COST: int = 2147483647
-        self.MAX_NODE_COST: int = 2147483647 / 10000
-    
+# Java field initializers run after the base initializer
+proc initFieldsPathFindingNodeCostInfoData(this: PathFindingNodeCostInfoData) =
+    this.MAX_TOTAL_COST = Integer.MAX_VALUE
+    this.MAX_NODE_COST = Integer.MAX_VALUE div 10000
+    discard
 
-    @staticmethod
-    def getInstance() -> PathFindingNodeCostInfoData:
+proc getInstance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCostInfoData {.discardable.} =
         return PathFindingNodeCostInfoData.instance
-    
 
-    def __init__(self) -> None:
-        self._init_fields()
+proc initPathFindingNodeCostInfoData*(this: PathFindingNodeCostInfoData) =
+        this.initFieldsPathFindingNodeCostInfoData()
+        discard
 
-
-def _PathFindingNodeCostInfoData_instance() -> object:
-    return PathFindingNodeCostInfoData()
-
-lazy_static(PathFindingNodeCostInfoData, "instance", _PathFindingNodeCostInfoData_instance)
+proc newPathFindingNodeCostInfoData*(): PathFindingNodeCostInfoData =
+    result = PathFindingNodeCostInfoData()
+    initPathFindingNodeCostInfoData(result)
 

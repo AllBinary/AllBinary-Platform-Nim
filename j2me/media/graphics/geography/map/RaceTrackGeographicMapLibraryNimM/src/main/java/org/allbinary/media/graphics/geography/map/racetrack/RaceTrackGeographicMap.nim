@@ -1,75 +1,100 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#   
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.map.racetrack
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory as GeographicMapCellPositionBaseFactoryModule
+export GeographicMapCellPositionBaseFactoryModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface as GeographicMapCellPositionFactoryInterfaceModule
+export GeographicMapCellPositionFactoryInterfaceModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule
+export GeographicMapCellTypeFactoryModule
+import org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap as BaseRaceTrackGeographicMapModule
+export BaseRaceTrackGeographicMapModule
+import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase as CustomMapGeneratorBaseModule
+export CustomMapGeneratorBaseModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo as RaceTrackInfoModule
+export RaceTrackInfoModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData as RaceTrackDataModule
+export RaceTrackDataModule
+import org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface as AllBinaryTiledLayerFactoryInterfaceModule
+export AllBinaryTiledLayerFactoryInterfaceModule
+import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory as CustomMapGeneratorBaseFactoryModule
+export CustomMapGeneratorBaseFactoryModule
 
-from org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap import BaseRaceTrackGeographicMap
+type
+    RaceTrackGeographicMap* = ref object of BaseRaceTrackGeographicMap
+        customMapGenerator*: CustomMapGeneratorBase
+
+proc newRaceTrackGeographicMap*(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory): RaceTrackGeographicMap
+proc initRaceTrackGeographicMap*(this: RaceTrackGeographicMap, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory)
+method getCustomMapGenerator*(this: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.}
+method isValid*(this: RaceTrackGeographicMap, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+import org/allbinary/logic/string/StringMaker as StringMakerModule
+export StringMakerModule
+import org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory as BasicGeographicMapFactoryModule
+export BasicGeographicMapFactoryModule
 
 
-class RaceTrackGeographicMap(BaseRaceTrackGeographicMap):
-
-    def _init_fields(self) -> None:
-        self.customMapGenerator: CustomMapGeneratorBase = None
+# Java field initializers run after the base initializer
+proc initFieldsRaceTrackGeographicMap(this: RaceTrackGeographicMap) =
     
+    discard
 
-    def __init__(self, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory) -> None:
-        from org.allbinary.media.graphics.geography.map.racetrack.BasicGeographicMapFactory import BasicGeographicMapFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
-        super().__init__(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance(raceTrackInfo, raceTrackData), BasicGeographicMapFactory().getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
-        self._init_fields()
-        self.customMapGenerator = customMapGeneratorBaseFactory.create(self)
-    
+proc initRaceTrackGeographicMap*(this: RaceTrackGeographicMap, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory) =
+        initBaseRaceTrackGeographicMap(this, raceTrackInfo, raceTrackData, tiledLayerFactoryInterface.getInstance(raceTrackInfo, raceTrackData), newBasicGeographicMapFactory().getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
+        this.initFieldsRaceTrackGeographicMap()
+        this.customMapGenerator = customMapGeneratorBaseFactory.create(this)
 
-    def getCustomMapGenerator(self) -> CustomMapGeneratorBase:
-        return self.customMapGenerator
-    
+proc newRaceTrackGeographicMap*(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory): RaceTrackGeographicMap =
+    result = RaceTrackGeographicMap()
+    initRaceTrackGeographicMap(result, raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
 
-    # throws Exception
-    def isValid(self, geographicMapCellPosition: GeographicMapCellPosition) -> bool:
-        from org.allbinary.logic.string.StringMaker import StringMaker
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        customMapArray: list[list[int]] = self.customMapGenerator.getCustomMapArray()
-        if geographicMapCellPosition.getColumn() >= len(customMapArray[0]):
-            stringBuffer: StringMaker = StringMaker()
+method getCustomMapGenerator*(this: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.} =
+        return this.customMapGenerator
+
+method isValid*(this: RaceTrackGeographicMap, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.} =
+        let customMapArray: JArray[JArray[int32]] = this.customMapGenerator.getCustomMapArray()
+        if geographicMapCellPosition.getColumn() >= customMapArray[0].length:
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Column: ")
-            stringBuffer.appendint(int(geographicMapCellPosition.getColumn()))
+            stringBuffer.appendint(int32(geographicMapCellPosition.getColumn()))
             stringBuffer.append(" not in: ")
-            stringBuffer.appendint(len(customMapArray[0]))
-            self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-            if geographicMapCellPosition.getColumn() == len(customMapArray[0]):
-                return True
+            stringBuffer.appendint(customMapArray[0].length)
+            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+            if geographicMapCellPosition.getColumn() == customMapArray[0].length:
+                return true
             else:
-                return False
-        elif geographicMapCellPosition.getRow() > len(customMapArray):
-            stringBuffer: StringMaker = StringMaker()
+                return false
+        elif geographicMapCellPosition.getRow() > customMapArray.length:
+            let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Row: ")
-            stringBuffer.appendint(int(geographicMapCellPosition.getRow()))
+            stringBuffer.appendint(int32(geographicMapCellPosition.getRow()))
             stringBuffer.append(" not in: ")
-            stringBuffer.appendint(len(customMapArray))
-            self.logUtil.putF(str(stringBuffer), self, self.commonStrings.IS_VALID)
-            if geographicMapCellPosition.getRow() == len(customMapArray):
-                return True
+            stringBuffer.appendint(customMapArray.length)
+            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
+            if geographicMapCellPosition.getRow() == customMapArray.length:
+                return true
             else:
-                return False
-        return True
-# from org.allbinary.logic.string.StringMaker import StringMaker
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory import GeographicMapCellPositionBaseFactory
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface import GeographicMapCellPositionFactoryInterface
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory import GeographicMapCellTypeFactory
+                return false
+        return true
 
+when declared(newRaceTrackGeographicMapHook7):
+    newRaceTrackGeographicMapHook7 = proc (raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory): BaseRaceTrackGeographicMap = newRaceTrackGeographicMap(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
 

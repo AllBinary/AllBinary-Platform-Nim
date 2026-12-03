@@ -1,58 +1,73 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2011 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2011 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.geographic.map
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import javax/microedition/lcdui/Graphics as GraphicsModule
+export GraphicsModule
+import javax/microedition/lcdui/Image as ImageModule
+export ImageModule
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/view/ViewPositionBase as ViewPositionBaseModule
+export ViewPositionBaseModule
+import org/allbinary/game/layer/geographic/map/MiniMapLayer as MiniMapLayerModule
+export MiniMapLayerModule
 
-from org.allbinary.game.layer.geographic.map.MiniMapLayer import MiniMapLayer
+type
+    ImageMiniMapLayer* = ref object of MiniMapLayer
+        image*: Image
+        anchor*: int32
+
+proc newImageMiniMapLayer*(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase): ImageMiniMapLayer
+proc initImageMiniMapLayer*(this: ImageMiniMapLayer, geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase)
+method init*(this: ImageMiniMapLayer)
+method paint*(this: ImageMiniMapLayer, graphics: Graphics)
+import javax/microedition/lcdui/NullImage as NullImageModule
+export NullImageModule
+import org/allbinary/graphics/Anchor as AnchorModule
+export AnchorModule
+import org/allbinary/image/PaintableToImageUtil as PaintableToImageUtilModule
+export PaintableToImageUtilModule
 
 
-class ImageMiniMapLayer(MiniMapLayer):
+# Java field initializers run after the base initializer
+proc initFieldsImageMiniMapLayer(this: ImageMiniMapLayer) =
+    this.image = NullImage.NULL_IMAGEStatic
+    this.anchor = Anchor.TOP_LEFT
+    discard
 
-    def _init_fields(self) -> None:
-        from javax.microedition.lcdui.Image import Image
-        from javax.microedition.lcdui.NullImage import NullImage
-        from org.allbinary.graphics.Anchor import Anchor
-        self.image: Image = NullImage.NULL_IMAGE
-        self.anchor: int = Anchor.TOP_LEFT
-    
+proc initImageMiniMapLayer*(this: ImageMiniMapLayer, geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase) =
+        initMiniMapLayer(this, geographicMapInterface, viewPosition)
+        this.initFieldsImageMiniMapLayer()
 
-    def __init__(self, geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.view.ViewPositionBase import ViewPositionBase
-        super().__init__(geographicMapInterface, viewPosition)
-        self._init_fields()
-    
+proc newImageMiniMapLayer*(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase): ImageMiniMapLayer =
+    result = ImageMiniMapLayer()
+    initImageMiniMapLayer(result, geographicMapInterface, viewPosition)
 
-    # throws Exception
-    def init(self) -> None:
-        from org.allbinary.image.PaintableToImageUtil import PaintableToImageUtil
-        aWidth: int = self.allBinaryTiledLayer.getWidth()
-        aHeight: int = self.allBinaryTiledLayer.getHeight()
-        self.image = PaintableToImageUtil.getImage(self.allBinaryTiledLayer, aWidth, aHeight)
-    
+method init*(this: ImageMiniMapLayer) =
+        var aWidth: int32 = this.allBinaryTiledLayer.getWidth()
+        var aHeight: int32 = this.allBinaryTiledLayer.getHeight()
+        this.image = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight)
 
-    def paint(self, graphics: Graphics) -> None:
-        from javax.microedition.lcdui.Graphics import Graphics
-        graphics.drawImage(self.image, self.x, self.y, self.anchor)
-        self.paintDots(graphics)
-# from javax.microedition.lcdui.Graphics import Graphics
-# from javax.microedition.lcdui.Image import Image
-# from javax.microedition.lcdui.NullImage import NullImage
-# from org.allbinary.graphics.Anchor import Anchor
-# from org.allbinary.image.PaintableToImageUtil import PaintableToImageUtil
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.view.ViewPositionBase import ViewPositionBase
+method paint*(this: ImageMiniMapLayer, graphics: Graphics) =
+        graphics.drawImage(this.image, this.x, this.y, this.anchor)
+        this.paintDots(graphics)
 
+when declared(newImageMiniMapLayerHook2):
+    newImageMiniMapLayerHook2 = proc (geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase): MiniMapLayer = newImageMiniMapLayer(geographicMapInterface, viewPosition)
 

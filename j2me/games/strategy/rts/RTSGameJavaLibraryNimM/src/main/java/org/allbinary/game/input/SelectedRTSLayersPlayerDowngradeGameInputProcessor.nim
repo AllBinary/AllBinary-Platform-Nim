@@ -1,36 +1,49 @@
-# 
-# AllBinary Open License Version 1 
-# Copyright (c) 2003 AllBinary 
-#  
-# By agreeing to this license you and any business entity you represent are 
-# legally bound to the AllBinary Open License Version 1 legal agreement. 
-#  
-# You may obtain the AllBinary Open License Version 1 legal agreement from 
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-#  
-# Created By: Travis Berthelot 
-#   
+#[
+  
+  AllBinary Open License Version 1 
+  Copyright (c) 2003 AllBinary 
+   
+  By agreeing to this license you and any business entity you represent are 
+  legally bound to the AllBinary Open License Version 1 legal agreement. 
+   
+  You may obtain the AllBinary Open License Version 1 legal agreement from 
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+   
+  Created By: Travis Berthelot 
+    
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/game/input/event/GameKeyEvent as GameKeyEventModule
+export GameKeyEventModule
+import org/allbinary/layer/AllBinaryLayerManager as AllBinaryLayerManagerModule
+export AllBinaryLayerManagerModule
+import org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor as SelectedRTSLayersPlayerGameInputProcessorModule
+export SelectedRTSLayersPlayerGameInputProcessorModule
+import org/allbinary/game/input/SelectedRTSLayersPlayerGameInput as SelectedRTSLayersPlayerGameInputModule
+export SelectedRTSLayersPlayerGameInputModule
 
-from org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor import SelectedRTSLayersPlayerGameInputProcessor
+type
+    SelectedRTSLayersPlayerDowngradeGameInputProcessor* = ref object of SelectedRTSLayersPlayerGameInputProcessor
+
+proc newSelectedRTSLayersPlayerDowngradeGameInputProcessor*(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectedRTSLayersPlayerDowngradeGameInputProcessor
+proc initSelectedRTSLayersPlayerDowngradeGameInputProcessor*(this: SelectedRTSLayersPlayerDowngradeGameInputProcessor, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput)
+method processEvent*(this: SelectedRTSLayersPlayerDowngradeGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
-class SelectedRTSLayersPlayerDowngradeGameInputProcessor(SelectedRTSLayersPlayerGameInputProcessor):
-    
+proc initSelectedRTSLayersPlayerDowngradeGameInputProcessor*(this: SelectedRTSLayersPlayerDowngradeGameInputProcessor, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput) =
+        initSelectedRTSLayersPlayerGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
 
-    def __init__(self, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput) -> None:
-        super().__init__(selectedRTSLayersPlayerGameInput)
-    
+proc newSelectedRTSLayersPlayerDowngradeGameInputProcessor*(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectedRTSLayersPlayerDowngradeGameInputProcessor =
+    result = SelectedRTSLayersPlayerDowngradeGameInputProcessor()
+    initSelectedRTSLayersPlayerDowngradeGameInputProcessor(result, selectedRTSLayersPlayerGameInput)
 
-    # throws Exception
-    def processEvent(self, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) -> None:
-        from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-        from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
-        self.selectedRTSLayersPlayerGameInput.downgrade()
-# from org.allbinary.game.input.event.GameKeyEvent import GameKeyEvent
-# from org.allbinary.layer.AllBinaryLayerManager import AllBinaryLayerManager
+method processEvent*(this: SelectedRTSLayersPlayerDowngradeGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =
+        this.selectedRTSLayersPlayerGameInput.downgrade()
 
+when declared(newSelectedRTSLayersPlayerDowngradeGameInputProcessorHook1):
+    newSelectedRTSLayersPlayerDowngradeGameInputProcessorHook1 = proc (selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectedRTSLayersPlayerGameInputProcessor = newSelectedRTSLayersPlayerDowngradeGameInputProcessor(selectedRTSLayersPlayerGameInput)
 
