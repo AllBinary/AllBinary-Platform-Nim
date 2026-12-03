@@ -41,6 +41,7 @@ proc newResourceWaypointLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingL
 proc initResourceWaypointLayer*(this: ResourceWaypointLayer, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, groupInterface: JArray[Group], rootName: string, name: string, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32)
 method createHudPaintable*(this: ResourceWaypointLayer): SelectionHudPaintable {.discardable.}
 method getHudPaintable*(this: ResourceWaypointLayer): SelectionHudPaintable {.discardable.}
+
 import org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintableSingleton as GeologicalResourceInfoHudPaintableSingletonModule
 export GeologicalResourceInfoHudPaintableSingletonModule
 import org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable as GeologicalResourceInfoHudPaintableModule

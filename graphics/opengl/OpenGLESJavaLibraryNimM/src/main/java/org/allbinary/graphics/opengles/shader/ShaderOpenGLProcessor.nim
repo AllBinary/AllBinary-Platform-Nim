@@ -20,6 +20,7 @@ method process2*(this: ShaderOpenGLProcessor, gl: GL10) {.base.}
 method process3*(this: ShaderOpenGLProcessor, gl: GL10) {.base.}
 
 
+
 proc initShaderOpenGLProcessor*(this: ShaderOpenGLProcessor) =
         initOpenGLProcessor(this)
         discard

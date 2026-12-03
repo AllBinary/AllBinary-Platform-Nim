@@ -38,6 +38,7 @@ method isDropAllowedAt*(this: BaseDropCellPositionGenerator, geographicMapCellPo
 method processTick*(this: BaseDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager)
 
 
+
 proc initBaseDropCellPositionGenerator*(this: BaseDropCellPositionGenerator) =
     discard
 

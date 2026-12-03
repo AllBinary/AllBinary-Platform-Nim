@@ -23,6 +23,9 @@ export ScrollSelectionFormModule
 type
     BuildMenuCompositeInterface* = ref object of JObject
 
+proc newBuildMenuCompositeInterface*(): BuildMenuCompositeInterface = BuildMenuCompositeInterface()
+
+
 
 method getCurrentScrollSelectionForm*(this: BuildMenuCompositeInterface): ScrollSelectionForm {.base, discardable.} =
         raise newJException("AbstractMethodError", "getCurrentScrollSelectionForm")

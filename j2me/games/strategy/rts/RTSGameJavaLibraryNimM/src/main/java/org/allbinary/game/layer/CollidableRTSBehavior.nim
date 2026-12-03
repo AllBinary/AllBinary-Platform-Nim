@@ -30,6 +30,7 @@ proc initCollidableRTSBehavior*(this: CollidableRTSBehavior, collidable: bool)
 method isCollision*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): bool {.discardable.}
 method collide*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer)
 method collideNone*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableCompositeLayer) {.base.}
+
 import org/allbinary/game/collision/CollisionType as CollisionTypeModule
 export CollisionTypeModule
 import org/allbinary/game/collision/CollisionTypeFactory as CollisionTypeFactoryModule

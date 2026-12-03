@@ -30,6 +30,7 @@ proc newTechEventHandler*(): TechEventHandler
 proc initTechEventHandler*(this: TechEventHandler)
 proc getInstance*(t: typedesc[TechEventHandler]): TechEventHandler {.discardable.}
 method process*(this: TechEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/rts/technology/event/TechEventListenerInterface as TechEventListenerInterfaceModule
 export TechEventListenerInterfaceModule
 

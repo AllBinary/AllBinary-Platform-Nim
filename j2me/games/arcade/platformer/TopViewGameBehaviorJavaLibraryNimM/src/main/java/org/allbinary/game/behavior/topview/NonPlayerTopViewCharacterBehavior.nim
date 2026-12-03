@@ -42,6 +42,7 @@ type
 proc newNonPlayerTopViewCharacterBehavior*(): NonPlayerTopViewCharacterBehavior
 method terrainEvent*(this: NonPlayerTopViewCharacterBehavior, layer: AllBinaryLayer, direction: Direction, x: int32, y: int32, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method terrainMove*(this: NonPlayerTopViewCharacterBehavior, layer: AllBinaryLayer, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32)
+
 import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
 export DirectionFactoryModule
 import org/allbinary/game/terrain/TerrainEvent as TerrainEventModule

@@ -208,6 +208,21 @@ method getCaptionAnimationHelper*(this: UnitLayer): CaptionAnimationHelperBase {
 method isSelfUpgradeable*(this: UnitLayer): bool {.discardable.}
 method getMaxResourceLoad*(this: UnitLayer): int16 {.base, discardable.}
 proc getPartialpositionlist*(t: typedesc[UnitLayer]): BasicArrayList {.discardable.}
+
+var UnitLayer_SENSOR_RANGE_MULTIPLIERValue: int32
+var UnitLayer_SENSOR_RANGE_MULTIPLIERSet = false
+proc SENSOR_RANGE_MULTIPLIER*(t: typedesc[UnitLayer]): int32 =
+    if not UnitLayer_SENSOR_RANGE_MULTIPLIERSet:
+        UnitLayer_SENSOR_RANGE_MULTIPLIERSet = true
+        UnitLayer_SENSOR_RANGE_MULTIPLIERValue = 6
+    UnitLayer_SENSOR_RANGE_MULTIPLIERValue
+var UnitLayer_MOVEValue: string
+var UnitLayer_MOVESet = false
+proc MOVE*(t: typedesc[UnitLayer]): string =
+    if not UnitLayer_MOVESet:
+        UnitLayer_MOVESet = true
+        UnitLayer_MOVEValue = "Moving"
+    UnitLayer_MOVEValue
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -352,20 +367,6 @@ proc partialPositionList*(t: typedesc[UnitLayer]): BasicArrayList =
         UnitLayer_partialPositionListSet = true
         UnitLayer_partialPositionListValue = newBasicArrayListS(4)
     UnitLayer_partialPositionListValue
-var UnitLayer_SENSOR_RANGE_MULTIPLIERValue: int32
-var UnitLayer_SENSOR_RANGE_MULTIPLIERSet = false
-proc SENSOR_RANGE_MULTIPLIER*(t: typedesc[UnitLayer]): int32 =
-    if not UnitLayer_SENSOR_RANGE_MULTIPLIERSet:
-        UnitLayer_SENSOR_RANGE_MULTIPLIERSet = true
-        UnitLayer_SENSOR_RANGE_MULTIPLIERValue = 6
-    UnitLayer_SENSOR_RANGE_MULTIPLIERValue
-var UnitLayer_MOVEValue: string
-var UnitLayer_MOVESet = false
-proc MOVE*(t: typedesc[UnitLayer]): string =
-    if not UnitLayer_MOVESet:
-        UnitLayer_MOVESet = true
-        UnitLayer_MOVEValue = "Moving"
-    UnitLayer_MOVEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsUnitLayer(this: UnitLayer) =

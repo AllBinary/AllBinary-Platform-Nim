@@ -12,6 +12,7 @@ type
 proc newOpenGLStrings*(): OpenGLStrings
 proc getInstance*(t: typedesc[OpenGLStrings]): OpenGLStrings {.discardable.}
 
+
 var OpenGLStrings_instanceValue: OpenGLStrings
 var OpenGLStrings_instanceSet = false
 proc instance*(t: typedesc[OpenGLStrings]): OpenGLStrings =

@@ -49,6 +49,7 @@ method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage
 method scale2*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.}
 method scale*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.}
 
+
 var ImageScaleUtil_instanceValue: ImageScaleUtil
 var ImageScaleUtil_instanceSet = false
 proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =

@@ -25,6 +25,9 @@ export GL10Module
 type
     Renderer* = ref object of JObject
 
+proc newRenderer*(): Renderer = Renderer()
+
+
 
 method onSurfaceCreated*(this: Renderer, gl: GL10, config: EGLConfig) {.base.} =
         raise newJException("AbstractMethodError", "onSurfaceCreated")

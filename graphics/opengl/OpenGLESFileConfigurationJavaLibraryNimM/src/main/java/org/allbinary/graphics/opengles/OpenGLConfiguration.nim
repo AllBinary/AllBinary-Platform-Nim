@@ -66,6 +66,7 @@ method getVersionSelector*(this: OpenGLConfiguration): OpenGLFeature {.base, dis
 method setType*(this: OpenGLConfiguration, `type`: OpenGLFeature) {.base.}
 method getType*(this: OpenGLConfiguration): OpenGLFeature {.base, discardable.}
 method toString*(this: OpenGLConfiguration): string {.discardable.}
+
 import org/allbinary/logic/io/AbDataOutputStream as AbDataOutputStreamModule
 export AbDataOutputStreamModule
 import org/allbinary/logic/io/FileStreamFactory as FileStreamFactoryModule

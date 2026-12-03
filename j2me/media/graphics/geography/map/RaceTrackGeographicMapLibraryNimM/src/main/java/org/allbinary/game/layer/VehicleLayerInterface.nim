@@ -36,6 +36,9 @@ type
     VehicleLayerInterface* = ref object of LayerInterface
 
 converter jAsVehiclePropertiesCompositeInterface*(value: VehicleLayerInterface): VehiclePropertiesCompositeInterface = cast[VehiclePropertiesCompositeInterface](value)
+proc newVehicleLayerInterface*(): VehicleLayerInterface = VehicleLayerInterface()
+
+
 
 method getGameKeyEventList*(this: VehicleLayerInterface): BasicArrayList {.base, discardable.} =
         raise newJException("AbstractMethodError", "getGameKeyEventList")

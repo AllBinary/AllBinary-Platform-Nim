@@ -30,6 +30,7 @@ proc initRTSLayerEvent*(this: RTSLayerEvent, rtsLayer: PathFindingLayerInterface
 method toString*(this: RTSLayerEvent): string {.discardable.}
 method getRtsLayer*(this: RTSLayerEvent): PathFindingLayerInterface {.base, discardable.}
 method setRtsLayer*(this: RTSLayerEvent, rtsLayer: PathFindingLayerInterface) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule

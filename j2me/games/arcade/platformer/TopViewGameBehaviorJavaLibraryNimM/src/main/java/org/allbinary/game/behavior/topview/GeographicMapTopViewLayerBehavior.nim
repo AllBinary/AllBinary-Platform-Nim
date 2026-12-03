@@ -47,6 +47,7 @@ method moveAndLand*(this: GeographicMapTopViewLayerBehavior, geographicMapInterf
 method right*(this: GeographicMapTopViewLayerBehavior, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer) {.base.}
 method hasSolidBlock*(this: GeographicMapTopViewLayerBehavior, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType]): bool {.base, discardable.}
 method isOffMap*(this: GeographicMapTopViewLayerBehavior, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType]): bool {.base, discardable.}
+
 import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
 export SimpleGeographicMapCellPositionFactoryModule
 import org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellTypeFactory as BasicTopViewGeographicMapCellTypeFactoryModule

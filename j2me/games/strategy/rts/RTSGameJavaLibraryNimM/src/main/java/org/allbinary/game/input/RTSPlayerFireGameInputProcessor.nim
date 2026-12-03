@@ -34,6 +34,7 @@ proc initRTSPlayerFireGameInputProcessor*(this: RTSPlayerFireGameInputProcessor,
 method processEvent*(this: RTSPlayerFireGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initRTSPlayerFireGameInputProcessor*(this: RTSPlayerFireGameInputProcessor, rtsPlayerGameInput: RTSPlayerGameInput) =
         initRTSPlayerGameInputProcessor(this, rtsPlayerGameInput)
 

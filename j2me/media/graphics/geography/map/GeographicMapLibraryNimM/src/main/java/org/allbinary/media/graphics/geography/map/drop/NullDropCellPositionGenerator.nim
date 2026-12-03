@@ -26,6 +26,7 @@ type
 proc newNullDropCellPositionGenerator*(): NullDropCellPositionGenerator
 proc getInstance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator {.discardable.}
 
+
 var NullDropCellPositionGenerator_instanceValue: NullDropCellPositionGenerator
 var NullDropCellPositionGenerator_instanceSet = false
 proc instance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator =

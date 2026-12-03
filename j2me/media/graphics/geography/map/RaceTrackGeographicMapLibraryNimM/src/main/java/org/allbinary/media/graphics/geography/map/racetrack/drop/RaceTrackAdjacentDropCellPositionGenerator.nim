@@ -52,6 +52,7 @@ proc getInstance*(t: typedesc[RaceTrackAdjacentDropCellPositionGenerator]): Drop
 method getFirstNonRoadAdjacentCellPosition*(this: RaceTrackAdjacentDropCellPositionGenerator, column: int32, row: int32): GeographicMapCellPosition {.base, discardable.}
 method update*(this: RaceTrackAdjacentDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap)
 method drop*(this: RaceTrackAdjacentDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager, index: int32)
+
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

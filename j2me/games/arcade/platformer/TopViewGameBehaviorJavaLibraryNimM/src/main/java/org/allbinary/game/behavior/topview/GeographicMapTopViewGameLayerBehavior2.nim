@@ -57,6 +57,7 @@ method moveAndLand*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapI
 method move*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32): bool {.discardable.}
 method left*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer)
 method right*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer)
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule

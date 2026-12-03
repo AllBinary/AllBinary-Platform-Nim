@@ -53,6 +53,7 @@ method clearTarget*(this: Waypoint2LogHelper, associatedAdvancedRTSGameLayer: Pa
 method addWaypointFromUser*(this: Waypoint2LogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface) {.base.}
 method targetMovedSoRetarget*(this: Waypoint2LogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
 
+
 var Waypoint2LogHelper_instanceValue: Waypoint2LogHelper
 var Waypoint2LogHelper_instanceSet = false
 proc instance*(t: typedesc[Waypoint2LogHelper]): Waypoint2LogHelper =

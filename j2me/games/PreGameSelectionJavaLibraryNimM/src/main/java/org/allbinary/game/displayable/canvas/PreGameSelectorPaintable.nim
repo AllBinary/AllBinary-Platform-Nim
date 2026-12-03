@@ -37,6 +37,7 @@ proc initPreGameSelectorPaintable*(this: PreGameSelectorPaintable, title: string
 method update*(this: PreGameSelectorPaintable)
 method paint*(this: PreGameSelectorPaintable, graphics: Graphics)
 method getPreGameSelectionForm*(this: PreGameSelectorPaintable): PreGameScrollSelectionForm {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule

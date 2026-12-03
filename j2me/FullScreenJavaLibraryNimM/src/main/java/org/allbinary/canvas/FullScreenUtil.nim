@@ -31,6 +31,7 @@ method initOnRun*(this: FullScreenUtil, fullScreenInterface: Canvas, commandList
 method init*(this: FullScreenUtil, fullScreenInterface: Canvas) {.base.}
 method isScreenChange*(this: FullScreenUtil, isFullScreen: bool): bool {.base, discardable.}
 method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/MainFeatureFactory as MainFeatureFactoryModule

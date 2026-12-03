@@ -45,6 +45,7 @@ method updateSelectionInfo*(this: RTSLayerHudPaintable)
 method paint*(this: RTSLayerHudPaintable, graphics: Graphics)
 method setRtsLayer*(this: RTSLayerHudPaintable, rtsLayer: RTSLayer) {.base.}
 method getRtsLayer*(this: RTSLayerHudPaintable): CollidableDestroyableDamageableLayer {.base, discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

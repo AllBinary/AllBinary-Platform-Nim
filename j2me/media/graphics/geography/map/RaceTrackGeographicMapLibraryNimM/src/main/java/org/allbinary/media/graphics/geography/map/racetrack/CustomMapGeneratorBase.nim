@@ -25,6 +25,7 @@ proc newCustomMapGeneratorBase*(): CustomMapGeneratorBase
 method copyMapIntoCustomMap*(this: CustomMapGeneratorBase) {.base.}
 method getCustomMapArray*(this: CustomMapGeneratorBase): JArray[JArray[int32]] {.base, discardable.}
 method getCustomType*(this: CustomMapGeneratorBase, column: int32, row: int32, currentType: int32): int32 {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 

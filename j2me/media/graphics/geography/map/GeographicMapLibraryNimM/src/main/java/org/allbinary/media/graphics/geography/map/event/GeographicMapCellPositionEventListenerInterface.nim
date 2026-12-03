@@ -25,6 +25,9 @@ export GeographicMapCellPositionEventModule
 type
     GeographicMapCellPositionEventListenerInterface* = ref object of EventListenerInterface
 
+proc newGeographicMapCellPositionEventListenerInterface*(): GeographicMapCellPositionEventListenerInterface = GeographicMapCellPositionEventListenerInterface()
+
+
 
 method onGeographicMapCellPositionEvent*(this: GeographicMapCellPositionEventListenerInterface, geographicMapCellPositionEvent: GeographicMapCellPositionEvent) {.base.} =
         raise newJException("AbstractMethodError", "onGeographicMapCellPositionEvent")

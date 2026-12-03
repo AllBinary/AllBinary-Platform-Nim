@@ -24,6 +24,9 @@ export EventListenerInterfaceModule
 type
     TechEventListenerInterface* = ref object of EventListenerInterface
 
+proc newTechEventListenerInterface*(): TechEventListenerInterface = TechEventListenerInterface()
+
+
 
 method onTechEvent*(this: TechEventListenerInterface, event: AllBinaryEventObject) {.base.} =
         raise newJException("AbstractMethodError", "onTechEvent")

@@ -39,6 +39,7 @@ method add*(this: PathCacheFactory, pathId: int32, list: BasicArrayList) {.base.
 method remove*(this: PathCacheFactory, pathId: int32) {.base.}
 method removeAll*(this: PathCacheFactory) {.base.}
 method getOrCreate*(this: PathCacheFactory, pathIdInteger: int32): BasicArrayList {.base, discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 

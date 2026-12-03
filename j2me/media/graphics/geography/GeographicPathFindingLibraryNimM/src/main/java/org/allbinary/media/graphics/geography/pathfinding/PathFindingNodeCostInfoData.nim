@@ -29,6 +29,7 @@ proc newPathFindingNodeCostInfoData*(): PathFindingNodeCostInfoData
 proc initPathFindingNodeCostInfoData*(this: PathFindingNodeCostInfoData)
 proc getInstance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCostInfoData {.discardable.}
 
+
 var PathFindingNodeCostInfoData_instanceValue: PathFindingNodeCostInfoData
 var PathFindingNodeCostInfoData_instanceSet = false
 proc instance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCostInfoData =

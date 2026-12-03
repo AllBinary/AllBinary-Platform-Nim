@@ -30,6 +30,7 @@ type
 
 proc newEndLevelTouchButtonsBuilder*(): EndLevelTouchButtonsBuilder
 method getList*(this: EndLevelTouchButtonsBuilder): BasicArrayList {.discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule

@@ -41,6 +41,9 @@ export WaypointRunnableLogHelperModule
 type
     WaypointLayerInterface* = ref object of JObject
 
+proc newWaypointLayerInterface*(): WaypointLayerInterface = WaypointLayerInterface()
+
+
 
 method init*(this: WaypointLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPositionBasicArrayList: BasicArrayList) {.base.} =
         raise newJException("AbstractMethodError", "init")

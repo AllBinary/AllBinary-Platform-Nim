@@ -38,6 +38,7 @@ proc initFakeLayerManager*(this: FakeLayerManager, gameInfo: GameInfo)
 method getGeographicMapInterface*(this: FakeLayerManager): JArray[BasicGeographicMap] {.discardable.}
 method setGeographicMapInterface*(this: FakeLayerManager, geographicMapInterfaceArray: JArray[BasicGeographicMap])
 method geographicMapCellTypeArray*(this: FakeLayerManager): JArray[GeographicMapCellType] {.discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

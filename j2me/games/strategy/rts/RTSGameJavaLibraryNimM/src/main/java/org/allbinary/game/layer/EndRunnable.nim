@@ -21,14 +21,17 @@ import org/allbinary/thread/ARunnable as ARunnableModule
 export ARunnableModule
 import org/allbinary/game/layer/MultipassWaypointPathRunnable as MultipassWaypointPathRunnableModule
 export MultipassWaypointPathRunnableModule
+import org/allbinary/game/layer/MultipassWaypointPathRunnable as MultipassWaypointPathRunnableModule
 
 type
     EndRunnable* = ref object of ARunnable
+        jouter*: MultipassWaypointPathRunnable
         multipassWaypointPathRunnable*: MultipassWaypointPathRunnable
 
-proc newEndRunnable*(multipassWaypointPathRunnable: MultipassWaypointPathRunnable): EndRunnable
-proc initEndRunnable*(this: EndRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable)
+proc newEndRunnable*(jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable): EndRunnable
+proc initEndRunnable*(this: EndRunnable, jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable)
 method run*(this: EndRunnable)
+
 
 
 # Java field initializers run after the base initializer
@@ -36,18 +39,16 @@ proc initFieldsEndRunnable(this: EndRunnable) =
     
     discard
 
-proc initEndRunnable*(this: EndRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable) =
+proc initEndRunnable*(this: EndRunnable, jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable) =
+        this.jouter = jouter
         initARunnable(this)
         this.initFieldsEndRunnable()
         this.multipassWaypointPathRunnable = multipassWaypointPathRunnable
 
-proc newEndRunnable*(multipassWaypointPathRunnable: MultipassWaypointPathRunnable): EndRunnable =
+proc newEndRunnable*(jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable): EndRunnable =
     result = EndRunnable()
-    initEndRunnable(result, multipassWaypointPathRunnable)
+    initEndRunnable(result, jouter, multipassWaypointPathRunnable)
 
 method run*(this: EndRunnable) =
         this.multipassWaypointPathRunnable.processEndRunnable()
-
-when declared(newEndRunnableHook1):
-    newEndRunnableHook1 = proc (multipassWaypointPathRunnable: MultipassWaypointPathRunnable): ARunnable = newEndRunnable(multipassWaypointPathRunnable)
 

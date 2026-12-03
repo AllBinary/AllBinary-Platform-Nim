@@ -24,6 +24,9 @@ export EventListenerInterfaceModule
 type
     WaypointEventListenerInterface* = ref object of EventListenerInterface
 
+proc newWaypointEventListenerInterface*(): WaypointEventListenerInterface = WaypointEventListenerInterface()
+
+
 
 method onWaypointEvent*(this: WaypointEventListenerInterface, event: RTSLayerEvent) {.base.} =
         raise newJException("AbstractMethodError", "onWaypointEvent")

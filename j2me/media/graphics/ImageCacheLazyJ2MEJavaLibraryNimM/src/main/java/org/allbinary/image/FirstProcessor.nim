@@ -19,24 +19,25 @@
 import allbinary_java
 import org/allbinary/canvas/Processor as ProcessorModule
 export ProcessorModule
+import org/allbinary/image/ImageCache as ImageCacheModule
 
 type
     FirstProcessor* = ref object of Processor
+        jouter*: ImageCache
 
-proc newFirstProcessor*(): FirstProcessor
+proc newFirstProcessor*(jouter: ImageCache): FirstProcessor
 method process*(this: FirstProcessor)
 
 
-proc initFirstProcessor*(this: FirstProcessor) =
+
+proc initFirstProcessor*(this: FirstProcessor, jouter: ImageCache) =
+    this.jouter = jouter
     initProcessor(this)
 
-proc newFirstProcessor*(): FirstProcessor =
+proc newFirstProcessor*(jouter: ImageCache): FirstProcessor =
     result = FirstProcessor()
-    initFirstProcessor(result)
+    initFirstProcessor(result, jouter)
 
 method process*(this: FirstProcessor) =
-        this.firstProcess()
-
-when declared(newFirstProcessorHook0):
-    newFirstProcessorHook0 = proc (): Processor = newFirstProcessor()
+        this.jouter.firstProcess()
 

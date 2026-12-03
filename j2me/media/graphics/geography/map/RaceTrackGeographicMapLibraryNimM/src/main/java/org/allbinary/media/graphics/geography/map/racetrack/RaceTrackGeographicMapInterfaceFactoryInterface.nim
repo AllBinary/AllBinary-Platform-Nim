@@ -25,6 +25,9 @@ export RaceTrackGeographicMapModule
 type
     RaceTrackGeographicMapInterfaceFactoryInterface* = ref object of JObject
 
+proc newRaceTrackGeographicMapInterfaceFactoryInterface*(): RaceTrackGeographicMapInterfaceFactoryInterface = RaceTrackGeographicMapInterfaceFactoryInterface()
+
+
 
 method getLevelInstance*(this: RaceTrackGeographicMapInterfaceFactoryInterface, id: int32): RaceTrackGeographicMap {.base, discardable.} =
         raise newJException("AbstractMethodError", "getLevelInstance")

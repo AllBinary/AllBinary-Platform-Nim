@@ -47,6 +47,7 @@ method add*(this: VelocityWidget, value: int32) {.base.}
 method set*(this: VelocityWidget, value: int32) {.base.}
 method reduce*(this: VelocityWidget, value: int32) {.base.}
 method paint*(this: VelocityWidget, graphics: Graphics) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/opengles/OpenGLFeatureUtil as OpenGLFeatureUtilModule

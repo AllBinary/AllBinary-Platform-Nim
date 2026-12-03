@@ -25,6 +25,7 @@ proc newInitialJumpBehavior*(): InitialJumpBehavior
 method process*(this: InitialJumpBehavior) {.base.}
 
 
+
 proc initInitialJumpBehavior*(this: InitialJumpBehavior) =
     discard
 

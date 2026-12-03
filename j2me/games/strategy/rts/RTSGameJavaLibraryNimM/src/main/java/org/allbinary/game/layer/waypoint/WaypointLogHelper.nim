@@ -45,6 +45,7 @@ method setRandomGeographicMapCellHistory*(this: WaypointLogHelper, associatedAdv
 method setCurrentPathGeographicMapCellPosition*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition, currentPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
 
+
 var WaypointLogHelper_instanceValue: WaypointLogHelper
 var WaypointLogHelper_instanceSet = false
 proc instance*(t: typedesc[WaypointLogHelper]): WaypointLogHelper =

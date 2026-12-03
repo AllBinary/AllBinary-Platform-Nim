@@ -38,6 +38,7 @@ proc `applet=`*(t: typedesc[AppletUtil], value: bool) =
     AppletUtil_appletSet = true
     AppletUtil_appletValue = value
 
+
 proc initAppletUtil*(this: AppletUtil) =
         discard
         discard

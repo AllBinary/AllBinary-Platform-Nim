@@ -32,6 +32,7 @@ type
 proc newAllBinaryTiledLayerFactory*(): AllBinaryTiledLayerFactory
 method getInstance*(this: AllBinaryTiledLayerFactory, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.discardable.}
 method getMiniInstance*(this: AllBinaryTiledLayerFactory, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.discardable.}
+
 import javax/microedition/lcdui/game/TiledLayer as TiledLayerModule
 export TiledLayerModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule

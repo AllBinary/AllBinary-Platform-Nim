@@ -52,6 +52,7 @@ method update*(this: GeographicMapCellPositionArea, geographicMapInterface: Basi
 method getOccupyingGeographicMapCellPositionList*(this: GeographicMapCellPositionArea): BasicArrayList {.discardable.}
 method getSurroundingGeographicMapCellPositionList*(this: GeographicMapCellPositionArea): BasicArrayList {.discardable.}
 method getNextSurroundingGeographicMapCellPosition*(this: GeographicMapCellPositionArea): GeographicMapCellPosition {.discardable.}
+
 import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
 export BasicArrayListSModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule

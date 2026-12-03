@@ -63,6 +63,7 @@ method getHalfCellWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
 method getHalfCellHeight*(this: AllBinaryTiledLayer): int32 {.base, discardable.}
 method isOnTileLayer*(this: AllBinaryTiledLayer, column: int32, row: int32): bool {.base, discardable.}
 method getAnimatedTile*(this: AllBinaryTiledLayer, animationTileIndex: int32): int32 {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

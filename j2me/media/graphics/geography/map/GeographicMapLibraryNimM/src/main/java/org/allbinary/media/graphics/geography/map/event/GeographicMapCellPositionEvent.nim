@@ -34,6 +34,7 @@ method init*(this: GeographicMapCellPositionEvent, anyType: JObject) {.base.}
 method setGeographicMapCellPosition*(this: GeographicMapCellPositionEvent, geographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method getGeographicMapCellPosition*(this: GeographicMapCellPositionEvent): GeographicMapCellPosition {.base, discardable.}
 method toString*(this: GeographicMapCellPositionEvent): string {.discardable.}
+
 import org/allbinary/graphics/CellPositionFactory as CellPositionFactoryModule
 export CellPositionFactoryModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

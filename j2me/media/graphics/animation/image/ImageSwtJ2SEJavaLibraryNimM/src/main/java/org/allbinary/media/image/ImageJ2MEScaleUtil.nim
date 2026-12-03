@@ -28,6 +28,7 @@ proc initImageJ2MEScaleUtil*(this: ImageJ2MEScaleUtil)
 proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discardable.}
 method scaleArray*(this: ImageJ2MEScaleUtil, images: JArray[Image], width: int32, height: int32): JArray[Image] {.base, discardable.}
 method scale*(this: ImageJ2MEScaleUtil, image: Image, width: int32, height: int32): Image {.base, discardable.}
+
 import org/allbinary/media/image/ImageCopyUtil as ImageCopyUtilModule
 export ImageCopyUtilModule
 

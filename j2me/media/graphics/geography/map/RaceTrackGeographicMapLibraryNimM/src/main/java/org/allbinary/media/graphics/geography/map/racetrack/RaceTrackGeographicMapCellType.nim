@@ -30,6 +30,7 @@ proc initRaceTrackGeographicMapCellType*(this: RaceTrackGeographicMapCellType, n
 method getTravelCost*(this: RaceTrackGeographicMapCellType): int32 {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRaceTrackGeographicMapCellType(this: RaceTrackGeographicMapCellType) =
     

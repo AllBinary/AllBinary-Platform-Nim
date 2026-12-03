@@ -40,6 +40,7 @@ proc initSounds*(this: Sounds, soundsFactoryInterface: SoundsFactoryInterface)
 method init*(this: Sounds) {.base.}
 method stopAll*(this: Sounds) {.base.}
 method closeAll*(this: Sounds) {.base.}
+
 import javax/microedition/media/Player as PlayerModule
 export PlayerModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

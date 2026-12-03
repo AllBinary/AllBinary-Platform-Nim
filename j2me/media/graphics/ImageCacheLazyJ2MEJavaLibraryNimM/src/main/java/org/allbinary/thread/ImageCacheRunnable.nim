@@ -21,14 +21,17 @@ import org/allbinary/image/ImageCache as ImageCacheModule
 export ImageCacheModule
 import org/allbinary/thread/ABRunnable as ABRunnableModule
 export ABRunnableModule
+import org/allbinary/thread/ConcurrentImageLoadingProcessor as ConcurrentImageLoadingProcessorModule
 
 type
     ImageCacheRunnable* = ref object of ABRunnable
+        jouter*: ConcurrentImageLoadingProcessor
         imageCache*: ImageCache
 
-proc newImageCacheRunnable*(imageCache: ImageCache): ImageCacheRunnable
-proc initImageCacheRunnable*(this: ImageCacheRunnable, imageCache: ImageCache)
+proc newImageCacheRunnable*(jouter: ConcurrentImageLoadingProcessor, imageCache: ImageCache): ImageCacheRunnable
+proc initImageCacheRunnable*(this: ImageCacheRunnable, jouter: ConcurrentImageLoadingProcessor, imageCache: ImageCache)
 method run*(this: ImageCacheRunnable)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
@@ -44,14 +47,15 @@ proc initFieldsImageCacheRunnable(this: ImageCacheRunnable) =
     
     discard
 
-proc initImageCacheRunnable*(this: ImageCacheRunnable, imageCache: ImageCache) =
+proc initImageCacheRunnable*(this: ImageCacheRunnable, jouter: ConcurrentImageLoadingProcessor, imageCache: ImageCache) =
+        this.jouter = jouter
         initABRunnable(this)
         this.initFieldsImageCacheRunnable()
         this.imageCache = imageCache
 
-proc newImageCacheRunnable*(imageCache: ImageCache): ImageCacheRunnable =
+proc newImageCacheRunnable*(jouter: ConcurrentImageLoadingProcessor, imageCache: ImageCache): ImageCacheRunnable =
     result = ImageCacheRunnable()
-    initImageCacheRunnable(result, imageCache)
+    initImageCacheRunnable(result, jouter, imageCache)
 
 method run*(this: ImageCacheRunnable) =
         let logUtil: LogUtil = LogUtil.getInstance()
@@ -69,7 +73,4 @@ method run*(this: ImageCacheRunnable) =
             this.setRunning(false)
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
-
-when declared(newImageCacheRunnableHook1):
-    newImageCacheRunnableHook1 = proc (imageCache: ImageCache): ABRunnable = newImageCacheRunnable(imageCache)
 

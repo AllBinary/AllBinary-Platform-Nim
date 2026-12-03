@@ -26,6 +26,7 @@ type
 proc newOpenGLVUtil*(): OpenGLVUtil
 proc getInstance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil {.discardable.}
 
+
 var OpenGLVUtil_instanceValue: OpenGLVUtil
 var OpenGLVUtil_instanceSet = false
 proc instance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil =

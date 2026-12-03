@@ -38,6 +38,7 @@ proc newProgressMidlet*(clientInformationFactory: ClientInformationFactory): Pro
 proc initProgressMidlet*(this: ProgressMidlet, clientInformationFactory: ClientInformationFactory)
 method preInit*(this: ProgressMidlet) {.base.}
 method exitProgress*(this: ProgressMidlet, isProgress: bool) {.base.}
+
 import org/allbinary/canvas/Processor as ProcessorModule
 export ProcessorModule
 import org/allbinary/thread/PrimaryThreadPool as PrimaryThreadPoolModule

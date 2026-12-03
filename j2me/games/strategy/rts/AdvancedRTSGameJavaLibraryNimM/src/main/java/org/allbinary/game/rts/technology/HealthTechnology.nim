@@ -39,6 +39,7 @@ method getUpgradeCost*(this: HealthTechnology): int32 {.discardable.}
 method isUpgradeable*(this: HealthTechnology): bool {.discardable.}
 method upgrade*(this: HealthTechnology)
 method isSelfUpgradeable*(this: HealthTechnology): bool {.discardable.}
+
 import org/allbinary/game/rts/technology/UnitTechnologySingletonFactory as UnitTechnologySingletonFactoryModule
 export UnitTechnologySingletonFactoryModule
 

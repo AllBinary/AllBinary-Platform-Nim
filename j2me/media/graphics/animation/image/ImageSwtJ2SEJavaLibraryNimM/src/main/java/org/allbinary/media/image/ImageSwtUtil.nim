@@ -24,6 +24,7 @@ type
 proc newImageSwtUtil*(): ImageSwtUtil
 proc getInstance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil {.discardable.}
 
+
 var ImageSwtUtil_instanceValue: ImageSwtUtil
 var ImageSwtUtil_instanceSet = false
 proc instance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil =

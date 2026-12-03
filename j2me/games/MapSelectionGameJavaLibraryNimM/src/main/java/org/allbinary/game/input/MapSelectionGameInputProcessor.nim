@@ -65,6 +65,7 @@ method processInput*(this: MapSelectionGameInputProcessor, layerManager: AllBina
 method initInputProcessors*(this: MapSelectionGameInputProcessor)
 method getName*(this: MapSelectionGameInputProcessor): string {.discardable.}
 method getPlayerGameInput*(this: MapSelectionGameInputProcessor): PlayerGameInput {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/logic/system/security/licensing/LockedFeatureNotificationUtil as LockedFeatureNotificationUtilModule
@@ -96,7 +97,7 @@ proc initFieldsMapSelectionGameInputProcessor(this: MapSelectionGameInputProcess
     this.inputTimeHelper = newTimeDelayHelper(650)
     
     
-    this.abRunnable = newMapSelectionRunnable(this)
+    this.abRunnable = newMapSelectionRunnable(this, this)
     discard
 
 proc initMapSelectionGameInputProcessor*(this: MapSelectionGameInputProcessor, gameCanvas: AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable: PreGameSelectorPaintable, lockedIndex: int32) =

@@ -50,6 +50,7 @@ proc getInstance*(t: typedesc[AboutPaintable], info: JArray[string], developers:
 method updateMeasurement*(this: AboutPaintable, graphics: Graphics)
 method getPaintableArrayInstance*(this: AboutPaintable): JArray[Paintable] {.base, discardable.}
 method paint*(this: AboutPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule

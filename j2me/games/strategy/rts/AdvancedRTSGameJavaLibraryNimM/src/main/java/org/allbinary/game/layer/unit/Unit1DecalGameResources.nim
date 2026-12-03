@@ -28,6 +28,7 @@ proc initUnit1DecalGameResources*(this: Unit1DecalGameResources)
 proc getInstance*(t: typedesc[Unit1DecalGameResources]): BasicGameResources {.discardable.}
 method append*(this: Unit1DecalGameResources, ROOT: string, sizeString: string)
 method getString*(this: Unit1DecalGameResources): string {.discardable.}
+
 import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
 export GameGraphicsResourceUtilModule
 import org/allbinary/AndroidUtil as AndroidUtilModule

@@ -27,6 +27,9 @@ export BasicArrayListModule
 type
     GeographicMapCellPositionAreaInterface* = ref object of JObject
 
+proc newGeographicMapCellPositionAreaInterface*(): GeographicMapCellPositionAreaInterface = GeographicMapCellPositionAreaInterface()
+
+
 
 method getNextSurroundingGeographicMapCellPosition*(this: GeographicMapCellPositionAreaInterface): GeographicMapCellPosition {.base, discardable.} =
         raise newJException("AbstractMethodError", "getNextSurroundingGeographicMapCellPosition")

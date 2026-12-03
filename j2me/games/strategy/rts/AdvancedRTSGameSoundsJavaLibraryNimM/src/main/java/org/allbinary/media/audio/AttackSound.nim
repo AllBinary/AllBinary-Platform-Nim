@@ -28,6 +28,7 @@ proc newAttackSound*(): AttackSound
 proc initAttackSound*(this: AttackSound)
 proc getInstance*(t: typedesc[AttackSound]): Sound {.discardable.}
 
+
 var AttackSound_soundInterfaceValue: Sound
 var AttackSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[AttackSound]): Sound =

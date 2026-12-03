@@ -37,6 +37,7 @@ proc newImageMiniMapLayer*(geographicMapInterface: BasicGeographicMap, viewPosit
 proc initImageMiniMapLayer*(this: ImageMiniMapLayer, geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase)
 method init*(this: ImageMiniMapLayer)
 method paint*(this: ImageMiniMapLayer, graphics: Graphics)
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/graphics/Anchor as AnchorModule

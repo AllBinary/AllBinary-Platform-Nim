@@ -41,6 +41,7 @@ method updateSelectionInfo*(this: WaypointInfoHudPaintable)
 method setRtsLayer*(this: WaypointInfoHudPaintable, rtsLayer: RTSLayer) {.base.}
 method getRtsLayer*(this: WaypointInfoHudPaintable): PathFindingLayerInterface {.base, discardable.}
 method paint*(this: WaypointInfoHudPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule

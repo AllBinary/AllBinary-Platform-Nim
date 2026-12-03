@@ -41,6 +41,7 @@ method removeListener*(this: GeographicMapCellPositionEventHandler, eventListene
 method fireEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject)
 method fireRemoveEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject) {.base.}
 method process*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule

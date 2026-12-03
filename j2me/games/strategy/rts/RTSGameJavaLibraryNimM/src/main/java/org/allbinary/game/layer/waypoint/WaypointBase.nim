@@ -55,6 +55,7 @@ method getPathsListFromCacheOnly*(this: WaypointBase, geographicMapCellPosition:
 method visit*(this: WaypointBase, unitLayer: PathFindingLayerInterface) {.base.}
 method reset*(this: WaypointBase) {.base.}
 method getType*(this: WaypointBase): int32 {.base, discardable.}
+
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
 export ForcedLogUtilModule
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule

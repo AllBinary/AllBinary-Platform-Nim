@@ -31,6 +31,7 @@ proc newSelectRTSLayerVisitorFactory*(): SelectRTSLayerVisitorFactory
 proc initSelectRTSLayerVisitorFactory*(this: SelectRTSLayerVisitorFactory)
 proc getInstance*(t: typedesc[SelectRTSLayerVisitorFactory]): SelectRTSLayerVisitorFactory {.discardable.}
 method create*(this: SelectRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): Visitor {.discardable.}
+
 import org/allbinary/game/input/SelectRTSLayerVisitor as SelectRTSLayerVisitorModule
 export SelectRTSLayerVisitorModule
 

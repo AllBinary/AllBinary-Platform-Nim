@@ -34,6 +34,7 @@ proc getInstance*(t: typedesc[CellPositionsUtil]): CellPositionsUtil {.discardab
 method getAll*(this: CellPositionsUtil, geographicMapInterface: BasicGeographicMap, topRightGeographicMapCellPosition: GeographicMapCellPosition, columns: int32, rows: int32, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
 method getAllSurrounding*(this: CellPositionsUtil, geographicMapInterface: BasicGeographicMap, occupyList: BasicArrayList, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
 method getAllSurroundingAt*(this: CellPositionsUtil, geographicMapInterface: BasicGeographicMap, layerGeographicMapCellPosition: GeographicMapCellPosition, reusableSurroundingList: BasicArrayList): BasicArrayList {.base, discardable.}
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/util/BasicArrayListS as BasicArrayListSModule

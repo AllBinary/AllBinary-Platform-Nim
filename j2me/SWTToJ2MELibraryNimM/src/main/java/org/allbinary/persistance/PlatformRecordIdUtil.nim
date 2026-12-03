@@ -27,6 +27,7 @@ type
 proc newPlatformRecordIdUtil*(): PlatformRecordIdUtil
 proc getInstance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil {.discardable.}
 method getRecordId*(this: PlatformRecordIdUtil, abeClientInformation: AbeClientInformationInterface, baseRecordId: string): string {.base, discardable.}
+
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

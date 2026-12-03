@@ -106,6 +106,7 @@ method onMotionGestureEvent*(this: HumanRTSPlayerGameInput, motionGestureEvent: 
 method onScrolledMotionGestureEvent*(this: HumanRTSPlayerGameInput, motionGestureEvent: MotionGestureEvent)
 method getSelectedRtsLayer*(this: HumanRTSPlayerGameInput): CollidableDestroyableDamageableLayer {.base, discardable.}
 method setSelectedRtsLayer*(this: HumanRTSPlayerGameInput, selectedRtsLayer: CollidableDestroyableDamageableLayer) {.base.}
+
 import org/allbinary/game/layer/RTSGameStrings as RTSGameStringsModule
 export RTSGameStringsModule
 import org/allbinary/input/motion/button/EndLevelNoBuildingSelectedTouchButtonsBuilder as EndLevelNoBuildingSelectedTouchButtonsBuilderModule

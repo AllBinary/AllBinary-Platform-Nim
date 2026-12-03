@@ -34,6 +34,7 @@ proc newShapeTypeFactory*(): ShapeTypeFactory
 proc initShapeTypeFactory*(this: ShapeTypeFactory)
 proc getInstance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory {.discardable.}
 
+
 var ShapeTypeFactory_instanceValue: ShapeTypeFactory
 var ShapeTypeFactory_instanceSet = false
 proc instance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory =

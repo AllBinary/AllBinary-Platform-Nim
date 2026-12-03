@@ -31,6 +31,7 @@ type
 proc newPreGameLockableFormPaintableFactory*(lockedIndex: int32): PreGameLockableFormPaintableFactory
 proc initPreGameLockableFormPaintableFactory*(this: PreGameLockableFormPaintableFactory, lockedIndex: int32)
 method getInstanceItemPaintable*(this: PreGameLockableFormPaintableFactory, paintableForm: PaintableForm): ItemPaintable {.discardable.}
+
 import org/allbinary/graphics/form/ScrollCurrentSelectionForm as ScrollCurrentSelectionFormModule
 export ScrollCurrentSelectionFormModule
 import org/allbinary/game/displayable/canvas/PreGameLockablePaintable as PreGameLockablePaintableModule

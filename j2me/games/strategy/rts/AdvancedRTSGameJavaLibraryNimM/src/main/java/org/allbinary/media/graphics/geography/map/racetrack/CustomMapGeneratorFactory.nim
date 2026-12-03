@@ -29,6 +29,7 @@ type
 
 proc newCustomMapGeneratorFactory*(): CustomMapGeneratorFactory
 method create*(this: CustomMapGeneratorFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.discardable.}
+
 import org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator as CustomMapGeneratorModule
 export CustomMapGeneratorModule
 

@@ -28,6 +28,7 @@ proc getInstance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw {.discardab
 method drawRegion*(this: OpenGLESImageDraw, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) {.base.}
 method draw*(this: OpenGLESImageDraw, gl: GL10, x: int32, y: int32, z: int32) {.base.}
 
+
 var OpenGLESImageDraw_instanceValue: OpenGLESImageDraw
 var OpenGLESImageDraw_instanceSet = false
 proc instance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw =

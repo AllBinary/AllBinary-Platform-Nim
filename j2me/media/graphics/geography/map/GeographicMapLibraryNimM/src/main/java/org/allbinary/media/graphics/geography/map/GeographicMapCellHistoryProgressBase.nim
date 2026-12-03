@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[GeographicMapCellHistoryProgressBase]): Geographic
 method init*(this: GeographicMapCellHistoryProgressBase) {.base.}
 method isAnyProgress*(this: GeographicMapCellHistoryProgressBase): bool {.base, discardable.}
 
+
 var GeographicMapCellHistoryProgressBase_instanceValue: GeographicMapCellHistoryProgressBase
 var GeographicMapCellHistoryProgressBase_instanceSet = false
 proc instance*(t: typedesc[GeographicMapCellHistoryProgressBase]): GeographicMapCellHistoryProgressBase =

@@ -31,6 +31,7 @@ proc initCharacterFrictionProperties*(this: CharacterFrictionProperties, airFric
 method getWATER_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.}
 method getAIR_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.}
 method getCOLLISION_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.}
+
 import org/allbinary/game/physics/friction/FrictionData as FrictionDataModule
 export FrictionDataModule
 

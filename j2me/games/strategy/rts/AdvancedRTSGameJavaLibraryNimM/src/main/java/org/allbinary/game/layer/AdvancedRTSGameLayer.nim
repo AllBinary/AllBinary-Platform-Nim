@@ -97,6 +97,7 @@ method buildingChase*(this: AdvancedRTSGameLayer, allbinaryLayer: AllBinaryLayer
 method getSurroundingGeographicMapCellPositionList*(this: AdvancedRTSGameLayer): BasicArrayList {.discardable.}
 method setSelected*(this: AdvancedRTSGameLayer, selected: bool)
 method onDestroyed*(this: AdvancedRTSGameLayer, destroyedEvent: DestroyedEvent)
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule

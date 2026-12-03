@@ -38,6 +38,7 @@ type
 
 proc newEmulatorCustomRenderer*(): EmulatorCustomRenderer
 method onSurfaceCreated*(this: EmulatorCustomRenderer, gl: GL10, eglConfig: EGLConfig) {.base.}
+
 import org/allbinary/emulator/InitEmulatorFactory as InitEmulatorFactoryModule
 export InitEmulatorFactoryModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule

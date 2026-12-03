@@ -26,6 +26,7 @@ type
 proc newPostGameCommandFactory*(): PostGameCommandFactory
 proc getInstance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory {.discardable.}
 method addCommands*(this: PostGameCommandFactory, canvas: MyCanvas) {.base.}
+
 import org/allbinary/game/configuration/feature/MultiPlayerGameFeatureFactory as MultiPlayerGameFeatureFactoryModule
 export MultiPlayerGameFeatureFactoryModule
 

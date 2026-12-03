@@ -21,6 +21,9 @@ import allbinary_java
 type
     FullScreenInterface* = ref object of JObject
 
+proc newFullScreenInterface*(): FullScreenInterface = FullScreenInterface()
+
+
 
 method isFullScreenMode*(this: FullScreenInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isFullScreenMode")

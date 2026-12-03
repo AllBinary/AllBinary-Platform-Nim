@@ -19,6 +19,7 @@ proc newOpenGLProcessor*(): OpenGLProcessor
 method process*(this: OpenGLProcessor, gl: GL10) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLProcessor(this: OpenGLProcessor) =
     this.logUtil = LogUtil.getInstance()

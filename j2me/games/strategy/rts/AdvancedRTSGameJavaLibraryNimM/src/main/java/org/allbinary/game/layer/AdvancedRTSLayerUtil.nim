@@ -27,6 +27,7 @@ type
 proc newAdvancedRTSLayerUtil*(): AdvancedRTSLayerUtil
 proc getInstance*(t: typedesc[AdvancedRTSLayerUtil]): AdvancedRTSLayerUtil {.discardable.}
 method createFakeRTSLayerHashtable*(this: AdvancedRTSLayerUtil, baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap): ABHashtable {.base, discardable.}
+
 import org/allbinary/game/layer/waypoint/WorkWaypoint as WorkWaypointModule
 export WorkWaypointModule
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule

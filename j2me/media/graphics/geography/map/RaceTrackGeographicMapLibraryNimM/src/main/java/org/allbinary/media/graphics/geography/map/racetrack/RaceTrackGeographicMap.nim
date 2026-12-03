@@ -46,6 +46,7 @@ proc newRaceTrackGeographicMap*(raceTrackInfo: RaceTrackInfo, raceTrackData: Rac
 proc initRaceTrackGeographicMap*(this: RaceTrackGeographicMap, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory)
 method getCustomMapGenerator*(this: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.}
 method isValid*(this: RaceTrackGeographicMap, geographicMapCellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory as BasicGeographicMapFactoryModule

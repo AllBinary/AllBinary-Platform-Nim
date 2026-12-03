@@ -36,6 +36,7 @@ method update*(this: UpgradableWideRTSLayerPaintable, rtsLayer: RTSLayer)
 method paint*(this: UpgradableWideRTSLayerPaintable, graphics: Graphics)
 method setCost*(this: UpgradableWideRTSLayerPaintable, cost: string) {.base.}
 method getCost*(this: UpgradableWideRTSLayerPaintable): string {.base, discardable.}
+
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

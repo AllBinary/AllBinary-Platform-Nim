@@ -39,6 +39,7 @@ method getDamageFloaters*(this: BuildingPropertiesFactory, buildingLayer: Buildi
 method getHealthBar*(this: BuildingPropertiesFactory, buildingLayer: BuildingLayer): Paintable {.base, discardable.}
 method getHashtable*(this: BuildingPropertiesFactory): ABHashtable {.base, discardable.}
 method getTrackingEvent*(this: BuildingPropertiesFactory, buildingLayer: BuildingLayer): TrackingEvent {.base, discardable.}
+
 import org/allbinary/game/combat/damage/PtsDamageFloaters as PtsDamageFloatersModule
 export PtsDamageFloatersModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule

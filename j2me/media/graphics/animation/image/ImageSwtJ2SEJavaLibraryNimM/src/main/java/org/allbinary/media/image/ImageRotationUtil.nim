@@ -34,6 +34,7 @@ proc initImageRotationUtil*(this: ImageRotationUtil)
 proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
 method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image, totalAngle: int32) {.base.}
 method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
 export OpenGLFeatureFactoryModule
 import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule

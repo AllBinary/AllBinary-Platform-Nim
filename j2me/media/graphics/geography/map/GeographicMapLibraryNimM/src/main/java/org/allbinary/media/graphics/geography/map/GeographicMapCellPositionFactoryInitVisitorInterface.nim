@@ -25,6 +25,9 @@ export GeographicMapCellPositionModule
 type
     GeographicMapCellPositionFactoryInitVisitorInterface* = ref object of JObject
 
+proc newGeographicMapCellPositionFactoryInitVisitorInterface*(): GeographicMapCellPositionFactoryInitVisitorInterface = GeographicMapCellPositionFactoryInitVisitorInterface()
+
+
 
 method visit*(this: GeographicMapCellPositionFactoryInitVisitorInterface, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition) {.base.} =
         raise newJException("AbstractMethodError", "visit")

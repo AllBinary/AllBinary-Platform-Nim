@@ -31,6 +31,7 @@ proc newLinePathAnimation*(): LinePathAnimation
 proc getInstance*(t: typedesc[LinePathAnimation]): LinePathAnimation {.discardable.}
 method paint*(this: LinePathAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer) {.base.}
 
+
 var LinePathAnimation_instanceValue: LinePathAnimation
 var LinePathAnimation_instanceSet = false
 proc instance*(t: typedesc[LinePathAnimation]): LinePathAnimation =

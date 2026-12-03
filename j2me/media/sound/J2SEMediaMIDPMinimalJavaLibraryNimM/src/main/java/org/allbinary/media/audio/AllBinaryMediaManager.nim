@@ -45,6 +45,21 @@ proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player
 proc createPlayerFromInputStream*(t: typedesc[AllBinaryMediaManager], stream: InputStream, `type`: string): Player {.discardable.}
 proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32, volume: int32)
 proc isInitialized*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.}
+
+var AllBinaryMediaManager_THISValue: string
+var AllBinaryMediaManager_THISSet = false
+proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
+    if not AllBinaryMediaManager_THISSet:
+        AllBinaryMediaManager_THISSet = true
+        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerPC"
+    AllBinaryMediaManager_THISValue
+var AllBinaryMediaManager_CREATE_PLAYERValue: string
+var AllBinaryMediaManager_CREATE_PLAYERSet = false
+proc CREATE_PLAYER*(t: typedesc[AllBinaryMediaManager]): string =
+    if not AllBinaryMediaManager_CREATE_PLAYERSet:
+        AllBinaryMediaManager_CREATE_PLAYERSet = true
+        AllBinaryMediaManager_CREATE_PLAYERValue = "createPlayer"
+    AllBinaryMediaManager_CREATE_PLAYERValue
 import javax/microedition/media/Manager as ManagerModule
 export ManagerModule
 import javax/microedition/media/MediaException as MediaExceptionModule
@@ -74,20 +89,6 @@ export NoPlayerModule
 import org/allbinary/media/audio/PCClipWavPlayer as PCClipWavPlayerModule
 export PCClipWavPlayerModule
 
-var AllBinaryMediaManager_THISValue: string
-var AllBinaryMediaManager_THISSet = false
-proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
-    if not AllBinaryMediaManager_THISSet:
-        AllBinaryMediaManager_THISSet = true
-        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerPC"
-    AllBinaryMediaManager_THISValue
-var AllBinaryMediaManager_CREATE_PLAYERValue: string
-var AllBinaryMediaManager_CREATE_PLAYERSet = false
-proc CREATE_PLAYER*(t: typedesc[AllBinaryMediaManager]): string =
-    if not AllBinaryMediaManager_CREATE_PLAYERSet:
-        AllBinaryMediaManager_CREATE_PLAYERSet = true
-        AllBinaryMediaManager_CREATE_PLAYERValue = "createPlayer"
-    AllBinaryMediaManager_CREATE_PLAYERValue
 
 proc initAllBinaryMediaManager*(this: AllBinaryMediaManager) =
         discard

@@ -34,6 +34,7 @@ method setVehicleFrictionProperties*(this: VehicleProperties, vehicleFrictionPro
 method getVelocityProperties*(this: VehicleProperties): VelocityProperties {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsVehicleProperties(this: VehicleProperties) =
     

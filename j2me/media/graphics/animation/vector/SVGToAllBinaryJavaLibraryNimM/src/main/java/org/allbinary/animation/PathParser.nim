@@ -13,6 +13,7 @@ proc newPathParser*(): PathParser
 proc tokenize*(t: typedesc[PathParser], d: string): JArray[string] {.discardable.}
 proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: JArray[int32], maxPoints: int32): int32 {.discardable.}
 proc isCommand*(t: typedesc[PathParser], tok: string): bool {.discardable.}
+
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

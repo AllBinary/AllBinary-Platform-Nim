@@ -30,6 +30,7 @@ proc newUnitGameInputProcessor*(unitLayer: UnitLayer): UnitGameInputProcessor
 proc initUnitGameInputProcessor*(this: UnitGameInputProcessor, unitLayer: UnitLayer)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUnitGameInputProcessor(this: UnitGameInputProcessor) =
     

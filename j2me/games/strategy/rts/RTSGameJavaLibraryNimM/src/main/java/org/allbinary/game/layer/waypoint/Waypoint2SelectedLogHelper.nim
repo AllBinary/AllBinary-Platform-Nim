@@ -74,6 +74,7 @@ method removeWaypointClear*(this: Waypoint2SelectedLogHelper, associatedAdvanced
 method clearTarget*(this: Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface)
 method addWaypointFromUser*(this: Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, advancedRTSGameLayer: PathFindingLayerInterface)
 method targetMovedSoRetarget*(this: Waypoint2SelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface)
+
 import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
 export CollidableDestroyableDamageableLayerModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

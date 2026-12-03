@@ -40,6 +40,7 @@ method isType*(this: BasicTopViewGeographicMapCellType, `type`: GeographicMapCel
 method hasType*(this: BasicTopViewGeographicMapCellType, `type`: int32): bool {.base, discardable.}
 method getTypes*(this: BasicTopViewGeographicMapCellType): JArray[int32] {.base, discardable.}
 method toString*(this: BasicTopViewGeographicMapCellType): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule

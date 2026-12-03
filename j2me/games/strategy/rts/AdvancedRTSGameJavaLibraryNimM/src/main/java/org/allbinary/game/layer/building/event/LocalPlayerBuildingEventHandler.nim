@@ -30,6 +30,7 @@ proc newLocalPlayerBuildingEventHandler*(): LocalPlayerBuildingEventHandler
 proc initLocalPlayerBuildingEventHandler*(this: LocalPlayerBuildingEventHandler)
 proc getInstance*(t: typedesc[LocalPlayerBuildingEventHandler]): LocalPlayerBuildingEventHandler {.discardable.}
 method process*(this: LocalPlayerBuildingEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/layer/RTSLayerEvent as RTSLayerEventModule
 export RTSLayerEventModule
 import org/allbinary/game/layer/building/event/BuildingEventListenerInterface as BuildingEventListenerInterfaceModule

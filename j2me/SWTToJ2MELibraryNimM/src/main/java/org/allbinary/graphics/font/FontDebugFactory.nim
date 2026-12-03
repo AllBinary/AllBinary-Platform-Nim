@@ -29,6 +29,7 @@ proc newFontDebugFactory*(): FontDebugFactory
 proc getInstance*(t: typedesc[FontDebugFactory]): FontDebugFactory {.discardable.}
 method setFont*(this: FontDebugFactory, font: Font, graphics: Graphics) {.base.}
 
+
 var FontDebugFactory_instanceValue: FontDebugFactory
 var FontDebugFactory_instanceSet = false
 proc instance*(t: typedesc[FontDebugFactory]): FontDebugFactory =

@@ -50,6 +50,7 @@ method initVertices*(this: OpenGLESGL10Image) {.base.}
 method set*(this: OpenGLESGL10Image, gl: GL)
 method drawRegion*(this: OpenGLESGL10Image, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32)
 method draw*(this: OpenGLESGL10Image, gl: GL10, x: int32, y: int32, z: int32)
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/graphics/opengles/OpenGLLogUtil as OpenGLLogUtilModule

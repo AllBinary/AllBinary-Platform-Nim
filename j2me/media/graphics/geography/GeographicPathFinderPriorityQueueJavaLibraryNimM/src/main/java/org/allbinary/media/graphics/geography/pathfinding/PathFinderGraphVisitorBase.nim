@@ -31,6 +31,7 @@ method isValid*(this: PathFinderGraphVisitorBase, graphPath: JObject): bool {.ba
 method getInvalidReason*(this: PathFinderGraphVisitorBase, graphPath: JObject): string {.base, discardable.}
 
 
+
 proc initPathFinderGraphVisitorBase*(this: PathFinderGraphVisitorBase) =
     discard
 

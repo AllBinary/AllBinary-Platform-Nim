@@ -28,6 +28,7 @@ proc isJ2SE*(t: typedesc[J2MEUtil]): bool {.discardable.}
 proc isHTML*(t: typedesc[J2MEUtil]): bool {.discardable.}
 
 
+
 proc initJ2MEUtil*(this: J2MEUtil) =
         discard
         discard

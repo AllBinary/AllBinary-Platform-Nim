@@ -29,6 +29,7 @@ type
 proc newCapitalEventHandler*(): CapitalEventHandler
 proc initCapitalEventHandler*(this: CapitalEventHandler)
 method process*(this: CapitalEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/layer/capital/event/CapitalEventListenerInterface as CapitalEventListenerInterfaceModule
 export CapitalEventListenerInterfaceModule
 import org/allbinary/game/layer/capital/event/CapitalEvent as CapitalEventModule

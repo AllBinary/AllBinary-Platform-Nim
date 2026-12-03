@@ -27,6 +27,7 @@ proc newImageCacheFactory*(): ImageCacheFactory
 proc getInstance*(t: typedesc[ImageCacheFactory]): ImageCache {.discardable.}
 proc init*(t: typedesc[ImageCacheFactory])
 
+
 var ImageCacheFactory_IMAGE_CACHEValue: ImageCache
 var ImageCacheFactory_IMAGE_CACHESet = false
 proc IMAGE_CACHE*(t: typedesc[ImageCacheFactory]): ImageCache =

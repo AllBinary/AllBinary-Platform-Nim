@@ -43,6 +43,7 @@ method isCellPositionWithDrop*(this: DropCellPositionHistory, cellPosition: Cell
 method anyCellPositionWithDrop*(this: DropCellPositionHistory, list: BasicArrayList): bool {.base, discardable.}
 method getCellPositionWithDrop*(this: DropCellPositionHistory, list: BasicArrayList): CellPosition {.base, discardable.}
 method getLayerInterface*(this: DropCellPositionHistory, cellPosition: CellPosition): AllBinaryLayer {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 

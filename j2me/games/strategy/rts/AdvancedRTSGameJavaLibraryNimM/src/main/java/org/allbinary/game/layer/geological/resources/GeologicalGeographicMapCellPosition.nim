@@ -31,6 +31,7 @@ proc initGeologicalGeographicMapCellPosition*(this: GeologicalGeographicMapCellP
 method getGeologicalResource*(this: GeologicalGeographicMapCellPosition): GeologicalResource {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGeologicalGeographicMapCellPosition(this: GeologicalGeographicMapCellPosition) =
     

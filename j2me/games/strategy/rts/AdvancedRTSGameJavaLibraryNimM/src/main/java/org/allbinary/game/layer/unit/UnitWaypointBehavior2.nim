@@ -102,6 +102,21 @@ method getCurrentTargetingStateString*(this: UnitWaypointBehavior2): string {.di
 method addWaypointFromUser*(this: UnitWaypointBehavior2, advancedRTSGameLayer: AdvancedRTSGameLayer)
 method addBuildingChase*(this: UnitWaypointBehavior2, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition)
 method buildingChase*(this: UnitWaypointBehavior2, allbinaryLayer: AllBinaryLayer, cellPosition: GeographicMapCellPosition): bool {.base, discardable.}
+
+var UnitWaypointBehavior2_TARGET_DISTANCEValue: string
+var UnitWaypointBehavior2_TARGET_DISTANCESet = false
+proc TARGET_DISTANCE*(t: typedesc[UnitWaypointBehavior2]): string =
+    if not UnitWaypointBehavior2_TARGET_DISTANCESet:
+        UnitWaypointBehavior2_TARGET_DISTANCESet = true
+        UnitWaypointBehavior2_TARGET_DISTANCEValue = "Target Distance"
+    UnitWaypointBehavior2_TARGET_DISTANCEValue
+var UnitWaypointBehavior2_TARGET_LAYERValue: string
+var UnitWaypointBehavior2_TARGET_LAYERSet = false
+proc TARGET_LAYER*(t: typedesc[UnitWaypointBehavior2]): string =
+    if not UnitWaypointBehavior2_TARGET_LAYERSet:
+        UnitWaypointBehavior2_TARGET_LAYERSet = true
+        UnitWaypointBehavior2_TARGET_LAYERValue = "Target Layer"
+    UnitWaypointBehavior2_TARGET_LAYERValue
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
@@ -142,20 +157,6 @@ proc runningWaypointPathList*(t: typedesc[UnitWaypointBehavior2]): BasicArrayLis
         UnitWaypointBehavior2_runningWaypointPathListSet = true
         UnitWaypointBehavior2_runningWaypointPathListValue = newBasicArrayListD()
     UnitWaypointBehavior2_runningWaypointPathListValue
-var UnitWaypointBehavior2_TARGET_DISTANCEValue: string
-var UnitWaypointBehavior2_TARGET_DISTANCESet = false
-proc TARGET_DISTANCE*(t: typedesc[UnitWaypointBehavior2]): string =
-    if not UnitWaypointBehavior2_TARGET_DISTANCESet:
-        UnitWaypointBehavior2_TARGET_DISTANCESet = true
-        UnitWaypointBehavior2_TARGET_DISTANCEValue = "Target Distance"
-    UnitWaypointBehavior2_TARGET_DISTANCEValue
-var UnitWaypointBehavior2_TARGET_LAYERValue: string
-var UnitWaypointBehavior2_TARGET_LAYERSet = false
-proc TARGET_LAYER*(t: typedesc[UnitWaypointBehavior2]): string =
-    if not UnitWaypointBehavior2_TARGET_LAYERSet:
-        UnitWaypointBehavior2_TARGET_LAYERSet = true
-        UnitWaypointBehavior2_TARGET_LAYERValue = "Target Layer"
-    UnitWaypointBehavior2_TARGET_LAYERValue
 
 # Java field initializers run after the base initializer
 proc initFieldsUnitWaypointBehavior2(this: UnitWaypointBehavior2) =
@@ -174,7 +175,7 @@ proc initFieldsUnitWaypointBehavior2(this: UnitWaypointBehavior2) =
     this.waitingOnTargetPath = false
     this.waitingOnWaypointPath = false
     this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance()
-    this.buildingSteeringVisitor = newBuildingSteeringVisitor()
+    this.buildingSteeringVisitor = newBuildingSteeringVisitor(this)
     discard
 
 proc initUnitWaypointBehavior2*(this: UnitWaypointBehavior2, ownerAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: AdvancedRTSGameLayer) =

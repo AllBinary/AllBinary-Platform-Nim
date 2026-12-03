@@ -39,6 +39,7 @@ method makeFloatBuffer*(this: GLUtil, byteBuffer: ByteBuffer): FloatBuffer {.bas
 method position*(this: GLUtil, buffer: Buffer, newPosition: int32): Buffer {.base, discardable.}
 method rotateUVs*(this: GLUtil, uvs: JArray[float32], angleDegrees: float32, pivotU: float32, pivotV: float32) {.base.}
 
+
 var GLUtil_instanceValue: GLUtil
 var GLUtil_instanceSet = false
 proc instance*(t: typedesc[GLUtil]): GLUtil =

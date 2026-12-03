@@ -27,6 +27,7 @@ proc initShapeType*(this: ShapeType, name: string)
 method getName*(this: ShapeType): string {.base, discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsShapeType(this: ShapeType) =
     

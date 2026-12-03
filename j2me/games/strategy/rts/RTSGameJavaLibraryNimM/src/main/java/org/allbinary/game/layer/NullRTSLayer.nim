@@ -73,6 +73,7 @@ method getRTSFormInput*(this: NullRTSLayer): RTSFormInput {.discardable.}
 method add*(this: NullRTSLayer, sound: Sound)
 method getPlayerOwnedRTSLayers*(this: NullRTSLayer): PlayerOwnedRTSLayers {.discardable.}
 method implmentsArtificialIntelligenceCompositeInterface*(this: NullRTSLayer): bool {.discardable.}
+
 import org/allbinary/game/input/form/NullRTSFormInputFactory as NullRTSFormInputFactoryModule
 export NullRTSFormInputFactoryModule
 

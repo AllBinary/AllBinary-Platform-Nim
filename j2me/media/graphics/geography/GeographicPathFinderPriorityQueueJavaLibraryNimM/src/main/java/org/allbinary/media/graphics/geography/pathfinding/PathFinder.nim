@@ -63,6 +63,7 @@ method findPath*(this: PathFinder, start: GeographicMapCellPosition, target: Geo
 method findPathStart*(this: PathFinder, start: GeographicMapCellPosition, target: GeographicMapCellPosition, multipassState: MultipassState) {.base.}
 method findPathEnd*(this: PathFinder, start: GeographicMapCellPosition, target: GeographicMapCellPosition, multipassState: MultipassState): BasicArrayList {.base, discardable.}
 method extractPath*(this: PathFinder, start: GeographicMapCellPosition, current: PathFindingNodeCost): BasicArrayList {.base, discardable.}
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/logic/NullUtil as NullUtilModule

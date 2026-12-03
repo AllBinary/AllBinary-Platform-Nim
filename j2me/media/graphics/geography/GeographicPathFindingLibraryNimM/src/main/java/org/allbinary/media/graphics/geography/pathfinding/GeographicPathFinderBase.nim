@@ -32,6 +32,7 @@ proc newGeographicPathFinderBase*(): GeographicPathFinderBase
 method searchTotalPath*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32): BasicArrayList {.base, discardable.}
 method searchTotalPathN*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.base, discardable.}
 
+
 var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue: GeographicPathFinderBase
 var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet = false
 proc NULL_GEOGRAPHIC_PATH_FINDER_BASE*(t: typedesc[GeographicPathFinderBase]): GeographicPathFinderBase =

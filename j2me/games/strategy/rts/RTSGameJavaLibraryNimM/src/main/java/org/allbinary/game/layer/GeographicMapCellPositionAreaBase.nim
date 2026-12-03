@@ -35,6 +35,7 @@ method getOccupyingGeographicMapCellPositionList*(this: GeographicMapCellPositio
 method getSurroundingGeographicMapCellPositionList*(this: GeographicMapCellPositionAreaBase): BasicArrayList {.discardable.}
 method update*(this: GeographicMapCellPositionAreaBase, geographicMapInterface: BasicGeographicMap)
 
+
 var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue: GeographicMapCellPositionAreaBase
 var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet = false
 proc NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE*(t: typedesc[GeographicMapCellPositionAreaBase]): GeographicMapCellPositionAreaBase =

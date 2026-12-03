@@ -51,6 +51,7 @@ method setBasicColorP*(this: BuildingInfoHudPaintable, basicColor: BasicColor)
 method paint*(this: BuildingInfoHudPaintable, graphics: Graphics)
 method updateSelectionInfo*(this: BuildingInfoHudPaintable)
 method setRtsLayer*(this: BuildingInfoHudPaintable, rtsLayer: PathFindingLayerInterface) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/game/ag/layer/hud/basic/NumberStringHudFactory as NumberStringHudFactoryModule

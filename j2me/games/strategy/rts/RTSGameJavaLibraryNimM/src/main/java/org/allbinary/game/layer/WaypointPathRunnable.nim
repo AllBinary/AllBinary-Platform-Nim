@@ -32,6 +32,7 @@ proc newWaypointPathRunnable*(): WaypointPathRunnable
 proc initWaypointPathRunnable*(this: WaypointPathRunnable)
 method run*(this: WaypointPathRunnable)
 method isDone*(this: WaypointPathRunnable): bool {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule

@@ -43,6 +43,7 @@ proc initRaceTrackRandomDropCellPositionGenerator*(this: RaceTrackRandomDropCell
 proc getInstance*(t: typedesc[RaceTrackRandomDropCellPositionGenerator]): RaceTrackRandomDropCellPositionGenerator {.discardable.}
 method update*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap)
 method drop*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager, index: int32)
+
 import org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface as PickedUpLayerInterfaceFactoryInterfaceModule
 export PickedUpLayerInterfaceFactoryInterfaceModule
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule

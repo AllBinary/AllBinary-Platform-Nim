@@ -32,6 +32,7 @@ proc newShaderInitializer*(): ShaderInitializer
 proc getInstance*(t: typedesc[ShaderInitializer]): ShaderInitializer {.discardable.}
 method init*(this: ShaderInitializer, gl: GL10, shader: JArray[Shader], attributeArray: JArray[string]): int32 {.base, discardable.}
 
+
 var ShaderInitializer_instanceValue: ShaderInitializer
 var ShaderInitializer_instanceSet = false
 proc instance*(t: typedesc[ShaderInitializer]): ShaderInitializer =

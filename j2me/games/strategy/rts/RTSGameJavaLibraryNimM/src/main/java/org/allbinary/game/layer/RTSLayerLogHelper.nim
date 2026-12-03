@@ -52,6 +52,7 @@ method handle*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFind
 method noRotation*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) {.base.}
 method notOnPath*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList) {.base.}
 
+
 var RTSLayerLogHelper_instanceValue: RTSLayerLogHelper
 var RTSLayerLogHelper_instanceSet = false
 proc instance*(t: typedesc[RTSLayerLogHelper]): RTSLayerLogHelper =

@@ -36,6 +36,7 @@ proc newLapWidget*(location: int32, direction: int32, basicColor: BasicColor): L
 proc initLapWidget*(this: LapWidget, location: int32, direction: int32, basicColor: BasicColor)
 method update*(this: LapWidget, lapInfo: LapInfo) {.base.}
 method paint*(this: LapWidget, graphics: Graphics) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

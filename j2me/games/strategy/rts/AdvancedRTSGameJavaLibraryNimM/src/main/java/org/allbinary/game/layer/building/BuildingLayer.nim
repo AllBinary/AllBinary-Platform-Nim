@@ -117,6 +117,7 @@ method getType*(this: BuildingLayer): int32 {.discardable.}
 proc getStaticType*(t: typedesc[BuildingLayer]): int32 {.discardable.}
 method getRotationAnimationInterface*(this: BuildingLayer): RotationAnimation {.discardable.}
 method setFrame*(this: BuildingLayer, index: int32)
+
 import org/allbinary/ag/weapon/media/audio/ExplosionBasicSound as ExplosionBasicSoundModule
 export ExplosionBasicSoundModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule

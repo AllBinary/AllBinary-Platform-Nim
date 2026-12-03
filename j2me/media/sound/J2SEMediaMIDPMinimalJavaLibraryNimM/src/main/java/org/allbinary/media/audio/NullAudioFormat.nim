@@ -23,6 +23,7 @@ type
 
 proc newNullAudioFormat*(): NullAudioFormat
 
+
 var NullAudioFormat_NULL_AUDIO_FORMATValue: AudioFormat
 var NullAudioFormat_NULL_AUDIO_FORMATSet = false
 proc NULL_AUDIO_FORMATStatic*(t: typedesc[NullAudioFormat]): AudioFormat =

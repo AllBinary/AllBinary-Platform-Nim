@@ -63,6 +63,7 @@ method setRaceTrackInfo*(this: NullRaceTrackGeographicMap, aRaceTrackInfo: RaceT
 method getRaceTrackData*(this: NullRaceTrackGeographicMap): RaceTrackData {.discardable.}
 method setRaceTrackData*(this: NullRaceTrackGeographicMap, raceTrackData: RaceTrackData)
 
+
 var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue: NullRaceTrackGeographicMap
 var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet = false
 proc NULL_RACE_TRACK_GEOGRAPHIC_MAPStatic*(t: typedesc[NullRaceTrackGeographicMap]): NullRaceTrackGeographicMap =

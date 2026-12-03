@@ -29,6 +29,7 @@ method removeMoney*(this: Capital, points: int32) {.base.}
 method addMoney*(this: Capital, points: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCapital(this: Capital) =
     this.value = 0

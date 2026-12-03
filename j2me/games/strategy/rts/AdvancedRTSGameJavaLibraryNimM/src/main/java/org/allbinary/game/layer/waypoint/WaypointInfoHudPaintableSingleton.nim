@@ -26,6 +26,7 @@ type
 proc newWaypointInfoHudPaintableSingleton*(): WaypointInfoHudPaintableSingleton
 proc getInstance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoHudPaintable {.discardable.}
 
+
 var WaypointInfoHudPaintableSingleton_instanceValue: WaypointInfoHudPaintable
 var WaypointInfoHudPaintableSingleton_instanceSet = false
 proc instance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoHudPaintable =

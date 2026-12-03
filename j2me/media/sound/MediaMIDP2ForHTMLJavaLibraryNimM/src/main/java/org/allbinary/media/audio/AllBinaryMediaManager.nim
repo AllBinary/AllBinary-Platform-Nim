@@ -35,6 +35,14 @@ proc init*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFac
 proc shutdown*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: SoundsFactoryInterface)
 proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player {.discardable.}
 proc playTone*(t: typedesc[AllBinaryMediaManager], frequency: int32, time: int32, volume: int32)
+
+var AllBinaryMediaManager_THISValue: string
+var AllBinaryMediaManager_THISSet = false
+proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
+    if not AllBinaryMediaManager_THISSet:
+        AllBinaryMediaManager_THISSet = true
+        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerHTML5"
+    AllBinaryMediaManager_THISValue
 import javax/microedition/media/Manager as ManagerModule
 export ManagerModule
 import javax/microedition/media/MediaException as MediaExceptionModule
@@ -56,13 +64,6 @@ export SoundsModule
 import org/allbinary/media/audio/NoPlayer as NoPlayerModule
 export NoPlayerModule
 
-var AllBinaryMediaManager_THISValue: string
-var AllBinaryMediaManager_THISSet = false
-proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
-    if not AllBinaryMediaManager_THISSet:
-        AllBinaryMediaManager_THISSet = true
-        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerHTML5"
-    AllBinaryMediaManager_THISValue
 
 proc initAllBinaryMediaManager*(this: AllBinaryMediaManager) =
         discard

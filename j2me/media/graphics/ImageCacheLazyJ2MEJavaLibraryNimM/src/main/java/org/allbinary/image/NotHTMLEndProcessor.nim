@@ -19,29 +19,30 @@
 import allbinary_java
 import org/allbinary/canvas/Processor as ProcessorModule
 export ProcessorModule
+import org/allbinary/image/ImageCache as ImageCacheModule
 
 type
     NotHTMLEndProcessor* = ref object of Processor
+        jouter*: ImageCache
 
-proc newNotHTMLEndProcessor*(): NotHTMLEndProcessor
+proc newNotHTMLEndProcessor*(jouter: ImageCache): NotHTMLEndProcessor
 method process*(this: NotHTMLEndProcessor)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
 export ProgressCanvasFactoryModule
 
 
-proc initNotHTMLEndProcessor*(this: NotHTMLEndProcessor) =
+proc initNotHTMLEndProcessor*(this: NotHTMLEndProcessor, jouter: ImageCache) =
+    this.jouter = jouter
     initProcessor(this)
 
-proc newNotHTMLEndProcessor*(): NotHTMLEndProcessor =
+proc newNotHTMLEndProcessor*(jouter: ImageCache): NotHTMLEndProcessor =
     result = NotHTMLEndProcessor()
-    initNotHTMLEndProcessor(result)
+    initNotHTMLEndProcessor(result, jouter)
 
 method process*(this: NotHTMLEndProcessor) =
         let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
         progressCanvas.endIfPaintedSinceStart()
-
-when declared(newNotHTMLEndProcessorHook0):
-    newNotHTMLEndProcessorHook0 = proc (): Processor = newNotHTMLEndProcessor()
 

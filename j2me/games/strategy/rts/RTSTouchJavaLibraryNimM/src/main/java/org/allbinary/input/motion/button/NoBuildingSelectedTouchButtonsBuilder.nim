@@ -30,6 +30,7 @@ type
 
 proc newNoBuildingSelectedTouchButtonsBuilder*(): NoBuildingSelectedTouchButtonsBuilder
 method getList*(this: NoBuildingSelectedTouchButtonsBuilder): BasicArrayList {.discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule

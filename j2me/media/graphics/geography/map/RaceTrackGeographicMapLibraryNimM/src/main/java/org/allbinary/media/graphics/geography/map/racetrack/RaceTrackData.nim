@@ -60,6 +60,7 @@ method getMiniCellHeight*(this: RaceTrackData): int32 {.base, discardable.}
 method setMiniCellHeight*(this: RaceTrackData, miniCellHeight: int32) {.base.}
 method setId*(this: RaceTrackData, id: int32) {.base.}
 method getId*(this: RaceTrackData): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/logic/NullUtil as NullUtilModule

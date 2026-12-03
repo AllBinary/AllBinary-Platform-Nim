@@ -46,6 +46,7 @@ proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: Image, bitmapF
 method onDisplayChangeEvent*(this: OpenGLESGL11ExtImage, displayChangeEvent: DisplayChangeEvent) {.base.}
 method set*(this: OpenGLESGL11ExtImage, gl: GL)
 method draw*(this: OpenGLESGL11ExtImage, gl: GL10, x: int32, y: int32, z: int32)
+
 import javax/microedition/khronos/opengles/GL11 as GL11Module
 export GL11Module
 import javax/microedition/khronos/opengles/GL11Ext as GL11ExtModule

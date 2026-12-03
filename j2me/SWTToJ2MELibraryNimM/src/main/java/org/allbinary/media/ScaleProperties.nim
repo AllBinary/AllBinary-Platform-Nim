@@ -28,6 +28,7 @@ type
 
 proc newScaleProperties*(): ScaleProperties
 method toString*(this: ScaleProperties): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule

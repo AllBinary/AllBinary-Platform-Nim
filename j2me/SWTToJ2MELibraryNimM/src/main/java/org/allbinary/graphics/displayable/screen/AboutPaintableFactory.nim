@@ -27,6 +27,7 @@ type
 proc newAboutPaintableFactory*(): AboutPaintableFactory
 proc initAboutPaintableFactory*(this: AboutPaintableFactory)
 proc getInstance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory {.discardable.}
+
 import org/allbinary/game/paint/AboutPaintable as AboutPaintableModule
 export AboutPaintableModule
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule

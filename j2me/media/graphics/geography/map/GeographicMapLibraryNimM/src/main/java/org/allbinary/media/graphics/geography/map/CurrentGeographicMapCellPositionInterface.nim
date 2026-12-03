@@ -23,6 +23,9 @@ export GeographicMapCellPositionModule
 type
     CurrentGeographicMapCellPositionInterface* = ref object of JObject
 
+proc newCurrentGeographicMapCellPositionInterface*(): CurrentGeographicMapCellPositionInterface = CurrentGeographicMapCellPositionInterface()
+
+
 
 method getCurrentGeographicMapCellPosition*(this: CurrentGeographicMapCellPositionInterface): GeographicMapCellPosition {.base, discardable.} =
         raise newJException("AbstractMethodError", "getCurrentGeographicMapCellPosition")

@@ -25,6 +25,9 @@ export SelectedRTSLayersPlayerGameInputModule
 type
     SelectRTSLayerVisitorFactoryInterface* = ref object of JObject
 
+proc newSelectRTSLayerVisitorFactoryInterface*(): SelectRTSLayerVisitorFactoryInterface = SelectRTSLayerVisitorFactoryInterface()
+
+
 
 method create*(this: SelectRTSLayerVisitorFactoryInterface, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): Visitor {.base, discardable.} =
         raise newJException("AbstractMethodError", "create")

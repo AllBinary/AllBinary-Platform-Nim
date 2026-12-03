@@ -55,6 +55,7 @@ method getRaceTrackFrictionProperties*(this: RaceTrackInfo): RaceTrackFrictionPr
 method setRaceTrackFrictionProperties*(this: RaceTrackInfo, raceTrackFrictionProperties: RaceTrackFrictionProperties) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRaceTrackInfo(this: RaceTrackInfo) =
     

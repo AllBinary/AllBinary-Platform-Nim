@@ -33,6 +33,7 @@ method getTireFrictionNominator*(this: VehicleFrictionProperties): int32 {.base,
 method getBrakeFrictionNominator*(this: VehicleFrictionProperties): int32 {.base, discardable.}
 method getAirFrictionNominator*(this: VehicleFrictionProperties): int32 {.base, discardable.}
 method getCrashFrictionNominator*(this: VehicleFrictionProperties): int32 {.base, discardable.}
+
 import org/allbinary/game/physics/friction/FrictionData as FrictionDataModule
 export FrictionDataModule
 

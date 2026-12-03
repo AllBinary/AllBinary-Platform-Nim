@@ -35,6 +35,7 @@ method init*(this: BasePathFindingInfoFactory, geographicMapInterface: BasicGeog
 method addStartPathFindingNode*(this: BasePathFindingInfoFactory, pathFindingInfo: PathFindingInfo, startGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method addEndPathFindingNode*(this: BasePathFindingInfoFactory, pathFindingInfo: PathFindingInfo, endGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method getInstancePathFindingInfo*(this: BasePathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, graphArray: JArray[JArray[int32]]): PathFindingInfo {.base, discardable.}
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -79,6 +80,7 @@ type
 proc newRaceTrackGeographicMapCellPositionFactoryInitVisitor*(pathFindingInfoFactory: BasePathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]]): RaceTrackGeographicMapCellPositionFactoryInitVisitor
 proc initRaceTrackGeographicMapCellPositionFactoryInitVisitor*(this: RaceTrackGeographicMapCellPositionFactoryInitVisitor, pathFindingInfoFactory: BasePathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]])
 method visit*(this: RaceTrackGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition)
+
 
 
 # Java field initializers run after the base initializer

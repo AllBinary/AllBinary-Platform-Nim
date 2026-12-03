@@ -44,6 +44,7 @@ proc initFullScreenPaintable*(this: FullScreenPaintable)
 proc getInstance*(t: typedesc[FullScreenPaintable]): FullScreenPaintable {.discardable.}
 method updateMeasurement*(this: FullScreenPaintable, graphics: Graphics)
 method paint*(this: FullScreenPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule

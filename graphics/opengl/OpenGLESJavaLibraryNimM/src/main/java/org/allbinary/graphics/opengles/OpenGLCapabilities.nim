@@ -79,6 +79,7 @@ method getGlRenderer*(this: OpenGLCapabilities): string {.base, discardable.}
 method isVertexBufferObjectSupport*(this: OpenGLCapabilities): bool {.base, discardable.}
 method isTextureSizeValid*(this: OpenGLCapabilities, widthAndHeight: int32): bool {.base, discardable.}
 method toString*(this: OpenGLCapabilities): string {.discardable.}
+
 import javax/microedition/khronos/opengles/GL11 as GL11Module
 export GL11Module
 import org/allbinary/AndroidUtil as AndroidUtilModule

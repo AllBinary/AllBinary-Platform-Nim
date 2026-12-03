@@ -40,6 +40,7 @@ proc newVisualWaypointLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLay
 proc initVisualWaypointLayer*(this: VisualWaypointLayer, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, groupInterface: JArray[Group], rootName: string, name: string, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32)
 method createHudPaintable*(this: VisualWaypointLayer): SelectionHudPaintable {.discardable.}
 method getHudPaintable*(this: VisualWaypointLayer): SelectionHudPaintable {.discardable.}
+
 import org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton as WaypointInfoHudPaintableSingletonModule
 export WaypointInfoHudPaintableSingletonModule
 import org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable as WaypointInfoHudPaintableModule

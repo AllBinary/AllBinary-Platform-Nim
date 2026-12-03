@@ -34,6 +34,7 @@ type
 proc newPropsTileMapPlacementVisitor*(): PropsTileMapPlacementVisitor
 method visit*(this: PropsTileMapPlacementVisitor, lastMap: TiledMap, mapData: JArray[JArray[int32]])
 method visit2*(this: PropsTileMapPlacementVisitor, mapArray: JArray[JArray[int32]], mapData: JArray[JArray[int32]], index: int32, index2: int32) {.base.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/mapeditor/core/TileLayer as TileLayerModule

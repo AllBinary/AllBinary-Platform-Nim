@@ -23,6 +23,7 @@ type
 
 proc newPlayersSingletonFactory*(): PlayersSingletonFactory
 
+
 var PlayersSingletonFactory_totalValue: int32
 var PlayersSingletonFactory_totalSet = false
 proc total*(t: typedesc[PlayersSingletonFactory]): int32 =

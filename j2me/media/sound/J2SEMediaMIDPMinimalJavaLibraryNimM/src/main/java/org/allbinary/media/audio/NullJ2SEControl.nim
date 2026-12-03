@@ -27,6 +27,7 @@ proc newNullJ2SEControl*(`type`: Type): NullJ2SEControl
 proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type)
 
 
+
 proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type) =
         initControl(this, `type`)
 

@@ -31,6 +31,7 @@ proc newRTSLayerFormFactory*(): RTSLayerFormFactory
 method getInstance*(this: RTSLayerFormFactory, rtsLayer: RTSLayer): ScrollSelectionForm {.discardable.}
 
 
+
 proc initRTSLayerFormFactory*(this: RTSLayerFormFactory) =
     discard
 

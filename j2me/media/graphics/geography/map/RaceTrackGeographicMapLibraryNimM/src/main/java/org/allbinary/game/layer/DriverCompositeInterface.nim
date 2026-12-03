@@ -23,6 +23,9 @@ export DriverModule
 type
     DriverCompositeInterface* = ref object of JObject
 
+proc newDriverCompositeInterface*(): DriverCompositeInterface = DriverCompositeInterface()
+
+
 
 method getDriver*(this: DriverCompositeInterface): Driver {.base, discardable.} =
         raise newJException("AbstractMethodError", "getDriver")

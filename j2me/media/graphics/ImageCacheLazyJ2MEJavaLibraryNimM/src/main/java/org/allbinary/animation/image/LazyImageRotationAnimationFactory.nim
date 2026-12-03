@@ -36,6 +36,7 @@ proc newLazyImageRotationAnimationFactory*(layoutIndex: int32, associatedLazyAni
 proc initLazyImageRotationAnimationFactory*(this: LazyImageRotationAnimationFactory, layoutIndex: int32, associatedLazyAnimationId: int32, animationInterfaceFactoryInterface: BaseImageAnimationFactory)
 method getInstance*(this: LazyImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: LazyImageRotationAnimationFactory, scaleProperties: ScaleProperties)
+
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
 export AnimationBehaviorFactoryModule
 import org/allbinary/image/ImageCacheFactory as ImageCacheFactoryModule

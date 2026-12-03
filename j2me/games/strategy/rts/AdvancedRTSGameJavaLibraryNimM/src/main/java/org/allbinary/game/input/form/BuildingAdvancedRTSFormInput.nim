@@ -44,6 +44,7 @@ method setAllBinaryGameLayerManager*(this: BuildingAdvancedRTSFormInput, allBina
 method isPositionBlocked*(this: BuildingAdvancedRTSFormInput): bool {.discardable.}
 method isBuildAttemptValid*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerInterface: RTSLayer): bool {.discardable.}
 method add*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer)
+
 import org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers as AdvancedPlayerOwnedRTSLayersModule
 export AdvancedPlayerOwnedRTSLayersModule
 import org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface as AdvancedRTSPlayerLayerInterfaceModule

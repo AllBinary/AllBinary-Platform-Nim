@@ -12,6 +12,7 @@ type
 proc newOpenGLImageUtil*(): OpenGLImageUtil
 proc getInstance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil {.discardable.}
 
+
 var OpenGLImageUtil_instanceValue: OpenGLImageUtil
 var OpenGLImageUtil_instanceSet = false
 proc instance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil =

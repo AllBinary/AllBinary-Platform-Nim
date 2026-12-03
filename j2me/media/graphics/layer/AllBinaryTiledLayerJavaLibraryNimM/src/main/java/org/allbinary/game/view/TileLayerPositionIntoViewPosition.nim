@@ -34,6 +34,7 @@ method getX*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.}
 method getY*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.}
 method getZ*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.}
 method setTiledLayer*(this: TileLayerPositionIntoViewPosition, tiledLayer: AllBinaryTiledLayer) {.base.}
+
 import org/allbinary/layer/NullLayer as NullLayerModule
 export NullLayerModule
 

@@ -36,6 +36,7 @@ type
 proc newConcurrentImageLoadingProcessor*(imageCache: ImageCache): ConcurrentImageLoadingProcessor
 proc initConcurrentImageLoadingProcessor*(this: ConcurrentImageLoadingProcessor, imageCache: ImageCache)
 method runTask*(this: ConcurrentImageLoadingProcessor)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
@@ -55,7 +56,7 @@ proc initFieldsConcurrentImageLoadingProcessor(this: ConcurrentImageLoadingProce
 proc initConcurrentImageLoadingProcessor*(this: ConcurrentImageLoadingProcessor, imageCache: ImageCache) =
         initBaseImageLoadingProcessor(this)
         this.initFieldsConcurrentImageLoadingProcessor()
-        this.runnable = newImageCacheRunnable(imageCache)
+        this.runnable = newImageCacheRunnable(this, imageCache)
 
 proc newConcurrentImageLoadingProcessor*(imageCache: ImageCache): ConcurrentImageLoadingProcessor =
     result = ConcurrentImageLoadingProcessor()

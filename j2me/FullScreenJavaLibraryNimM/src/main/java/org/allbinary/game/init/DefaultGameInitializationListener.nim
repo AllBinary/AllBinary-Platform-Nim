@@ -40,6 +40,7 @@ proc newDefaultGameInitializationListener*(): DefaultGameInitializationListener
 proc initDefaultGameInitializationListener*(this: DefaultGameInitializationListener)
 method onEvent*(this: DefaultGameInitializationListener, eventObject: AllBinaryEventObject) {.base.}
 method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializedEvent: GameInitializedEvent) {.base.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule

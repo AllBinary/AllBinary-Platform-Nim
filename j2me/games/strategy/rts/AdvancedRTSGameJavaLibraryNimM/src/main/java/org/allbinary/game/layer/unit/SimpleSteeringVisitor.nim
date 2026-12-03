@@ -19,12 +19,15 @@
 import allbinary_java
 import org/allbinary/game/layer/SteeringVisitor as SteeringVisitorModule
 export SteeringVisitorModule
+import org/allbinary/game/layer/unit/CollidableUnitBehavior as CollidableUnitBehaviorModule
 
 type
     SimpleSteeringVisitor* = ref object of SteeringVisitor
+        jouter*: CollidableUnitBehavior
 
-proc newSimpleSteeringVisitor*(): SimpleSteeringVisitor
+proc newSimpleSteeringVisitor*(jouter: CollidableUnitBehavior): SimpleSteeringVisitor
 method visit*(this: SimpleSteeringVisitor, anyType: JObject): JObject {.discardable.}
+
 import org/allbinary/game/layer/CollidableCompositeLayer as CollidableCompositeLayerModule
 export CollidableCompositeLayerModule
 import org/allbinary/logic/NullUtil as NullUtilModule
@@ -37,12 +40,13 @@ import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
 
-proc initSimpleSteeringVisitor*(this: SimpleSteeringVisitor) =
+proc initSimpleSteeringVisitor*(this: SimpleSteeringVisitor, jouter: CollidableUnitBehavior) =
+    this.jouter = jouter
     initSteeringVisitor(this)
 
-proc newSimpleSteeringVisitor*(): SimpleSteeringVisitor =
+proc newSimpleSteeringVisitor*(jouter: CollidableUnitBehavior): SimpleSteeringVisitor =
     result = SimpleSteeringVisitor()
-    initSimpleSteeringVisitor(result)
+    initSimpleSteeringVisitor(result, jouter)
 
 method visit*(this: SimpleSteeringVisitor, anyType: JObject): JObject {.discardable.} =
         let logUtil: LogUtil = LogUtil.getInstance()
@@ -50,7 +54,7 @@ method visit*(this: SimpleSteeringVisitor, anyType: JObject): JObject {.discarda
             let ownerLayer: CollidableCompositeLayer = CollidableCompositeLayer(JObject(anyType))
             if this.getList().size() > 0:
                 let allbinaryLayer: CollidableCompositeLayer = CollidableCompositeLayer(JObject(this.getList().get(0)))
-                var clear: bool = this.steer(ownerLayer, allbinaryLayer)
+                var clear: bool = this.jouter.steer(ownerLayer, allbinaryLayer)
                 if clear:
                     this.getList().clear()
                     return NullUtil.getInstance().NULL_OBJECT
@@ -61,7 +65,4 @@ method visit*(this: SimpleSteeringVisitor, anyType: JObject): JObject {.discarda
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, "visit", e)
             return NullUtil.getInstance().NULL_OBJECT
-
-when declared(newSimpleSteeringVisitorHook0):
-    newSimpleSteeringVisitorHook0 = proc (): SteeringVisitor = newSimpleSteeringVisitor()
 

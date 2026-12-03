@@ -31,6 +31,7 @@ type
 proc newGeologicalGeographicMapCellPositionFactory*(resourcePerMapCellType: JArray[int32]): GeologicalGeographicMapCellPositionFactory
 proc initGeologicalGeographicMapCellPositionFactory*(this: GeologicalGeographicMapCellPositionFactory, resourcePerMapCellType: JArray[int32])
 method getInstance*(this: GeologicalGeographicMapCellPositionFactory, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.}
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/game/rand/MyRandomFactory as MyRandomFactoryModule

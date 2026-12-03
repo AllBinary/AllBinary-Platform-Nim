@@ -38,6 +38,7 @@ method get*(this: PositionWidget): int32 {.base, discardable.}
 method set*(this: PositionWidget, position: int32) {.base.}
 method paint*(this: PositionWidget, graphics: Graphics) {.base.}
 proc toString*(t: typedesc[PositionWidget], position: int32): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

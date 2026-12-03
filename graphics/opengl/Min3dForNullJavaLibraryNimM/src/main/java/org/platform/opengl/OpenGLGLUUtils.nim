@@ -21,6 +21,7 @@ method makeByteBuffer*(this: OpenGLGLUUtils, bmp: OpenGLBitmap, flip: bool): Byt
 method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: int32, level: int32, generateMipMap: bool, openGLESImage: OpenGLESImage, border: int32, flip: bool) {.base.}
 method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: int32, level: int32, generateMipMap: bool, bitmap: OpenGLBitmap, border: int32, flip: bool) {.base.}
 
+
 var OpenGLGLUUtils_instanceValue: OpenGLGLUUtils
 var OpenGLGLUUtils_instanceSet = false
 proc instance*(t: typedesc[OpenGLGLUUtils]): OpenGLGLUUtils =

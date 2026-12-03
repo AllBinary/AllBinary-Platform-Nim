@@ -45,6 +45,7 @@ method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cell
 method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.}
 method getFontBitmap*(this: TrueTypeFontUtil, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.}
 method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32): JArray[int32] {.base, discardable.}
+
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 import org/eclipse/swt/SWT as SWTModule

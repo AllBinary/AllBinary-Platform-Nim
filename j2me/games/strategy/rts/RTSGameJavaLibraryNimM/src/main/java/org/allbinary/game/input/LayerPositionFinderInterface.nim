@@ -25,6 +25,9 @@ export GeographicMapCellPositionModule
 type
     LayerPositionFinderInterface* = ref object of JObject
 
+proc newLayerPositionFinderInterface*(): LayerPositionFinderInterface = LayerPositionFinderInterface()
+
+
 
 method getLayerInterface*(this: LayerPositionFinderInterface, geographicMapCellPosition: GeographicMapCellPosition): AllBinaryLayer {.base, discardable.} =
         raise newJException("AbstractMethodError", "getLayerInterface")

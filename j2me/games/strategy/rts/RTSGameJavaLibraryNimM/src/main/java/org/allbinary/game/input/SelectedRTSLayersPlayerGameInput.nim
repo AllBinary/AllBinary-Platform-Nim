@@ -75,6 +75,7 @@ method deselectAll*(this: SelectedRTSLayersPlayerGameInput) {.base.}
 method isAnyRTSLayerSelected*(this: SelectedRTSLayersPlayerGameInput): bool {.base, discardable.}
 method getPaintSelectedRTSLayersList*(this: SelectedRTSLayersPlayerGameInput): BasicArrayList {.base, discardable.}
 method getPreSelectedRTSLayersList*(this: SelectedRTSLayersPlayerGameInput): BasicArrayList {.base, discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/layer/RTSGameStrings as RTSGameStringsModule

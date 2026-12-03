@@ -26,6 +26,7 @@ type
 proc newGeologicalResourceInfoHudPaintableSingleton*(): GeologicalResourceInfoHudPaintableSingleton
 proc getInstance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): GeologicalResourceInfoHudPaintable {.discardable.}
 
+
 var GeologicalResourceInfoHudPaintableSingleton_instanceValue: GeologicalResourceInfoHudPaintable
 var GeologicalResourceInfoHudPaintableSingleton_instanceSet = false
 proc instance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): GeologicalResourceInfoHudPaintable =

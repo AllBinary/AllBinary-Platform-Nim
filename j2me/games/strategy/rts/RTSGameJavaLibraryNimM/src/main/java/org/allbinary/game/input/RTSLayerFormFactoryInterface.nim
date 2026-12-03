@@ -25,6 +25,9 @@ export ScrollSelectionFormModule
 type
     RTSLayerFormFactoryInterface* = ref object of JObject
 
+proc newRTSLayerFormFactoryInterface*(): RTSLayerFormFactoryInterface = RTSLayerFormFactoryInterface()
+
+
 
 method getInstance*(this: RTSLayerFormFactoryInterface, rtsLayer: RTSLayer): ScrollSelectionForm {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

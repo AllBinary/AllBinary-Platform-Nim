@@ -34,6 +34,7 @@ proc initScrollMapRightGameInputProcessor*(this: ScrollMapRightGameInputProcesso
 method processEvent*(this: ScrollMapRightGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initScrollMapRightGameInputProcessor*(this: ScrollMapRightGameInputProcessor, scrollMapPlayerGameInput: ScrollMapPlayerGameInput) =
         initScrollMapGameInputProcessor(this, scrollMapPlayerGameInput)
 

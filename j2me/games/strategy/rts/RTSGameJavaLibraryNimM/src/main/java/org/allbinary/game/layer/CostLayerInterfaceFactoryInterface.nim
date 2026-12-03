@@ -23,6 +23,9 @@ export LayerInterfaceFactoryInterfaceModule
 type
     CostLayerInterfaceFactoryInterface* = ref object of LayerInterfaceFactoryInterface
 
+proc newCostLayerInterfaceFactoryInterface*(): CostLayerInterfaceFactoryInterface = CostLayerInterfaceFactoryInterface()
+
+
 
 method getCost*(this: CostLayerInterfaceFactoryInterface): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getCost")

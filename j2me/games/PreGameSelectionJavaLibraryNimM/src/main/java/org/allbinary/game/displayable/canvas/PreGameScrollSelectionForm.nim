@@ -34,6 +34,7 @@ type
 proc newPreGameScrollSelectionForm*(title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): PreGameScrollSelectionForm
 proc initPreGameScrollSelectionForm*(this: PreGameScrollSelectionForm, title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
 method init*(this: PreGameScrollSelectionForm, rectangle: Rectangle) {.base.}
+
 import org/allbinary/graphics/form/FormTypeFactory as FormTypeFactoryModule
 export FormTypeFactoryModule
 

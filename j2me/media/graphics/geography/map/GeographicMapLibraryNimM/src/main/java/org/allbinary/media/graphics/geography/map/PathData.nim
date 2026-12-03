@@ -25,6 +25,7 @@ type
 proc newPathData*(): PathData
 proc getInstance*(t: typedesc[PathData]): PathData {.discardable.}
 
+
 var PathData_instanceValue: PathData
 var PathData_instanceSet = false
 proc instance*(t: typedesc[PathData]): PathData =

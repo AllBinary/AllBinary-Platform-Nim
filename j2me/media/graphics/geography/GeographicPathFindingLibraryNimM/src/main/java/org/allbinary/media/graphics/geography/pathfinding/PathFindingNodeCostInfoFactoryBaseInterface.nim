@@ -25,6 +25,9 @@ export GeographicMapCellPositionModule
 type
     PathFindingNodeCostInfoFactoryBaseInterface* = ref object of JObject
 
+proc newPathFindingNodeCostInfoFactoryBaseInterface*(): PathFindingNodeCostInfoFactoryBaseInterface = PathFindingNodeCostInfoFactoryBaseInterface()
+
+
 
 method create*(this: PathFindingNodeCostInfoFactoryBaseInterface, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64) {.base.} =
         raise newJException("AbstractMethodError", "create")

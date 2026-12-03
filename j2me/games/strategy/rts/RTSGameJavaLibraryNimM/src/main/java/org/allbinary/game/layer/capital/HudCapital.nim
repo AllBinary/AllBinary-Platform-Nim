@@ -33,6 +33,7 @@ method getTotalMoney*(this: HudCapital): int32 {.discardable.}
 method addMoney*(this: HudCapital, points: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsHudCapital(this: HudCapital) =
     

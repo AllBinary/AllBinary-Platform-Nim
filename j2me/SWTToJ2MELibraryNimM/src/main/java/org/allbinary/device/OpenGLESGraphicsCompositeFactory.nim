@@ -29,6 +29,7 @@ proc getInstance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphi
 method set*(this: OpenGLESGraphicsCompositeFactory, openGLESGraphicsFactory: OpenGLESGraphicsFactory) {.base.}
 method get*(this: OpenGLESGraphicsCompositeFactory): OpenGLESGraphicsFactory {.base, discardable.}
 
+
 var OpenGLESGraphicsCompositeFactory_instanceValue: OpenGLESGraphicsCompositeFactory
 var OpenGLESGraphicsCompositeFactory_instanceSet = false
 proc instance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphicsCompositeFactory =

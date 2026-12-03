@@ -53,6 +53,7 @@ method updateMeasurement*(this: OwnershipPaintable, graphics: Graphics)
 method setBasicColorP*(this: OwnershipPaintable, basicColor: BasicColor)
 method getBasicColorP*(this: OwnershipPaintable): BasicColor {.base, discardable.}
 method paint*(this: OwnershipPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/Anchor as AnchorModule

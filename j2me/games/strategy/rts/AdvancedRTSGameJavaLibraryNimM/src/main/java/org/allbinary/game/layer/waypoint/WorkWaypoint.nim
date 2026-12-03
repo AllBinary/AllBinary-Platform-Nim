@@ -33,6 +33,7 @@ proc newWorkWaypoint*(ownerLayer: PathFindingLayerInterface): WorkWaypoint
 proc initWorkWaypoint*(this: WorkWaypoint, ownerLayer: PathFindingLayerInterface)
 method visit*(this: WorkWaypoint, unitLayer: UnitLayer)
 method getType*(this: WorkWaypoint): int32 {.discardable.}
+
 import org/allbinary/game/layer/RTSLayer as RTSLayerModule
 export RTSLayerModule
 import org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition as GeologicalGeographicMapCellPositionModule

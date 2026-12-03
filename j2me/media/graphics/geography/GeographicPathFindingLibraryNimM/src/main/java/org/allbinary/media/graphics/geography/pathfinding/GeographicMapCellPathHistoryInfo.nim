@@ -39,6 +39,7 @@ method getNextOnPathGeographicMapCellPosition*(this: GeographicMapCellPathHistor
 method setNextOnPathGeographicMapCellPosition*(this: GeographicMapCellPathHistoryInfo, nextOnPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method getNextChosenOnPathGeographicMapCellPosition*(this: GeographicMapCellPathHistoryInfo): GeographicMapCellPosition {.base, discardable.}
 method setNextChosenOnPathGeographicMapCellPosition*(this: GeographicMapCellPathHistoryInfo, nextChosenOnPathGeographicMapCellPosition: GeographicMapCellPosition) {.base.}
+
 import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
 export SimpleGeographicMapCellPositionFactoryModule
 

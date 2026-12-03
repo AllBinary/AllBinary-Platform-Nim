@@ -36,6 +36,7 @@ type
 proc newAdvancedRTSLayerFormFactory*(label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface): AdvancedRTSLayerFormFactory
 proc initAdvancedRTSLayerFormFactory*(this: AdvancedRTSLayerFormFactory, label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface)
 method getInstance*(this: AdvancedRTSLayerFormFactory, rtsLayer: RTSLayer): ScrollSelectionForm {.discardable.}
+
 import org/allbinary/graphics/form/item/ABCustomItem as ABCustomItemModule
 export ABCustomItemModule
 import org/allbinary/string/CommonStrings as CommonStringsModule

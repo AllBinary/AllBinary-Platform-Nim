@@ -21,14 +21,17 @@ import org/allbinary/thread/ABRunnable as ABRunnableModule
 export ABRunnableModule
 import org/allbinary/game/input/PreGameSelectionGameInputProcessor as PreGameSelectionGameInputProcessorModule
 export PreGameSelectionGameInputProcessorModule
+import org/allbinary/game/input/PreGameSelectionGameInputProcessor as PreGameSelectionGameInputProcessorModule
 
 type
     PreGameSelectionRunnable* = ref object of ABRunnable
+        jouter*: PreGameSelectionGameInputProcessor
         inputProcessor*: PreGameSelectionGameInputProcessor
 
-proc newPreGameSelectionRunnable*(inputProcessor: PreGameSelectionGameInputProcessor): PreGameSelectionRunnable
-proc initPreGameSelectionRunnable*(this: PreGameSelectionRunnable, inputProcessor: PreGameSelectionGameInputProcessor)
+proc newPreGameSelectionRunnable*(jouter: PreGameSelectionGameInputProcessor, inputProcessor: PreGameSelectionGameInputProcessor): PreGameSelectionRunnable
+proc initPreGameSelectionRunnable*(this: PreGameSelectionRunnable, jouter: PreGameSelectionGameInputProcessor, inputProcessor: PreGameSelectionGameInputProcessor)
 method run*(this: PreGameSelectionRunnable)
+
 import org/allbinary/game/input/event/GameKeyEventHandler as GameKeyEventHandlerModule
 export GameKeyEventHandlerModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
@@ -46,14 +49,15 @@ proc initFieldsPreGameSelectionRunnable(this: PreGameSelectionRunnable) =
     
     discard
 
-proc initPreGameSelectionRunnable*(this: PreGameSelectionRunnable, inputProcessor: PreGameSelectionGameInputProcessor) =
+proc initPreGameSelectionRunnable*(this: PreGameSelectionRunnable, jouter: PreGameSelectionGameInputProcessor, inputProcessor: PreGameSelectionGameInputProcessor) =
+        this.jouter = jouter
         initABRunnable(this)
         this.initFieldsPreGameSelectionRunnable()
         this.inputProcessor = inputProcessor
 
-proc newPreGameSelectionRunnable*(inputProcessor: PreGameSelectionGameInputProcessor): PreGameSelectionRunnable =
+proc newPreGameSelectionRunnable*(jouter: PreGameSelectionGameInputProcessor, inputProcessor: PreGameSelectionGameInputProcessor): PreGameSelectionRunnable =
     result = PreGameSelectionRunnable()
-    initPreGameSelectionRunnable(result, inputProcessor)
+    initPreGameSelectionRunnable(result, jouter, inputProcessor)
 
 method run*(this: PreGameSelectionRunnable) =
         try:
@@ -68,7 +72,4 @@ method run*(this: PreGameSelectionRunnable) =
             let logUtil: LogUtil = LogUtil.getInstance()
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
-
-when declared(newPreGameSelectionRunnableHook1):
-    newPreGameSelectionRunnableHook1 = proc (inputProcessor: PreGameSelectionGameInputProcessor): ABRunnable = newPreGameSelectionRunnable(inputProcessor)
 

@@ -38,6 +38,7 @@ proc initCustomMapGenerator*(this: CustomMapGenerator, raceTrackGeographicMap: R
 method copyMapIntoCustomMap*(this: CustomMapGenerator)
 method getCustomType*(this: CustomMapGenerator, column: int32, row: int32, currentType: int32): int32 {.discardable.}
 method getCustomMapArray*(this: CustomMapGenerator): JArray[JArray[int32]] {.discardable.}
+
 import org/allbinary/game/layer/AdvancedRTSGameLayer as AdvancedRTSGameLayerModule
 export AdvancedRTSGameLayerModule
 import org/allbinary/game/layer/waypoint/WaypointLayer as WaypointLayerModule

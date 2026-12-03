@@ -44,6 +44,7 @@ proc initCompositeShaderUpdater*(this: CompositeShaderUpdater, uniformBlockArray
 proc getInstance*(t: typedesc[CompositeShaderUpdater]): CompositeShaderUpdater {.discardable.}
 method onSurfaceCreated*(this: CompositeShaderUpdater, gl: GL10, eglConfig: EGLConfig, programHandle: int32) {.base.}
 method onSurfaceDestroyed*(this: CompositeShaderUpdater, gl: GL10) {.base.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

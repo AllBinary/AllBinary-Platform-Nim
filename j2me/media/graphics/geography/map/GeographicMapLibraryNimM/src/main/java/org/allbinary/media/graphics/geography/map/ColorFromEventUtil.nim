@@ -30,6 +30,7 @@ type
 proc newColorFromEventUtil*(): ColorFromEventUtil
 proc getInstance*(t: typedesc[ColorFromEventUtil]): ColorFromEventUtil {.discardable.}
 method getForegroundColor*(this: ColorFromEventUtil, gameCanvasInterface: AllBinaryGameCanvas): BasicColor {.base, discardable.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 import org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface as GeographicMapCompositeInterfaceModule

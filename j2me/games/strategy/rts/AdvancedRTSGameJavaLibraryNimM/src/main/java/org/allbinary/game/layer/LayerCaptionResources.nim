@@ -26,6 +26,7 @@ proc newLayerCaptionResources*(): LayerCaptionResources
 proc initLayerCaptionResources*(this: LayerCaptionResources)
 proc getInstance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources {.discardable.}
 
+
 var LayerCaptionResources_instanceValue: LayerCaptionResources
 var LayerCaptionResources_instanceSet = false
 proc instance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources =

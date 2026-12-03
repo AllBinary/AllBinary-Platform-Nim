@@ -114,6 +114,7 @@ method getCurrentTargetDistance*(this: UnitWaypointBehavior): int32 {.base, disc
 method getCompleteTimeDelayHelper*(this: UnitWaypointBehavior): TimeDelayHelper {.base, discardable.}
 method getCurrentGeographicMapCellHistory*(this: UnitWaypointBehavior): GeographicMapCellHistory {.discardable.}
 method setTrackingWaypoint*(this: UnitWaypointBehavior, trackingWaypoint: bool) {.base.}
+
 import org/allbinary/game/input/form/PrimaryWaypointHelper as PrimaryWaypointHelperModule
 export PrimaryWaypointHelperModule
 import org/allbinary/game/layer/SensorActionFactory as SensorActionFactoryModule

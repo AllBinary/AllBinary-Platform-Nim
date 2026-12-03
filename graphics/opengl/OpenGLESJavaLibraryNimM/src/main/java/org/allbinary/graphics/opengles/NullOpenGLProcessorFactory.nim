@@ -12,6 +12,7 @@ type
 proc newNullOpenGLProcessorFactory*(): NullOpenGLProcessorFactory
 proc getInstance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor {.discardable.}
 
+
 var NullOpenGLProcessorFactory_instanceValue: OpenGLProcessor
 var NullOpenGLProcessorFactory_instanceSet = false
 proc instance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor =

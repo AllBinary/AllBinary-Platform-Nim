@@ -45,6 +45,7 @@ method createNamedFlagItem*(this: UnitItemArrayFactory, flagResources: FlagGameR
 method getItems*(this: UnitItemArrayFactory): JArray[ABCustomItem] {.discardable.}
 method getResources*(this: UnitItemArrayFactory): JArray[BasicGameResources] {.base, discardable.}
 method indexOf*(this: UnitItemArrayFactory, basicGameResources: BasicGameResources): int32 {.base, discardable.}
+
 import javax/microedition/lcdui/Image as ImageModule
 export ImageModule
 import javax/microedition/lcdui/ImageItem as ImageItemModule

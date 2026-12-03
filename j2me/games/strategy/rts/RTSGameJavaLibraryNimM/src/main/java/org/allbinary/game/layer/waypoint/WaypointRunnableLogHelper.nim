@@ -28,6 +28,7 @@ proc getInstance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHe
 method start*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
 method `end`*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
 
+
 var WaypointRunnableLogHelper_instanceValue: WaypointRunnableLogHelper
 var WaypointRunnableLogHelper_instanceSet = false
 proc instance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHelper =

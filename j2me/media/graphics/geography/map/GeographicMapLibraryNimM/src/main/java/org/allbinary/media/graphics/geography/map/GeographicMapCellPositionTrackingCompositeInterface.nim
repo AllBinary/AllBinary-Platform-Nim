@@ -9,6 +9,9 @@ export GeographicMapCellPositionTrackingModule
 type
     GeographicMapCellPositionTrackingCompositeInterface* = ref object of JObject
 
+proc newGeographicMapCellPositionTrackingCompositeInterface*(): GeographicMapCellPositionTrackingCompositeInterface = GeographicMapCellPositionTrackingCompositeInterface()
+
+
 
 method getGeographicMapCellPositionTracking*(this: GeographicMapCellPositionTrackingCompositeInterface): GeographicMapCellPositionTracking {.base, discardable.} =
         raise newJException("AbstractMethodError", "getGeographicMapCellPositionTracking")

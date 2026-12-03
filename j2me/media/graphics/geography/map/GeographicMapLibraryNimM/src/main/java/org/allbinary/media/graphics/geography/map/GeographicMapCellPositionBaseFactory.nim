@@ -29,6 +29,7 @@ proc newGeographicMapCellPositionBaseFactory*(): GeographicMapCellPositionBaseFa
 method getInstance*(this: GeographicMapCellPositionBaseFactory, geographicMapInterface: BasicGeographicMap): BasicGeographicMapCellPositionFactory {.base, discardable.}
 
 
+
 proc initGeographicMapCellPositionBaseFactory*(this: GeographicMapCellPositionBaseFactory) =
     discard
 

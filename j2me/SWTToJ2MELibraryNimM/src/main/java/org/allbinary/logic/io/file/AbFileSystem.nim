@@ -42,6 +42,7 @@ method getFilesAsStringArrayForPath*(this: AbFileSystem, currentDirPath: string)
 method readAsString*(this: AbFileSystem, fileName: string): string {.base, discardable.}
 method readAsString*(this: AbFileSystem, fileName: string, bytes: JArray[int8]): string {.base, discardable.}
 method close*(this: AbFileSystem, closeable: JObject): bool {.base, discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

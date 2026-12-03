@@ -63,6 +63,7 @@ method rotateRight*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLa
 method handle*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, movementAngle: NamedAngle)
 method noRotation*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface)
 method notOnPath*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, geographicMapCellHistory: GeographicMapCellHistory, currentGeographicMapCellPosition: GeographicMapCellPosition, pathList: BasicArrayList)
+
 import org/allbinary/string/CommonLabels as CommonLabelsModule
 export CommonLabelsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

@@ -40,6 +40,9 @@ type
 converter jAsGameKeyEventSourceInterface*(value: PathFindingLayerInterface): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
 converter jAsGroupInterfaceCompositeInterface*(value: PathFindingLayerInterface): GroupInterfaceCompositeInterface = cast[GroupInterfaceCompositeInterface](value)
 converter jAsDestroyableInterface*(value: PathFindingLayerInterface): DestroyableInterface = cast[DestroyableInterface](value)
+proc newPathFindingLayerInterface*(): PathFindingLayerInterface = PathFindingLayerInterface()
+
+
 
 method getEndGeographicMapCellPositionList*(this: PathFindingLayerInterface): BasicArrayList {.base, discardable.} =
         raise newJException("AbstractMethodError", "getEndGeographicMapCellPositionList")

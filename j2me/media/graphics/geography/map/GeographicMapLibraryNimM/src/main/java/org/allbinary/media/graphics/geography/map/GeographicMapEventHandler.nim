@@ -37,6 +37,7 @@ method addListener*(this: GeographicMapEventHandler, gameLayer: AllBinaryGameLay
 method removeAllListeners*(this: GeographicMapEventHandler)
 method removeListener*(this: GeographicMapEventHandler, eventListenerInterface: EventListenerInterface)
 method fireEvent*(this: GeographicMapEventHandler) {.base.}
+
 import org/allbinary/logic/util/event/EventStrings as EventStringsModule
 export EventStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

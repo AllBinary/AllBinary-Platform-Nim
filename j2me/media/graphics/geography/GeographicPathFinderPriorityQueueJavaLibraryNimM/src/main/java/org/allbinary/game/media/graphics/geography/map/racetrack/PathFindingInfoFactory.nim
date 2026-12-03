@@ -42,6 +42,17 @@ method getInstancePathFindingInfo*(this: PathFindingInfoFactory, geographicMapIn
 method init*(this: PathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]])
 method buildPathFindingNodesForCellPosition*(this: PathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]], cellPosition: GeographicMapCellPosition) {.base.}
 method buildPathFindingNodes*(this: PathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]]) {.base.}
+
+var PathFindingInfoFactory_MAXValue: int32
+var PathFindingInfoFactory_MAXSet = false
+proc MAX*(t: typedesc[PathFindingInfoFactory]): int32 =
+    if not PathFindingInfoFactory_MAXSet:
+        PathFindingInfoFactory_MAXSet = true
+        PathFindingInfoFactory_MAXValue = 32768
+    PathFindingInfoFactory_MAXValue
+proc `MAX=`*(t: typedesc[PathFindingInfoFactory], value: int32) =
+    PathFindingInfoFactory_MAXSet = true
+    PathFindingInfoFactory_MAXValue = value
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory as BasicGeographicMapCellPositionFactoryModule
@@ -60,16 +71,6 @@ proc instance*(t: typedesc[PathFindingInfoFactory]): PathFindingInfoFactory =
         PathFindingInfoFactory_instanceSet = true
         PathFindingInfoFactory_instanceValue = newPathFindingInfoFactory()
     PathFindingInfoFactory_instanceValue
-var PathFindingInfoFactory_MAXValue: int32
-var PathFindingInfoFactory_MAXSet = false
-proc MAX*(t: typedesc[PathFindingInfoFactory]): int32 =
-    if not PathFindingInfoFactory_MAXSet:
-        PathFindingInfoFactory_MAXSet = true
-        PathFindingInfoFactory_MAXValue = 32768
-    PathFindingInfoFactory_MAXValue
-proc `MAX=`*(t: typedesc[PathFindingInfoFactory], value: int32) =
-    PathFindingInfoFactory_MAXSet = true
-    PathFindingInfoFactory_MAXValue = value
 
 # Java field initializers run after the base initializer
 proc initFieldsPathFindingInfoFactory(this: PathFindingInfoFactory) =

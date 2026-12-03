@@ -27,6 +27,7 @@ type
 proc newThreedObjResources*(): ThreedObjResources
 proc getInstance*(t: typedesc[ThreedObjResources]): ThreedObjResources {.discardable.}
 method get*(this: ThreedObjResources, resourceName: string): string {.base, discardable.}
+
 import org/allbinary/logic/StdUtil as StdUtilModule
 export StdUtilModule
 

@@ -52,6 +52,7 @@ method isStickyItemSelected*(this: CompositeRTSFormInput): bool {.discardable.}
 method setStickyItemSelected*(this: CompositeRTSFormInput, stickyItemSelected: bool)
 method getSelectedStickyItem*(this: CompositeRTSFormInput): ABCustomItem {.discardable.}
 method setSelectedStickyItem*(this: CompositeRTSFormInput, selectedStickyItem: ABCustomItem)
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/graphics/form/ScrollSelectionForm as ScrollSelectionFormModule

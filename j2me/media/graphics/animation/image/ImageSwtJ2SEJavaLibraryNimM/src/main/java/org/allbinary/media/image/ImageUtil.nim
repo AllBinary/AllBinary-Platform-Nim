@@ -50,6 +50,7 @@ method createBufferedImage5*(this: ImageUtil, bufferedImage: Image, newWidth: in
 method createBufferedImage6*(this: ImageUtil, bufferedImage: Image, newWidth: int32, newHeight: int32, scale: bool, allowTranslate: bool): Image {.base, discardable.}
 method drawTransformedImage*(this: ImageUtil, image: Image, parent: Composite, dx: int32, dy: int32, width: int32, height: int32): Canvas {.base, discardable.}
 method toString*(this: ImageUtil, bufferedImage: Image): string {.base, discardable.}
+
 import org/eclipse/swt/SWT as SWTModule
 export SWTModule
 import org/eclipse/swt/graphics/GC as GCModule

@@ -27,6 +27,7 @@ type
 
 proc newTileLayerPositionIntoViewPositionUtil*(): TileLayerPositionIntoViewPositionUtil
 proc init*(t: typedesc[TileLayerPositionIntoViewPositionUtil], gameCanvasInterface: AllBinaryGameCanvas, viewPosition: TileLayerPositionIntoViewPosition)
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule

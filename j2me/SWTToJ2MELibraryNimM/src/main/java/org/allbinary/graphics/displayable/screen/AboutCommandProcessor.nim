@@ -31,6 +31,7 @@ proc newAboutCommandProcessor*(): AboutCommandProcessor
 proc getInstance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor {.discardable.}
 method process*(this: AboutCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.}
 
+
 var AboutCommandProcessor_instanceValue: AboutCommandProcessor
 var AboutCommandProcessor_instanceSet = false
 proc instance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor =

@@ -36,6 +36,7 @@ method runTask*(this: ImageThreadPool, task: Runnable)
 method startTask*(this: ImageThreadPool, task: Runnable)
 method completedTask*(this: ImageThreadPool, task: Runnable)
 
+
 var ImageThreadPool_instanceValue: ThreadPool
 var ImageThreadPool_instanceSet = false
 proc instance*(t: typedesc[ImageThreadPool]): ThreadPool =

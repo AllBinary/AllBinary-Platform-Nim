@@ -27,6 +27,7 @@ proc getInstance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory {.disca
 method setInitEmulator*(this: InitEmulatorFactory, initEmulator: bool) {.base.}
 method isInitEmulator*(this: InitEmulatorFactory): bool {.base, discardable.}
 
+
 var InitEmulatorFactory_instanceValue: InitEmulatorFactory
 var InitEmulatorFactory_instanceSet = false
 proc instance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory =

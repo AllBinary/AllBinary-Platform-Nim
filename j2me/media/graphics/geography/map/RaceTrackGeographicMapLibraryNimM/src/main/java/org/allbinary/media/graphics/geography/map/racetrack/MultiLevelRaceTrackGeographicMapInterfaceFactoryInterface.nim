@@ -23,6 +23,9 @@ export RaceTrackGeographicMapInterfaceFactoryInterfaceModule
 type
     MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface* = ref object of RaceTrackGeographicMapInterfaceFactoryInterface
 
+proc newMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface*(): MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface()
+
+
 
 method getFirstWaveWithTrack*(this: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, track: int32): int32 {.base, discardable.} =
         raise newJException("AbstractMethodError", "getFirstWaveWithTrack")

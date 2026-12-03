@@ -49,6 +49,7 @@ method getInstance*(this: BasicGeographicMapCellPositionFactory, anotherMapGeogr
 method createInstance*(this: BasicGeographicMapCellPositionFactory, i_column: int32, i_row: int32, width: int32, height: int32): GeographicMapCellPosition {.base, discardable.}
 method getColumns*(this: BasicGeographicMapCellPositionFactory): int32 {.base, discardable.}
 method getRows*(this: BasicGeographicMapCellPositionFactory): int32 {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonSeps as CommonSepsModule

@@ -39,6 +39,7 @@ method stringWidth*(this: OpenGLESStrings, string: string): int32 {.base, discar
 method stringWidth*(this: OpenGLESStrings, string: string, offset: int32, len: int32): int32 {.base, discardable.}
 
 
+
 proc initOpenGLESStrings*(this: OpenGLESStrings) =
     discard
 

@@ -19,24 +19,25 @@
 import allbinary_java
 import org/allbinary/canvas/Processor as ProcessorModule
 export ProcessorModule
+import org/allbinary/image/ImageCache as ImageCacheModule
 
 type
     NotHTMLProcessor* = ref object of Processor
+        jouter*: ImageCache
 
-proc newNotHTMLProcessor*(): NotHTMLProcessor
+proc newNotHTMLProcessor*(jouter: ImageCache): NotHTMLProcessor
 method process*(this: NotHTMLProcessor)
 
 
-proc initNotHTMLProcessor*(this: NotHTMLProcessor) =
+
+proc initNotHTMLProcessor*(this: NotHTMLProcessor, jouter: ImageCache) =
+    this.jouter = jouter
     initProcessor(this)
 
-proc newNotHTMLProcessor*(): NotHTMLProcessor =
+proc newNotHTMLProcessor*(jouter: ImageCache): NotHTMLProcessor =
     result = NotHTMLProcessor()
-    initNotHTMLProcessor(result)
+    initNotHTMLProcessor(result, jouter)
 
 method process*(this: NotHTMLProcessor) =
-        this.concurrentImageLoadingProcessor.runTask()
-
-when declared(newNotHTMLProcessorHook0):
-    newNotHTMLProcessorHook0 = proc (): Processor = newNotHTMLProcessor()
+        this.jouter.concurrentImageLoadingProcessor.runTask()
 

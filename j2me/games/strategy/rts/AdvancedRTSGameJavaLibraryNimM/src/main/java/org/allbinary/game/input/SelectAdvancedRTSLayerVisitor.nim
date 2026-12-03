@@ -29,6 +29,7 @@ type
 proc newSelectAdvancedRTSLayerVisitor*(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectAdvancedRTSLayerVisitor
 proc initSelectAdvancedRTSLayerVisitor*(this: SelectAdvancedRTSLayerVisitor, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput)
 method visit*(this: SelectAdvancedRTSLayerVisitor, anyType: JObject): JObject {.discardable.}
+
 import org/allbinary/game/input/form/AssignWaypointsUtil as AssignWaypointsUtilModule
 export AssignWaypointsUtilModule
 import org/allbinary/game/layer/AdvancedRTSGameLayer as AdvancedRTSGameLayerModule

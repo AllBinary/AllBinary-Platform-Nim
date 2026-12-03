@@ -31,6 +31,7 @@ proc newAdvancedRTSGameLayerPositionFinder*(): AdvancedRTSGameLayerPositionFinde
 proc initAdvancedRTSGameLayerPositionFinder*(this: AdvancedRTSGameLayerPositionFinder)
 proc getInstance*(t: typedesc[AdvancedRTSGameLayerPositionFinder]): AdvancedRTSGameLayerPositionFinder {.discardable.}
 method getLayerInterface*(this: AdvancedRTSGameLayerPositionFinder, geographicMapCellPosition: GeographicMapCellPosition): AllBinaryLayer {.discardable.}
+
 import org/allbinary/game/layer/waypoint/WaypointCellPositionHistory as WaypointCellPositionHistoryModule
 export WaypointCellPositionHistoryModule
 import org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory as DropCellPositionHistoryModule

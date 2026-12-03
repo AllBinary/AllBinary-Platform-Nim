@@ -70,6 +70,7 @@ method setHeight*(this: SelectionHudPaintable, height: int32) {.base.}
 method getHeight*(this: SelectionHudPaintable): int32 {.base, discardable.}
 method getX*(this: SelectionHudPaintable): int32 {.base, discardable.}
 method paint*(this: SelectionHudPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule

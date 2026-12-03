@@ -84,6 +84,14 @@ method getWidth*(this: LazyImageRotationAnimation): int32 {.discardable.}
 method paintXY*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, y: int32)
 method paintThreedXYZ*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
 method toString*(this: LazyImageRotationAnimation): string {.discardable.}
+
+var LazyImageRotationAnimation_SET_REAL_ANIMATIONValue: string
+var LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = false
+proc SET_REAL_ANIMATION*(t: typedesc[LazyImageRotationAnimation]): string =
+    if not LazyImageRotationAnimation_SET_REAL_ANIMATIONSet:
+        LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = true
+        LazyImageRotationAnimation_SET_REAL_ANIMATIONValue = "setRealAnimation"
+    LazyImageRotationAnimation_SET_REAL_ANIMATIONValue
 import javax/microedition/lcdui/Image as ImageModule
 export ImageModule
 import org/allbinary/animation/NullRotationAnimationFactory as NullRotationAnimationFactoryModule
@@ -103,13 +111,6 @@ export StringMakerModule
 import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule
 export CircularIndexUtilModule
 
-var LazyImageRotationAnimation_SET_REAL_ANIMATIONValue: string
-var LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = false
-proc SET_REAL_ANIMATION*(t: typedesc[LazyImageRotationAnimation]): string =
-    if not LazyImageRotationAnimation_SET_REAL_ANIMATIONSet:
-        LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = true
-        LazyImageRotationAnimation_SET_REAL_ANIMATIONValue = "setRealAnimation"
-    LazyImageRotationAnimation_SET_REAL_ANIMATIONValue
 
 # Java field initializers run after the base initializer
 proc initFieldsLazyImageRotationAnimation(this: LazyImageRotationAnimation) =
@@ -144,6 +145,7 @@ method setFrame*(this: ActualRotationAnimation, index: int32)
 method getFrame*(this: ActualRotationAnimation): int32 {.discardable.}
 method paintXY*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32)
 method paintThreedXYZ*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
+
 
 
 # Java field initializers run after the base initializer

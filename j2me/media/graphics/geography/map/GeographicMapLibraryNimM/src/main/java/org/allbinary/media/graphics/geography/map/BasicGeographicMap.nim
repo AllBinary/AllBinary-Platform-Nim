@@ -76,6 +76,7 @@ method getCellTypeFromMapCellTypeInt*(this: BasicGeographicMap, cellTypeId: int3
 method getCellTypeAt*(this: BasicGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.}
 method getForegroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.}
 method getBackgroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.}
+
 import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
 export SimpleGeographicMapCellPositionFactoryModule
 

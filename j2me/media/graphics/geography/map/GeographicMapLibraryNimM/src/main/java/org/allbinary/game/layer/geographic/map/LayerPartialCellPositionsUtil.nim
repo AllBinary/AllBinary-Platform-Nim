@@ -31,6 +31,7 @@ proc newLayerPartialCellPositionsUtil*(): LayerPartialCellPositionsUtil
 method getAll*(this: LayerPartialCellPositionsUtil, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
 method getAllDXY*(this: LayerPartialCellPositionsUtil, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, dx: int32, dy: int32, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
 proc getInstance*(t: typedesc[LayerPartialCellPositionsUtil]): LayerPartialCellPositionsUtil {.discardable.}
+
 import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
 export GeographicMapCellPositionModule
 import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule

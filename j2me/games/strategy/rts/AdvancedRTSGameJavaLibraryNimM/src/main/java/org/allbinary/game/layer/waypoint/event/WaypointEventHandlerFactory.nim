@@ -29,6 +29,7 @@ proc newWaypointEventHandlerFactory*(): WaypointEventHandlerFactory
 proc getInstance*(t: typedesc[WaypointEventHandlerFactory], groupInterface: Group): WaypointEventHandler {.discardable.}
 proc removeAll*(t: typedesc[WaypointEventHandlerFactory])
 
+
 var WaypointEventHandlerFactory_eventHandlerArrayValue: JArray[WaypointEventHandler]
 var WaypointEventHandlerFactory_eventHandlerArraySet = false
 proc eventHandlerArray*(t: typedesc[WaypointEventHandlerFactory]): JArray[WaypointEventHandler] =

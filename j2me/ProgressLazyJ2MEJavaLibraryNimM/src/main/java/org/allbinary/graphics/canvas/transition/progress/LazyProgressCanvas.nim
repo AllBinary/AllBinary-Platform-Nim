@@ -32,6 +32,7 @@ method `end`*(this: LazyProgressCanvas)
 method inGame*(this: LazyProgressCanvas)
 method endFromInitialLazyLoadingComplete*(this: LazyProgressCanvas)
 method endIfPaintedSinceStart*(this: LazyProgressCanvas)
+
 import org/allbinary/canvas/Processor as ProcessorModule
 export ProcessorModule
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule

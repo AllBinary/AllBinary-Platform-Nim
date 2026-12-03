@@ -12,6 +12,7 @@ proc getInstance*(t: typedesc[PolygonRasterizer]): PolygonRasterizer {.discardab
 method getPixelBuffer*(this: PolygonRasterizer, svgPath: string, pathX: JArray[int32], pathY: JArray[int32], pixelBuffer: JArray[int32], width: int32, height: int32): JArray[int32] {.base, discardable.}
 method fillPolygon*(this: PolygonRasterizer, polyX: JArray[int32], polyY: JArray[int32], numPoints: int32, buffer: JArray[int32], width: int32, height: int32, colorRGB: int32) {.base.}
 method main*(this: PolygonRasterizer, args: JArray[string]) {.base.}
+
 import org/allbinary/animation/PathParser as PathParserModule
 export PathParserModule
 import org/allbinary/animation/FixedPoint as FixedPointModule

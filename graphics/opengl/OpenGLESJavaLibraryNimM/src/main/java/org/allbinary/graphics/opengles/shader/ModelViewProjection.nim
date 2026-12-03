@@ -25,6 +25,7 @@ proc newModelViewProjection*(): ModelViewProjection
 proc getInstance*(t: typedesc[ModelViewProjection]): ModelViewProjection {.discardable.}
 method get*(this: ModelViewProjection): JArray[float32] {.base, discardable.}
 
+
 var ModelViewProjection_instanceValue: ModelViewProjection
 var ModelViewProjection_instanceSet = false
 proc instance*(t: typedesc[ModelViewProjection]): ModelViewProjection =

@@ -52,6 +52,7 @@ method getVolume*(this: PCClipWavPlayer): float32 {.base, discardable.}
 method setVolumeF*(this: PCClipWavPlayer, volume: float32) {.base.}
 method getDuration*(this: PCClipWavPlayer): int64 {.discardable.}
 method update*(this: PCClipWavPlayer, event: LineEvent)
+
 import org/allbinary/thread/ARunnable as ARunnableModule
 export ARunnableModule
 import javax/microedition/media/MediaException as MediaExceptionModule

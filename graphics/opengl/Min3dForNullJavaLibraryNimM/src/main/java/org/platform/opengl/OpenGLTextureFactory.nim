@@ -21,6 +21,7 @@ proc initOpenGLTextureFactory*(this: OpenGLTextureFactory)
 proc getInstance*(t: typedesc[OpenGLTextureFactory]): OpenGLTextureFactory {.discardable.}
 method load*(this: OpenGLTextureFactory, gl: GL10, target: int32, level: int32, image: Image, border: int32, flip: bool)
 
+
 var OpenGLTextureFactory_instanceValue: OpenGLTextureFactory
 var OpenGLTextureFactory_instanceSet = false
 proc instance*(t: typedesc[OpenGLTextureFactory]): OpenGLTextureFactory =

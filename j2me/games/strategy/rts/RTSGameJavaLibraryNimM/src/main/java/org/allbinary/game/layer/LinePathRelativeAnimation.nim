@@ -33,6 +33,7 @@ proc newLinePathRelativeAnimation*(): LinePathRelativeAnimation
 proc getInstance*(t: typedesc[LinePathRelativeAnimation]): LinePathAnimation {.discardable.}
 method paint*(this: LinePathRelativeAnimation, graphics: Graphics, point: GPoint, nextPoint: GPoint, tiledLayer: Layer)
 
+
 var LinePathRelativeAnimation_instanceCValue: LinePathRelativeAnimation
 var LinePathRelativeAnimation_instanceCSet = false
 proc instanceC*(t: typedesc[LinePathRelativeAnimation]): LinePathRelativeAnimation =

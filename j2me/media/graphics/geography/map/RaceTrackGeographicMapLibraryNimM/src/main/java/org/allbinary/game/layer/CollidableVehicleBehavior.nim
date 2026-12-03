@@ -38,6 +38,7 @@ method collide*(this: CollidableVehicleBehavior, ownerLayer: CollidableComposite
 method collideInterface*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface)
 method collideVehicle*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) {.base.}
 method collideFriction*(this: CollidableVehicleBehavior, vehiclePropertiesCompositeInterface: VehiclePropertiesCompositeInterface) {.base.}
+
 import org/allbinary/game/layer/pickup/PickedUpLayerInterface as PickedUpLayerInterfaceModule
 export PickedUpLayerInterfaceModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule

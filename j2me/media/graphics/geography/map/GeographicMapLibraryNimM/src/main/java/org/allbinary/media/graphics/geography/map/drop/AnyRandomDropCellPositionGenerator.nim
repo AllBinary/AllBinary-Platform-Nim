@@ -36,6 +36,7 @@ type
 proc newAnyRandomDropCellPositionGenerator*(): AnyRandomDropCellPositionGenerator
 method update*(this: AnyRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap)
 method processTick*(this: AnyRandomDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager)
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule

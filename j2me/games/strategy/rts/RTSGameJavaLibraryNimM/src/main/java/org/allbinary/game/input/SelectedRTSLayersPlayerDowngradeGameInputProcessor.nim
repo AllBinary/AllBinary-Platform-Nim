@@ -34,6 +34,7 @@ proc initSelectedRTSLayersPlayerDowngradeGameInputProcessor*(this: SelectedRTSLa
 method processEvent*(this: SelectedRTSLayersPlayerDowngradeGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent)
 
 
+
 proc initSelectedRTSLayersPlayerDowngradeGameInputProcessor*(this: SelectedRTSLayersPlayerDowngradeGameInputProcessor, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput) =
         initSelectedRTSLayersPlayerGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
 

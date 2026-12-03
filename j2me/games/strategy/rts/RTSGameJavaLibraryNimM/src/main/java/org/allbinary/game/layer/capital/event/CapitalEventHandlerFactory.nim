@@ -29,6 +29,7 @@ proc newCapitalEventHandlerFactory*(): CapitalEventHandlerFactory
 proc getInstance*(t: typedesc[CapitalEventHandlerFactory], groupInterface: Group): CapitalEventHandler {.discardable.}
 proc removeAll*(t: typedesc[CapitalEventHandlerFactory])
 
+
 var CapitalEventHandlerFactory_capitalEventHandlerArrayValue: JArray[CapitalEventHandler]
 var CapitalEventHandlerFactory_capitalEventHandlerArraySet = false
 proc capitalEventHandlerArray*(t: typedesc[CapitalEventHandlerFactory]): JArray[CapitalEventHandler] =

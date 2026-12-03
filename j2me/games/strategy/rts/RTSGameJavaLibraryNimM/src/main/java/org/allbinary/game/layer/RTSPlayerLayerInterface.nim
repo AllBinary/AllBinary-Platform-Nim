@@ -50,6 +50,9 @@ converter jAsWaypointLayerInterface*(value: RTSPlayerLayerInterface): WaypointLa
 converter jAsGameKeyEventSourceInterface*(value: RTSPlayerLayerInterface): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
 converter jAsGroupInterfaceCompositeInterface*(value: RTSPlayerLayerInterface): GroupInterfaceCompositeInterface = cast[GroupInterfaceCompositeInterface](value)
 converter jAsDestroyableInterface*(value: RTSPlayerLayerInterface): DestroyableInterface = cast[DestroyableInterface](value)
+proc newRTSPlayerLayerInterface*(): RTSPlayerLayerInterface = RTSPlayerLayerInterface()
+
+
 
 method getCapital*(this: RTSPlayerLayerInterface): Capital {.base, discardable.} =
         raise newJException("AbstractMethodError", "getCapital")

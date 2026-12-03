@@ -35,6 +35,7 @@ proc newShaderUpdater*(): ShaderUpdater
 proc getInstance*(t: typedesc[ShaderUpdater]): ShaderUpdater {.discardable.}
 method onSurfaceCreated*(this: ShaderUpdater, gl: GL10, eglConfig: EGLConfig) {.base.}
 
+
 var ShaderUpdater_instanceValue: ShaderUpdater
 var ShaderUpdater_instanceSet = false
 proc instance*(t: typedesc[ShaderUpdater]): ShaderUpdater =

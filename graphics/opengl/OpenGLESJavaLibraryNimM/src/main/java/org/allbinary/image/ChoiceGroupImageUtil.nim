@@ -30,6 +30,7 @@ proc getInstance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil {.dis
 method init*(this: ChoiceGroupImageUtil) {.base.}
 method update*(this: ChoiceGroupImageUtil, gl: GL) {.base.}
 method update*(this: ChoiceGroupImageUtil, graphics: Graphics) {.base.}
+
 import javax/microedition/lcdui/ChoiceGroupImageFactory as ChoiceGroupImageFactoryModule
 export ChoiceGroupImageFactoryModule
 import javax/microedition/lcdui/Image as ImageModule

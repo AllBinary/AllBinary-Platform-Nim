@@ -27,6 +27,7 @@ method round*(this: J2SEMath, value: float32): int32 {.base, discardable.}
 method abs*(this: J2SEMath, value: float32): float32 {.base, discardable.}
 method absdouble*(this: J2SEMath, value: float64): float64 {.base, discardable.}
 
+
 var J2SEMath_instanceValue: J2SEMath
 var J2SEMath_instanceSet = false
 proc instance*(t: typedesc[J2SEMath]): J2SEMath =

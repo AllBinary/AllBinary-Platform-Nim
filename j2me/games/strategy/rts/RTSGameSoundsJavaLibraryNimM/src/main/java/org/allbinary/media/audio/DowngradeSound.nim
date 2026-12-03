@@ -28,6 +28,7 @@ proc newDowngradeSound*(): DowngradeSound
 proc initDowngradeSound*(this: DowngradeSound)
 proc getInstance*(t: typedesc[DowngradeSound]): Sound {.discardable.}
 
+
 var DowngradeSound_soundInterfaceValue: Sound
 var DowngradeSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[DowngradeSound]): Sound =

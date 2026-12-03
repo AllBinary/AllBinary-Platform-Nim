@@ -63,6 +63,7 @@ method attemptBuild*(this: BuildingRTSFormInput, rtsPlayerLayerInterface: RTSPla
 method isBuildAttemptValid*(this: BuildingRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerInterface: RTSLayer): bool {.base, discardable.}
 method add*(this: BuildingRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer) {.base.}
 method isSurroundingCellsOffMap*(this: BuildingRTSFormInput, layerInterface: RTSLayer): bool {.base, discardable.}
+
 import org/allbinary/game/input/RTSPlayerGameInput as RTSPlayerGameInputModule
 export RTSPlayerGameInputModule
 import org/allbinary/game/layer/DemoLockedWithCostLayerInterfaceFactoryInterface as DemoLockedWithCostLayerInterfaceFactoryInterfaceModule

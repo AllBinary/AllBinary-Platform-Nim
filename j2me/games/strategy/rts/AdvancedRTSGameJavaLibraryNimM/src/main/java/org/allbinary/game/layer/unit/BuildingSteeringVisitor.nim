@@ -21,14 +21,17 @@ import org/allbinary/game/layer/SteeringVisitor as SteeringVisitorModule
 export SteeringVisitorModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
+import org/allbinary/game/layer/unit/UnitWaypointBehavior2 as UnitWaypointBehavior2Module
 
 type
     BuildingSteeringVisitor* = ref object of SteeringVisitor
+        jouter*: UnitWaypointBehavior2
         positionList*: BasicArrayList
 
-proc newBuildingSteeringVisitor*(): BuildingSteeringVisitor
+proc newBuildingSteeringVisitor*(jouter: UnitWaypointBehavior2): BuildingSteeringVisitor
 method visit*(this: BuildingSteeringVisitor, anyType: JObject): JObject {.discardable.}
 method getPositionList*(this: BuildingSteeringVisitor): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -50,13 +53,14 @@ proc initFieldsBuildingSteeringVisitor(this: BuildingSteeringVisitor) =
     this.positionList = newBasicArrayListD()
     discard
 
-proc initBuildingSteeringVisitor*(this: BuildingSteeringVisitor) =
+proc initBuildingSteeringVisitor*(this: BuildingSteeringVisitor, jouter: UnitWaypointBehavior2) =
+    this.jouter = jouter
     initSteeringVisitor(this)
     this.initFieldsBuildingSteeringVisitor()
 
-proc newBuildingSteeringVisitor*(): BuildingSteeringVisitor =
+proc newBuildingSteeringVisitor*(jouter: UnitWaypointBehavior2): BuildingSteeringVisitor =
     result = BuildingSteeringVisitor()
-    initBuildingSteeringVisitor(result)
+    initBuildingSteeringVisitor(result, jouter)
 
 method visit*(this: BuildingSteeringVisitor, anyType: JObject): JObject {.discardable.} =
         let logUtil: LogUtil = LogUtil.getInstance()
@@ -64,7 +68,7 @@ method visit*(this: BuildingSteeringVisitor, anyType: JObject): JObject {.discar
             if this.getList().size() > 0:
                 let allbinaryLayer: AllBinaryLayer = AllBinaryLayer(JObject(this.getList().get(0)))
                 let cellPosition: GeographicMapCellPosition = GeographicMapCellPosition(JObject(this.getPositionList().get(0)))
-                let clear: bool = this.buildingChase(allbinaryLayer, cellPosition)
+                let clear: bool = this.jouter.buildingChase(allbinaryLayer, cellPosition)
                 if clear:
                     this.getList().clear()
                     this.positionList.clear()
@@ -79,7 +83,4 @@ method visit*(this: BuildingSteeringVisitor, anyType: JObject): JObject {.discar
 
 method getPositionList*(this: BuildingSteeringVisitor): BasicArrayList {.base, discardable.} =
         return this.positionList
-
-when declared(newBuildingSteeringVisitorHook0):
-    newBuildingSteeringVisitorHook0 = proc (): SteeringVisitor = newBuildingSteeringVisitor()
 

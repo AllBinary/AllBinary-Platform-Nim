@@ -26,6 +26,7 @@ type
 proc newLoadedShaderManager*(): LoadedShaderManager
 proc getInstance*(t: typedesc[LoadedShaderManager]): ShaderManager {.discardable.}
 
+
 var LoadedShaderManager_instanceValue: ShaderManager
 var LoadedShaderManager_instanceSet = false
 proc instance*(t: typedesc[LoadedShaderManager]): ShaderManager =

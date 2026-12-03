@@ -27,6 +27,7 @@ proc newRaceTrackRoadsGeographicMapCellHistoryFactory*(): RaceTrackRoadsGeograph
 proc initRaceTrackRoadsGeographicMapCellHistoryFactory*(this: RaceTrackRoadsGeographicMapCellHistoryFactory)
 proc getInstance*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory {.discardable.}
 
+
 var RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue: GeographicMapCellHistory
 var RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = false
 proc geographicMapCellHistory*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory =

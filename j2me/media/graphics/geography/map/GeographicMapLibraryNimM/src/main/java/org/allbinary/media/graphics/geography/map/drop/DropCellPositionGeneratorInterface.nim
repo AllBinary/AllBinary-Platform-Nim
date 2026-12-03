@@ -29,6 +29,9 @@ export GeographicMapCellPositionModule
 type
     DropCellPositionGeneratorInterface* = ref object of JObject
 
+proc newDropCellPositionGeneratorInterface*(): DropCellPositionGeneratorInterface = DropCellPositionGeneratorInterface()
+
+
 
 method getName*(this: DropCellPositionGeneratorInterface): string {.base, discardable.} =
         raise newJException("AbstractMethodError", "getName")

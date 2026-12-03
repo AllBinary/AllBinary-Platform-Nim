@@ -44,6 +44,7 @@ method setAlphaSWT*(this: ImageModifierUtil, image: Image, alphaInt: int32) {.ba
 method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
 method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
 method reset*(this: ImageModifierUtil) {.base.}
+
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
 export OpenGLFeatureFactoryModule
 import org/allbinary/image/opengles/ModifierOpenGLESImageProcessor as ModifierOpenGLESImageProcessorModule

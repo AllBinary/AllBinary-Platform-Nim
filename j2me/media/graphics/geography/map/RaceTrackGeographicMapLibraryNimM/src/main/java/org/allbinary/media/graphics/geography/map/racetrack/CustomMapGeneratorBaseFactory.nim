@@ -30,6 +30,7 @@ proc initCustomMapGeneratorBaseFactory*(this: CustomMapGeneratorBaseFactory)
 proc getInstance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBaseFactory {.discardable.}
 method create*(this: CustomMapGeneratorBaseFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.}
 
+
 var CustomMapGeneratorBaseFactory_instanceValue: CustomMapGeneratorBaseFactory
 var CustomMapGeneratorBaseFactory_instanceSet = false
 proc instance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBaseFactory =

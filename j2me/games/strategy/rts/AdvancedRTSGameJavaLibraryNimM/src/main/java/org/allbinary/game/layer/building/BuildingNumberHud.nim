@@ -37,6 +37,7 @@ type
 proc newBuildingNumberHud*(label: string, maximum: int32, basicHudFactory: BasicHudFactory, basicColor: BasicColor, baseTextX: int32, baseY: int32, row: int32, prefixLength: int32, positionBeforeMeasurement: bool): BuildingNumberHud
 proc initBuildingNumberHud*(this: BuildingNumberHud, label: string, maximum: int32, basicHudFactory: BasicHudFactory, basicColor: BasicColor, baseTextX: int32, baseY: int32, row: int32, prefixLength: int32, positionBeforeMeasurement: bool)
 method updateMeasurement*(this: BuildingNumberHud, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 

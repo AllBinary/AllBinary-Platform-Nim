@@ -35,6 +35,7 @@ method getDirectionFromCellPositionToAdjacentCellPosition*(this: GeographicMapDi
 method getEightDirectionFromCellPositionToAdjacentCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.}
 method getDirectionFromCellPositionToCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.}
 method getEightDirectionFromCellPositionToCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/direction/DirectionFactory as DirectionFactoryModule

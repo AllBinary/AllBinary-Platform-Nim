@@ -36,6 +36,7 @@ method setCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) {.base.}
 method addCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) {.base.}
 method compareTo*(this: PathFindingNodeCostInfo, pathFindingNodeCostInfo: PathFindingNodeCostInfo): int32 {.discardable.}
 method toString*(this: PathFindingNodeCostInfo): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/string/CommonLabels as CommonLabelsModule

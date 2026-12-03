@@ -63,6 +63,7 @@ method onBuildingEvent*(this: Waypoint, event: RTSLayerEvent)
 method clearPaths*(this: Waypoint) {.base.}
 method reset*(this: Waypoint)
 method visit*(this: Waypoint, unitLayer: PathFindingLayerInterface)
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule

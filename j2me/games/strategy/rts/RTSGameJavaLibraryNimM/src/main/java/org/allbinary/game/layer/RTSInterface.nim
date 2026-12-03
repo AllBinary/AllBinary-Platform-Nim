@@ -21,6 +21,9 @@ import allbinary_java
 type
     RTSInterface* = ref object of JObject
 
+proc newRTSInterface*(): RTSInterface = RTSInterface()
+
+
 
 method isSelfUpgradeable*(this: RTSInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isSelfUpgradeable")

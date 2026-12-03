@@ -38,6 +38,7 @@ method getInstance*(this: PathFindingNodeCostInfoFactory, goingToFromGeographicM
 method getTotalCost*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPathFindingNodeCostInfoFactory(this: PathFindingNodeCostInfoFactory) =
     

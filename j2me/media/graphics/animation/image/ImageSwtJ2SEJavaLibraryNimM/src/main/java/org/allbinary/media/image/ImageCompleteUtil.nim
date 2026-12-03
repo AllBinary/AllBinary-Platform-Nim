@@ -27,6 +27,7 @@ proc newImageCompleteUtil*(): ImageCompleteUtil
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.}
 method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.}
 
+
 var ImageCompleteUtil_instanceValue: ImageCompleteUtil
 var ImageCompleteUtil_instanceSet = false
 proc instance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil =

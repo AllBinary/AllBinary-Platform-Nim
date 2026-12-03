@@ -27,6 +27,7 @@ proc newRaceTrackFrictionProperties*(roadFriction: int32, groundFriction: int32)
 proc initRaceTrackFrictionProperties*(this: RaceTrackFrictionProperties, roadFriction: int32, groundFriction: int32)
 method getRoadFrictionNominator*(this: RaceTrackFrictionProperties): int32 {.base, discardable.}
 method getGroundFrictionNominator*(this: RaceTrackFrictionProperties): int32 {.base, discardable.}
+
 import org/allbinary/game/physics/friction/FrictionData as FrictionDataModule
 export FrictionDataModule
 

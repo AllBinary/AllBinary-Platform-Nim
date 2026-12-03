@@ -33,6 +33,7 @@ proc newGeographicMapCellPositionEventUtil*(anyType: JObject): GeographicMapCell
 proc initGeographicMapCellPositionEventUtil*(this: GeographicMapCellPositionEventUtil, anyType: JObject)
 method update*(this: GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) {.base.}
 method remove*(this: GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) {.base.}
+
 import org/allbinary/graphics/CellPositionFactory as CellPositionFactoryModule
 export CellPositionFactoryModule
 

@@ -34,6 +34,7 @@ method update*(this: RTSLayerInfoPaintable)
 method paint*(this: RTSLayerInfoPaintable, graphics: Graphics)
 method updateRTSLayerInfoInit*(this: RTSLayerInfoPaintable, hudPaintable: InitUpdatePaintable) {.base.}
 method updateRTSLayerInfoSelection*(this: RTSLayerInfoPaintable, hudPaintable: SelectionHudPaintable) {.base.}
+
 import org/allbinary/graphics/paint/NullInitUpdatePaintable as NullInitUpdatePaintableModule
 export NullInitUpdatePaintableModule
 

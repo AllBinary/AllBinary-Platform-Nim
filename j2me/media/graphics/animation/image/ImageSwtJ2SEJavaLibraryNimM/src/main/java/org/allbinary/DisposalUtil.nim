@@ -34,6 +34,7 @@ proc newDisposalUtil*(): DisposalUtil
 proc getInstance*(t: typedesc[DisposalUtil]): DisposalUtil {.discardable.}
 method disposeImage*(this: DisposalUtil, image: Image) {.base.}
 method disposeResource*(this: DisposalUtil, resource: Resource) {.base.}
+
 import org/microemu/device/swt/SwtMutableImage as SwtMutableImageModule
 export SwtMutableImageModule
 

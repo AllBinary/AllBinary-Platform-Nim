@@ -61,6 +61,7 @@ method onEvent*(this: RTSLayerCostAnimation, event: AllBinaryEventObject)
 method onTechEvent*(this: RTSLayerCostAnimation, event: AllBinaryEventObject)
 method update*(this: RTSLayerCostAnimation) {.base.}
 method paintXY*(this: RTSLayerCostAnimation, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/string/CommonStrings as CommonStringsModule

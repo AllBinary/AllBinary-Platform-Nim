@@ -27,6 +27,7 @@ type
 
 proc newRaceTrackPickupLayerFactory*(): RaceTrackPickupLayerFactory
 method getInstance*(this: RaceTrackPickupLayerFactory): AllBinaryLayer {.discardable.}
+
 import org/allbinary/game/layer/pickup/RaceTrackPickupLayer as RaceTrackPickupLayerModule
 export RaceTrackPickupLayerModule
 

@@ -52,6 +52,7 @@ method createImage*(this: OpenGLImageCache, caller: string, width: int32, height
 method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputStream: InputStream): Image {.discardable.}
 method getGlP*(this: OpenGLImageCache): GL10 {.base, discardable.}
 method init*(this: OpenGLImageCache, image: Image)
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/device/NullGL10 as NullGL10Module

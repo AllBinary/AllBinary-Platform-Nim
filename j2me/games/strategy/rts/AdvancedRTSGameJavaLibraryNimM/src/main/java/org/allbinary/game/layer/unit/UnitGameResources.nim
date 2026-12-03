@@ -32,14 +32,6 @@ proc newUnitGameResources*(): UnitGameResources
 proc initUnitGameResources*(this: UnitGameResources)
 method append*(this: UnitGameResources, ROOT: string, sizeString: string)
 method getString*(this: UnitGameResources): string {.discardable.}
-import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
-export GameGraphicsResourceUtilModule
-import org/allbinary/AndroidUtil as AndroidUtilModule
-export AndroidUtilModule
-import org/allbinary/game/configuration/feature/GraphicsFeatureFactory as GraphicsFeatureFactoryModule
-export GraphicsFeatureFactoryModule
-import org/allbinary/logic/string/StringUtil as StringUtilModule
-export StringUtilModule
 
 var UnitGameResources_ICONValue: string
 var UnitGameResources_ICONSet = false
@@ -62,6 +54,15 @@ proc DESTROY*(t: typedesc[UnitGameResources]): string =
         UnitGameResources_DESTROYSet = true
         UnitGameResources_DESTROYValue = "_destroy"
     UnitGameResources_DESTROYValue
+import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
+export GameGraphicsResourceUtilModule
+import org/allbinary/AndroidUtil as AndroidUtilModule
+export AndroidUtilModule
+import org/allbinary/game/configuration/feature/GraphicsFeatureFactory as GraphicsFeatureFactoryModule
+export GraphicsFeatureFactoryModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+
 var UnitGameResources_ICON_BUILDValue: string
 var UnitGameResources_ICON_BUILDSet = false
 proc ICON_BUILD*(t: typedesc[UnitGameResources]): string =

@@ -60,6 +60,7 @@ method keepOnMapMaxY*(this: ScrollMapPlayerGameInput, newY: int32): bool {.base,
 method keepOnMapMinY*(this: ScrollMapPlayerGameInput, newY: int32): bool {.base, discardable.}
 method keepOnMapMaxX*(this: ScrollMapPlayerGameInput, newX: int32): bool {.base, discardable.}
 method keepOnMapMinX*(this: ScrollMapPlayerGameInput, newX: int32): bool {.base, discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import javax/microedition/lcdui/Graphics as GraphicsModule

@@ -34,6 +34,7 @@ method getTotal*(this: GeologicalResource): int32 {.base, discardable.}
 method setTotal*(this: GeologicalResource, total: int32) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGeologicalResource(this: GeologicalResource) =
     this.total = 0

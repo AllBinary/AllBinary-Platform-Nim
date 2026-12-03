@@ -55,6 +55,7 @@ method getForegroundBasicColor*(this: SimpleGeographicMap): BasicColor {.base, d
 method setForegroundBasicColor*(this: SimpleGeographicMap, foregroundBasicColor: BasicColor) {.base.}
 method getBackgroundBasicColor*(this: SimpleGeographicMap): BasicColor {.base, discardable.}
 method setBackgroundBasicColor*(this: SimpleGeographicMap, backgroundBasicColor: BasicColor) {.base.}
+
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule
 export BasicColorFactoryModule
 

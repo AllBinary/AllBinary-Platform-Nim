@@ -26,6 +26,7 @@ type
 
 proc newFullScreenPaintableFactory*(): FullScreenPaintableFactory
 proc getInstance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFactory {.discardable.}
+
 import org/allbinary/game/paint/FullScreenPaintable as FullScreenPaintableModule
 export FullScreenPaintableModule
 

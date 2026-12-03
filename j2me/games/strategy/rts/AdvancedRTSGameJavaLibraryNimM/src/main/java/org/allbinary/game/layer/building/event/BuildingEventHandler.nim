@@ -31,6 +31,7 @@ proc newBuildingEventHandler*(): BuildingEventHandler
 proc initBuildingEventHandler*(this: BuildingEventHandler)
 proc getInstance*(t: typedesc[BuildingEventHandler]): BuildingEventHandler {.discardable.}
 method process*(this: BuildingEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/layer/RTSLayerEvent as RTSLayerEventModule
 export RTSLayerEventModule
 import org/allbinary/game/layer/building/event/BuildingEventListenerInterface as BuildingEventListenerInterfaceModule

@@ -34,6 +34,7 @@ method getProjectile*(this: Aggression): int32 {.base, discardable.}
 method setProjectile*(this: Aggression, projectile: int32) {.base.}
 method getDrops*(this: Aggression): int32 {.base, discardable.}
 method setDrops*(this: Aggression, drops: int32) {.base.}
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 

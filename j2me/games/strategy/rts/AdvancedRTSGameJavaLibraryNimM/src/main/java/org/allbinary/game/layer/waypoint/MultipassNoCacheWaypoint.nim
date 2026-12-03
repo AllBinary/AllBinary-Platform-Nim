@@ -60,6 +60,7 @@ method onEvent*(this: MultipassNoCacheWaypoint, eventObject: AllBinaryEventObjec
 method onBuildingEvent*(this: MultipassNoCacheWaypoint, event: RTSLayerEvent)
 method reset*(this: MultipassNoCacheWaypoint)
 method visit*(this: MultipassNoCacheWaypoint, unitLayer: PathFindingLayerInterface)
+
 import org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer as CollidableDestroyableDamageableLayerModule
 export CollidableDestroyableDamageableLayerModule
 import org/allbinary/game/layer/unit/UnitWaypointBehavior as UnitWaypointBehaviorModule

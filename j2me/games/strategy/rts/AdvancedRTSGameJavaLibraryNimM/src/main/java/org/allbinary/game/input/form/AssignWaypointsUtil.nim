@@ -34,6 +34,7 @@ type
 proc newAssignWaypointsUtil*(): AssignWaypointsUtil
 proc getInstance*(t: typedesc[AssignWaypointsUtil]): AssignWaypointsUtil {.discardable.}
 method set*(this: AssignWaypointsUtil, unitLayer: UnitLayer, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer) {.base.}
+
 import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
 export NullPathFindingLayerModule
 import org/allbinary/game/layer/PathFindingLayerInterface as PathFindingLayerInterfaceModule

@@ -64,6 +64,7 @@ method move*(this: VisibleCellPositionsSingleton, dx: int32, dy: int32) {.base.}
 method paint*(this: VisibleCellPositionsSingleton, graphics: Graphics) {.base.}
 method setSimpleTiledLayer*(this: VisibleCellPositionsSingleton, simpleTiledLayer: SimpleTiledLayer) {.base.}
 method getSimpleTiledLayer*(this: VisibleCellPositionsSingleton): SimpleTiledLayer {.base, discardable.}
+
 import org/allbinary/game/layer/building/event/LocalPlayerBuildingEventHandler as LocalPlayerBuildingEventHandlerModule
 export LocalPlayerBuildingEventHandlerModule
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule

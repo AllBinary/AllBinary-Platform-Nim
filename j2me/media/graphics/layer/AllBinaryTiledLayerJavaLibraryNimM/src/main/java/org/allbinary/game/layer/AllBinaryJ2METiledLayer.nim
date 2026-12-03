@@ -48,6 +48,7 @@ method getColumns*(this: AllBinaryJ2METiledLayer): int32 {.discardable.}
 method getRows*(this: AllBinaryJ2METiledLayer): int32 {.discardable.}
 method setCell*(this: AllBinaryJ2METiledLayer, col: int32, row: int32, index: int32)
 method getAnimatedTile*(this: AllBinaryJ2METiledLayer, animationTileIndex: int32): int32 {.discardable.}
+
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

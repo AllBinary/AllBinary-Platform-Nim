@@ -31,6 +31,7 @@ type
 
 proc newOpenGLESGL11ExtImageFactory*(): OpenGLESGL11ExtImageFactory
 method getInstance*(this: OpenGLESGL11ExtImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.}
+
 import org/allbinary/image/opengles/OpenGLESGL11ExtImage as OpenGLESGL11ExtImageModule
 export OpenGLESGL11ExtImageModule
 

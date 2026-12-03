@@ -31,6 +31,7 @@ proc initPrimaryWaypointHelper*(this: PrimaryWaypointHelper)
 proc getInstance*(t: typedesc[PrimaryWaypointHelper]): PrimaryWaypointHelper {.discardable.}
 method getWaypointLayer*(this: PrimaryWaypointHelper): PathFindingLayerInterface {.base, discardable.}
 method setWaypointLayer*(this: PrimaryWaypointHelper, waypointLayer: WaypointLayer) {.base.}
+
 import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule
 export NullPathFindingLayerModule
 

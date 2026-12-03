@@ -32,6 +32,7 @@ type
 proc newBasicTopViewGeographicMapStrings*(): BasicTopViewGeographicMapStrings
 proc getInstance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGeographicMapStrings {.discardable.}
 
+
 var BasicTopViewGeographicMapStrings_instanceValue: BasicTopViewGeographicMapStrings
 var BasicTopViewGeographicMapStrings_instanceSet = false
 proc instance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGeographicMapStrings =

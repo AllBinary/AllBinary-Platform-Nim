@@ -33,6 +33,7 @@ proc newPreGameLockablePaintable*(paintableForm: ScrollCurrentSelectionForm, loc
 proc initPreGameLockablePaintable*(this: PreGameLockablePaintable, paintableForm: ScrollCurrentSelectionForm, lockedIndex: int32)
 method paint*(this: PreGameLockablePaintable, graphics: Graphics, currentIndex: int32, x: int32, y: int32)
 method getPaintableForm*(this: PreGameLockablePaintable): ScrollCurrentSelectionForm {.base, discardable.}
+
 import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
 export GameFeatureImageCacheFactoryModule
 import org/allbinary/logic/system/security/licensing/LockedResources as LockedResourcesModule

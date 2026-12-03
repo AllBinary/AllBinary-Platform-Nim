@@ -27,6 +27,9 @@ export RaceTrackDataModule
 type
     RaceTrackGeographicMapInterface* = ref object of GeographicMapInterface
 
+proc newRaceTrackGeographicMapInterface*(): RaceTrackGeographicMapInterface = RaceTrackGeographicMapInterface()
+
+
 
 method getRaceTrackInfo*(this: RaceTrackGeographicMapInterface): RaceTrackInfo {.base, discardable.} =
         raise newJException("AbstractMethodError", "getRaceTrackInfo")

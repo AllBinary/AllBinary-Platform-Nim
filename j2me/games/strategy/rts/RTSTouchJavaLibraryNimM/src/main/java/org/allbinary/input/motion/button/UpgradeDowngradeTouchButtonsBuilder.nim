@@ -30,6 +30,7 @@ type
 
 proc newUpgradeDowngradeTouchButtonsBuilder*(): UpgradeDowngradeTouchButtonsBuilder
 method getList*(this: UpgradeDowngradeTouchButtonsBuilder): BasicArrayList {.discardable.}
+
 import org/allbinary/game/input/resource/TouchButtonDowngradeResource as TouchButtonDowngradeResourceModule
 export TouchButtonDowngradeResourceModule
 import org/allbinary/game/input/resource/TouchButtonUpgradeResource as TouchButtonUpgradeResourceModule

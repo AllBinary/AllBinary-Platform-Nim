@@ -28,6 +28,7 @@ proc newUpgradeSound*(): UpgradeSound
 proc initUpgradeSound*(this: UpgradeSound)
 proc getInstance*(t: typedesc[UpgradeSound]): Sound {.discardable.}
 
+
 var UpgradeSound_soundInterfaceValue: Sound
 var UpgradeSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[UpgradeSound]): Sound =

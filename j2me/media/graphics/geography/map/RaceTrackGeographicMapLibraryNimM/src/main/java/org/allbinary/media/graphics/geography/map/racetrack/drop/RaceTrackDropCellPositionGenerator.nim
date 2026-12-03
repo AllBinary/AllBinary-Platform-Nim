@@ -54,6 +54,7 @@ method isDropAllowedAt*(this: RaceTrackDropCellPositionGenerator, geographicMapC
 method update*(this: RaceTrackDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap)
 method processTick*(this: RaceTrackDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager)
 method drop*(this: RaceTrackDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager, index: int32) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/string/CommonStrings as CommonStringsModule

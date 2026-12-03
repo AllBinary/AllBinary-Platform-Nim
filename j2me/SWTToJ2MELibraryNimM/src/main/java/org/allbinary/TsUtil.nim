@@ -48,6 +48,7 @@ method toNumber*(this: TsUtil, value: int32): int32 {.base, discardable.}
 method getByteArray*(this: TsUtil, string: string): JArray[int8] {.base, discardable.}
 method isItemListener*(this: TsUtil, owner: Displayable): bool {.base, discardable.}
 method gc*(this: TsUtil) {.base.}
+
 import javax/microedition/lcdui/Form as FormModule
 export FormModule
 import javax/microedition/rms/InvalidRecordIDException as InvalidRecordIDExceptionModule

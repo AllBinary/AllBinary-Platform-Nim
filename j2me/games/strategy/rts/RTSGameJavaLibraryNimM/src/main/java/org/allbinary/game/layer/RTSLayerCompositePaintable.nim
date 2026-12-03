@@ -42,6 +42,7 @@ method setUpgradeCost*(this: RTSLayerCompositePaintable, upgradeCost: string) {.
 method getUpgradeCost*(this: RTSLayerCompositePaintable): string {.base, discardable.}
 method setDownGradeCost*(this: RTSLayerCompositePaintable, downGradeCost: string) {.base.}
 method getDownGradeCost*(this: RTSLayerCompositePaintable): string {.base, discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

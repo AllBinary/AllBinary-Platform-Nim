@@ -42,6 +42,7 @@ method buildingChaseDown*(this: RTSLayer2SelectedLogHelper, pathFindingLayerInte
 method buildingChaseUp*(this: RTSLayer2SelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface, angle: int32)
 method buildingLeft*(this: RTSLayer2SelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
 method buildingRight*(this: RTSLayer2SelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

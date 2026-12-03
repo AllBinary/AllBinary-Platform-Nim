@@ -16,6 +16,7 @@ method mul*(this: FixedPoint, a: int32, b: int32): int32 {.base, discardable.}
 method `div`*(this: FixedPoint, a: int32, b: int32): int32 {.base, discardable.}
 method toInt*(this: FixedPoint, fixed: int32): int32 {.base, discardable.}
 
+
 var FixedPoint_instanceValue: FixedPoint
 var FixedPoint_instanceSet = false
 proc instance*(t: typedesc[FixedPoint]): FixedPoint =
@@ -26,7 +27,7 @@ proc instance*(t: typedesc[FixedPoint]): FixedPoint =
 
 # Java field initializers run after the base initializer
 proc initFieldsFixedPoint(this: FixedPoint) =
-    this.ONE = 1 shl 16
+    this.ONE = 1'i32 shl 16
     discard
 
 proc initFixedPoint*(this: FixedPoint) =

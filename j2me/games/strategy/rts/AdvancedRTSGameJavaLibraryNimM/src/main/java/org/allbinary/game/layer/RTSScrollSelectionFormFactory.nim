@@ -27,6 +27,7 @@ type
 
 proc newRTSScrollSelectionFormFactory*(): RTSScrollSelectionFormFactory
 proc getInstance*(t: typedesc[RTSScrollSelectionFormFactory], formLabel: string, items: JArray[ABCustomItem]): ScrollSelectionForm {.discardable.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 import org/allbinary/graphics/Rectangle as RectangleModule

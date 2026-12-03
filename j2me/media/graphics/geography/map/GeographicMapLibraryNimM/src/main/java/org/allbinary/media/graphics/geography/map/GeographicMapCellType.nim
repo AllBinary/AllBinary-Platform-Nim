@@ -31,6 +31,7 @@ proc newGeographicMapCellType*(`type`: int32, reset: int32): GeographicMapCellTy
 proc initGeographicMapCellType*(this: GeographicMapCellType, `type`: int32, reset: int32)
 method getType*(this: GeographicMapCellType): int32 {.base, discardable.}
 method toString*(this: GeographicMapCellType): string {.discardable.}
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 import org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory as GeographicMapCellTypeFactoryModule

@@ -28,6 +28,7 @@ proc newBuildingSound*(): BuildingSound
 proc initBuildingSound*(this: BuildingSound)
 proc getInstance*(t: typedesc[BuildingSound]): Sound {.discardable.}
 
+
 var BuildingSound_soundInterfaceValue: Sound
 var BuildingSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[BuildingSound]): Sound =

@@ -30,6 +30,7 @@ proc newSelectedRTSLayersPlayerGameInputProcessor*(selectedRTSLayersPlayerGameIn
 proc initSelectedRTSLayersPlayerGameInputProcessor*(this: SelectedRTSLayersPlayerGameInputProcessor, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSelectedRTSLayersPlayerGameInputProcessor(this: SelectedRTSLayersPlayerGameInputProcessor) =
     

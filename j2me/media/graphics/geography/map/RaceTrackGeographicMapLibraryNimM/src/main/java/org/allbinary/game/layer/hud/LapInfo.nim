@@ -30,6 +30,7 @@ method getCurrentLap*(this: LapInfo): int32 {.base, discardable.}
 method getTotalLaps*(this: LapInfo): int32 {.base, discardable.}
 method isDone*(this: LapInfo): bool {.base, discardable.}
 method toString*(this: LapInfo): string {.discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

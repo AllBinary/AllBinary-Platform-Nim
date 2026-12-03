@@ -59,6 +59,7 @@ method onRemoveGeographicMapCellPositionEvent*(this: MiniMapLayer, geographicMap
 method onGeographicMapCellPositionEvent*(this: MiniMapLayer, geographicMapCellPositionEvent: GeographicMapCellPositionEvent)
 method paintDots*(this: MiniMapLayer, graphics: Graphics) {.base.}
 method paint*(this: MiniMapLayer, graphics: Graphics)
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

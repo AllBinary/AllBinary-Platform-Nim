@@ -28,6 +28,7 @@ proc initGeologicalGameResources*(this: GeologicalGameResources)
 proc getInstance*(t: typedesc[GeologicalGameResources]): BasicGameResources {.discardable.}
 method append*(this: GeologicalGameResources, ROOT: string, sizeString: string)
 method getString*(this: GeologicalGameResources): string {.discardable.}
+
 import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
 export GameGraphicsResourceUtilModule
 import org/allbinary/AndroidUtil as AndroidUtilModule

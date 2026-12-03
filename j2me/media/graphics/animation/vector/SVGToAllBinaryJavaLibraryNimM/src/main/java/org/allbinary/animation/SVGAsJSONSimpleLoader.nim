@@ -70,6 +70,7 @@ method toInt*(this: SVGAsJSONSimpleLoader, value: JObject, key: string): int32 {
 method asObject*(this: SVGAsJSONSimpleLoader, value: JObject, name: string): JSONObject {.base, discardable.}
 method toPoints*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList): JArray[JArray[int32]] {.base, discardable.}
 proc main*(t: typedesc[SVGAsJSONSimpleLoader], args: JArray[string])
+
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
 export PrimitiveIntUtilModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -232,9 +233,9 @@ method readInt*(this: SVGAsJSONSimpleLoader, anyType: JSONObject, key: string, d
         return defaultValue
 
 method toInt*(this: SVGAsJSONSimpleLoader, value: JObject, key: string): int32 {.base, discardable.} =
-        if (value of Number):
-            return int32(jround((Number(JObject(value))).doubleValue()))
-        if (value of string):
+        if jIsNumber(value):
+            return int32(jround((JObject(JObject(value))).doubleValue()))
+        if (value of JBoxedString):
             return int32(jround(jParseDouble(jstr(value))))
         raise newJException("IllegalArgumentException", jstr(this.ERROR_INVALID_NUMBER_PREFIX) & jstr(key))
 

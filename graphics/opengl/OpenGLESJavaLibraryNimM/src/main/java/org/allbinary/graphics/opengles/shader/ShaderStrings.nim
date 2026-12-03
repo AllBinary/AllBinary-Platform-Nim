@@ -28,6 +28,7 @@ type
 proc newShaderStrings*(): ShaderStrings
 proc getInstance*(t: typedesc[ShaderStrings]): ShaderStrings {.discardable.}
 
+
 var ShaderStrings_instanceValue: ShaderStrings
 var ShaderStrings_instanceSet = false
 proc instance*(t: typedesc[ShaderStrings]): ShaderStrings =

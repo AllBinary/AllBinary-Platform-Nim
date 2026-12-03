@@ -27,6 +27,7 @@ type
 
 proc newOrthogonalLightingOpenGLProcessorFactory*(): OrthogonalLightingOpenGLProcessorFactory
 proc getInstance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): OrthogonalLightingOpenGLProcessorFactory {.discardable.}
+
 import org/allbinary/graphics/opengles/NullOpenGLProcessorFactory as NullOpenGLProcessorFactoryModule
 export NullOpenGLProcessorFactoryModule
 

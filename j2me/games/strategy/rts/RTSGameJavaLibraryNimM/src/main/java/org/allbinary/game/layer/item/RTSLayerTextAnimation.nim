@@ -40,6 +40,7 @@ proc newRTSLayerTextAnimation*(text: string, image: Image): RTSLayerTextAnimatio
 proc initRTSLayerTextAnimation*(this: RTSLayerTextAnimation, text: string, image: Image)
 method updateMeasurement*(this: RTSLayerTextAnimation, graphics: Graphics)
 method paintXY*(this: RTSLayerTextAnimation, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/graphics/font/UpdateMyFontProcessor as UpdateMyFontProcessorModule

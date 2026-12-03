@@ -26,6 +26,7 @@ type
 proc newRaceTrackGameFeature*(name: string): RaceTrackGameFeature
 proc initRaceTrackGameFeature*(this: RaceTrackGameFeature, name: string)
 
+
 var RaceTrackGameFeature_MINI_MAPValue: GameFeature
 var RaceTrackGameFeature_MINI_MAPSet = false
 proc MINI_MAP*(t: typedesc[RaceTrackGameFeature]): GameFeature =

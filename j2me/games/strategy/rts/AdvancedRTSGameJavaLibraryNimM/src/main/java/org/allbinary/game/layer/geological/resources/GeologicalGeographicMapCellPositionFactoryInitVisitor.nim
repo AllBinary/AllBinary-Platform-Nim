@@ -29,6 +29,7 @@ type
 
 proc newGeologicalGeographicMapCellPositionFactoryInitVisitor*(): GeologicalGeographicMapCellPositionFactoryInitVisitor
 method visit*(this: GeologicalGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition)
+
 import org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition as GeologicalGeographicMapCellPositionModule
 export GeologicalGeographicMapCellPositionModule
 

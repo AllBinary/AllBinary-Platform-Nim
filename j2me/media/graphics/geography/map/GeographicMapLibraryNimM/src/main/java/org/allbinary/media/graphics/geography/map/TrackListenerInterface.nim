@@ -23,6 +23,9 @@ export AllBinaryLayerModule
 type
     TrackListenerInterface* = ref object of JObject
 
+proc newTrackListenerInterface*(): TrackListenerInterface = TrackListenerInterface()
+
+
 
 method finished*(this: TrackListenerInterface, layerInterface: AllBinaryLayer) {.base.} =
         raise newJException("AbstractMethodError", "finished")

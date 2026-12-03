@@ -19,6 +19,7 @@ proc getInstance*(t: typedesc[BasicGeographicMapExtractedPathsCacheFactory]): Ba
 method init*(this: BasicGeographicMapExtractedPathsCacheFactory, maxConcurrentPaths: int32, maxPaths: int32) {.base.}
 method getPaths*(this: BasicGeographicMapExtractedPathsCacheFactory): BasicArrayList {.base, discardable.}
 method release*(this: BasicGeographicMapExtractedPathsCacheFactory, list: BasicArrayList) {.base.}
+
 import org/allbinary/util/BasicArrayListS as BasicArrayListSModule
 export BasicArrayListSModule
 import org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathCacheFactory as BasicGeographicMapExtractedPathCacheFactoryModule

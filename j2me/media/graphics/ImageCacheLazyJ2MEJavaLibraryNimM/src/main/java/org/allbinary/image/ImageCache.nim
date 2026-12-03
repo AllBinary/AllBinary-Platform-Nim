@@ -104,6 +104,7 @@ method progressEnded*(this: ImageCache) {.base.}
 method runTask*(this: ImageCache) {.base.}
 method initProgress*(this: ImageCache)
 method isLazy*(this: ImageCache): bool {.base, discardable.}
+
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -159,7 +160,7 @@ proc initFieldsImageCache(this: ImageCache) =
     this.totalLoaded = 0
     this.progressEnded = false
     this.hasAnyLazyAnimationFactories = false
-    this.processor = newFirstProcessor()
+    this.processor = newFirstProcessor(this)
     this.endProcessor = Processor.getInstance()
     this.LOAD_IMAGE_FOR_ANIMATION = "Load Image Animation"
     discard
@@ -178,10 +179,10 @@ method firstProcess*(this: ImageCache) {.base.} =
         let isHTML: bool = J2MEUtil.isHTML()
         if isHTML:
             this.processor = Processor.getInstance()
-            this.endProcessor = newHTMLEndProcessor()
+            this.endProcessor = newHTMLEndProcessor(this)
         else:
-            this.processor = newNotHTMLProcessor()
-            this.endProcessor = newNotHTMLEndProcessor()
+            this.processor = newNotHTMLProcessor(this)
+            this.endProcessor = newNotHTMLEndProcessor(this)
             try:
                 this.runTask()
             except CatchableError as jcaught:

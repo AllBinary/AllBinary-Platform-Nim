@@ -28,6 +28,7 @@ type
 proc newMidletExitProcessorFactory*(): MidletExitProcessorFactory
 proc getInstance*(t: typedesc[MidletExitProcessorFactory]): MidletExitProcessorFactory {.discardable.}
 method getExitInstance*(this: MidletExitProcessorFactory, midlet: MIDlet): Processor {.base, discardable.}
+
 import org/allbinary/AppletUtil as AppletUtilModule
 export AppletUtilModule
 import org/allbinary/J2MEUtil as J2MEUtilModule

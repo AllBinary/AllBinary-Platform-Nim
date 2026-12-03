@@ -45,6 +45,7 @@ proc newTechRTSFormInput*(groupInterface: JArray[Group]): TechRTSFormInput
 proc initTechRTSFormInput*(this: TechRTSFormInput, groupInterface: JArray[Group])
 method setAllBinaryGameLayerManager*(this: TechRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager)
 method processGameSpecific*(this: TechRTSFormInput, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int32)
+
 import org/allbinary/game/layer/RTSGameStrings as RTSGameStringsModule
 export RTSGameStringsModule
 import org/allbinary/game/layer/RTSInterface as RTSInterfaceModule

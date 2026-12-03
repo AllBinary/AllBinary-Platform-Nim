@@ -33,6 +33,7 @@ proc initBasicPlatormGeographicMapCellType*(this: BasicPlatormGeographicMapCellT
 proc createType*(t: typedesc[BasicPlatormGeographicMapCellType], `type`: int32): BasicPlatormGeographicMapCellType {.discardable.}
 method isType*(this: BasicPlatormGeographicMapCellType, `type`: GeographicMapCellType): bool {.base, discardable.}
 method hasType*(this: BasicPlatormGeographicMapCellType, `type`: int32): bool {.base, discardable.}
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 import org/allbinary/util/BasicArrayListS as BasicArrayListSModule

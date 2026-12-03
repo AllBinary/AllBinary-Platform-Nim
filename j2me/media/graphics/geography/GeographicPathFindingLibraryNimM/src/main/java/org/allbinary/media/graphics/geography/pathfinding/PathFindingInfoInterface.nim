@@ -25,6 +25,9 @@ export GeographicPathFinderBaseModule
 type
     PathFindingInfoInterface* = ref object of JObject
 
+proc newPathFindingInfoInterface*(): PathFindingInfoInterface = PathFindingInfoInterface()
+
+
 
 method getStartPathFindingNodeList*(this: PathFindingInfoInterface): BasicArrayList {.base, discardable.} =
         raise newJException("AbstractMethodError", "getStartPathFindingNodeList")

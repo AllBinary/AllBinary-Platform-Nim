@@ -28,6 +28,7 @@ type
 
 proc newRaceGameStateFactory*(): RaceGameStateFactory
 proc getInstance*(t: typedesc[RaceGameStateFactory]): RaceGameStateFactory {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/game/state/GameStateFactory as GameStateFactoryModule

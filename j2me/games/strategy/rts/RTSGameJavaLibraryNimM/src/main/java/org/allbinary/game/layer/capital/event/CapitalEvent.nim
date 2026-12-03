@@ -28,6 +28,7 @@ proc initCapitalEvent*(this: CapitalEvent, anyType: JObject)
 method toString*(this: CapitalEvent): string {.discardable.}
 method getValue*(this: CapitalEvent): int32 {.base, discardable.}
 method setValue*(this: CapitalEvent, value: int32) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

@@ -25,6 +25,14 @@ type
 
 proc newLayerUtil*(): LayerUtil
 proc toString*(t: typedesc[LayerUtil], hashtable: ABHashtable, x: int32, y: int32, z: int32): string {.discardable.}
+
+var LayerUtil_HASHTABLEValue: string
+var LayerUtil_HASHTABLESet = false
+proc HASHTABLE*(t: typedesc[LayerUtil]): string =
+    if not LayerUtil_HASHTABLESet:
+        LayerUtil_HASHTABLESet = true
+        LayerUtil_HASHTABLEValue = "Hashtable: "
+    LayerUtil_HASHTABLEValue
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -34,13 +42,6 @@ export StringUtilModule
 import org/allbinary/math/PositionStrings as PositionStringsModule
 export PositionStringsModule
 
-var LayerUtil_HASHTABLEValue: string
-var LayerUtil_HASHTABLESet = false
-proc HASHTABLE*(t: typedesc[LayerUtil]): string =
-    if not LayerUtil_HASHTABLESet:
-        LayerUtil_HASHTABLESet = true
-        LayerUtil_HASHTABLEValue = "Hashtable: "
-    LayerUtil_HASHTABLEValue
 
 proc initLayerUtil*(this: LayerUtil) =
     discard

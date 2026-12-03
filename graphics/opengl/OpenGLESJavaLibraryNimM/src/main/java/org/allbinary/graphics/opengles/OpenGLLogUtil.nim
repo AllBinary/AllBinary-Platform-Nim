@@ -18,6 +18,7 @@ proc newOpenGLLogUtil*(): OpenGLLogUtil
 proc getInstance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil {.discardable.}
 method logError*(this: OpenGLLogUtil, gl: GL10) {.base.}
 method logError*(this: OpenGLLogUtil, gl: GL10, image: Image) {.base.}
+
 import org/allbinary/image/opengles/OpenGLStrings as OpenGLStringsModule
 export OpenGLStringsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

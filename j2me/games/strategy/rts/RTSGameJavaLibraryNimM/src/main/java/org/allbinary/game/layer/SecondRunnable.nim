@@ -21,15 +21,18 @@ import org/allbinary/thread/ARunnable as ARunnableModule
 export ARunnableModule
 import org/allbinary/game/layer/MultipassWaypointPathRunnable as MultipassWaypointPathRunnableModule
 export MultipassWaypointPathRunnableModule
+import org/allbinary/game/layer/MultipassWaypointPathRunnable as MultipassWaypointPathRunnableModule
 
 #    private boolean first = true;
 type
     SecondRunnable* = ref object of ARunnable
+        jouter*: MultipassWaypointPathRunnable
         multipassWaypointPathRunnable*: MultipassWaypointPathRunnable
 
-proc newSecondRunnable*(multipassWaypointPathRunnable: MultipassWaypointPathRunnable): SecondRunnable
-proc initSecondRunnable*(this: SecondRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable)
+proc newSecondRunnable*(jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable): SecondRunnable
+proc initSecondRunnable*(this: SecondRunnable, jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable)
 method run*(this: SecondRunnable)
+
 
 
 # Java field initializers run after the base initializer
@@ -37,18 +40,16 @@ proc initFieldsSecondRunnable(this: SecondRunnable) =
     
     discard
 
-proc initSecondRunnable*(this: SecondRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable) =
+proc initSecondRunnable*(this: SecondRunnable, jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable) =
+        this.jouter = jouter
         initARunnable(this)
         this.initFieldsSecondRunnable()
         this.multipassWaypointPathRunnable = multipassWaypointPathRunnable
 
-proc newSecondRunnable*(multipassWaypointPathRunnable: MultipassWaypointPathRunnable): SecondRunnable =
+proc newSecondRunnable*(jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable): SecondRunnable =
     result = SecondRunnable()
-    initSecondRunnable(result, multipassWaypointPathRunnable)
+    initSecondRunnable(result, jouter, multipassWaypointPathRunnable)
 
 method run*(this: SecondRunnable) =
         this.multipassWaypointPathRunnable.processSecondRunnable()
-
-when declared(newSecondRunnableHook1):
-    newSecondRunnableHook1 = proc (multipassWaypointPathRunnable: MultipassWaypointPathRunnable): ARunnable = newSecondRunnable(multipassWaypointPathRunnable)
 

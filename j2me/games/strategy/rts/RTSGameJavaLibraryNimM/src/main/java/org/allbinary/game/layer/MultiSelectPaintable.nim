@@ -40,6 +40,7 @@ method updateMeasurement*(this: MultiSelectPaintable, graphics: Graphics)
 method update*(this: MultiSelectPaintable, list: BasicArrayList) {.base.}
 method clear*(this: MultiSelectPaintable) {.base.}
 method paint*(this: MultiSelectPaintable, graphics: Graphics)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

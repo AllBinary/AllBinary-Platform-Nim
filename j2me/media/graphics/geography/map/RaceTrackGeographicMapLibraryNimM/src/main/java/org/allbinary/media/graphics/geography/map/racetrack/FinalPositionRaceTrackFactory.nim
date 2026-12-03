@@ -33,6 +33,7 @@ proc FIRST_POSITION*(t: typedesc[FinalPositionRaceTrackFactory]): int32 =
         FinalPositionRaceTrackFactory_FIRST_POSITIONSet = true
         FinalPositionRaceTrackFactory_FIRST_POSITIONValue = 1
     FinalPositionRaceTrackFactory_FIRST_POSITIONValue
+
 var FinalPositionRaceTrackFactory_indexValue: int32
 var FinalPositionRaceTrackFactory_indexSet = false
 proc index*(t: typedesc[FinalPositionRaceTrackFactory]): int32 =

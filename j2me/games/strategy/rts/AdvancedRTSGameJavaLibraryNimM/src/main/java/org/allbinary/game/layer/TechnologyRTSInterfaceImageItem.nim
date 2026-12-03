@@ -59,6 +59,7 @@ method updateMeasurement*(this: TechnologyRTSInterfaceImageItem, graphics: Graph
 method getRtsInterface*(this: TechnologyRTSInterfaceImageItem): RTSInterface {.base, discardable.}
 method update*(this: TechnologyRTSInterfaceImageItem) {.base.}
 method paintXY*(this: TechnologyRTSInterfaceImageItem, graphics: Graphics, x: int32, y: int32)
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import javax/microedition/lcdui/NullImage as NullImageModule

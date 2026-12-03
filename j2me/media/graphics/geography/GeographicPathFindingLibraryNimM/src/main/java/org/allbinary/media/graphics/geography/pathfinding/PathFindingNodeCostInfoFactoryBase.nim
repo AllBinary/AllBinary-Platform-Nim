@@ -31,6 +31,7 @@ proc newPathFindingNodeCostInfoFactoryBase*(): PathFindingNodeCostInfoFactoryBas
 method create*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64)
 method getTotalCost*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.}
 
+
 var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue: PathFindingNodeCostInfoFactoryBase
 var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet = false
 proc NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE*(t: typedesc[PathFindingNodeCostInfoFactoryBase]): PathFindingNodeCostInfoFactoryBase =

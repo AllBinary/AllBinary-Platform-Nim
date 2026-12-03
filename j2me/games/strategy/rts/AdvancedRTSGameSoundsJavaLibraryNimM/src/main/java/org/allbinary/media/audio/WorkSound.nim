@@ -28,6 +28,7 @@ proc newWorkSound*(): WorkSound
 proc initWorkSound*(this: WorkSound)
 proc getInstance*(t: typedesc[WorkSound]): Sound {.discardable.}
 
+
 var WorkSound_soundInterfaceValue: Sound
 var WorkSound_soundInterfaceSet = false
 proc soundInterface*(t: typedesc[WorkSound]): Sound =

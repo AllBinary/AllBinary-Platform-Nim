@@ -39,6 +39,7 @@ method collideNone*(this: CollidableUnitBehavior, ownerLayer: CollidableComposit
 method steer*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): bool {.base, discardable.}
 method chase*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) {.base.}
 method collideUnit*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, unitLayer: UnitLayer) {.base.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/layer/SteeringVisitor as SteeringVisitorModule
@@ -74,7 +75,7 @@ export CommonStringsModule
 # Java field initializers run after the base initializer
 proc initFieldsCollidableUnitBehavior(this: CollidableUnitBehavior) =
     this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance()
-    this.simpleSteeringVisitor = newSimpleSteeringVisitor()
+    this.simpleSteeringVisitor = newSimpleSteeringVisitor(this)
     discard
 
 proc initCollidableUnitBehavior*(this: CollidableUnitBehavior, collidable: bool) =

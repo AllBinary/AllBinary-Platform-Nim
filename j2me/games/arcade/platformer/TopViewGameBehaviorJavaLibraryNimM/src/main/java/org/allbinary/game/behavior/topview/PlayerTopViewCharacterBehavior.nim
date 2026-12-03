@@ -41,6 +41,7 @@ method terrainEvent*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer
 method terrainMove*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32)
 method moveIfOnScreen*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLayer, ax: int32, ay: int32) {.base.}
 method isTiledLayerMoveable*(this: PlayerTopViewCharacterBehavior, terrainTiledLayer: AllBinaryTiledLayer, x: int32, y: int32): bool {.base, discardable.}
+
 import org/allbinary/game/tracking/TrackingEventCircularStaticPool as TrackingEventCircularStaticPoolModule
 export TrackingEventCircularStaticPoolModule
 import org/allbinary/game/tracking/TrackingEventHandler as TrackingEventHandlerModule

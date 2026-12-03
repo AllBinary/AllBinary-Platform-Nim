@@ -28,6 +28,7 @@ type
 
 proc newSteeringVisitor*(): SteeringVisitor
 method getList*(this: SteeringVisitor): BasicArrayList {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 

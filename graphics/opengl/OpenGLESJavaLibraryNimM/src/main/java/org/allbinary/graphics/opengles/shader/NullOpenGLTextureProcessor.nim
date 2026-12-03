@@ -26,6 +26,7 @@ type
 proc newNullOpenGLTextureProcessor*(): NullOpenGLTextureProcessor
 proc getInstance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor {.discardable.}
 
+
 var NullOpenGLTextureProcessor_instanceValue: OpenGLObject3dProcessor
 var NullOpenGLTextureProcessor_instanceSet = false
 proc instance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor =

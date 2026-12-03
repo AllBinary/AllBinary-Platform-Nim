@@ -35,6 +35,7 @@ method getX*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable
 method getY*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.}
 method getZ*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.}
 proc setTiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition], tiledLayer: AllBinaryTiledLayer)
+
 import org/allbinary/layer/NullLayer as NullLayerModule
 export NullLayerModule
 

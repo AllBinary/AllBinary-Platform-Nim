@@ -77,6 +77,7 @@ method setGeographicMapCellHistoryArray*(this: NullVehicleLayer, geographicMapCe
 method paint*(this: NullVehicleLayer, graphics: Graphics)
 method paintThreed*(this: NullVehicleLayer, graphics: Graphics)
 
+
 var NullVehicleLayer_NULL_VEHICLE_LAYERValue: NullVehicleLayer
 var NullVehicleLayer_NULL_VEHICLE_LAYERSet = false
 proc NULL_VEHICLE_LAYERStatic*(t: typedesc[NullVehicleLayer]): NullVehicleLayer =

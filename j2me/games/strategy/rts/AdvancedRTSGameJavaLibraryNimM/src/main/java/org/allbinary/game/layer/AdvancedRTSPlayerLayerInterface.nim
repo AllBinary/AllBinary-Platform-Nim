@@ -29,6 +29,9 @@ export AdvancedPlayerOwnedRTSLayersModule
 type
     AdvancedRTSPlayerLayerInterface* = ref object of RTSPlayerLayerInterface
 
+proc newAdvancedRTSPlayerLayerInterface*(): AdvancedRTSPlayerLayerInterface = AdvancedRTSPlayerLayerInterface()
+
+
 
 method getAdvancedPlayerOwnedRTSLayers*(this: AdvancedRTSPlayerLayerInterface): AdvancedPlayerOwnedRTSLayers {.base, discardable.} =
         raise newJException("AbstractMethodError", "getAdvancedPlayerOwnedRTSLayers")

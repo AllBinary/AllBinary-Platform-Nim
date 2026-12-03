@@ -36,6 +36,7 @@ proc getInstance*(t: typedesc[RaceTrackAdjacentDropLayerFactory]): RaceTrackAdja
 method getSize*(this: RaceTrackAdjacentDropLayerFactory): int32 {.base, discardable.}
 method getRandomInstance*(this: RaceTrackAdjacentDropLayerFactory): LayerInterfaceFactoryInterface {.base, discardable.}
 method add*(this: RaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 

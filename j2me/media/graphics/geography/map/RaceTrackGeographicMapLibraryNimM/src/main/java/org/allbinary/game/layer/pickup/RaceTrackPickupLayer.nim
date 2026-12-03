@@ -32,6 +32,14 @@ proc newRaceTrackPickupLayer*(): RaceTrackPickupLayer
 proc initRaceTrackPickupLayer*(this: RaceTrackPickupLayer)
 method setTiledLayer*(this: RaceTrackPickupLayer, tiledLayer: AllBinaryTiledLayer) {.base.}
 method setDestroyed*(this: RaceTrackPickupLayer, destroyed: bool)
+
+var RaceTrackPickupLayer_NAMEValue: string
+var RaceTrackPickupLayer_NAMESet = false
+proc NAME*(t: typedesc[RaceTrackPickupLayer]): string =
+    if not RaceTrackPickupLayer_NAMESet:
+        RaceTrackPickupLayer_NAMESet = true
+        RaceTrackPickupLayer_NAMEValue = "RaceTrackPickupLayer"
+    RaceTrackPickupLayer_NAMEValue
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/game/multiplayer/layer/RemoteInfo as RemoteInfoModule
@@ -47,13 +55,6 @@ export AllBinaryLayerModule
 import org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory as CountedPickedUpLayerInterfaceFactoryModule
 export CountedPickedUpLayerInterfaceFactoryModule
 
-var RaceTrackPickupLayer_NAMEValue: string
-var RaceTrackPickupLayer_NAMESet = false
-proc NAME*(t: typedesc[RaceTrackPickupLayer]): string =
-    if not RaceTrackPickupLayer_NAMESet:
-        RaceTrackPickupLayer_NAMESet = true
-        RaceTrackPickupLayer_NAMEValue = "RaceTrackPickupLayer"
-    RaceTrackPickupLayer_NAMEValue
 
 # Java field initializers run after the base initializer
 proc initFieldsRaceTrackPickupLayer(this: RaceTrackPickupLayer) =

@@ -39,6 +39,7 @@ method clear*(this: WaypointCellPositionHistory) {.base.}
 method isCellPositionWithDrop*(this: WaypointCellPositionHistory, cellPosition: CellPosition): bool {.base, discardable.}
 method anyCellPositionWithDrop*(this: WaypointCellPositionHistory, list: BasicArrayList): bool {.base, discardable.}
 method getLayerInterface*(this: WaypointCellPositionHistory, cellPosition: CellPosition): AllBinaryLayer {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 

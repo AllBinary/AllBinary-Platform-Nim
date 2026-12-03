@@ -43,6 +43,7 @@ type
 proc newWebCommandProcessor*(): WebCommandProcessor
 proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.}
 method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

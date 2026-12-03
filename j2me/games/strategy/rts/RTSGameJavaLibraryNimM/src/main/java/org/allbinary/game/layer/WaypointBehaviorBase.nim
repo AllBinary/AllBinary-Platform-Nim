@@ -67,6 +67,7 @@ method setTarget*(this: WaypointBehaviorBase, layerInterface: PathFindingLayerIn
 method setTargetWithDistance*(this: WaypointBehaviorBase, layerInterface: PathFindingLayerInterface, anotherTargetDistance: int32) {.base.}
 method clearTarget*(this: WaypointBehaviorBase) {.base.}
 method updatePathOnTargetMove*(this: WaypointBehaviorBase, reason: string) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/util/BasicArrayListS as BasicArrayListSModule

@@ -40,6 +40,7 @@ type
 proc newRTSGameStrings*(): RTSGameStrings
 proc getInstance*(t: typedesc[RTSGameStrings]): RTSGameStrings {.discardable.}
 
+
 var RTSGameStrings_instanceValue: RTSGameStrings
 var RTSGameStrings_instanceSet = false
 proc instance*(t: typedesc[RTSGameStrings]): RTSGameStrings =

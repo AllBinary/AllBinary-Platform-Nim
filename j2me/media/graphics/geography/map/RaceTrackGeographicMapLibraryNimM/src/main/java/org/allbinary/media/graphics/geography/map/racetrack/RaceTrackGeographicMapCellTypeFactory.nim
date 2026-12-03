@@ -45,6 +45,7 @@ method getStartType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.disca
 method getEndType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.}
 method getEmptyType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.}
 method isPath*(this: RaceTrackGeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.discardable.}
+
 import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes as RaceTrackGeographicMapCellTypesModule
 export RaceTrackGeographicMapCellTypesModule
 

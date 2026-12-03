@@ -66,6 +66,7 @@ method processInput*(this: PreGameSelectionGameInputProcessor, layerManager: All
 method initInputProcessors*(this: PreGameSelectionGameInputProcessor)
 method getName*(this: PreGameSelectionGameInputProcessor): string {.discardable.}
 method getPlayerGameInput*(this: PreGameSelectionGameInputProcessor): PlayerGameInput {.discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/logic/system/security/licensing/LockedFeatureNotificationUtil as LockedFeatureNotificationUtilModule
@@ -97,7 +98,7 @@ proc initFieldsPreGameSelectionGameInputProcessor(this: PreGameSelectionGameInpu
     
     
     
-    this.abRunnable = newPreGameSelectionRunnable(this)
+    this.abRunnable = newPreGameSelectionRunnable(this, this)
     discard
 
 proc initPreGameSelectionGameInputProcessor*(this: PreGameSelectionGameInputProcessor, gameCanvas: AllBinaryGameCanvas, preGameSelectorPaintable: PreGameSelectorPaintable, nextGameState: GameState, lockedIndex: int32) =

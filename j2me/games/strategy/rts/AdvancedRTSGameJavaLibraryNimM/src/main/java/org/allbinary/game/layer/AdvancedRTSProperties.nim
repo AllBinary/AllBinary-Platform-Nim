@@ -35,6 +35,7 @@ proc newAdvancedRTSProperties*(shakeListener: ShakeAnimationListener, vibration:
 proc initAdvancedRTSProperties*(this: AdvancedRTSProperties, shakeListener: ShakeAnimationListener, vibration: AllBinaryVibrationME, duration: int32, waypointBehaviorBase: TickableInterface)
 proc createPropertiesSimulated*(t: typedesc[AdvancedRTSProperties]): AdvancedRTSProperties {.discardable.}
 proc createProperties*(t: typedesc[AdvancedRTSProperties]): AdvancedRTSProperties {.discardable.}
+
 import org/allbinary/animation/transition/shake/NoShakeAnimationListener as NoShakeAnimationListenerModule
 export NoShakeAnimationListenerModule
 import org/allbinary/animation/transition/shake/ShakeAnimationListenerFactory as ShakeAnimationListenerFactoryModule

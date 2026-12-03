@@ -69,6 +69,7 @@ method getCellTypeFromMapCellTypeInt*(this: BaseRaceTrackGeographicMap, cellType
 method getCellTypeAt*(this: BaseRaceTrackGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.}
 method getForegroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.}
 method getBackgroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

@@ -19,6 +19,7 @@ method openRawResourceFromName*(this: OpenGLResources, resourceName: string): In
 method getResourceAsStream*(this: OpenGLResources, resourceName: string): InputStream {.base, discardable.}
 method getPackageName*(this: OpenGLResources): string {.base, discardable.}
 
+
 var OpenGLResources_instanceValue: OpenGLResources
 var OpenGLResources_instanceSet = false
 proc instance*(t: typedesc[OpenGLResources]): OpenGLResources =

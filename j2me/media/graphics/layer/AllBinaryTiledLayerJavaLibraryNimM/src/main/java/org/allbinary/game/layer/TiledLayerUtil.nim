@@ -30,6 +30,7 @@ method keepOnBorderdMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTile
 method keepOnMapX*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, x: int32, width: int32): int32 {.base, discardable.}
 method keepOnMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer, y: int32, height: int32): int32 {.base, discardable.}
 
+
 var TiledLayerUtil_instanceValue: TiledLayerUtil
 var TiledLayerUtil_instanceSet = false
 proc instance*(t: typedesc[TiledLayerUtil]): TiledLayerUtil =

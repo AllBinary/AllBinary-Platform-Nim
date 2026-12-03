@@ -30,6 +30,7 @@ method isLoaded*(this: RendererStateFactory): bool {.base, discardable.}
 method setSurfaceChanged*(this: RendererStateFactory, initialized: bool) {.base.}
 method isSurfaceChanged*(this: RendererStateFactory): bool {.base, discardable.}
 
+
 var RendererStateFactory_instanceValue: RendererStateFactory
 var RendererStateFactory_instanceSet = false
 proc instance*(t: typedesc[RendererStateFactory]): RendererStateFactory =

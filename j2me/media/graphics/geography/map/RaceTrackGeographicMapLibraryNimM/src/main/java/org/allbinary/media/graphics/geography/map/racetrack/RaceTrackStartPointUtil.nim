@@ -29,6 +29,7 @@ type
 
 proc newRaceTrackStartPointUtil*(): RaceTrackStartPointUtil
 proc get*(t: typedesc[RaceTrackStartPointUtil], geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, index: int32): GPoint {.discardable.}
+
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 import org/allbinary/graphics/PointFactory as PointFactoryModule

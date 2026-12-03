@@ -40,6 +40,7 @@ method getAllBinaryTiledLayerArray*(this: BasicGeographicMapUtil, geographicMapI
 method move*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], dx: int32, dy: int32) {.base.}
 method setPosition*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32) {.base.}
 
+
 var BasicGeographicMapUtil_instanceValue: BasicGeographicMapUtil
 var BasicGeographicMapUtil_instanceSet = false
 proc instance*(t: typedesc[BasicGeographicMapUtil]): BasicGeographicMapUtil =

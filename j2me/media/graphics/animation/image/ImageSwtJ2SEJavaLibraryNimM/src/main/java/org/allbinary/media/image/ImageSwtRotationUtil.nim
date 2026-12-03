@@ -50,6 +50,7 @@ method rotateImage*(this: ImageSwtRotationUtil, originalSwtImage: Image, newSwtI
 method getRotatedImageSWT*(this: ImageSwtRotationUtil, bufferedImage: Image, newSwtImage: Image, gc: GC, totalAngle: int32): Image {.base, discardable.}
 method getRotatedImages*(this: ImageSwtRotationUtil, bufferedImage: Image, numberOfFrames: int32, totalAngle: int32): JArray[Image] {.base, discardable.}
 method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray[Image]): Image {.base, discardable.}
+
 import org/eclipse/swt/SWT as SWTModule
 export SWTModule
 import org/eclipse/swt/graphics/ImageData as ImageDataModule

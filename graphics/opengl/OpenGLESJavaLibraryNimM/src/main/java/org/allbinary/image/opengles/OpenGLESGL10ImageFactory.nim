@@ -31,6 +31,7 @@ type
 
 proc newOpenGLESGL10ImageFactory*(): OpenGLESGL10ImageFactory
 method getInstance*(this: OpenGLESGL10ImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.}
+
 import org/allbinary/image/opengles/OpenGLESGL10Image as OpenGLESGL10ImageModule
 export OpenGLESGL10ImageModule
 

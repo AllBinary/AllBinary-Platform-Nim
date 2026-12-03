@@ -55,6 +55,7 @@ method clear*(this: OpenGLUtil) {.base.}
 method addRunnable*(this: OpenGLUtil, runnable: Runnable) {.base.}
 method processRunnables*(this: OpenGLUtil) {.base.}
 method set*(this: OpenGLUtil, gl: GL10) {.base.}
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule

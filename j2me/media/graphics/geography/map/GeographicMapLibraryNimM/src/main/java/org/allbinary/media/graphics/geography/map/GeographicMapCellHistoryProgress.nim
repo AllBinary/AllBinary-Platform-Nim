@@ -31,6 +31,7 @@ proc newGeographicMapCellHistoryProgress*(geographicMapCellHistoryArray: JArray[
 proc initGeographicMapCellHistoryProgress*(this: GeographicMapCellHistoryProgress, geographicMapCellHistoryArray: JArray[GeographicMapCellHistory])
 method init*(this: GeographicMapCellHistoryProgress)
 method isAnyProgress*(this: GeographicMapCellHistoryProgress): bool {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 

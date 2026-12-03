@@ -23,6 +23,9 @@ export VehiclePropertiesModule
 type
     VehiclePropertiesCompositeInterface* = ref object of JObject
 
+proc newVehiclePropertiesCompositeInterface*(): VehiclePropertiesCompositeInterface = VehiclePropertiesCompositeInterface()
+
+
 
 method getVehicleProperties*(this: VehiclePropertiesCompositeInterface): VehicleProperties {.base, discardable.} =
         raise newJException("AbstractMethodError", "getVehicleProperties")

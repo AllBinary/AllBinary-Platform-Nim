@@ -41,6 +41,7 @@ method getLayerInterfaceFactoryInterface*(this: LayerInterfaceFactoryImageItem):
 method paintXY*(this: LayerInterfaceFactoryImageItem, graphics: Graphics, x: int32, y: int32)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLayerInterfaceFactoryImageItem(this: LayerInterfaceFactoryImageItem) =
     

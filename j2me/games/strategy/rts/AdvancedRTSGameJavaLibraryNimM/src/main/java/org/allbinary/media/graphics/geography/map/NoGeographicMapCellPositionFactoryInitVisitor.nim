@@ -31,6 +31,7 @@ proc newNoGeographicMapCellPositionFactoryInitVisitor*(): NoGeographicMapCellPos
 method visit*(this: NoGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition)
 
 
+
 proc initNoGeographicMapCellPositionFactoryInitVisitor*(this: NoGeographicMapCellPositionFactoryInitVisitor) =
     discard
 

@@ -58,6 +58,7 @@ method getTotalBuildings*(this: AdvancedPlayerOwnedRTSLayers): int32 {.base, dis
 method removeBuilding*(this: AdvancedPlayerOwnedRTSLayers, layerInterface: AllBinaryGameLayer) {.base.}
 method toString*(this: AdvancedPlayerOwnedRTSLayers): string {.discardable.}
 method getBuildingList*(this: AdvancedPlayerOwnedRTSLayers): BasicArrayList {.base, discardable.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

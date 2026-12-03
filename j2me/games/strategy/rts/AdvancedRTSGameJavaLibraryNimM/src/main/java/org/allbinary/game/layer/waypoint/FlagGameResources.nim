@@ -31,10 +31,6 @@ type
 proc newFlagGameResources*(): FlagGameResources
 proc initFlagGameResources*(this: FlagGameResources)
 method append*(this: FlagGameResources, ROOT: string, sizeString: string)
-import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
-export GameGraphicsResourceUtilModule
-import org/allbinary/logic/string/StringUtil as StringUtilModule
-export StringUtilModule
 
 var FlagGameResources_ICONValue: string
 var FlagGameResources_ICONSet = false
@@ -57,6 +53,11 @@ proc DESTROY*(t: typedesc[FlagGameResources]): string =
         FlagGameResources_DESTROYSet = true
         FlagGameResources_DESTROYValue = "_destroy"
     FlagGameResources_DESTROYValue
+import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
+export GameGraphicsResourceUtilModule
+import org/allbinary/logic/string/StringUtil as StringUtilModule
+export StringUtilModule
+
 var FlagGameResources_ICON_BUILDValue: string
 var FlagGameResources_ICON_BUILDSet = false
 proc ICON_BUILD*(t: typedesc[FlagGameResources]): string =

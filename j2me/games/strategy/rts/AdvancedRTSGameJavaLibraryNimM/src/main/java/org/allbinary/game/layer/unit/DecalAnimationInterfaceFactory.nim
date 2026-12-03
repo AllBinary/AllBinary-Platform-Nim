@@ -30,6 +30,7 @@ type
 proc newDecalAnimationInterfaceFactory*(): DecalAnimationInterfaceFactory
 proc getInstance*(t: typedesc[DecalAnimationInterfaceFactory]): DecalAnimationInterfaceFactory {.discardable.}
 method getAnimationFactory*(this: DecalAnimationInterfaceFactory, basicGameResources: BasicGameResources, basicColor: BasicColor): AnimationInterfaceFactoryInterface {.base, discardable.}
+
 import org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory as FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 export FeaturedAnimationInterfaceFactoryInterfaceFactoryModule
 import org/allbinary/animation/NullRotationAnimationFactory as NullRotationAnimationFactoryModule

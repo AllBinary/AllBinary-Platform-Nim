@@ -35,6 +35,7 @@ proc newWaypointRunnableSelectedLogHelper*(): WaypointRunnableSelectedLogHelper
 proc getInstance*(t: typedesc[WaypointRunnableSelectedLogHelper]): WaypointRunnableSelectedLogHelper {.discardable.}
 method start*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface)
 method `end`*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface: PathFindingLayerInterface)
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 

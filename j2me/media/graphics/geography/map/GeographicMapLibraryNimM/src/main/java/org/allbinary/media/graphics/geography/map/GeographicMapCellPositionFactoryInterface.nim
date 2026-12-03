@@ -25,6 +25,9 @@ export BasicGeographicMapModule
 type
     GeographicMapCellPositionFactoryInterface* = ref object of JObject
 
+proc newGeographicMapCellPositionFactoryInterface*(): GeographicMapCellPositionFactoryInterface = GeographicMapCellPositionFactoryInterface()
+
+
 
 method getInstance*(this: GeographicMapCellPositionFactoryInterface, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

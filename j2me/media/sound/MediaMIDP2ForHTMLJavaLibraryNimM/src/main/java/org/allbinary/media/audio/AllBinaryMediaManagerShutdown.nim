@@ -25,6 +25,7 @@ type
 
 proc newAllBinaryMediaManagerShutdown*(): AllBinaryMediaManagerShutdown
 proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterface: SoundsFactoryInterface)
+
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/string/CommonStrings as CommonStringsModule

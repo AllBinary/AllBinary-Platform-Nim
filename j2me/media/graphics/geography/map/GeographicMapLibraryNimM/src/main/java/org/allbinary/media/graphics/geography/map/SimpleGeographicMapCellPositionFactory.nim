@@ -30,6 +30,7 @@ type
 proc newSimpleGeographicMapCellPositionFactory*(): SimpleGeographicMapCellPositionFactory
 method getInstance*(this: SimpleGeographicMapCellPositionFactory, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.}
 
+
 var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue: GeographicMapCellPosition
 var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet = false
 proc NULL_GEOGRAPHIC_MAP_CELL_POSITION*(t: typedesc[SimpleGeographicMapCellPositionFactory]): GeographicMapCellPosition =

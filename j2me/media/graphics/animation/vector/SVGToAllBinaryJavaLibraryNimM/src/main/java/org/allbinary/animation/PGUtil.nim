@@ -10,6 +10,7 @@ type
 proc newPGUtil*(): PGUtil
 proc getInstance*(t: typedesc[PGUtil]): PGUtil {.discardable.}
 method flattenCubicBezier*(this: PGUtil, x0: int32, y0: int32, x1: int32, y1: int32, x2: int32, y2: int32, x3: int32, y3: int32, outX: JArray[int32], outY: JArray[int32], count: JArray[int32], maxPoints: int32) {.base.}
+
 import org/allbinary/animation/FixedPoint as FixedPointModule
 export FixedPointModule
 

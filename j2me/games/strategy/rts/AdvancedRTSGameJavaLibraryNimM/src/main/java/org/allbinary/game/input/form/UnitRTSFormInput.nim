@@ -47,6 +47,7 @@ proc initUnitRTSFormInput*(this: UnitRTSFormInput, groupInterface: JArray[Group]
 method setAllBinaryGameLayerManager*(this: UnitRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager)
 method processGameSpecific*(this: UnitRTSFormInput, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int32)
 method attemptBuild*(this: UnitRTSFormInput, associatedRtsLayer: RTSLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer, itemIndex: int32) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers as AdvancedPlayerOwnedRTSLayersModule

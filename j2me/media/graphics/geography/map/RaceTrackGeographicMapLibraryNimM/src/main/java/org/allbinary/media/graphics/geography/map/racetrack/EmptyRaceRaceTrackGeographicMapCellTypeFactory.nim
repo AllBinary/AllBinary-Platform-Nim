@@ -26,6 +26,7 @@ type
 proc newEmptyRaceRaceTrackGeographicMapCellTypeFactory*(): EmptyRaceRaceTrackGeographicMapCellTypeFactory
 proc initEmptyRaceRaceTrackGeographicMapCellTypeFactory*(this: EmptyRaceRaceTrackGeographicMapCellTypeFactory)
 proc getInstance*(t: typedesc[EmptyRaceRaceTrackGeographicMapCellTypeFactory]): EmptyRaceRaceTrackGeographicMapCellTypeFactory {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData as PathFindingNodeCostInfoDataModule

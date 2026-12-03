@@ -31,6 +31,7 @@ proc newRTSGameLayerPositionFinder*(): RTSGameLayerPositionFinder
 proc initRTSGameLayerPositionFinder*(this: RTSGameLayerPositionFinder)
 proc getInstance*(t: typedesc[RTSGameLayerPositionFinder]): RTSGameLayerPositionFinder {.discardable.}
 method getLayerInterface*(this: RTSGameLayerPositionFinder, geographicMapCellPosition: GeographicMapCellPosition): AllBinaryLayer {.discardable.}
+
 import org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory as DropCellPositionHistoryModule
 export DropCellPositionHistoryModule
 

@@ -44,6 +44,7 @@ method addStartPathFindingNode*(this: PathFindingInfo, startPathFindingNode: Pat
 method addEndPathFindingNode*(this: PathFindingInfo, endPathFindingNode: PathFindingNode) {.base.}
 method setPathFinder*(this: PathFindingInfo, pathFinder: GeographicPathFinderBase) {.base.}
 method getPathFindingNodeCostInfoFactoryInterface*(this: PathFindingInfo): PathFindingNodeCostInfoFactoryBase {.base, discardable.}
+
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule
 export BasicArrayListUtilModule
 

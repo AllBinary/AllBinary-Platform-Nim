@@ -27,6 +27,7 @@ proc newSelectRTSLayerVisitor*(): SelectRTSLayerVisitor
 proc initSelectRTSLayerVisitor*(this: SelectRTSLayerVisitor)
 
 
+
 proc initSelectRTSLayerVisitor*(this: SelectRTSLayerVisitor) =
         initVisitor(this)
         discard

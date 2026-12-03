@@ -37,6 +37,7 @@ proc getInstance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCel
 method getAllXY*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, x: int32, y: int32, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
 method getAll*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: BasicGeographicMap, topLeftGeographicMapCellPosition: GeographicMapCellPosition, layerInterface: AllBinaryLayer, reusableList: BasicArrayList): BasicArrayList {.base, discardable.}
 
+
 var LayerCoveringCellPositionsUtil_instanceValue: LayerCoveringCellPositionsUtil
 var LayerCoveringCellPositionsUtil_instanceSet = false
 proc instance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCellPositionsUtil =

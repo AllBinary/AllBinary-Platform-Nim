@@ -47,6 +47,7 @@ proc initPathAnimation*(this: PathAnimation, pathFindingLayer: PathFindingLayerI
 method setAllBinaryGameLayerManager*(this: PathAnimation, allBinaryGameLayerManager: AllBinaryGameLayerManager) {.base.}
 method nextFrame*(this: PathAnimation)
 method paintXY*(this: PathAnimation, graphics: Graphics, x: int32, y: int32)
+
 import org/allbinary/graphics/GPoint as GPointModule
 export GPointModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule

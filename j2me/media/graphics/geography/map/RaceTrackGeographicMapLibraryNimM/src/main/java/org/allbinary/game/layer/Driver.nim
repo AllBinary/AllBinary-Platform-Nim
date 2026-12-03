@@ -36,6 +36,7 @@ method getTrackPathSelectionSkill*(this: Driver): int32 {.base, discardable.}
 method setTrackPathSelectionSkill*(this: Driver, trackPathSelectionSkill: int32) {.base.}
 method getAggression*(this: Driver): Aggression {.base, discardable.}
 method setAggression*(this: Driver, aggression: Aggression) {.base.}
+
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule
 export SmallIntegerSingletonFactoryModule
 

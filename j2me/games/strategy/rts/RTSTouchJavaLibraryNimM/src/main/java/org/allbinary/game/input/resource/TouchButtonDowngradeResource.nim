@@ -27,6 +27,7 @@ proc newTouchButtonDowngradeResource*(): TouchButtonDowngradeResource
 proc initTouchButtonDowngradeResource*(this: TouchButtonDowngradeResource)
 proc getInstance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource {.discardable.}
 
+
 var TouchButtonDowngradeResource_instanceValue: TouchButtonResource
 var TouchButtonDowngradeResource_instanceSet = false
 proc instance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource =

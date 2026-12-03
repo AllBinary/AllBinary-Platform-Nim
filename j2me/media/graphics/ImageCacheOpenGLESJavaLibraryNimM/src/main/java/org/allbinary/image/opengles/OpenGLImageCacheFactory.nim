@@ -27,6 +27,7 @@ type
 proc newOpenGLImageCacheFactory*(): OpenGLImageCacheFactory
 proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardable.}
 proc init*(t: typedesc[OpenGLImageCacheFactory])
+
 import org/allbinary/image/opengles/OpenGLImageCache as OpenGLImageCacheModule
 export OpenGLImageCacheModule
 

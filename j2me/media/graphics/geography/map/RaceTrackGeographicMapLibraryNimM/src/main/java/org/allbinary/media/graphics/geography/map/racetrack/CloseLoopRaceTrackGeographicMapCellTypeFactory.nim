@@ -26,6 +26,7 @@ type
 proc newCloseLoopRaceTrackGeographicMapCellTypeFactory*(): CloseLoopRaceTrackGeographicMapCellTypeFactory
 proc initCloseLoopRaceTrackGeographicMapCellTypeFactory*(this: CloseLoopRaceTrackGeographicMapCellTypeFactory)
 proc getInstance*(t: typedesc[CloseLoopRaceTrackGeographicMapCellTypeFactory]): CloseLoopRaceTrackGeographicMapCellTypeFactory {.discardable.}
+
 import org/allbinary/media/graphics/geography/map/racetrack/EmptyRaceRaceTrackGeographicMapCellTypeFactory as EmptyRaceRaceTrackGeographicMapCellTypeFactoryModule
 export EmptyRaceRaceTrackGeographicMapCellTypeFactoryModule
 

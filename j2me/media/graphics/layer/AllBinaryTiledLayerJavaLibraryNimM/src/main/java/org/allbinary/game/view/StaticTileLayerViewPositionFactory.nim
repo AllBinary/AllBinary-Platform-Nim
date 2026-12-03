@@ -27,6 +27,7 @@ type
 
 proc newStaticTileLayerViewPositionFactory*(): StaticTileLayerViewPositionFactory
 method getInstance*(this: StaticTileLayerViewPositionFactory): ViewPositionBase {.discardable.}
+
 import org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition as StaticTileLayerIntoPositionViewPositionModule
 export StaticTileLayerIntoPositionViewPositionModule
 

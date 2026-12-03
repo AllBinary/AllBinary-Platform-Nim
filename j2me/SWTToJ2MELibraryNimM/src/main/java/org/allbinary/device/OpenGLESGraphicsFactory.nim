@@ -27,6 +27,7 @@ proc newOpenGLESGraphicsFactory*(): OpenGLESGraphicsFactory
 method getOpenGLESGraphicsInstance*(this: OpenGLESGraphicsFactory): OpenGLESGraphics {.base, discardable.}
 
 
+
 proc initOpenGLESGraphicsFactory*(this: OpenGLESGraphicsFactory) =
     discard
 

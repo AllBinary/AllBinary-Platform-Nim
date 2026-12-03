@@ -19,6 +19,7 @@ proc newNullDisplayable*(): NullDisplayable
 proc initNullDisplayable*(this: NullDisplayable)
 proc getInstance*(t: typedesc[NullDisplayable]): NullDisplayable {.discardable.}
 method paint*(this: NullDisplayable, graphics: Graphics)
+
 import org/allbinary/canvas/GameStatisticsFactory as GameStatisticsFactoryModule
 export GameStatisticsFactoryModule
 

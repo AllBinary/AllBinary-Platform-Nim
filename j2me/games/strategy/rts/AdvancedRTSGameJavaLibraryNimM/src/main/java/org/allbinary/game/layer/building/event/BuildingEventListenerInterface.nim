@@ -24,6 +24,9 @@ export EventListenerInterfaceModule
 type
     BuildingEventListenerInterface* = ref object of EventListenerInterface
 
+proc newBuildingEventListenerInterface*(): BuildingEventListenerInterface = BuildingEventListenerInterface()
+
+
 
 method onBuildingEvent*(this: BuildingEventListenerInterface, event: RTSLayerEvent) {.base.} =
         raise newJException("AbstractMethodError", "onBuildingEvent")

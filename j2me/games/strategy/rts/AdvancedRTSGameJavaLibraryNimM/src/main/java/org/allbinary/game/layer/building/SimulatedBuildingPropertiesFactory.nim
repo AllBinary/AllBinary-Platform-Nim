@@ -40,6 +40,7 @@ method getDamageFloaters*(this: SimulatedBuildingPropertiesFactory, buildingLaye
 method getHealthBar*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): Paintable {.discardable.}
 method getHashtable*(this: SimulatedBuildingPropertiesFactory): ABHashtable {.discardable.}
 method getTrackingEvent*(this: SimulatedBuildingPropertiesFactory, buildingLayer: BuildingLayer): TrackingEvent {.discardable.}
+
 import org/allbinary/game/tracking/TrackingEventHandler as TrackingEventHandlerModule
 export TrackingEventHandlerModule
 import org/allbinary/graphics/paint/NullPaintable as NullPaintableModule

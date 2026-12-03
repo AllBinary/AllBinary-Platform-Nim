@@ -28,6 +28,7 @@ type
 proc newProgressCanvasFactory*(): ProgressCanvasFactory
 proc getInstance*(t: typedesc[ProgressCanvasFactory]): ProgressCanvas {.discardable.}
 proc getLazyInstance*(t: typedesc[ProgressCanvasFactory]): PaintableInterface {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/graphics/color/BasicColorFactory as BasicColorFactoryModule

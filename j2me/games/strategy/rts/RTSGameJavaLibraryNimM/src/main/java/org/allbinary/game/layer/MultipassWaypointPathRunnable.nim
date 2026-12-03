@@ -61,6 +61,7 @@ method reset*(this: MultipassWaypointPathRunnable)
 method processFirstRunnable*(this: MultipassWaypointPathRunnable) {.base.}
 method processSecondRunnable*(this: MultipassWaypointPathRunnable) {.base.}
 method processEndRunnable*(this: MultipassWaypointPathRunnable) {.base.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/thread/ARunnable as ARunnableModule
@@ -83,9 +84,9 @@ proc initFieldsMultipassWaypointPathRunnable(this: MultipassWaypointPathRunnable
     this.done = false
     this.list = this.basicArrayListUtil.getImmutableInstance()
     this.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT
-    this.FIRST_RUNNABLE = newFirstRunnable(this)
-    this.SECOND_RUNNABLE = newSecondRunnable(this)
-    this.END_RUNNABLE = newEndRunnable(this)
+    this.FIRST_RUNNABLE = newFirstRunnable(this, this)
+    this.SECOND_RUNNABLE = newSecondRunnable(this, this)
+    this.END_RUNNABLE = newEndRunnable(this, this)
     this.ALREADY_ENDED_RUNNABLE = newARunnable() #[ Java anonymous class body: implement it as a named subclass
         
 method run*(this: MultipassWaypointPathRunnable) =

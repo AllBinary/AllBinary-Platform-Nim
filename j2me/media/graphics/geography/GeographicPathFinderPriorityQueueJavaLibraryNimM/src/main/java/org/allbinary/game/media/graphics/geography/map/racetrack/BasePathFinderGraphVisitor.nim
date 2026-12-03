@@ -38,6 +38,7 @@ method visit*(this: BasePathFinderGraphVisitor, graph: JObject, startPathFinding
 method fixPath*(this: BasePathFinderGraphVisitor, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, pathList: BasicArrayList)
 method isValid*(this: BasePathFinderGraphVisitor, graphPath: JObject): bool {.discardable.}
 method getInvalidReason*(this: BasePathFinderGraphVisitor, graphPath: JObject): string {.discardable.}
+
 import org/allbinary/logic/string/StringUtil as StringUtilModule
 export StringUtilModule
 import org/allbinary/media/graphics/geography/pathfinding/PathFindingNode as PathFindingNodeModule

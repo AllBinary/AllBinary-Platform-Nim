@@ -27,6 +27,7 @@ proc isMemoryRestrictive*(t: typedesc[AndroidUtil]): bool {.discardable.}
 proc isAndroid*(t: typedesc[AndroidUtil]): bool {.discardable.}
 
 
+
 proc initAndroidUtil*(this: AndroidUtil) =
         discard
         discard

@@ -29,6 +29,7 @@ proc newPathFinderGraphVisitorFactoryBase*(): PathFinderGraphVisitorFactoryBase
 method getInstance*(this: PathFinderGraphVisitorFactoryBase, geographicMapInterface: BasicGeographicMap): PathFinderGraphVisitorBase {.base, discardable.}
 
 
+
 proc initPathFinderGraphVisitorFactoryBase*(this: PathFinderGraphVisitorFactoryBase) =
     discard
 

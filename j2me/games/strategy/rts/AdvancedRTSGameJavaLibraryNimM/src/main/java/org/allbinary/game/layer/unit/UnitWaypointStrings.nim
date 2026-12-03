@@ -41,6 +41,7 @@ type
 
 proc newUnitWaypointStrings*(): UnitWaypointStrings
 proc getInstance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings {.discardable.}
+
 import org/allbinary/string/CommonLabels as CommonLabelsModule
 export CommonLabelsModule
 

@@ -27,6 +27,9 @@ export GeographicMapCellTypeModule
 type
     TopViewCharacterInterface* = ref object of JObject
 
+proc newTopViewCharacterInterface*(): TopViewCharacterInterface = TopViewCharacterInterface()
+
+
 
 method terrainMove*(this: TopViewCharacterInterface, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], x: int32, y: int32) {.base.} =
         raise newJException("AbstractMethodError", "terrainMove")

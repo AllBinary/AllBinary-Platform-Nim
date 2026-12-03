@@ -42,6 +42,7 @@ method createList*(this: PathGenerator, geographicMapInterface: BasicGeographicM
 method create*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.base, discardable.}
 method createN*(this: PathGenerator, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.base, discardable.}
 method isValid*(this: PathGenerator, pathList: BasicArrayList, geographicMapCellHistory: GeographicMapCellHistory): bool {.base, discardable.}
+
 import org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase as GeographicPathFinderBaseModule
 export GeographicPathFinderBaseModule
 

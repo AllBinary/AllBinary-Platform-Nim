@@ -36,6 +36,7 @@ method translate*(this: OpenGLESDeviceImageTranslate, gl: GL10, openGLESImage: O
 method translate2*(this: OpenGLESDeviceImageTranslate, gl: GL10, openGLESImage: OpenGLESImage)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESDeviceImageTranslate(this: OpenGLESDeviceImageTranslate) =
     this.translateX = 0'f32

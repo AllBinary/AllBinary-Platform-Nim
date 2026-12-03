@@ -36,6 +36,7 @@ method getEndType*(this: GeographicMapCellTypeFactory): int32 {.base, discardabl
 method getEmptyType*(this: GeographicMapCellTypeFactory): int32 {.base, discardable.}
 method isPath*(this: GeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.base, discardable.}
 
+
 var GeographicMapCellTypeFactory_instanceValue: GeographicMapCellTypeFactory
 var GeographicMapCellTypeFactory_instanceSet = false
 proc instance*(t: typedesc[GeographicMapCellTypeFactory]): GeographicMapCellTypeFactory =

@@ -19,12 +19,15 @@
 import allbinary_java
 import org/allbinary/canvas/Processor as ProcessorModule
 export ProcessorModule
+import org/allbinary/image/ImageCache as ImageCacheModule
 
 type
     HTMLEndProcessor* = ref object of Processor
+        jouter*: ImageCache
 
-proc newHTMLEndProcessor*(): HTMLEndProcessor
+proc newHTMLEndProcessor*(jouter: ImageCache): HTMLEndProcessor
 method process*(this: HTMLEndProcessor)
+
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvas as ProgressCanvasModule
 export ProgressCanvasModule
 import org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory as ProgressCanvasFactoryModule
@@ -33,23 +36,21 @@ import org/allbinary/image/NotHTMLEndProcessor as NotHTMLEndProcessorModule
 export NotHTMLEndProcessorModule
 
 
-proc initHTMLEndProcessor*(this: HTMLEndProcessor) =
+proc initHTMLEndProcessor*(this: HTMLEndProcessor, jouter: ImageCache) =
+    this.jouter = jouter
     initProcessor(this)
 
-proc newHTMLEndProcessor*(): HTMLEndProcessor =
+proc newHTMLEndProcessor*(jouter: ImageCache): HTMLEndProcessor =
     result = HTMLEndProcessor()
-    initHTMLEndProcessor(result)
+    initHTMLEndProcessor(result, jouter)
 
 method process*(this: HTMLEndProcessor) =
-        let size: int32 = this.gdResources.currentLayoutRequiredTotal
+        let size: int32 = this.jouter.gdResources.currentLayoutRequiredTotal
         if size == 0:
             let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
             progressCanvas.endIfPaintedSinceStart()
-        elif this.totalLoaded > size div 12:
+        elif this.jouter.totalLoaded > size div 12:
             let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
             progressCanvas.endIfPaintedSinceStart()
-            this.endProcessor = newNotHTMLEndProcessor()
-
-when declared(newHTMLEndProcessorHook0):
-    newHTMLEndProcessorHook0 = proc (): Processor = newHTMLEndProcessor()
+            this.jouter.endProcessor = newNotHTMLEndProcessor(this.jouter)
 

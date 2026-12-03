@@ -34,6 +34,14 @@ proc initGeologicalResourceInfoHudPaintable*(this: GeologicalResourceInfoHudPain
 method updateMeasurement*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics)
 method updateSelectionInfo*(this: GeologicalResourceInfoHudPaintable)
 method paint*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics)
+
+var GeologicalResourceInfoHudPaintable_RESOURCESValue: string
+var GeologicalResourceInfoHudPaintable_RESOURCESSet = false
+proc RESOURCES*(t: typedesc[GeologicalResourceInfoHudPaintable]): string =
+    if not GeologicalResourceInfoHudPaintable_RESOURCESSet:
+        GeologicalResourceInfoHudPaintable_RESOURCESSet = true
+        GeologicalResourceInfoHudPaintable_RESOURCESValue = "Resources: "
+    GeologicalResourceInfoHudPaintable_RESOURCESValue
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/game/layer/RTSLayer as RTSLayerModule
@@ -43,13 +51,6 @@ export BasicArrayListModule
 import org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition as GeologicalGeographicMapCellPositionModule
 export GeologicalGeographicMapCellPositionModule
 
-var GeologicalResourceInfoHudPaintable_RESOURCESValue: string
-var GeologicalResourceInfoHudPaintable_RESOURCESSet = false
-proc RESOURCES*(t: typedesc[GeologicalResourceInfoHudPaintable]): string =
-    if not GeologicalResourceInfoHudPaintable_RESOURCESSet:
-        GeologicalResourceInfoHudPaintable_RESOURCESSet = true
-        GeologicalResourceInfoHudPaintable_RESOURCESValue = "Resources: "
-    GeologicalResourceInfoHudPaintable_RESOURCESValue
 
 # Java field initializers run after the base initializer
 proc initFieldsGeologicalResourceInfoHudPaintable(this: GeologicalResourceInfoHudPaintable) =

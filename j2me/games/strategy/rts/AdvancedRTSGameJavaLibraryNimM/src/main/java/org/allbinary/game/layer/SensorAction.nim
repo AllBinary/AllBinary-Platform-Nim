@@ -26,6 +26,7 @@ proc newSensorAction*(name: string): SensorAction
 proc initSensorAction*(this: SensorAction, name: string)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSensorAction(this: SensorAction) =
     

@@ -26,6 +26,7 @@ proc newOpenGLFeatureUtil*(): OpenGLFeatureUtil
 proc initOpenGLFeatureUtil*(this: OpenGLFeatureUtil)
 proc getInstance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil {.discardable.}
 method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.}
+
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/graphics/opengles/OpenGLConfiguration as OpenGLConfigurationModule

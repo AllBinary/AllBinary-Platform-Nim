@@ -56,6 +56,7 @@ method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, di
 method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.}
 method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, height: int32, mutable: bool): Image {.base, discardable.}
 method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.}
+
 import org/allbinary/graphics/displayable/DisplayInfoSingleton as DisplayInfoSingletonModule
 export DisplayInfoSingletonModule
 import org/allbinary/image/opengles/OpenGLESDeviceImageTranslate as OpenGLESDeviceImageTranslateModule

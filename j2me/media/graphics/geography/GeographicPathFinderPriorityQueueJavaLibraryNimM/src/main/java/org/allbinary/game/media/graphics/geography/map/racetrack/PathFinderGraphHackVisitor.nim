@@ -39,6 +39,7 @@ method removeOverPassEdges*(this: PathFinderGraphHackVisitor, pathList: BasicArr
 method isValid*(this: PathFinderGraphHackVisitor, graphPath: JObject): bool {.discardable.}
 
 
+
 proc initPathFinderGraphHackVisitor*(this: PathFinderGraphHackVisitor, geographicMapInterface: BasicGeographicMap, edgeMinimum: int32, minPathWeight: int32, maxPathWeight: int32) =
         initBasePathFinderGraphVisitor(this, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
 

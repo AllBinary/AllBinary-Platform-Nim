@@ -25,6 +25,7 @@ proc newBaseImageLoadingProcessor*(): BaseImageLoadingProcessor
 proc getInstance*(t: typedesc[BaseImageLoadingProcessor]): BaseImageLoadingProcessor {.discardable.}
 method runTask*(this: BaseImageLoadingProcessor) {.base.}
 
+
 var BaseImageLoadingProcessor_instanceValue: BaseImageLoadingProcessor
 var BaseImageLoadingProcessor_instanceSet = false
 proc instance*(t: typedesc[BaseImageLoadingProcessor]): BaseImageLoadingProcessor =

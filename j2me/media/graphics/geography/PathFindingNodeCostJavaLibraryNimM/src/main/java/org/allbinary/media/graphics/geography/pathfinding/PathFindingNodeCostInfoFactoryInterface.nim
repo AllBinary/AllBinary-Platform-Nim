@@ -27,6 +27,9 @@ export PathFindingNodeCostInfoModule
 type
     PathFindingNodeCostInfoFactoryInterface* = ref object of PathFindingNodeCostInfoFactoryBaseInterface
 
+proc newPathFindingNodeCostInfoFactoryInterface*(): PathFindingNodeCostInfoFactoryInterface = PathFindingNodeCostInfoFactoryInterface()
+
+
 
 method getInstance*(this: PathFindingNodeCostInfoFactoryInterface, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64): PathFindingNodeCostInfo {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

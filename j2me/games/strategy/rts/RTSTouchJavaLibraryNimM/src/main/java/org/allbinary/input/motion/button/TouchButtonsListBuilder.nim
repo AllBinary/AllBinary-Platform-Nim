@@ -29,6 +29,7 @@ type
 proc newTouchButtonsListBuilder*(): TouchButtonsListBuilder
 method addList*(this: TouchButtonsListBuilder, list: BasicArrayList) {.base.}
 method add*(this: TouchButtonsListBuilder, baseTouchInput: BaseTouchInput) {.base.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 

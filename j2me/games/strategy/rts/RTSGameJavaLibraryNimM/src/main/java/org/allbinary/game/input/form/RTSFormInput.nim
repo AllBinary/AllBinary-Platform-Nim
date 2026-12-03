@@ -72,6 +72,7 @@ method setSelectedStickyItem*(this: RTSFormInput, selectedStickyItem: ABCustomIt
 method getSelectedStickyItemIndex*(this: RTSFormInput): int32 {.base, discardable.}
 method setSelectedStickyItemIndex*(this: RTSFormInput, selectedStickyItemIndex: int32) {.base.}
 method getHashtable*(this: RTSFormInput): ABHashtable {.base, discardable.}
+
 import org/allbinary/game/layer/RTSLayer as RTSLayerModule
 export RTSLayerModule
 import org/allbinary/game/layer/item/LayerInterfaceFactoryImageItem as LayerInterfaceFactoryImageItemModule

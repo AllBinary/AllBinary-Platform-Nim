@@ -30,6 +30,7 @@ type
 
 proc newBuildingScrollTouchButtonsBuilder*(): BuildingScrollTouchButtonsBuilder
 method getList*(this: BuildingScrollTouchButtonsBuilder): BasicArrayList {.discardable.}
+
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 import org/allbinary/util/BasicArrayListUtil as BasicArrayListUtilModule

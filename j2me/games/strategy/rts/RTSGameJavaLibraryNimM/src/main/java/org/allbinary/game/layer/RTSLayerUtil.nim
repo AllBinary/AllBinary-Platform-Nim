@@ -52,6 +52,7 @@ method getDowngradeCost*(this: RTSLayerUtil, rtsLayer: RTSLayer): int32 {.base, 
 method getUpgradeCost*(this: RTSLayerUtil, rtsLayer: RTSLayer): int32 {.base, discardable.}
 method destroyAndClear*(this: RTSLayerUtil, list: BasicArrayList) {.base.}
 method createFakeRTSLayerHashtable*(this: RTSLayerUtil, baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap): ABHashtable {.base, discardable.}
+
 import org/allbinary/direction/DirectionFactory as DirectionFactoryModule
 export DirectionFactoryModule
 import org/allbinary/game/GameInfo as GameInfoModule

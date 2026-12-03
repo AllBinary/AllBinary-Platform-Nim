@@ -38,6 +38,7 @@ proc getInstance*(t: typedesc[ShaderManager]): ShaderManager {.discardable.}
 method load*(this: ShaderManager, gl: GL10, resource: string, shaderAsStringArray: JArray[string], shaderType: int32): int32 {.base, discardable.}
 method loadShader*(this: ShaderManager, gl: GL10, resource: string, stringList: BasicArrayList, shaderType: int32): int32 {.base, discardable.}
 
+
 var ShaderManager_instanceValue: ShaderManager
 var ShaderManager_instanceSet = false
 proc instance*(t: typedesc[ShaderManager]): ShaderManager =

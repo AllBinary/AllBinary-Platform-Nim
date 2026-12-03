@@ -56,6 +56,7 @@ method isControlSupported*(this: NullClip, control: Type): bool {.discardable.}
 method getControl*(this: NullClip, control: Type): Control {.discardable.}
 method addLineListener*(this: NullClip, listener: LineListener)
 method removeLineListener*(this: NullClip, listener: LineListener)
+
 import org/allbinary/media/audio/NullAudioFormat as NullAudioFormatModule
 export NullAudioFormatModule
 

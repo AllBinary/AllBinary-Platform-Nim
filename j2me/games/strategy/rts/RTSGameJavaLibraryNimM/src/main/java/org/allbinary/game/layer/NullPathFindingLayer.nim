@@ -87,6 +87,7 @@ method getGroupInterface*(this: NullPathFindingLayer): JArray[Group] {.discardab
 method isDestroyed*(this: NullPathFindingLayer): bool {.discardable.}
 method getSourceId*(this: NullPathFindingLayer): int32 {.discardable.}
 
+
 var NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue: NullPathFindingLayer
 var NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet = false
 proc NULL_PATH_FINDING_LAYERStatic*(t: typedesc[NullPathFindingLayer]): NullPathFindingLayer =

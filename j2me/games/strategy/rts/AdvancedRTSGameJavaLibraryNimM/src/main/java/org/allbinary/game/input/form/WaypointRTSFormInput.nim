@@ -66,6 +66,7 @@ method processCellPosition*(this: WaypointRTSFormInput, rtsPlayerLayerInterface:
 method processStickyGameSpecific*(this: WaypointRTSFormInput, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, index: int32)
 method attemptBuild*(this: WaypointRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer, itemIndex: int32): bool {.base, discardable.}
 method addWayPoint*(this: WaypointRTSFormInput, layerInterface: WaypointLayer) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/game/input/RTSPlayerGameInput as RTSPlayerGameInputModule

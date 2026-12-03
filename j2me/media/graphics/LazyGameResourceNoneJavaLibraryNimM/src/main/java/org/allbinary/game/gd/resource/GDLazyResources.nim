@@ -27,6 +27,7 @@ type
 proc newGDLazyResources*(): GDLazyResources
 proc getInstance*(t: typedesc[GDLazyResources]): GDLazyResources {.discardable.}
 
+
 var GDLazyResources_instanceValue: GDLazyResources
 var GDLazyResources_instanceSet = false
 proc instance*(t: typedesc[GDLazyResources]): GDLazyResources =

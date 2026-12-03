@@ -44,6 +44,7 @@ method getEndType*(this: BasicTopViewGeographicMapCellTypeFactory): int32 {.disc
 method getEmptyType*(this: BasicTopViewGeographicMapCellTypeFactory): int32 {.discardable.}
 method isPath*(this: BasicTopViewGeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.discardable.}
 method toString*(this: BasicTopViewGeographicMapCellTypeFactory): string {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/logic/string/StringMaker as StringMakerModule

@@ -230,6 +230,28 @@ method getRootName*(this: RTSLayer): string {.base, discardable.}
 method getRotationAnimationInterface*(this: RTSLayer): RotationAnimation {.base, discardable.}
 method setFrame*(this: RTSLayer, index: int32) {.base.}
 method setRotationAnimationInterface*(this: RTSLayer, rotationAnimationInterface: RotationAnimation) {.base.}
+
+var RTSLayer_idValue: int32
+var RTSLayer_idSet = false
+proc id*(t: typedesc[RTSLayer]): int32 =
+    if not RTSLayer_idSet:
+        RTSLayer_idSet = true
+        RTSLayer_idValue = 0
+    RTSLayer_idValue
+var RTSLayer_MAIN_INDEXValue: int32
+var RTSLayer_MAIN_INDEXSet = false
+proc MAIN_INDEX*(t: typedesc[RTSLayer]): int32 =
+    if not RTSLayer_MAIN_INDEXSet:
+        RTSLayer_MAIN_INDEXSet = true
+        RTSLayer_MAIN_INDEXValue = 0
+    RTSLayer_MAIN_INDEXValue
+var RTSLayer_SECONDARY_INDEXValue: int32
+var RTSLayer_SECONDARY_INDEXSet = false
+proc SECONDARY_INDEX*(t: typedesc[RTSLayer]): int32 =
+    if not RTSLayer_SECONDARY_INDEXSet:
+        RTSLayer_SECONDARY_INDEXSet = true
+        RTSLayer_SECONDARY_INDEXValue = 1
+    RTSLayer_SECONDARY_INDEXValue
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/animation/NullIndexedAnimationFactory as NullIndexedAnimationFactoryModule
@@ -261,27 +283,6 @@ export GeographicMapCellPositionAreaModule
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 
-var RTSLayer_idValue: int32
-var RTSLayer_idSet = false
-proc id*(t: typedesc[RTSLayer]): int32 =
-    if not RTSLayer_idSet:
-        RTSLayer_idSet = true
-        RTSLayer_idValue = 0
-    RTSLayer_idValue
-var RTSLayer_MAIN_INDEXValue: int32
-var RTSLayer_MAIN_INDEXSet = false
-proc MAIN_INDEX*(t: typedesc[RTSLayer]): int32 =
-    if not RTSLayer_MAIN_INDEXSet:
-        RTSLayer_MAIN_INDEXSet = true
-        RTSLayer_MAIN_INDEXValue = 0
-    RTSLayer_MAIN_INDEXValue
-var RTSLayer_SECONDARY_INDEXValue: int32
-var RTSLayer_SECONDARY_INDEXSet = false
-proc SECONDARY_INDEX*(t: typedesc[RTSLayer]): int32 =
-    if not RTSLayer_SECONDARY_INDEXSet:
-        RTSLayer_SECONDARY_INDEXSet = true
-        RTSLayer_SECONDARY_INDEXValue = 1
-    RTSLayer_SECONDARY_INDEXValue
 
 # Java field initializers run after the base initializer
 proc initFieldsRTSLayer(this: RTSLayer) =

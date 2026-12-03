@@ -35,6 +35,7 @@ method isCollisionInterface*(this: CollidableWaypointBehavior, ownerLayer: Colli
 method collideInterface*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collidableInterface: CollidableInterfaceCompositeInterface)
 
 
+
 proc initCollidableWaypointBehavior*(this: CollidableWaypointBehavior, collidable: bool) =
         initCollidableRTSBehavior(this, collidable)
 

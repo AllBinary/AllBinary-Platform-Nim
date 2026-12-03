@@ -25,6 +25,7 @@ proc getBitmapImage*(t: typedesc[SwtOpenGLESImageBridge], image: OpenGLESImage):
 proc asImage*(t: typedesc[SwtOpenGLESImageBridge], image: OpenGLESImage): Image {.discardable.}
 
 
+
 proc initSwtOpenGLESImageBridge*(this: SwtOpenGLESImageBridge) =
         discard
         discard

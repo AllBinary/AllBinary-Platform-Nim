@@ -35,6 +35,7 @@ proc newRaceTrackGeographicMapCellTypes*(): RaceTrackGeographicMapCellTypes
 proc initRaceTrackGeographicMapCellTypes*(this: RaceTrackGeographicMapCellTypes)
 proc getInstance*(t: typedesc[RaceTrackGeographicMapCellTypes]): RaceTrackGeographicMapCellTypes {.discardable.}
 
+
 var RaceTrackGeographicMapCellTypes_instanceValue: RaceTrackGeographicMapCellTypes
 var RaceTrackGeographicMapCellTypes_instanceSet = false
 proc instance*(t: typedesc[RaceTrackGeographicMapCellTypes]): RaceTrackGeographicMapCellTypes =

@@ -30,6 +30,7 @@ method getInstance*(this: TiledLayerFactory, raceTrackData: RaceTrackData): Tile
 method getMiniInstance*(this: TiledLayerFactory, raceTrackData: RaceTrackData): TiledLayer {.base, discardable.}
 
 
+
 proc initTiledLayerFactory*(this: TiledLayerFactory) =
     discard
 

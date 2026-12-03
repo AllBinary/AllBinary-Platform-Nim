@@ -81,6 +81,7 @@ method reset*(this: GeographicMapCellHistory) {.base.}
 method paintNotVisitedRelativeToPoint*(this: GeographicMapCellHistory, graphics: Graphics, tiledLayer: AllBinaryTiledLayer, point: GPoint) {.base.}
 method paintNotVisited*(this: GeographicMapCellHistory, graphics: Graphics, geographicMapInterface: BasicGeographicMap) {.base.}
 method init*(this: GeographicMapCellHistory) {.base.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

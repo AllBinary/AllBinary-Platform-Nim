@@ -27,6 +27,7 @@ proc newTileMapPlacementVisitor*(): TileMapPlacementVisitor
 method visit*(this: TileMapPlacementVisitor, lastMap: TiledMap, mapData: JArray[JArray[int32]]) {.base.}
 
 
+
 proc initTileMapPlacementVisitor*(this: TileMapPlacementVisitor) =
     discard
 

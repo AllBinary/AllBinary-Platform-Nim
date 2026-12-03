@@ -13,6 +13,9 @@ export RaceTrackDataModule
 type
     AllBinaryTiledLayerFactoryInterface* = ref object of JObject
 
+proc newAllBinaryTiledLayerFactoryInterface*(): AllBinaryTiledLayerFactoryInterface = AllBinaryTiledLayerFactoryInterface()
+
+
 
 method getInstance*(this: AllBinaryTiledLayerFactoryInterface, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.base, discardable.} =
         raise newJException("AbstractMethodError", "getInstance")

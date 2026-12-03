@@ -28,6 +28,7 @@ type
 proc newRaceTracksPathPrinter*(): RaceTracksPathPrinter
 method printPath*(this: RaceTracksPathPrinter, list: BasicArrayList) {.base.}
 method printPaths*(this: RaceTracksPathPrinter, list: BasicArrayList) {.base.}
+
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule

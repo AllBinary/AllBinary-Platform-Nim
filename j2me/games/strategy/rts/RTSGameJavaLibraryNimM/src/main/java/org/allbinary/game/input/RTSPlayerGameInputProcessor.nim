@@ -30,6 +30,7 @@ proc newRTSPlayerGameInputProcessor*(rtsPlayerGameInput: RTSPlayerGameInput): RT
 proc initRTSPlayerGameInputProcessor*(this: RTSPlayerGameInputProcessor, rtsPlayerGameInput: RTSPlayerGameInput)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRTSPlayerGameInputProcessor(this: RTSPlayerGameInputProcessor) =
     

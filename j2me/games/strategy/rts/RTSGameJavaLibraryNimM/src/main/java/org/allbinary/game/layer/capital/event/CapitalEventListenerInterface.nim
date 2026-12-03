@@ -24,6 +24,9 @@ export CapitalEventModule
 type
     CapitalEventListenerInterface* = ref object of EventListenerInterface
 
+proc newCapitalEventListenerInterface*(): CapitalEventListenerInterface = CapitalEventListenerInterface()
+
+
 
 method onCapitalChangeEvent*(this: CapitalEventListenerInterface, event: CapitalEvent) {.base.} =
         raise newJException("AbstractMethodError", "onCapitalChangeEvent")

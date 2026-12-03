@@ -41,6 +41,7 @@ method setRepair*(this: UnitTechnologySingletonFactory, repair: int32) {.base.}
 method getSpeed*(this: UnitTechnologySingletonFactory): int32 {.base, discardable.}
 method setSpeed*(this: UnitTechnologySingletonFactory, speed: int32) {.base.}
 
+
 var UnitTechnologySingletonFactory_instanceValue: UnitTechnologySingletonFactory
 var UnitTechnologySingletonFactory_instanceSet = false
 proc instance*(t: typedesc[UnitTechnologySingletonFactory]): UnitTechnologySingletonFactory =

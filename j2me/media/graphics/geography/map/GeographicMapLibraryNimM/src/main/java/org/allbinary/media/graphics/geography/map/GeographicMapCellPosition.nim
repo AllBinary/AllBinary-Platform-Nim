@@ -32,6 +32,7 @@ proc initGeographicMapCellPosition*(this: GeographicMapCellPosition, column: int
 method getPoint*(this: GeographicMapCellPosition): GPoint {.base, discardable.}
 method getMidPoint*(this: GeographicMapCellPosition): GPoint {.base, discardable.}
 method setMidPoint*(this: GeographicMapCellPosition, midPoint: GPoint) {.base.}
+
 import org/allbinary/graphics/PointFactory as PointFactoryModule
 export PointFactoryModule
 

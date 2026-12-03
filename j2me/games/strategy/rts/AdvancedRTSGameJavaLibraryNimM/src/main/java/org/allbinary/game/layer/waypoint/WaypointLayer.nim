@@ -52,6 +52,7 @@ method setDestroyed*(this: WaypointLayer, destroyed: bool)
 method getType*(this: WaypointLayer): int32 {.discardable.}
 proc getStaticType*(t: typedesc[WaypointLayer]): int32 {.discardable.}
 method isSelfUpgradeable*(this: WaypointLayer): bool {.discardable.}
+
 import org/allbinary/game/health/Health as HealthModule
 export HealthModule
 import org/allbinary/game/input/form/NullRTSFormInputFactory as NullRTSFormInputFactoryModule

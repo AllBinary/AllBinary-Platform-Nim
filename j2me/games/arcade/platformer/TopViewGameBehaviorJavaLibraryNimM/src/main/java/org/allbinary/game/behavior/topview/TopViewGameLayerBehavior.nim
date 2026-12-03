@@ -43,6 +43,7 @@ method up*(this: TopViewGameLayerBehavior, velocityProperties: VelocityPropertie
 method inputFrames*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties) {.base.}
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsTopViewGameLayerBehavior(this: TopViewGameLayerBehavior) =
     

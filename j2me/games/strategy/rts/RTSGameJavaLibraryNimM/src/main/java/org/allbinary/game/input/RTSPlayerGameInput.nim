@@ -91,6 +91,7 @@ method getMotionGestureInputList*(this: RTSPlayerGameInput): BasicArrayList {.ba
 method getGameCanvas*(this: RTSPlayerGameInput): AllBinaryGameCanvas {.base, discardable.}
 method isIsSingleKeyProcessing*(this: RTSPlayerGameInput): bool {.base, discardable.}
 method getScrollPlayerGameInput*(this: RTSPlayerGameInput): ScrollMapPlayerGameInput {.base, discardable.}
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/game/layer/RTSLayer as RTSLayerModule

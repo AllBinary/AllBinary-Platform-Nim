@@ -44,6 +44,7 @@ method getStartType*(this: BasicPlatormGeographicMapCellTypeFactory): int32 {.di
 method getEndType*(this: BasicPlatormGeographicMapCellTypeFactory): int32 {.discardable.}
 method getEmptyType*(this: BasicPlatormGeographicMapCellTypeFactory): int32 {.discardable.}
 method isPath*(this: BasicPlatormGeographicMapCellTypeFactory, cellType: GeographicMapCellType): bool {.discardable.}
+
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule

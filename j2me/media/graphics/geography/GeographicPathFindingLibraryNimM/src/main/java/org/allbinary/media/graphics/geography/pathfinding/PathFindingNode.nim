@@ -30,6 +30,7 @@ proc initPathFindingNode*(this: PathFindingNode, parent: JObject, geographicMapC
 method getParentP*(this: PathFindingNode): PathFindingNode {.base, discardable.}
 method setGeographicMapCellPositionP*(this: PathFindingNode, geographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method toString*(this: PathFindingNode): string {.discardable.}
+
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 import org/allbinary/string/CommonSeps as CommonSepsModule

@@ -29,6 +29,7 @@ type
 proc newWaypointEventHandler*(): WaypointEventHandler
 proc initWaypointEventHandler*(this: WaypointEventHandler)
 method process*(this: WaypointEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface)
+
 import org/allbinary/game/layer/RTSLayerEvent as RTSLayerEventModule
 export RTSLayerEventModule
 import org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface as WaypointEventListenerInterfaceModule

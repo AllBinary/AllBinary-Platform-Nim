@@ -27,6 +27,7 @@ proc newScreenRepaintUtil*(): ScreenRepaintUtil
 proc repaint*(t: typedesc[ScreenRepaintUtil], displayable: Displayable)
 
 
+
 proc initScreenRepaintUtil*(this: ScreenRepaintUtil) =
     discard
 

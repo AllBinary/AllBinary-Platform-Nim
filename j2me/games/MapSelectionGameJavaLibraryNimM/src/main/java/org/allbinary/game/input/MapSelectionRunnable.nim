@@ -21,14 +21,17 @@ import org/allbinary/thread/ABRunnable as ABRunnableModule
 export ABRunnableModule
 import org/allbinary/game/input/MapSelectionGameInputProcessor as MapSelectionGameInputProcessorModule
 export MapSelectionGameInputProcessorModule
+import org/allbinary/game/input/MapSelectionGameInputProcessor as MapSelectionGameInputProcessorModule
 
 type
     MapSelectionRunnable* = ref object of ABRunnable
+        jouter*: MapSelectionGameInputProcessor
         inputProcessor*: MapSelectionGameInputProcessor
 
-proc newMapSelectionRunnable*(inputProcessor: MapSelectionGameInputProcessor): MapSelectionRunnable
-proc initMapSelectionRunnable*(this: MapSelectionRunnable, inputProcessor: MapSelectionGameInputProcessor)
+proc newMapSelectionRunnable*(jouter: MapSelectionGameInputProcessor, inputProcessor: MapSelectionGameInputProcessor): MapSelectionRunnable
+proc initMapSelectionRunnable*(this: MapSelectionRunnable, jouter: MapSelectionGameInputProcessor, inputProcessor: MapSelectionGameInputProcessor)
 method run*(this: MapSelectionRunnable)
+
 import org/allbinary/game/input/event/GameKeyEventHandler as GameKeyEventHandlerModule
 export GameKeyEventHandlerModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
@@ -46,14 +49,15 @@ proc initFieldsMapSelectionRunnable(this: MapSelectionRunnable) =
     
     discard
 
-proc initMapSelectionRunnable*(this: MapSelectionRunnable, inputProcessor: MapSelectionGameInputProcessor) =
+proc initMapSelectionRunnable*(this: MapSelectionRunnable, jouter: MapSelectionGameInputProcessor, inputProcessor: MapSelectionGameInputProcessor) =
+        this.jouter = jouter
         initABRunnable(this)
         this.initFieldsMapSelectionRunnable()
         this.inputProcessor = inputProcessor
 
-proc newMapSelectionRunnable*(inputProcessor: MapSelectionGameInputProcessor): MapSelectionRunnable =
+proc newMapSelectionRunnable*(jouter: MapSelectionGameInputProcessor, inputProcessor: MapSelectionGameInputProcessor): MapSelectionRunnable =
     result = MapSelectionRunnable()
-    initMapSelectionRunnable(result, inputProcessor)
+    initMapSelectionRunnable(result, jouter, inputProcessor)
 
 method run*(this: MapSelectionRunnable) =
         try:
@@ -71,7 +75,4 @@ method run*(this: MapSelectionRunnable) =
             let logUtil: LogUtil = LogUtil.getInstance()
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
-
-when declared(newMapSelectionRunnableHook1):
-    newMapSelectionRunnableHook1 = proc (inputProcessor: MapSelectionGameInputProcessor): ABRunnable = newMapSelectionRunnable(inputProcessor)
 

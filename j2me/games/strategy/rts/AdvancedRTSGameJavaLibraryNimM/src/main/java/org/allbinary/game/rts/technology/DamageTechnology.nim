@@ -39,6 +39,7 @@ method getUpgradeCost*(this: DamageTechnology): int32 {.discardable.}
 method isUpgradeable*(this: DamageTechnology): bool {.discardable.}
 method upgrade*(this: DamageTechnology)
 method isSelfUpgradeable*(this: DamageTechnology): bool {.discardable.}
+
 import org/allbinary/game/rts/technology/UnitTechnologySingletonFactory as UnitTechnologySingletonFactoryModule
 export UnitTechnologySingletonFactoryModule
 

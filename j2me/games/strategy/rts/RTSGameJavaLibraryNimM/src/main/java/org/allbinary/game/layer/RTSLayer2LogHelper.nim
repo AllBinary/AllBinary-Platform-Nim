@@ -36,6 +36,7 @@ method buildingChaseUp*(this: RTSLayer2LogHelper, pathFindingLayerInterface: Pat
 method buildingLeft*(this: RTSLayer2LogHelper) {.base.}
 method buildingRight*(this: RTSLayer2LogHelper) {.base.}
 
+
 var RTSLayer2LogHelper_instanceValue: RTSLayer2LogHelper
 var RTSLayer2LogHelper_instanceSet = false
 proc instance*(t: typedesc[RTSLayer2LogHelper]): RTSLayer2LogHelper =

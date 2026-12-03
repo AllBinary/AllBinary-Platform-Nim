@@ -25,6 +25,7 @@ type
 
 proc newNullRTSFormInputFactory*(): NullRTSFormInputFactory
 proc getInstance*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput {.discardable.}
+
 import org/allbinary/game/identification/BasicGroupFactory as BasicGroupFactoryModule
 export BasicGroupFactoryModule
 

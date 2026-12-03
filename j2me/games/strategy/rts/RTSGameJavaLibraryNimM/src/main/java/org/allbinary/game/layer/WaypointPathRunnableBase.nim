@@ -51,6 +51,7 @@ method getPriority*(this: WaypointPathRunnableBase): int32 {.discardable.}
 method isDone*(this: WaypointPathRunnableBase): bool {.discardable.}
 method run*(this: WaypointPathRunnableBase)
 method reset*(this: WaypointPathRunnableBase)
+
 import org/allbinary/layer/AllBinaryLayer as AllBinaryLayerModule
 export AllBinaryLayerModule
 import org/allbinary/game/layer/NullPathFindingLayer as NullPathFindingLayerModule

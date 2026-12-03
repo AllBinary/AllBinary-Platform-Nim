@@ -35,6 +35,7 @@ proc newTopViewCharacterBehavior*(): TopViewCharacterBehavior
 method terrainEvent*(this: TopViewCharacterBehavior, layer: AllBinaryLayer, direction: Direction, x: int32, y: int32, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellPosition: GeographicMapCellPosition) {.base.}
 method terrainMove*(this: TopViewCharacterBehavior, layer: AllBinaryLayer, geographicMapInterfaceArray: JArray[BasicGeographicMap], x: int32, y: int32) {.base.}
 method hasSolidBlock*(this: TopViewCharacterBehavior, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType]): bool {.base, discardable.}
+
 import org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellTypeFactory as BasicTopViewGeographicMapCellTypeFactoryModule
 export BasicTopViewGeographicMapCellTypeFactoryModule
 

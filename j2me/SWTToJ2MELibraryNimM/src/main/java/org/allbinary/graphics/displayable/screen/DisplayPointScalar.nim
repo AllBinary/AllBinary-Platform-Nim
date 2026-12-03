@@ -30,6 +30,7 @@ method processX*(this: DisplayPointScalar, value: int32): int32 {.base, discarda
 method processY*(this: DisplayPointScalar, value: int32): int32 {.base, discardable.}
 method process*(this: DisplayPointScalar, point: GPoint): GPoint {.base, discardable.}
 
+
 var DisplayPointScalar_instanceValue: DisplayPointScalar
 var DisplayPointScalar_instanceSet = false
 proc instance*(t: typedesc[DisplayPointScalar]): DisplayPointScalar =

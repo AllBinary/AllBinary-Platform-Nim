@@ -53,6 +53,7 @@ method updateInfo*(this: UpgradableRTSLayerHudPaintable)
 method paint*(this: UpgradableRTSLayerHudPaintable, graphics: Graphics)
 method setRtsLayer*(this: UpgradableRTSLayerHudPaintable, rtsLayer: RTSLayer) {.base.}
 method getRtsLayer*(this: UpgradableRTSLayerHudPaintable): CollidableDestroyableDamageableLayer {.base, discardable.}
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/logic/java/character/CharArrayFactory as CharArrayFactoryModule

@@ -16,6 +16,7 @@ method gluProject*(this: OpenGLGLU, gl: GL10, objX: float32, objY: float32, objZ
 method gluUnProject*(this: OpenGLGLU, gl: GL10, winX: float32, winY: float32, winZ: float32, model: JArray[float32], modelOffset: int32, project: JArray[float32], projectOffset: int32, view: JArray[int32], viewOffset: int32, obj: JArray[float32], objOffset: int32): int32 {.base, discardable.}
 method glFrustumf*(this: OpenGLGLU, gl: GL10, lt: float32, rt: float32, btm: float32, top: float32, zNear: float32, zFar: float32) {.base.}
 
+
 var OpenGLGLU_instanceValue: OpenGLGLU
 var OpenGLGLU_instanceSet = false
 proc instance*(t: typedesc[OpenGLGLU]): OpenGLGLU =

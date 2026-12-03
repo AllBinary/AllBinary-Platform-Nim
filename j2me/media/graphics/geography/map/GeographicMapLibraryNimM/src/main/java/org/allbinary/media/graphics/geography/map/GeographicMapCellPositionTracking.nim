@@ -42,6 +42,7 @@ method updateStart*(this: GeographicMapCellPositionTracking, gameCanvasInterface
 method updateEnd*(this: GeographicMapCellPositionTracking): bool {.base, discardable.}
 method getPreviousGeographicMapCellPosition*(this: GeographicMapCellPositionTracking): GeographicMapCellPosition {.base, discardable.}
 method getCurrentGeographicMapCellPosition*(this: GeographicMapCellPositionTracking): GeographicMapCellPosition {.base, discardable.}
+
 import org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory as SimpleGeographicMapCellPositionFactoryModule
 export SimpleGeographicMapCellPositionFactoryModule
 import org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface as GeographicMapCompositeInterfaceModule

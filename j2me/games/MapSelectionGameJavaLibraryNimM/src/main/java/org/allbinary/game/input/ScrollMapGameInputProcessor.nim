@@ -30,6 +30,7 @@ proc newScrollMapGameInputProcessor*(scrollMapPlayerGameInput: ScrollMapPlayerGa
 proc initScrollMapGameInputProcessor*(this: ScrollMapGameInputProcessor, scrollMapPlayerGameInput: ScrollMapPlayerGameInput)
 
 
+
 # Java field initializers run after the base initializer
 proc initFieldsScrollMapGameInputProcessor(this: ScrollMapGameInputProcessor) =
     

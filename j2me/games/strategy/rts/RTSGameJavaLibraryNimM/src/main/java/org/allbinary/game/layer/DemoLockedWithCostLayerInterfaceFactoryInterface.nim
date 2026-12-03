@@ -23,6 +23,9 @@ export CostLayerInterfaceFactoryInterfaceModule
 type
     DemoLockedWithCostLayerInterfaceFactoryInterface* = ref object of CostLayerInterfaceFactoryInterface
 
+proc newDemoLockedWithCostLayerInterfaceFactoryInterface*(): DemoLockedWithCostLayerInterfaceFactoryInterface = DemoLockedWithCostLayerInterfaceFactoryInterface()
+
+
 
 method isDemoLocked*(this: DemoLockedWithCostLayerInterfaceFactoryInterface): bool {.base, discardable.} =
         raise newJException("AbstractMethodError", "isDemoLocked")

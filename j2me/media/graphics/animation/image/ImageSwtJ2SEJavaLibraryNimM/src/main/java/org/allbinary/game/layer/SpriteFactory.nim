@@ -34,6 +34,7 @@ proc newSpriteFactory*(): SpriteFactory
 proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.}
 method createSprite*(this: SpriteFactory, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.discardable.}
 
+
 var SpriteFactory_instanceValue: SpriteFactory
 var SpriteFactory_instanceSet = false
 proc instance*(t: typedesc[SpriteFactory]): SpriteFactory =

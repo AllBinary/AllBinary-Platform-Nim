@@ -29,6 +29,7 @@ proc newSensorActionFactory*(): SensorActionFactory
 proc initSensorActionFactory*(this: SensorActionFactory)
 proc getInstance*(t: typedesc[SensorActionFactory]): SensorActionFactory {.discardable.}
 
+
 var SensorActionFactory_instanceValue: SensorActionFactory
 var SensorActionFactory_instanceSet = false
 proc instance*(t: typedesc[SensorActionFactory]): SensorActionFactory =

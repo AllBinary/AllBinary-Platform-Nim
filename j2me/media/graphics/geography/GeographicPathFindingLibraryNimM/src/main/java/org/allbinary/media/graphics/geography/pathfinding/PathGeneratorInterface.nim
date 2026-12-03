@@ -29,6 +29,9 @@ export PathFindingInfoModule
 type
     PathGeneratorInterface* = ref object of JObject
 
+proc newPathGeneratorInterface*(): PathGeneratorInterface = PathGeneratorInterface()
+
+
 
 method createList*(this: PathGeneratorInterface, geographicMapInterface: BasicGeographicMap, geographicMapCellHistory: GeographicMapCellHistory, pathFindingInfo: PathFindingInfo, totalPaths: int32): BasicArrayList {.base, discardable.} =
         raise newJException("AbstractMethodError", "createList")

@@ -29,6 +29,7 @@ proc newAllAnimationsEverywhereTileMapPlacementVisitor*(): AllAnimationsEverywhe
 method visit*(this: AllAnimationsEverywhereTileMapPlacementVisitor, lastMap: TiledMap, mapData: JArray[JArray[int32]])
 
 
+
 proc initAllAnimationsEverywhereTileMapPlacementVisitor*(this: AllAnimationsEverywhereTileMapPlacementVisitor) =
     initTileMapPlacementVisitor(this)
 
