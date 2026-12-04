@@ -54,6 +54,7 @@ proc `pathFactory=`*(t: typedesc[PathCacheFactory], value: PathCacheFactory) =
     PathCacheFactory_pathFactorySet = true
     PathCacheFactory_pathFactoryValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPathCacheFactory(this: PathCacheFactory) =
     this.basicArrayListUtil = BasicArrayListUtil.getInstance()
@@ -86,7 +87,7 @@ method removeAll*(this: PathCacheFactory) {.base.} =
             raise newJException("Exception", "Did not clear")
 
 method getOrCreate*(this: PathCacheFactory, pathIdInteger: int32): BasicArrayList {.base, discardable.} =
-        var listCanBeNull: JObject = this.hashtable.get(pathIdInteger)
+        var listCanBeNull: JObject = JObject(JObject(this.hashtable.get(pathIdInteger)))
         if (jIsNil(listCanBeNull)):
             listCanBeNull = this.basicArrayListUtil.getImmutableInstance()
         return BasicArrayList(JObject(listCanBeNull))

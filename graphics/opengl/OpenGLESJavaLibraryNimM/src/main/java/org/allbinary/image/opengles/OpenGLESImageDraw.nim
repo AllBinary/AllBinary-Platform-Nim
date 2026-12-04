@@ -37,6 +37,7 @@ proc instance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw =
         OpenGLESImageDraw_instanceValue = newOpenGLESImageDraw()
     OpenGLESImageDraw_instanceValue
 
+
 proc initOpenGLESImageDraw*(this: OpenGLESImageDraw) =
     discard
 

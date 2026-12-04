@@ -78,16 +78,20 @@ method visit*(this: PropsTileMapPlacementVisitor, lastMap: TiledMap, mapData: JA
                                 let randomInt: int32 = this.randomFactory.getAbsoluteNextIntAllowZero(3)
                                 if randomInt == 0:
                                     mapData[index][index2] = 1
+                                    discard
                                 elif randomInt == 1:
                                     mapData[index][index2] = 81
+                                    discard
                                 elif randomInt == 2:
                                     mapData[index][index2] = 97
                             elif mapArray[index][index2] == 17:
                                 let randomInt: int32 = this.randomFactory.getAbsoluteNextIntAllowZero(3)
                                 if randomInt == 0:
                                     mapData[index][index2] = 17
+                                    discard
                                 elif randomInt == 1:
                                     mapData[index][index2] = 81
+                                    discard
                                 elif randomInt == 2:
                                     mapData[index][index2] = 97
                         if index2 mod 7 == 0:
@@ -95,10 +99,13 @@ method visit*(this: PropsTileMapPlacementVisitor, lastMap: TiledMap, mapData: JA
                                 let randomInt: int32 = this.randomFactory.getAbsoluteNextIntAllowZero(4)
                                 if randomInt == 0:
                                     mapData[index][index2] = 33
+                                    discard
                                 elif randomInt == 1:
                                     mapData[index][index2] = 65
+                                    discard
                                 elif randomInt == 2:
                                     mapData[index][index2] = 81
+                                    discard
                                 elif randomInt == 3:
                                     mapData[index][index2] = 97
 

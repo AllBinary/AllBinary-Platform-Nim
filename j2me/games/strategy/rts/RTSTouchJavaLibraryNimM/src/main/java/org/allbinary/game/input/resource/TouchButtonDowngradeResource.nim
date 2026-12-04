@@ -36,6 +36,7 @@ proc instance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource =
         TouchButtonDowngradeResource_instanceValue = newTouchButtonDowngradeResource()
     TouchButtonDowngradeResource_instanceValue
 
+
 proc getInstance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource {.discardable.} =
         return TouchButtonDowngradeResource.instance
 

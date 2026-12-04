@@ -33,11 +33,12 @@ export OpenGLImageCacheModule
 
 var OpenGLImageCacheFactory_IMAGE_CACHEValue: ImageCache
 var OpenGLImageCacheFactory_IMAGE_CACHESet = false
-proc IMAGE_CACHE*(t: typedesc[OpenGLImageCacheFactory]): ImageCache =
+proc IMAGE_CACHEPrivate*(t: typedesc[OpenGLImageCacheFactory]): ImageCache =
     if not OpenGLImageCacheFactory_IMAGE_CACHESet:
         OpenGLImageCacheFactory_IMAGE_CACHESet = true
         OpenGLImageCacheFactory_IMAGE_CACHEValue = newOpenGLImageCache()
     OpenGLImageCacheFactory_IMAGE_CACHEValue
+
 
 proc initOpenGLImageCacheFactory*(this: OpenGLImageCacheFactory) =
     discard
@@ -47,7 +48,7 @@ proc newOpenGLImageCacheFactory*(): OpenGLImageCacheFactory =
     initOpenGLImageCacheFactory(result)
 
 proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardable.} =
-        return OpenGLImageCacheFactory.IMAGE_CACHE
+        return OpenGLImageCacheFactory.IMAGE_CACHEPrivate
 
 proc init*(t: typedesc[OpenGLImageCacheFactory]) =
         discard

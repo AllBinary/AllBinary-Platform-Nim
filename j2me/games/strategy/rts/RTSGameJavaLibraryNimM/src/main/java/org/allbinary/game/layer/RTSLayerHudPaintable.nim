@@ -63,6 +63,7 @@ proc instance*(t: typedesc[RTSLayerHudPaintable]): RTSLayerHudPaintable =
         RTSLayerHudPaintable_instanceValue = newRTSLayerHudPaintable()
     RTSLayerHudPaintable_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRTSLayerHudPaintable(this: RTSLayerHudPaintable) =
     this.weaponProperties = StringUtil.getInstance().getArrayInstance()
@@ -91,6 +92,7 @@ method updateMeasurement*(this: RTSLayerHudPaintable, graphics: Graphics) =
         this.costY1 = (this.y +% ((this.weaponProperties.length +% 1) *% this.fontHeight))
         if (not AndroidUtil.isAndroid()):
             this.costY = this.costY1
+            discard
         else:
             this.costY = (this.y +% ((this.weaponProperties.length +% 2) *% this.fontHeight))
 

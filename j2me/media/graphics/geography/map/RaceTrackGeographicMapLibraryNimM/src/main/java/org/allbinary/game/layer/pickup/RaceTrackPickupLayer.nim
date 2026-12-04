@@ -40,6 +40,7 @@ proc NAME*(t: typedesc[RaceTrackPickupLayer]): string =
         RaceTrackPickupLayer_NAMESet = true
         RaceTrackPickupLayer_NAMEValue = "RaceTrackPickupLayer"
     RaceTrackPickupLayer_NAMEValue
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/game/multiplayer/layer/RemoteInfo as RemoteInfoModule

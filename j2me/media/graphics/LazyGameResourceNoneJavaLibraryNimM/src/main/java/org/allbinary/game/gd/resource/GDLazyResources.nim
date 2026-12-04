@@ -36,11 +36,12 @@ proc instance*(t: typedesc[GDLazyResources]): GDLazyResources =
         GDLazyResources_instanceValue = newGDLazyResources()
     GDLazyResources_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGDLazyResources(this: GDLazyResources) =
-    this.imageResourceWidthArray = newJArrayFrom[int32]([])
-    this.imageResourceHeightArray = newJArrayFrom[int32]([])
-    this.requiredResourcesBeforeLoadingArray = newJArrayFrom[string]([])
+    this.imageResourceWidthArray = newJArray[int32](0, default(int32))
+    this.imageResourceHeightArray = newJArray[int32](0, default(int32))
+    this.requiredResourcesBeforeLoadingArray = newJArray[string](0, default(string))
     discard
 
 proc initGDLazyResources*(this: GDLazyResources) =

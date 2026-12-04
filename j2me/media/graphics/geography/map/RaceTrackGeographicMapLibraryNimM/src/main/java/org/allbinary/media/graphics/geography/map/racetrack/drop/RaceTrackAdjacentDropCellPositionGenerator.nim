@@ -97,6 +97,7 @@ proc `SINGLETON=`*(t: typedesc[RaceTrackAdjacentDropCellPositionGenerator], valu
     RaceTrackAdjacentDropCellPositionGenerator_SINGLETONSet = true
     RaceTrackAdjacentDropCellPositionGenerator_SINGLETONValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRaceTrackAdjacentDropCellPositionGenerator(this: RaceTrackAdjacentDropCellPositionGenerator) =
     this.layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()
@@ -151,7 +152,7 @@ method drop*(this: RaceTrackAdjacentDropCellPositionGenerator, allBinaryLayerMan
         let dropCellPositionHistory: DropCellPositionHistory = DropCellPositionHistory.getInstance()
         if (not dropCellPositionHistory.isCellPositionWithDrop(geographicMapCellPosition)):
             let direction: Direction = this.geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition)
-            let objectCanBeNull: JObject = this.hashtable.get(this.groupCommonFactory.ID)
+            let objectCanBeNull: JObject = JObject(JObject(this.hashtable.get(this.groupCommonFactory.ID)))
             if (not jIsNil(objectCanBeNull)):
                 discard
             else:

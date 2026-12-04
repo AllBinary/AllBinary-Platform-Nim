@@ -134,8 +134,10 @@ method searchTotalPath*(this: PathFinder, startPathFindingNodeList: BasicArrayLi
 method searchTotalPathN*(this: PathFinder, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32, multipassState: MultipassState): BasicArrayList {.discardable.} =
         if multipassState.step == 0:
             multipassState.step = multipassState.step +% 1
+            discard
         elif multipassState.step == 1:
             this.searchStart(PathFindingNode(JObject(startPathFindingNodeList.get(0))), PathFindingNode(JObject(endPathFindingNodeList.get(0))), multipassState)
+            discard
         elif multipassState.step == 2:
             return this.searchN(PathFindingNode(JObject(startPathFindingNodeList.get(0))), PathFindingNode(JObject(endPathFindingNodeList.get(0))), multipassState)
         return this.basicArrayListUtil.getImmutableInstance()
@@ -176,7 +178,7 @@ method findPath*(this: PathFinder, start: GeographicMapCellPosition, target: Geo
                     var row: int32 = 0
                     while row < sizeY:
                         defer: row = row +% 1
-                        discoveryCalculation = int64(this.mathUtil.abs(column -% targetColumn)) +% this.mathUtil.abs(row -% targetRow)
+                        discoveryCalculation = int64(this.mathUtil.abs(column -% targetColumn)) +% int64(this.mathUtil.abs(row -% targetRow))
                         node = this.costArray[column][row]
                         node.pathFindingNodeCostInfoP.totalCostP = 0'i64
                         node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
@@ -188,7 +190,7 @@ method findPath*(this: PathFinder, start: GeographicMapCellPosition, target: Geo
         let targetNode: PathFindingNodeCost = this.costArray[target.getColumn()][target.getRow()]
         var current: PathFindingNodeCost = nil
         while true:
-            current = this.openPriorityQueue.poll()
+            current = PathFindingNodeCost(JObject(this.openPriorityQueue.poll()))
             this.closedSet.add(current)
             if current.equals(targetNode):
                 return this.extractPath(start, current)
@@ -235,7 +237,7 @@ method findPathStart*(this: PathFinder, start: GeographicMapCellPosition, target
                     var row: int32 = 0
                     while row < sizeY:
                         defer: row = row +% 1
-                        discoveryCalculation = int64(this.mathUtil.abs(column -% targetColumn)) +% this.mathUtil.abs(row -% targetRow)
+                        discoveryCalculation = int64(this.mathUtil.abs(column -% targetColumn)) +% int64(this.mathUtil.abs(row -% targetRow))
                         node = this.costArray[column][row]
                         node.pathFindingNodeCostInfoP.totalCostP = 0'i64
                         node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
@@ -251,7 +253,7 @@ method findPathEnd*(this: PathFinder, start: GeographicMapCellPosition, target: 
         var current: PathFindingNodeCost = nil
         var total: int32 = 0
         while true:
-            current = this.openPriorityQueue.poll()
+            current = PathFindingNodeCost(JObject(this.openPriorityQueue.poll()))
             this.closedSet.add(current)
             if current.equals(targetNode):
                 return this.extractPath(start, current)

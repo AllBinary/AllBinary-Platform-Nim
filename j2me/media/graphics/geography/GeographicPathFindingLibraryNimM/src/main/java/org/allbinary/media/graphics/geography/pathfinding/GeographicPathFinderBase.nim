@@ -41,6 +41,7 @@ proc NULL_GEOGRAPHIC_PATH_FINDER_BASE*(t: typedesc[GeographicPathFinderBase]): G
         GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue = newGeographicPathFinderBase()
     GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGeographicPathFinderBase(this: GeographicPathFinderBase) =
     this.commonStrings = CommonStrings.getInstance()

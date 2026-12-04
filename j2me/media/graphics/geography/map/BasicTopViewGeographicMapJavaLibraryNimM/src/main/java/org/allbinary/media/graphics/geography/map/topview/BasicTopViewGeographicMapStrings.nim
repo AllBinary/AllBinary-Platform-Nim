@@ -41,6 +41,7 @@ proc instance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGeogr
         BasicTopViewGeographicMapStrings_instanceValue = newBasicTopViewGeographicMapStrings()
     BasicTopViewGeographicMapStrings_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBasicTopViewGeographicMapStrings(this: BasicTopViewGeographicMapStrings) =
     this.DEFAULT = "Default"

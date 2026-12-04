@@ -79,7 +79,8 @@ proc initBasicTopViewGeographicMapCellType*(this: BasicTopViewGeographicMapCellT
                 typeAsInteger = (jUnboxInteger(types.get(index)))
                 `type` = typeAsInteger.intValue()
                 if (jIsNil(GeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[`type`])):
-                    newRaceTrackGeographicMapCellType(name, `type`, cost, 0)
+                    discard newRaceTrackGeographicMapCellType(name, `type`, cost, 0)
+                    discard
                 else:
                     discard
                 typeArray[index] = `type`

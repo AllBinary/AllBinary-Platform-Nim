@@ -40,6 +40,7 @@ proc instance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor =
         AboutCommandProcessor_instanceValue = newAboutCommandProcessor()
     AboutCommandProcessor_instanceValue
 
+
 proc initAboutCommandProcessor*(this: AboutCommandProcessor) =
     discard
 

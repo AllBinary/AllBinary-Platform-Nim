@@ -51,6 +51,7 @@ proc `DROP_LAYER_FACTORY=`*(t: typedesc[RaceTrackAdjacentDropLayerFactory], valu
     RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = true
     RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRaceTrackAdjacentDropLayerFactory(this: RaceTrackAdjacentDropLayerFactory) =
     this.list = newBasicArrayListD()

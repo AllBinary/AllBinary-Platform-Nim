@@ -40,6 +40,7 @@ proc `soundInterface=`*(t: typedesc[SelectBuildingSound], value: Sound) =
     SelectBuildingSound_soundInterfaceSet = true
     SelectBuildingSound_soundInterfaceValue = value
 
+
 proc initSelectBuildingSound*(this: SelectBuildingSound) =
         initCompositeSound(this, "resource:/wav/select_building.wav")
 

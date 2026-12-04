@@ -49,6 +49,7 @@ proc `instance=`*(t: typedesc[GeologicalGameResources], value: JObject) =
     GeologicalGameResources_instanceSet = true
     GeologicalGameResources_instanceValue = value
 
+
 proc getInstance*(t: typedesc[GeologicalGameResources]): BasicGameResources {.discardable.} =
         if GeologicalGameResources.instance == NullUtil.getInstance().NULL_OBJECT:
             GeologicalGameResources.instance = newGeologicalGameResources()

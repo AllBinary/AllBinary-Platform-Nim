@@ -54,6 +54,7 @@ proc instanceC*(t: typedesc[RTSLayer2SelectedLogHelper]): RTSLayer2SelectedLogHe
         RTSLayer2SelectedLogHelper_instanceCValue = newRTSLayer2SelectedLogHelper()
     RTSLayer2SelectedLogHelper_instanceCValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRTSLayer2SelectedLogHelper(this: RTSLayer2SelectedLogHelper) =
     this.logUtil = LogUtil.getInstance()

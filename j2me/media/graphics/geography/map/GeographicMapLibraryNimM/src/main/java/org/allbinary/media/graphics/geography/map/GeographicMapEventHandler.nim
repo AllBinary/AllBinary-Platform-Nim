@@ -54,6 +54,7 @@ proc `instance=`*(t: typedesc[GeographicMapEventHandler], value: GeographicMapEv
     GeographicMapEventHandler_instanceSet = true
     GeographicMapEventHandler_instanceValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGeographicMapEventHandler(this: GeographicMapEventHandler) =
     this.list = newBasicArrayListD()

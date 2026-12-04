@@ -51,6 +51,7 @@ proc instance*(t: typedesc[GeographicMapDirectionUtil]): GeographicMapDirectionU
         GeographicMapDirectionUtil_instanceValue = newGeographicMapDirectionUtil()
     GeographicMapDirectionUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGeographicMapDirectionUtil(this: GeographicMapDirectionUtil) =
     this.MESSAGE = "Cell Position should have been cached!!!"

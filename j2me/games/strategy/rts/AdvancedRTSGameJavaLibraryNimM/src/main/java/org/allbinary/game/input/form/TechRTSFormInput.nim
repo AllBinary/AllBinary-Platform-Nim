@@ -118,6 +118,7 @@ method processGameSpecific*(this: TechRTSFormInput, associatedRtsLayer: Collidab
                 rtsInterface.upgrade()
                 technologyRTSInterfaceImageItem.update()
                 TechEventHandler.getInstance().fireEvent(this.EVENT)
+                discard
             else:
                 rtsPlayerLayerInterface.add(ErrorSound.getInstance())
                 if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):

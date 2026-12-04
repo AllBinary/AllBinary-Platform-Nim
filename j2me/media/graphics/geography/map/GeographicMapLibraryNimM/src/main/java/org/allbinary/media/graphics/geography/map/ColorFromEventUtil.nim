@@ -46,6 +46,7 @@ proc instance*(t: typedesc[ColorFromEventUtil]): ColorFromEventUtil =
         ColorFromEventUtil_instanceValue = newColorFromEventUtil()
     ColorFromEventUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsColorFromEventUtil(this: ColorFromEventUtil) =
     this.YELLOW = BasicColorFactory.getInstance().YELLOW

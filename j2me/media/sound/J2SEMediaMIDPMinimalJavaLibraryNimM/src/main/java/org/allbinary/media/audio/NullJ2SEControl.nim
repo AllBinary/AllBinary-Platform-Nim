@@ -17,11 +17,13 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import org/allbinary/media/audio/Type as TypeModule
+import javax/sound/sampled/Control/Type as TypeModule
 export TypeModule
+import javax/sound/sampled/SampledControl as SampledControlModule
+export SampledControlModule
 
 type
-    NullJ2SEControl* = ref object of Control
+    NullJ2SEControl* = ref object of SampledControl
 
 proc newNullJ2SEControl*(`type`: Type): NullJ2SEControl
 proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type)
@@ -29,12 +31,12 @@ proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type)
 
 
 proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type) =
-        initControl(this, `type`)
+        initSampledControl(this, `type`)
 
 proc newNullJ2SEControl*(`type`: Type): NullJ2SEControl =
     result = NullJ2SEControl()
     initNullJ2SEControl(result, `type`)
 
 when declared(newNullJ2SEControlHook1):
-    newNullJ2SEControlHook1 = proc (`type`: Type): Control = newNullJ2SEControl(`type`)
+    newNullJ2SEControlHook1 = proc (`type`: Type): SampledControl = newNullJ2SEControl(`type`)
 

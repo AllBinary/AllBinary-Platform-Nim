@@ -29,6 +29,8 @@ import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 import org/eclipse/swt/graphics/Image as ImageModule
 export ImageModule
+import org/allbinary/media/image/ImageUtil_Anon_drawTransformedImage_1 as ImageUtil_Anon_drawTransformedImage_1Module
+export ImageUtil_Anon_drawTransformedImage_1Module
 
 type
     ImageUtil* = ref object of JObject
@@ -79,6 +81,7 @@ proc instance*(t: typedesc[ImageUtil]): ImageUtil =
         ImageUtil_instanceSet = true
         ImageUtil_instanceValue = newImageUtil()
     ImageUtil_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsImageUtil(this: ImageUtil) =
@@ -135,8 +138,8 @@ method createBufferedImage2*(this: ImageUtil, bufferedImageArray: JArray[Image],
                 defer: index = index +% 1
                 bufferedImage = bufferedImageArray[index]
                 imageData = bufferedImage.getImageData()
-                let newWidth: int32 = jToInt32(float64((float32(imageData.width) * percent)))
-                let newHeight: int32 = jToInt32(float64((float32(imageData.height) * percent)))
+                let newWidth: int32 = jToInt32(float64((float32(float32(imageData.width)) * percent)))
+                let newHeight: int32 = jToInt32(float64((float32(float32(imageData.height)) * percent)))
                 scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale)
         return scaledBufferedImageArray
 
@@ -173,8 +176,8 @@ method createBufferedImage6*(this: ImageUtil, bufferedImage: Image, newWidth: in
         var dx: float32 = 0'f32
         var dy: float32 = 0'f32
         if (not scale) and allowTranslate:
-            dx = (float32(newWidth) - width) / 2'f32
-            dy = (float32(newHeight) - height) / 2'f32
+            dx = (float32(float32(newWidth)) - width) / float32(2'f32)
+            dy = (float32(float32(newHeight)) - height) / float32(2'f32)
             this.logUtil.putF(newStringMaker().append("Translate dx: ").appendfloat(dx).append(" dy: ").appendfloat(dy).toString(), this, this.CREATE_BUFFERED_IMAGE)
         let newBufferedImage: Image = newImage(BareMain.shell.getDisplay(), newWidth, newHeight)
         let gc: GC = newGC(newBufferedImage)
@@ -190,15 +193,7 @@ method createBufferedImage6*(this: ImageUtil, bufferedImage: Image, newWidth: in
 
 method drawTransformedImage*(this: ImageUtil, image: Image, parent: Composite, dx: int32, dy: int32, width: int32, height: int32): Canvas {.base, discardable.} =
         let imageCanvas: Canvas = newCanvas(parent, SWT.NONE)
-        imageCanvas.addPaintListener(newPaintListener() #[ Java anonymous class body: implement it as a named subclass
-            
-method paintControl*(this: ImageUtil, event: PaintEvent) {.base.} =
-                let gc: GC = event.gc
-                let affineTransform: Transform = newTransform(gc.getDevice())
-                affineTransform.translate(dx, dy)
-                gc.setAntialias(SWT.ON)
-                gc.setInterpolation(SWT.HIGH)
-                gc.drawImage(image, 0, 0, image.getBounds().width, image.getBounds().height, 0, 0, width, height) ]#)
+        imageCanvas.addPaintListener(newImageUtil_Anon_drawTransformedImage_1(dx, dy, image, width, height))
         return imageCanvas
 
 method toString*(this: ImageUtil, bufferedImage: Image): string {.base, discardable.} =

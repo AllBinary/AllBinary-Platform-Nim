@@ -30,11 +30,12 @@ proc init*(t: typedesc[ImageCacheFactory])
 
 var ImageCacheFactory_IMAGE_CACHEValue: ImageCache
 var ImageCacheFactory_IMAGE_CACHESet = false
-proc IMAGE_CACHE*(t: typedesc[ImageCacheFactory]): ImageCache =
+proc IMAGE_CACHEPrivate*(t: typedesc[ImageCacheFactory]): ImageCache =
     if not ImageCacheFactory_IMAGE_CACHESet:
         ImageCacheFactory_IMAGE_CACHESet = true
         ImageCacheFactory_IMAGE_CACHEValue = newImageCache()
     ImageCacheFactory_IMAGE_CACHEValue
+
 
 proc initImageCacheFactory*(this: ImageCacheFactory) =
     discard
@@ -44,7 +45,7 @@ proc newImageCacheFactory*(): ImageCacheFactory =
     initImageCacheFactory(result)
 
 proc getInstance*(t: typedesc[ImageCacheFactory]): ImageCache {.discardable.} =
-        return ImageCacheFactory.IMAGE_CACHE
+        return ImageCacheFactory.IMAGE_CACHEPrivate
 
 proc init*(t: typedesc[ImageCacheFactory]) =
         discard

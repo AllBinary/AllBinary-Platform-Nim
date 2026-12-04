@@ -40,6 +40,7 @@ type
 converter jAsGameKeyEventSourceInterface*(value: PathFindingLayerInterface): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
 converter jAsGroupInterfaceCompositeInterface*(value: PathFindingLayerInterface): GroupInterfaceCompositeInterface = cast[GroupInterfaceCompositeInterface](value)
 converter jAsDestroyableInterface*(value: PathFindingLayerInterface): DestroyableInterface = cast[DestroyableInterface](value)
+converter jAsNamedInterface*(value: PathFindingLayerInterface): NamedInterface = cast[NamedInterface](value)
 proc newPathFindingLayerInterface*(): PathFindingLayerInterface = PathFindingLayerInterface()
 
 

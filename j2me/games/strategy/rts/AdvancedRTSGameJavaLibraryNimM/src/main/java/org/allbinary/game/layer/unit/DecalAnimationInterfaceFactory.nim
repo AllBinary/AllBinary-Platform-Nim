@@ -46,6 +46,7 @@ proc instance*(t: typedesc[DecalAnimationInterfaceFactory]): DecalAnimationInter
         DecalAnimationInterfaceFactory_instanceValue = newDecalAnimationInterfaceFactory()
     DecalAnimationInterfaceFactory_instanceValue
 
+
 proc initDecalAnimationInterfaceFactory*(this: DecalAnimationInterfaceFactory) =
     discard
 
@@ -60,6 +61,7 @@ method getAnimationFactory*(this: DecalAnimationInterfaceFactory, basicGameResou
         var animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface = nil
         if (jSame(basicColor, BasicColorFactory.getInstance().RED)):
             animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(basicGameResources.RESOURCE)
+            discard
         else:
             animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance()
         return animationInterfaceFactoryInterface

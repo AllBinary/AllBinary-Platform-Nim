@@ -45,6 +45,7 @@ proc `instance=`*(t: typedesc[RaceGameStateFactory], value: JObject) =
     RaceGameStateFactory_instanceSet = true
     RaceGameStateFactory_instanceValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRaceGameStateFactory(this: RaceGameStateFactory) =
     this.START_GAME_STATE = GameStateFactory.getInstance().createGameState("START_GAME_STATE")

@@ -40,6 +40,7 @@ proc instance*(t: typedesc[LinePathAnimation]): LinePathAnimation =
         LinePathAnimation_instanceValue = newLinePathAnimation()
     LinePathAnimation_instanceValue
 
+
 proc initLinePathAnimation*(this: LinePathAnimation) =
     discard
 

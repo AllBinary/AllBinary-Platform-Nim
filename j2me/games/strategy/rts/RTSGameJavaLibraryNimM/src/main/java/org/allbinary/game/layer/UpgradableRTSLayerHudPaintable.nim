@@ -75,6 +75,7 @@ proc instance*(t: typedesc[UpgradableRTSLayerHudPaintable]): UpgradableRTSLayerH
         UpgradableRTSLayerHudPaintable_instanceValue = newUpgradableRTSLayerHudPaintable()
     UpgradableRTSLayerHudPaintable_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUpgradableRTSLayerHudPaintable(this: UpgradableRTSLayerHudPaintable) =
     this.PERCENT = "%"
@@ -112,12 +113,13 @@ method updateMeasurement*(this: UpgradableRTSLayerHudPaintable, graphics: Graphi
 method update*(this: UpgradableRTSLayerHudPaintable) =
         jSuperStatement(procCall SelectionHudPaintable(this).update())
         let commonButtons: CommonButtons = CommonButtons.getInstance()
-        this.costY = (this.y + commonButtons.STANDARD_BUTTON_SIZE)
-        this.costY1 = (this.y + commonButtons.STANDARD_BUTTON_SIZE -% this.charHeight)
-        this.percentCompleteX2 = this.imageX + commonButtons.STANDARD_BUTTON_SIZE -% this.charWidth
+        this.costY = (this.y +% commonButtons.STANDARD_BUTTON_SIZE)
+        this.costY1 = (this.y +% commonButtons.STANDARD_BUTTON_SIZE -% this.charHeight)
+        this.percentCompleteX2 = this.imageX +% commonButtons.STANDARD_BUTTON_SIZE -% this.charWidth
         let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
         if displayInfoSingleton.getLastWidth() > 320:
             this.rtsLayerCompositePaintableLateInit = newUpgradableWideRTSLayerPaintable(this)
+            discard
         else:
             this.rtsLayerCompositePaintableLateInit = newRTSLayerCompositePaintable(this)
 
@@ -132,8 +134,10 @@ method updateInfo*(this: UpgradableRTSLayerHudPaintable) =
         this.percentComplete = rtsLayer.getPercentComplete()
         if this.percentComplete < 10:
             this.percentCompleteX = 32
+            discard
         elif this.percentComplete < 100:
             this.percentCompleteX = 24
+            discard
         else:
             this.percentCompleteX = 16
         this.percentCompleteArray = this.getPrimitiveLongUtil().getCharArray(this.percentComplete)

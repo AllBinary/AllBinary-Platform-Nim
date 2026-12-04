@@ -77,6 +77,7 @@ type
         waypointBehaviorBase*: TickableInterface
 
 converter jAsDestroyedEventListenerInterface*(value: AdvancedRTSGameLayer): DestroyedEventListenerInterface = cast[DestroyedEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: AdvancedRTSGameLayer): EventListenerInterface = cast[EventListenerInterface](value)
 proc newAdvancedRTSGameLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): AdvancedRTSGameLayer
 proc initAdvancedRTSGameLayer*(this: AdvancedRTSGameLayer, remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase)
 proc createSimulated*(t: typedesc[AdvancedRTSGameLayer]): AdvancedRTSGameLayer {.discardable.}
@@ -188,6 +189,7 @@ method initVisibility*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSP
         var advancedRTSPlayerLayerInterface: AdvancedRTSPlayerLayerInterface = AdvancedRTSPlayerLayerInterface(JObject(rtsPlayerLayerInterface))
         if advancedRTSPlayerLayerInterface.isLocalPlayer() or advancedRTSPlayerLayerInterface.getGameType() == GameTypeFactory.getInstance().BOT:
             this.setVisible(true)
+            discard
         else:
             this.setVisible(false)
 
@@ -241,7 +243,7 @@ method buildingChase*(this: AdvancedRTSGameLayer, allbinaryLayer: AllBinaryLayer
         let geographicMapCellPosition: GeographicMapCellPosition = this.getCurrentGeographicMapCellPosition()
         let buildingDirection: Direction = GeographicMapDirectionUtil.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition, cellPosition)
         let angleInfo: AngleInfo = this.getRotationAnimationInterface().getAngleInfoP()
-        let angle: int32 = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() +% 90)
+        let angle: int32 = FrameUtil.getInstance().adjustAngleToFrameAngle(int32(angleInfo.getAngle()) +% 90)
         let gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()
         if (jSame(buildingDirection, DirectionFactory.getInstance().UP)):
             this.rtsLayer2LogHelper.buildingAbove(this)
@@ -308,6 +310,7 @@ method setSelected*(this: AdvancedRTSGameLayer, selected: bool) =
                 this.waypointLogHelperP = WaypointSelectedLogHelper.getInstance()
                 this.waypoint2LogHelperP = Waypoint2SelectedLogHelper.getInstance()
                 this.waypointRunnableLogHelperP = WaypointRunnableSelectedLogHelper.getInstance()
+                discard
             else:
                 this.waypointLogHelperP = WaypointLogHelper.getInstance()
                 this.waypoint2LogHelperP = Waypoint2LogHelper.getInstance()

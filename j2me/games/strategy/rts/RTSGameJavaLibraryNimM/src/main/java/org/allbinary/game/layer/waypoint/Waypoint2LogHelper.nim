@@ -62,6 +62,7 @@ proc instance*(t: typedesc[Waypoint2LogHelper]): Waypoint2LogHelper =
         Waypoint2LogHelper_instanceValue = newWaypoint2LogHelper()
     Waypoint2LogHelper_instanceValue
 
+
 proc initWaypoint2LogHelper*(this: Waypoint2LogHelper) =
     discard
 

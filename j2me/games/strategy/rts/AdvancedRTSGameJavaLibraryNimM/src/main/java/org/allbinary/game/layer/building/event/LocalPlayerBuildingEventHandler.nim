@@ -47,8 +47,10 @@ proc `eventHandler=`*(t: typedesc[LocalPlayerBuildingEventHandler], value: Local
     LocalPlayerBuildingEventHandler_eventHandlerSet = true
     LocalPlayerBuildingEventHandler_eventHandlerValue = value
 
+
 proc initLocalPlayerBuildingEventHandler*(this: LocalPlayerBuildingEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newLocalPlayerBuildingEventHandler*(): LocalPlayerBuildingEventHandler =

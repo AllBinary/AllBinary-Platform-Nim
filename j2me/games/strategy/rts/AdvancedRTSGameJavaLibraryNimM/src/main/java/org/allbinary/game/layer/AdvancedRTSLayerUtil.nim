@@ -43,6 +43,7 @@ proc instance*(t: typedesc[AdvancedRTSLayerUtil]): AdvancedRTSLayerUtil =
         AdvancedRTSLayerUtil_instanceValue = newAdvancedRTSLayerUtil()
     AdvancedRTSLayerUtil_instanceValue
 
+
 proc initAdvancedRTSLayerUtil*(this: AdvancedRTSLayerUtil) =
     discard
 

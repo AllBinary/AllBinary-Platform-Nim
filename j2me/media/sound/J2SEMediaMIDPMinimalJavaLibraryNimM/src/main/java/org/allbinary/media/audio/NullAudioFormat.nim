@@ -17,6 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
+import javax/sound/sampled/AudioFormat as AudioFormatModule
+export AudioFormatModule
 
 type
     NullAudioFormat* = ref object of JObject
@@ -24,13 +26,14 @@ type
 proc newNullAudioFormat*(): NullAudioFormat
 
 
-var NullAudioFormat_NULL_AUDIO_FORMATValue: AudioFormat
-var NullAudioFormat_NULL_AUDIO_FORMATSet = false
+var NullAudioFormat_NULL_AUDIO_FORMATStaticValue: AudioFormat
+var NullAudioFormat_NULL_AUDIO_FORMATStaticSet = false
 proc NULL_AUDIO_FORMATStatic*(t: typedesc[NullAudioFormat]): AudioFormat =
-    if not NullAudioFormat_NULL_AUDIO_FORMATSet:
-        NullAudioFormat_NULL_AUDIO_FORMATSet = true
-        NullAudioFormat_NULL_AUDIO_FORMATValue = newAudioFormat(AudioFormat.Encoding.PCM_UNSIGNED, 0.0'f32, 0, 0, 0, 0.0'f32, false)
-    NullAudioFormat_NULL_AUDIO_FORMATValue
+    if not NullAudioFormat_NULL_AUDIO_FORMATStaticSet:
+        NullAudioFormat_NULL_AUDIO_FORMATStaticSet = true
+        NullAudioFormat_NULL_AUDIO_FORMATStaticValue = newAudioFormat(AudioFormatEncoding.PCM_UNSIGNED, 0.0'f32, 0, 0, 0, 0.0'f32, false)
+    NullAudioFormat_NULL_AUDIO_FORMATStaticValue
+
 
 proc initNullAudioFormat*(this: NullAudioFormat) =
     discard

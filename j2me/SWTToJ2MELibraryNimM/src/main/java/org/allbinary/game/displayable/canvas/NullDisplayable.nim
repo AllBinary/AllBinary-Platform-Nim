@@ -31,6 +31,7 @@ proc SINGLETON*(t: typedesc[NullDisplayable]): NullDisplayable =
         NullDisplayable_SINGLETONValue = newNullDisplayable()
     NullDisplayable_SINGLETONValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsNullDisplayable(this: NullDisplayable) =
     this.baseGameStatistics = GameStatisticsFactory.getInstance()

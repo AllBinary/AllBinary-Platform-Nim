@@ -42,6 +42,7 @@ proc instanceC*(t: typedesc[LinePathRelativeAnimation]): LinePathRelativeAnimati
         LinePathRelativeAnimation_instanceCValue = newLinePathRelativeAnimation()
     LinePathRelativeAnimation_instanceCValue
 
+
 proc initLinePathRelativeAnimation*(this: LinePathRelativeAnimation) =
     initLinePathAnimation(this)
 

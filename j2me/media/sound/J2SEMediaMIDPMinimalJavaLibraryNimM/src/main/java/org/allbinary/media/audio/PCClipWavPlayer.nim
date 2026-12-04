@@ -23,9 +23,27 @@ import java/io/InputStream as InputStreamModule
 export InputStreamModule
 import javax/microedition/media/Control as ControlModule
 export ControlModule
+import javax/sound/sampled/AudioInputStream as AudioInputStreamModule
+export AudioInputStreamModule
+import javax/sound/sampled/AudioSystem as AudioSystemModule
+export AudioSystemModule
+import javax/sound/sampled/Clip as ClipModule
+export ClipModule
+import javax/sound/sampled/FloatControl as FloatControlModule
+export FloatControlModule
+import javax/sound/sampled/LineEvent as LineEventModule
+export LineEventModule
+import javax/sound/sampled/LineListener as LineListenerModule
+export LineListenerModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
-import org/microemu/midp/media/BasicPlayer as BasicPlayerModule
+import org/allbinary/media/audio/PCClipWavPlayer_Anon_close_1 as PCClipWavPlayer_Anon_close_1Module
+export PCClipWavPlayer_Anon_close_1Module
+import org/allbinary/media/audio/PCClipWavPlayer_Anon_start_1 as PCClipWavPlayer_Anon_start_1Module
+export PCClipWavPlayer_Anon_start_1Module
+import org/allbinary/media/audio/PCClipWavPlayer_Anon_stop_1 as PCClipWavPlayer_Anon_stop_1Module
+export PCClipWavPlayer_Anon_stop_1Module
+import org/allbinary/media/audio/BasicPlayer as BasicPlayerModule
 export BasicPlayerModule
 
 type
@@ -71,7 +89,7 @@ import org/allbinary/media/audio/NullAudioFormat as NullAudioFormatModule
 export NullAudioFormatModule
 import org/allbinary/media/audio/NullClip as NullClipModule
 export NullClipModule
-import org/microemu/midp/media/NullControl as NullControlModule
+import org/allbinary/media/audio/NullControl as NullControlModule
 export NullControlModule
 
 
@@ -104,14 +122,7 @@ proc newPCClipWavPlayer*(inputStream: InputStream): PCClipWavPlayer =
     initPCClipWavPlayer(result, inputStream)
 
 method close*(this: PCClipWavPlayer) =
-        MusicThreadPool.getInstance().runTask(newARunnable() #[ Java anonymous class body: implement it as a named subclass
-            
-method run*(this: PCClipWavPlayer) =
-                try:
-                    this.close2()
-                except CatchableError as jcaught:
-                    let e = jToException(jcaught)
-                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e) ]#)
+        MusicThreadPool.getInstance().runTask(newPCClipWavPlayer_Anon_close_1(this))
 
 method close2*(this: PCClipWavPlayer) {.base.} =
         this.clip.drain()
@@ -122,14 +133,7 @@ method getContentType*(this: PCClipWavPlayer): string {.discardable.} =
         return StringUtil.getInstance().EMPTY_STRING
 
 method start*(this: PCClipWavPlayer) =
-        MusicThreadPool.getInstance().runTask(newARunnable() #[ Java anonymous class body: implement it as a named subclass
-            
-method run*(this: PCClipWavPlayer) =
-                try:
-                    this.start2()
-                except CatchableError as jcaught:
-                    let e = jToException(jcaught)
-                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e) ]#)
+        MusicThreadPool.getInstance().runTask(newPCClipWavPlayer_Anon_start_1(this))
 
 method start2*(this: PCClipWavPlayer) {.base.} =
         this.clip.setFramePosition(0)
@@ -144,14 +148,7 @@ method create*(this: PCClipWavPlayer, audioInputStream: AudioInputStream): Clip 
         return clip
 
 method stop*(this: PCClipWavPlayer) =
-        MusicThreadPool.getInstance().runTask(newARunnable() #[ Java anonymous class body: implement it as a named subclass
-            
-method run*(this: PCClipWavPlayer) =
-                try:
-                    this.stop2()
-                except CatchableError as jcaught:
-                    let e = jToException(jcaught)
-                    PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e) ]#)
+        MusicThreadPool.getInstance().runTask(newPCClipWavPlayer_Anon_stop_1(this))
 
 method stop2*(this: PCClipWavPlayer) {.base.} =
         this.clip.stop()
@@ -167,20 +164,20 @@ method setVolume*(this: PCClipWavPlayer, leftVolume: int32, rightVolume: int32) 
         this.setVolumeF((float32(leftVolume)) / 100.0'f32)
 
 method getVolume*(this: PCClipWavPlayer): float32 {.base, discardable.} =
-        let masterGainFloatControl: FloatControl = FloatControl(JObject(this.clip.getControl(FloatControl.Type.MASTER_GAIN)))
+        let masterGainFloatControl: FloatControl = FloatControl(JObject(this.clip.getControl(FloatControlType.MASTER_GAIN)))
         return float32(jpow(10.0'f32, masterGainFloatControl.getValue() / 20.0'f32))
 
 method setVolumeF*(this: PCClipWavPlayer, volume: float32) {.base.} =
         if volume < 0.0'f32 or volume > 1.0'f32:
             raise newJException("IllegalArgumentException", jstr("Volume: ") & jstr(volume))
-        let masterGainFloatControl: FloatControl = FloatControl(JObject(this.clip.getControl(FloatControl.Type.MASTER_GAIN)))
+        let masterGainFloatControl: FloatControl = FloatControl(JObject(this.clip.getControl(FloatControlType.MASTER_GAIN)))
         masterGainFloatControl.setValue(20.0'f32 * float32(jlog10(volume)))
 
 method getDuration*(this: PCClipWavPlayer): int64 {.discardable.} =
         return this.clip.getMicrosecondLength() div 1000'i64
 
 method update*(this: PCClipWavPlayer, event: LineEvent) =
-        if event.getType().equals(LineEvent.Type.STOP):
+        if event.getType().equals(LineEventType.STOP):
             let size: int32 = this.listenersList.size()
             block:
                 var index: int32 = 0

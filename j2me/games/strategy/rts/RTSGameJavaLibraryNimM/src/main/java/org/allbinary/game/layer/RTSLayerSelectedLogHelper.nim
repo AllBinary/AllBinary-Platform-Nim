@@ -79,6 +79,7 @@ proc instanceC*(t: typedesc[RTSLayerSelectedLogHelper]): RTSLayerSelectedLogHelp
         RTSLayerSelectedLogHelper_instanceCValue = newRTSLayerSelectedLogHelper()
     RTSLayerSelectedLogHelper_instanceCValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRTSLayerSelectedLogHelper(this: RTSLayerSelectedLogHelper) =
     this.logUtil = LogUtil.getInstance()
@@ -136,7 +137,7 @@ method turnTo*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer: 
         stringBuffer.append(" movementAngle: ")
         stringBuffer.append(movementAngle.name)
         stringBuffer.append(this.commonSeps.FORWARD_SLASH)
-        stringBuffer.appendshort(jToInt16(movementAngle.getValue()))
+        stringBuffer.appendshort(movementAngle.getValue())
         if (not jIsNil(angleInfo)):
             let angleIncrement: int16 = angleInfo.getAngleIncrementInfo().getAngleIncrement()
             stringBuffer.append(" angleIncrement: ")
@@ -176,7 +177,7 @@ method rotateRight*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLa
         this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - rotating right").toString(), this, this.TRACKTO_TURNTO)
 
 method handle*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface, movementAngle: NamedAngle) =
-        this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(this.commonSeps.FORWARD_SLASH).appendshort(jToInt16(movementAngle.getValue())).toString(), this, this.TRACKTO_TURNTO)
+        this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - movementAngle: ").append(movementAngle.name).append(this.commonSeps.FORWARD_SLASH).appendshort(movementAngle.getValue()).toString(), this, this.TRACKTO_TURNTO)
 
 method noRotation*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLayer: PathFindingLayerInterface) =
         this.logUtil.putF(newStringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(" steering - Do not rotate").toString(), this, this.TRACKTO_TURNTO)

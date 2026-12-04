@@ -70,6 +70,7 @@ proc instance*(t: typedesc[TsUtil]): TsUtil =
         TsUtil_instanceValue = newTsUtil()
     TsUtil_instanceValue
 
+
 proc initTsUtil*(this: TsUtil) =
     discard
 

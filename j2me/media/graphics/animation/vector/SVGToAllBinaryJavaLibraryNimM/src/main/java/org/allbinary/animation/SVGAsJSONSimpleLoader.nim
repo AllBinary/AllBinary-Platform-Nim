@@ -94,6 +94,7 @@ proc instance*(t: typedesc[SVGAsJSONSimpleLoader]): SVGAsJSONSimpleLoader =
         SVGAsJSONSimpleLoader_instanceValue = newSVGAsJSONSimpleLoader()
     SVGAsJSONSimpleLoader_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSVGAsJSONSimpleLoader(this: SVGAsJSONSimpleLoader) =
     this.graphicsStrings = GraphicsStrings.getInstance()
@@ -113,7 +114,7 @@ proc initFieldsSVGAsJSONSimpleLoader(this: SVGAsJSONSimpleLoader) =
     this.ERROR_INVALID_NUMBER_PREFIX = "Invalid number for key: "
     this.ERROR_EXPECTED_OBJECT_PREFIX = "Expected object for: "
     this.EMPTY_POINTS = PrimitiveIntUtil.getTwoDimensionalArrayInstance()
-    this.SHAPE_SEPARATOR = newJArrayFrom[int32]([1000, 1000])
+    this.SHAPE_SEPARATOR = newJArrayFromInts[int32]([1000, 1000])
     this.CIRCLE_SEGMENTS = 16
     discard
 
@@ -145,8 +146,10 @@ method load*(this: SVGAsJSONSimpleLoader, svgAsJson: string): JArray[JArray[int3
                     let value: JObject = svg.opt(key)
                     if this.shapeTypeFactory.KEY_LINE.equals(key):
                         this.addShapes(pointVector, value, this.shapeTypeFactory.LINE)
+                        discard
                     elif this.shapeTypeFactory.equals(key):
                         this.addShapes(pointVector, value, this.shapeTypeFactory.CIRCLE)
+                        discard
                     elif this.shapeTypeFactory.KEY_RECT.equals(key) or this.shapeTypeFactory.KEY_RECTANGLE.equals(key):
                         this.addShapes(pointVector, value, this.shapeTypeFactory.RECTANGLE)
             return this.toPoints(pointVector)
@@ -174,8 +177,10 @@ method addShape*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, value
         let shape: JSONObject = this.asObject(value, shapeType.getName())
         if (jSame(shapeType, this.shapeTypeFactory.LINE)):
             this.addLine(pointVector, shape)
+            discard
         elif (jSame(shapeType, this.shapeTypeFactory.CIRCLE)):
             this.addCircle(pointVector, shape)
+            discard
         else:
             this.addRectangle(pointVector, shape)
 
@@ -193,8 +198,8 @@ method addCircle*(this: SVGAsJSONSimpleLoader, pointVector: BasicArrayList, circ
             while index <= this.CIRCLE_SEGMENTS:
                 defer: index = index +% 1
                 let angle: float64 = (Math.PI * 2.0 *% index) div this.CIRCLE_SEGMENTS
-                let x: int32 = int32(jround(float64(cx) + (jcos(angle) * float64(radius))))
-                let y: int32 = int32(jround(float64(cy) + (jsin(angle) * float64(radius))))
+                let x: int32 = int32(jround(float64(float64(cx)) + (jcos(angle) * float64(float64(radius)))))
+                let y: int32 = int32(jround(float64(float64(cy)) + (jsin(angle) * float64(float64(radius)))))
                 this.addPoint(pointVector, x, y)
         this.addSeparator(pointVector)
 

@@ -44,6 +44,7 @@ proc NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE*(t: typedesc[GeographicMapCellPositi
         GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue = newGeographicMapCellPositionAreaBase()
     GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue
 
+
 proc initGeographicMapCellPositionAreaBase*(this: GeographicMapCellPositionAreaBase) =
     discard
 

@@ -57,6 +57,8 @@ type
 
 converter jAsGameInputProcessorInterface*(value: PreGameSelectionGameInputProcessor): GameInputProcessorInterface = cast[GameInputProcessorInterface](value)
 converter jAsPlayerGameInputCompositeInterface*(value: PreGameSelectionGameInputProcessor): PlayerGameInputCompositeInterface = cast[PlayerGameInputCompositeInterface](value)
+converter jAsGameInputInterface*(value: PreGameSelectionGameInputProcessor): GameInputInterface = cast[GameInputInterface](value)
+converter jAsNamedInterface*(value: PreGameSelectionGameInputProcessor): NamedInterface = cast[NamedInterface](value)
 proc newPreGameSelectionGameInputProcessor*(gameCanvas: AllBinaryGameCanvas, preGameSelectorPaintable: PreGameSelectorPaintable, nextGameState: GameState, lockedIndex: int32): PreGameSelectionGameInputProcessor
 proc initPreGameSelectionGameInputProcessor*(this: PreGameSelectionGameInputProcessor, gameCanvas: AllBinaryGameCanvas, preGameSelectorPaintable: PreGameSelectorPaintable, nextGameState: GameState, lockedIndex: int32)
 method process*(this: PreGameSelectionGameInputProcessor)

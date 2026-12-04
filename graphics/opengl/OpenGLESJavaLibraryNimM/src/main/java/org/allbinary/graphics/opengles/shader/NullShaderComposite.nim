@@ -19,6 +19,8 @@
 import allbinary_java
 import org/allbinary/graphics/opengles/OpenGLProcessor as OpenGLProcessorModule
 export OpenGLProcessorModule
+import org/allbinary/graphics/opengles/shader/NullShaderComposite_Anon_instance_1 as NullShaderComposite_Anon_instance_1Module
+export NullShaderComposite_Anon_instance_1Module
 import org/allbinary/graphics/opengles/shader/ShaderComposite as ShaderCompositeModule
 export ShaderCompositeModule
 import org/allbinary/graphics/opengles/shader/Shader as ShaderModule
@@ -49,11 +51,9 @@ var NullShaderComposite_instanceSet = false
 proc instance*(t: typedesc[NullShaderComposite]): NullShaderComposite =
     if not NullShaderComposite_instanceSet:
         NullShaderComposite_instanceSet = true
-        NullShaderComposite_instanceValue = newNullShaderComposite(OpenGLCapabilities.getInstance().VERSION_2_0, newJArrayFromRefs[Shader](newShader(), newShader()), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance()) #[ Java anonymous class body: implement it as a named subclass
-        
-method init*(this: NullShaderComposite, gl: GL10) =
-            discard ]#
+        NullShaderComposite_instanceValue = newNullShaderComposite_Anon_instance_1(OpenGLCapabilities.getInstance().VERSION_2_0, newJArrayFromRefs[Shader](newShader(), newShader()), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())
     NullShaderComposite_instanceValue
+
 
 proc getInstance*(t: typedesc[NullShaderComposite]): ShaderComposite {.discardable.} =
         return NullShaderComposite.instance

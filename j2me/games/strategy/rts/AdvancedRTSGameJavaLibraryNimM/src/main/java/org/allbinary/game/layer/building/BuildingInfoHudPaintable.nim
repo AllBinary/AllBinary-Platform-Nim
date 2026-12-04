@@ -77,6 +77,7 @@ proc instance*(t: typedesc[BuildingInfoHudPaintable]): BuildingInfoHudPaintable 
         BuildingInfoHudPaintable_instanceValue = newBuildingInfoHudPaintable()
     BuildingInfoHudPaintable_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBuildingInfoHudPaintable(this: BuildingInfoHudPaintable) =
     this.logUtil = LogUtil.getInstance()
@@ -125,7 +126,7 @@ proc newBuildingInfoHudPaintable*(): BuildingInfoHudPaintable =
 method updateMeasurement*(this: BuildingInfoHudPaintable, graphics: Graphics) =
         let font: Font = graphics.getFont()
         let totalLength: int32 = jLength(this.HEALTH) +% MathUtil.getInstance().getTotalDigits(this.currentHealth)
-        this.maxHealthHud.setX(this.textX + MyFontProcessor.defaultStringWidth(font, totalLength))
+        this.maxHealthHud.setX(this.textX +% MyFontProcessor.defaultStringWidth(font, totalLength))
         this.myFontProcessor = MyFontProcessor.getInstance()
 
 method setBasicColorP*(this: BuildingInfoHudPaintable, basicColor: BasicColor) =

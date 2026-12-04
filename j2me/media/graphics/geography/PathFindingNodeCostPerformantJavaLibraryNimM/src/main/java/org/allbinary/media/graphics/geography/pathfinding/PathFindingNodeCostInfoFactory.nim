@@ -1,51 +1,62 @@
-#
-# AllBinary Open License Version 1
-# Copyright (c) 2006 AllBinary
-# 
-# By agreeing to this license you and any business entity you represent are
-# legally bound to the AllBinary Open License Version 1 legal agreement.
-# 
-# You may obtain the AllBinary Open License Version 1 legal agreement from
-# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-# 
-# Created By: Travis Berthelot
-#  
+#[
+ 
+  AllBinary Open License Version 1
+  Copyright (c) 2006 AllBinary
+  
+  By agreeing to this license you and any business entity you represent are
+  legally bound to the AllBinary Open License Version 1 legal agreement.
+  
+  You may obtain the AllBinary Open License Version 1 legal agreement from
+  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+  
+  Created By: Travis Berthelot
+   
+]#
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
-from __future__ import annotations
+{.warning[UnusedImport]: off.}
+import allbinary_java
+import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
+export BasicGeographicMapModule
+import org/allbinary/media/graphics/geography/map/GeographicMapCellPosition as GeographicMapCellPositionModule
+export GeographicMapCellPositionModule
+import org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase as PathFindingNodeCostInfoFactoryBaseModule
+export PathFindingNodeCostInfoFactoryBaseModule
 
-from org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase import PathFindingNodeCostInfoFactoryBase
+type
+    PathFindingNodeCostInfoFactory* = ref object of PathFindingNodeCostInfoFactoryBase
+
+proc newPathFindingNodeCostInfoFactory*(max: int32): PathFindingNodeCostInfoFactory
+proc initPathFindingNodeCostInfoFactory*(this: PathFindingNodeCostInfoFactory, max: int32)
+method create*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64)
+method getTotalCost*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.}
+
+import org/allbinary/media/graphics/geography/map/GeographicMapCellType as GeographicMapCellTypeModule
+export GeographicMapCellTypeModule
+import org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType as RaceTrackGeographicMapCellTypeModule
+export RaceTrackGeographicMapCellTypeModule
 
 
-class PathFindingNodeCostInfoFactory(PathFindingNodeCostInfoFactoryBase):
-    
+proc initPathFindingNodeCostInfoFactory*(this: PathFindingNodeCostInfoFactory, max: int32) =
+        initPathFindingNodeCostInfoFactoryBase(this)
+        discard
+        discard
 
-    def __init__(self, max: int) -> None:
-        super().__init__()
-    
+proc newPathFindingNodeCostInfoFactory*(max: int32): PathFindingNodeCostInfoFactory =
+    result = PathFindingNodeCostInfoFactory()
+    initPathFindingNodeCostInfoFactory(result, max)
 
-    # throws Exception
-    def create(self, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int, costToEnd: int) -> None:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        pass
-    
+method create*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64) =
+        discard
 
-    # throws Exception
-    def getTotalCost(self, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition) -> int:
-        from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-        from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-        from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
-        geographicMapCellType: GeographicMapCellType = geographicMapInterface.getCellTypeAt(comingFromGeographicMapCellPosition)
-        geographicMapCellType2: GeographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
-        raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = geographicMapCellType
-        raceTrackGeographicMapCellType2: RaceTrackGeographicMapCellType = geographicMapCellType2
-        return int(raceTrackGeographicMapCellType.getTravelCost()) + raceTrackGeographicMapCellType2.getTravelCost()
-# from org.allbinary.media.graphics.geography.map.BasicGeographicMap import BasicGeographicMap
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellPosition import GeographicMapCellPosition
-# from org.allbinary.media.graphics.geography.map.GeographicMapCellType import GeographicMapCellType
-# from org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType import RaceTrackGeographicMapCellType
+method getTotalCost*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, comingFromGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition): int64 {.discardable.} =
+        let geographicMapCellType: GeographicMapCellType = geographicMapInterface.getCellTypeAt(comingFromGeographicMapCellPosition)
+        let geographicMapCellType2: GeographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition)
+        let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType = RaceTrackGeographicMapCellType(JObject(geographicMapCellType))
+        let raceTrackGeographicMapCellType2: RaceTrackGeographicMapCellType = RaceTrackGeographicMapCellType(JObject(geographicMapCellType2))
+        return int64(raceTrackGeographicMapCellType.getTravelCost()) +% int64(raceTrackGeographicMapCellType2.getTravelCost())
 
+when declared(newPathFindingNodeCostInfoFactoryHook1):
+    newPathFindingNodeCostInfoFactoryHook1 = proc (max: int32): PathFindingNodeCostInfoFactoryBase = newPathFindingNodeCostInfoFactory(max)
 

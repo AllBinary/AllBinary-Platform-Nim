@@ -26,6 +26,7 @@ proc instance*(t: typedesc[PolygonRasterizer]): PolygonRasterizer =
         PolygonRasterizer_instanceValue = newPolygonRasterizer()
     PolygonRasterizer_instanceValue
 
+
 proc initPolygonRasterizer*(this: PolygonRasterizer) =
     discard
 

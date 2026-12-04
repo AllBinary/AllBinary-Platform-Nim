@@ -36,6 +36,7 @@ proc instance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil =
         OpenGLLogUtil_instanceValue = newOpenGLLogUtil()
     OpenGLLogUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLLogUtil(this: OpenGLLogUtil) =
     this.MAX_TEXTURE = " Max Texture Size: "
@@ -66,6 +67,7 @@ method logError*(this: OpenGLLogUtil, gl: GL10) {.base.} =
                 stringBuffer.appendint(maxTextureSize[0])
             if error == 1280:
                 PreLogUtil.put(stringBuffer.toString(), this, OpenGLStrings.getInstance().SET)
+                discard
             else:
                 ForcedLogUtil.log(stringBuffer.toString(), this)
 

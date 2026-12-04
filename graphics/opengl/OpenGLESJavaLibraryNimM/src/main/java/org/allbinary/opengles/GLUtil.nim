@@ -48,6 +48,7 @@ proc instance*(t: typedesc[GLUtil]): GLUtil =
         GLUtil_instanceValue = newGLUtil()
     GLUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGLUtil(this: GLUtil) =
     this.BYTES_PER_FLOAT = 4

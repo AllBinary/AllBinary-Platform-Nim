@@ -43,6 +43,7 @@ proc instance*(t: typedesc[SelectAdvancedRTSLayerVisitorFactory]): SelectAdvance
         SelectAdvancedRTSLayerVisitorFactory_instanceValue = newSelectAdvancedRTSLayerVisitorFactory()
     SelectAdvancedRTSLayerVisitorFactory_instanceValue
 
+
 proc getInstance*(t: typedesc[SelectAdvancedRTSLayerVisitorFactory]): SelectAdvancedRTSLayerVisitorFactory {.discardable.} =
         return SelectAdvancedRTSLayerVisitorFactory.instance
 

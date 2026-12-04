@@ -33,6 +33,8 @@ import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitm
 export PlatformBitmapBaseFactoryModule
 import org/allbinary/platform/opengles/PlatformTextureBaseFactory as PlatformTextureBaseFactoryModule
 export PlatformTextureBaseFactoryModule
+import org/allbinary/image/opengles/OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 as OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1Module
+export OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1Module
 import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
 export OpenGLESImageModule
 import org/allbinary/image/opengles/OpenGLESImageDraw as OpenGLESImageDrawModule
@@ -66,98 +68,7 @@ export OpenGLESImageProcessorModule
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESGL10Image(this: OpenGLESGL10Image) =
     this.textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 *% 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
-    this.realOpenGLESImageDraw = newOpenGLESImageDraw() #[ Java anonymous class body: implement it as a named subclass
-        this.glUtil = GLUtil.getInstance()
-        this.displayInfoSingleton = DisplayInfoSingleton.getInstance()
-        this.textureVertexFloatBuffer = this.textureVertexFloatBuffer
-        this.regionTextureRectangleFloatArray = newJArray[float32](8, default(float32))
-        this.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 *% 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        this.regionRectangleFloatArray = newJArrayFrom[float32]([0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32, 0.0'f32])
-        this.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 *% 3).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        this.openGLESImageProperties = this.openGLESImageProperties
-        
-method drawRegion*(this: OpenGLESGL10Image, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) =
-            let imageWidth: int32 = this.getWidth()
-            let imageHeight: int32 = this.getHeight()
-            this.regionRectangleFloatArray[7] = float32(viewHeight)
-            this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] -% height
-            this.regionRectangleFloatArray[3] = width
-            this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1]
-            this.regionRectangleFloatArray[9] = this.regionRectangleFloatArray[3]
-            this.regionRectangleFloatArray[10] = this.regionRectangleFloatArray[7]
-            this.regionTextureRectangleFloatArray[0] = x_src div imageWidth
-            this.regionTextureRectangleFloatArray[1] = (y_src +% height) div imageHeight
-            this.regionTextureRectangleFloatArray[2] = (x_src +% width) div imageWidth
-            this.regionTextureRectangleFloatArray[3] = this.regionTextureRectangleFloatArray[1]
-            this.regionTextureRectangleFloatArray[4] = this.regionTextureRectangleFloatArray[0]
-            this.regionTextureRectangleFloatArray[5] = y_src div imageHeight
-            this.regionTextureRectangleFloatArray[6] = this.regionTextureRectangleFloatArray[2]
-            this.regionTextureRectangleFloatArray[7] = this.regionTextureRectangleFloatArray[5]
-            let u_center: float32 = (this.regionTextureRectangleFloatArray[0] + this.regionTextureRectangleFloatArray[2]) / 2.0'f32
-            let v_center: float32 = (this.regionTextureRectangleFloatArray[5] + this.regionTextureRectangleFloatArray[1]) / 2.0'f32
-            this.glUtil.rotateUVs(this.regionTextureRectangleFloatArray, float32(-this.openGLESImageProperties.angle), u_center, v_center)
-            gl.glPushMatrix()
-            let imageProcessor: OpenGLESImageProcessor = this.imageProcessor
-            this.openGLESImageTranslate.translate(gl, this, float32(x), float32(-y))
-            imageProcessor.scale(gl, this.openGLESImageProperties.scaleX, this.openGLESImageProperties.scaleY)
-            imageProcessor.colorMask(gl, this.openGLESImageProperties.redf, this.openGLESImageProperties.greenf, this.openGLESImageProperties.bluef, this.openGLESImageProperties.alphaf)
-            this.openGLESImageTranslate.translate2(gl, this)
-            this.regionRectangleVertexFloatBuffer.put(this.regionRectangleFloatArray)
-            this.glUtil.position(this.regionRectangleVertexFloatBuffer, 0)
-            gl.glVertexPointer(3, GL10.GL_FLOAT, 0, this.regionRectangleVertexFloatBuffer)
-            gl.glEnableClientState(GL10.GL_VERTEX_ARRAY)
-            gl.glEnable(GL10.GL_TEXTURE_2D)
-            gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.textureID)
-            gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
-            this.regionTextureVertexFloatBuffer.put(this.regionTextureRectangleFloatArray)
-            this.glUtil.position(this.regionTextureVertexFloatBuffer, 0)
-            gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, this.regionTextureVertexFloatBuffer)
-            gl.glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4)
-            gl.glDisableClientState(GL10.GL_VERTEX_ARRAY)
-            gl.glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
-            gl.glDisable(GL10.GL_TEXTURE_2D)
-            gl.glPopMatrix()
-        
-method draw*(this: OpenGLESGL10Image, gl: GL10, x: int32, y: int32, z: int32) =
-            let width: int32 = this.getWidth()
-            let height: int32 = this.getHeight()
-            this.regionRectangleFloatArray[7] = float32(this.displayInfoSingleton.getLastHeight())
-            this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] -% height
-            this.regionRectangleFloatArray[3] = float32(width)
-            this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1]
-            this.regionRectangleFloatArray[9] = this.regionRectangleFloatArray[3]
-            this.regionRectangleFloatArray[10] = this.regionRectangleFloatArray[7]
-            this.regionTextureRectangleFloatArray[0] = 0.0'f32
-            this.regionTextureRectangleFloatArray[1] = 1.0'f32
-            this.regionTextureRectangleFloatArray[2] = 1.0'f32
-            this.regionTextureRectangleFloatArray[3] = 1.0'f32
-            this.regionTextureRectangleFloatArray[4] = 0.0'f32
-            this.regionTextureRectangleFloatArray[5] = 0.0'f32
-            this.regionTextureRectangleFloatArray[6] = 1.0'f32
-            this.regionTextureRectangleFloatArray[7] = 0.0'f32
-            gl.glPushMatrix()
-            this.openGLESImageTranslate.translate(gl, this, float32(x), float32(-y))
-            let imageProcessor: OpenGLESImageProcessor = this.imageProcessor
-            imageProcessor.scale(gl, this.openGLESImageProperties.scaleX, this.openGLESImageProperties.scaleY)
-            imageProcessor.colorMask(gl, this.openGLESImageProperties.redf, this.openGLESImageProperties.greenf, this.openGLESImageProperties.bluef, this.openGLESImageProperties.alphaf)
-            this.openGLESImageTranslate.translate2(gl, this)
-            this.regionRectangleVertexFloatBuffer.put(this.regionRectangleFloatArray)
-            this.glUtil.position(this.regionRectangleVertexFloatBuffer, 0)
-            gl.glVertexPointer(3, GL10.GL_FLOAT, 0, this.regionRectangleVertexFloatBuffer)
-            gl.glEnableClientState(GL10.GL_VERTEX_ARRAY)
-            gl.glEnable(GL10.GL_TEXTURE_2D)
-            gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.textureID)
-            gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
-            this.glUtil.rotateUVs(this.regionTextureRectangleFloatArray, float32(-this.openGLESImageProperties.angle), 0.5'f32, 0.5'f32)
-            this.glUtil.position(this.textureVertexFloatBuffer, 0)
-            this.textureVertexFloatBuffer.put(this.regionTextureRectangleFloatArray)
-            this.glUtil.position(this.textureVertexFloatBuffer, 0)
-            gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, this.textureVertexFloatBuffer)
-            gl.glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4)
-            gl.glDisableClientState(GL10.GL_VERTEX_ARRAY)
-            gl.glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY)
-            gl.glDisable(GL10.GL_TEXTURE_2D)
-            gl.glPopMatrix() ]#
+    this.realOpenGLESImageDraw = newOpenGLESGL10Image_Anon_realOpenGLESImageDraw_1(this)
     this.openGLESImageDraw = OpenGLESImageDraw.getInstance()
     discard
 

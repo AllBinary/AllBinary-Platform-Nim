@@ -45,6 +45,7 @@ proc instance*(t: typedesc[AdvancedRTSGameLayerPositionFinder]): AdvancedRTSGame
         AdvancedRTSGameLayerPositionFinder_instanceValue = newAdvancedRTSGameLayerPositionFinder()
     AdvancedRTSGameLayerPositionFinder_instanceValue
 
+
 proc getInstance*(t: typedesc[AdvancedRTSGameLayerPositionFinder]): AdvancedRTSGameLayerPositionFinder {.discardable.} =
         return AdvancedRTSGameLayerPositionFinder.instance
 

@@ -75,7 +75,7 @@ method isValid*(this: RaceTrackGeographicMap, geographicMapCellPosition: Geograp
         if geographicMapCellPosition.getColumn() >= customMapArray[0].length:
             let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Column: ")
-            stringBuffer.appendint(int32(geographicMapCellPosition.getColumn()))
+            stringBuffer.appendint(geographicMapCellPosition.getColumn())
             stringBuffer.append(" not in: ")
             stringBuffer.appendint(customMapArray[0].length)
             this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)
@@ -86,7 +86,7 @@ method isValid*(this: RaceTrackGeographicMap, geographicMapCellPosition: Geograp
         elif geographicMapCellPosition.getRow() > customMapArray.length:
             let stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Row: ")
-            stringBuffer.appendint(int32(geographicMapCellPosition.getRow()))
+            stringBuffer.appendint(geographicMapCellPosition.getRow())
             stringBuffer.append(" not in: ")
             stringBuffer.appendint(customMapArray.length)
             this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.IS_VALID)

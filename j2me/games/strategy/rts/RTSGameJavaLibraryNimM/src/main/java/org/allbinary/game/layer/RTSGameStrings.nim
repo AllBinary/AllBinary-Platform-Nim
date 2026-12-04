@@ -49,6 +49,7 @@ proc instance*(t: typedesc[RTSGameStrings]): RTSGameStrings =
         RTSGameStrings_instanceValue = newRTSGameStrings()
     RTSGameStrings_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRTSGameStrings(this: RTSGameStrings) =
     this.DRAG_TO_SPOT = "Please Drag"

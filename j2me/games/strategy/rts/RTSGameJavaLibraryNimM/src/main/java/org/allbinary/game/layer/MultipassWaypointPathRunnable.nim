@@ -33,6 +33,8 @@ import org/allbinary/game/layer/SecondRunnable as SecondRunnableModule
 export SecondRunnableModule
 import org/allbinary/game/layer/EndRunnable as EndRunnableModule
 export EndRunnableModule
+import org/allbinary/game/layer/MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 as MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1Module
+export MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1Module
 import org/allbinary/game/layer/WaypointPathRunnableBase as WaypointPathRunnableBaseModule
 export WaypointPathRunnableBaseModule
 
@@ -54,13 +56,13 @@ proc newMultipassWaypointPathRunnable*(): MultipassWaypointPathRunnable
 proc initMultipassWaypointPathRunnable*(this: MultipassWaypointPathRunnable)
 method setRunning*(this: MultipassWaypointPathRunnable, isRunning: bool)
 method run*(this: MultipassWaypointPathRunnable)
-method reset2*(this: MultipassWaypointPathRunnable) {.base.}
-method finish*(this: MultipassWaypointPathRunnable) {.base.}
+method reset2*(this: MultipassWaypointPathRunnable)
+method finish*(this: MultipassWaypointPathRunnable)
 method isDone*(this: MultipassWaypointPathRunnable): bool {.discardable.}
 method reset*(this: MultipassWaypointPathRunnable)
-method processFirstRunnable*(this: MultipassWaypointPathRunnable) {.base.}
-method processSecondRunnable*(this: MultipassWaypointPathRunnable) {.base.}
-method processEndRunnable*(this: MultipassWaypointPathRunnable) {.base.}
+method processFirstRunnable*(this: MultipassWaypointPathRunnable)
+method processSecondRunnable*(this: MultipassWaypointPathRunnable)
+method processEndRunnable*(this: MultipassWaypointPathRunnable)
 
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
@@ -87,10 +89,7 @@ proc initFieldsMultipassWaypointPathRunnable(this: MultipassWaypointPathRunnable
     this.FIRST_RUNNABLE = newFirstRunnable(this, this)
     this.SECOND_RUNNABLE = newSecondRunnable(this, this)
     this.END_RUNNABLE = newEndRunnable(this, this)
-    this.ALREADY_ENDED_RUNNABLE = newARunnable() #[ Java anonymous class body: implement it as a named subclass
-        
-method run*(this: MultipassWaypointPathRunnable) =
-            raise newJException("RuntimeException", "") ]#
+    this.ALREADY_ENDED_RUNNABLE = newMultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1()
     this.currentPassRunnable = this.FIRST_RUNNABLE
     discard
 
@@ -119,13 +118,13 @@ method run*(this: MultipassWaypointPathRunnable) =
             logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e)
             this.setRunning(false)
 
-method reset2*(this: MultipassWaypointPathRunnable) {.base.} =
+method reset2*(this: MultipassWaypointPathRunnable) =
         this.multipassState.step = 0
         this.multipassState.iteration = 0
         this.multipassState.iteration2 = 0
         this.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT
 
-method finish*(this: MultipassWaypointPathRunnable) {.base.} =
+method finish*(this: MultipassWaypointPathRunnable) =
         this.reset2()
         this.currentPassRunnable = this.ALREADY_ENDED_RUNNABLE
         this.done = true
@@ -138,7 +137,7 @@ method reset*(this: MultipassWaypointPathRunnable) =
         this.currentPassRunnable = this.FIRST_RUNNABLE
         this.done = false
 
-method processFirstRunnable*(this: MultipassWaypointPathRunnable) {.base.} =
+method processFirstRunnable*(this: MultipassWaypointPathRunnable) =
         try:
             this.pathFindingLayer.getWaypointRunnableLogHelper().start(this.pathFindingLayer)
             this.reset2()
@@ -150,6 +149,7 @@ method processFirstRunnable*(this: MultipassWaypointPathRunnable) {.base.} =
             this.list = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState)
             if (not jSame(this.list, this.basicArrayListUtil.getImmutableInstance())):
                 this.END_RUNNABLE.run()
+                discard
             else:
                 this.currentPassRunnable = this.SECOND_RUNNABLE
         except CatchableError as jcaught:
@@ -159,7 +159,7 @@ method processFirstRunnable*(this: MultipassWaypointPathRunnable) {.base.} =
             this.setRunning(false)
             this.finish()
 
-method processSecondRunnable*(this: MultipassWaypointPathRunnable) {.base.} =
+method processSecondRunnable*(this: MultipassWaypointPathRunnable) =
         try:
             let geographicMapCellPosition: GeographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition()
             let localPathFindingInfo: PathFindingInfo = PathFindingInfo(JObject(this.pathFindingInfo))
@@ -173,7 +173,7 @@ method processSecondRunnable*(this: MultipassWaypointPathRunnable) {.base.} =
             this.setRunning(false)
             this.finish()
 
-method processEndRunnable*(this: MultipassWaypointPathRunnable) {.base.} =
+method processEndRunnable*(this: MultipassWaypointPathRunnable) =
         try:
             let waypointBehavior: WaypointBehaviorBase = this.pathFindingLayer.getWaypointBehavior()
             waypointBehavior.setWaypointPathsList(this.list)

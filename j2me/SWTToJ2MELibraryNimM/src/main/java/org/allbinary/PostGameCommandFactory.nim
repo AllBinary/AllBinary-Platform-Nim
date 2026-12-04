@@ -38,6 +38,7 @@ proc instance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory =
         PostGameCommandFactory_instanceValue = newPostGameCommandFactory()
     PostGameCommandFactory_instanceValue
 
+
 proc initPostGameCommandFactory*(this: PostGameCommandFactory) =
     discard
 

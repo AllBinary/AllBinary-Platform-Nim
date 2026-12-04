@@ -40,6 +40,7 @@ proc NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE*(t: typedesc[PathFindingNodeC
         PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue = newPathFindingNodeCostInfoFactoryBase()
     PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue
 
+
 proc initPathFindingNodeCostInfoFactoryBase*(this: PathFindingNodeCostInfoFactoryBase) =
     discard
 

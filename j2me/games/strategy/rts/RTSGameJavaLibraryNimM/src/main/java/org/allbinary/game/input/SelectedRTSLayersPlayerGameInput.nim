@@ -235,6 +235,7 @@ method processInput*(this: SelectedRTSLayersPlayerGameInput, layerManager: AllBi
                     this.processInputKey(key)
             if this.isSingleKeyProcessing:
                 this.clear()
+                discard
             else:
                 this.update()
         except CatchableError as jcaught:
@@ -249,6 +250,7 @@ method addSelectedRTSLayer*(this: SelectedRTSLayersPlayerGameInput, selectedLaye
         if (jSame(selectedLayer, CollidableDestroyableDamageableLayer.getNullInstance())):
             this.deselectAll()
             this.selectedRTSLayersList.clear()
+            discard
         else:
             if (not this.selectedRTSLayersList.contains(selectedLayer)):
                 this.selectedRTSLayersList.add(selectedLayer)

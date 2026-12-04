@@ -80,6 +80,7 @@ method terrainEvent*(this: NonPlayerTopViewCharacterBehavior, layer: AllBinaryLa
             let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory()
             if (jSame(direction, DirectionFactory.getInstance().LEFT)):
                 nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() -% 1, geographicMapCellPosition.getRow())
+                discard
             elif (jSame(direction, DirectionFactory.getInstance().RIGHT)):
                 nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition.getColumn() +% 1, geographicMapCellPosition.getRow())
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)

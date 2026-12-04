@@ -70,13 +70,14 @@ proc `SINGLETON=`*(t: typedesc[RaceTrackRandomDropCellPositionGenerator], value:
     RaceTrackRandomDropCellPositionGenerator_SINGLETONSet = true
     RaceTrackRandomDropCellPositionGenerator_SINGLETONValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRaceTrackRandomDropCellPositionGenerator(this: RaceTrackRandomDropCellPositionGenerator) =
     this.myRandomFactory = MyRandomFactory.getInstance()
     this.cellsPerRowOrColumn = 3
     this.totalCells = this.cellsPerRowOrColumn *% this.cellsPerRowOrColumn
-    this.rowArray = newJArrayFrom[int32]([0, 1, 2, 0, 1, 2, 0, 1, 2])
-    this.columnArray = newJArrayFrom[int32]([0, 0, 0, 1, 1, 1, 2, 2, 2])
+    this.rowArray = newJArrayFromInts[int32]([0, 1, 2, 0, 1, 2, 0, 1, 2])
+    this.columnArray = newJArrayFromInts[int32]([0, 0, 0, 1, 1, 1, 2, 2, 2])
     this.cellWidth = 0
     this.cellHeight = 0
     discard

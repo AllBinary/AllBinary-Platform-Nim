@@ -88,6 +88,7 @@ proc NULL_BASIC_GEOGRAPHIC_MAP_ARRAY*(t: typedesc[BasicGeographicMap]): JArray[B
         BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue = newJArray[BasicGeographicMap](0, default(BasicGeographicMap))
     BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBasicGeographicMap(this: BasicGeographicMap) =
     this.mathUtil = MathUtil.getInstance()

@@ -39,6 +39,7 @@ export WaypointEventListenerInterfaceModule
 proc initWaypointEventHandler*(this: WaypointEventHandler) =
         initBasicEventHandler(this)
         discard
+        discard
 
 proc newWaypointEventHandler*(): WaypointEventHandler =
     result = WaypointEventHandler()

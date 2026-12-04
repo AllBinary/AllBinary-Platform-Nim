@@ -101,6 +101,7 @@ proc DECAL_ID*(t: typedesc[UnitRTSFormInput]): int32 =
         UnitRTSFormInput_DECAL_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(23)
     UnitRTSFormInput_DECAL_IDValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUnitRTSFormInput(this: UnitRTSFormInput) =
     
@@ -136,6 +137,7 @@ method processGameSpecific*(this: UnitRTSFormInput, associatedRtsLayer: Collidab
         this.getHashtable().put(UnitRTSFormInput.DECAL_ID, (AdvancedRTSPlayerLayerInterface(JObject(rtsPlayerLayerInterface))).getDecalBasicColor())
         if this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
             this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance(layerManager, item, geographicMapCellPosition)
+            discard
         else:
             var selectedCellPoint: GPoint = geographicMapCellPosition.getPoint()
             let positionedLayer: RTSLayer = RTSLayer(JObject(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]))

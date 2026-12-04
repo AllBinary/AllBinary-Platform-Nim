@@ -147,6 +147,7 @@ method onGeographicMapCellPositionEvent*(this: MiniMapLayer, geographicMapCellPo
             this.basicColorList.add(basicColor)
             this.positionList.add(point)
             layerIndex = this.basicColorList.size() -% 1
+            discard
         else:
             this.positionList.set(layerIndex, point)
 

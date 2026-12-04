@@ -76,6 +76,7 @@ proc `NULL_WAYPOINT_BASE=`*(t: typedesc[WaypointBase], value: WaypointBase) =
     WaypointBase_NULL_WAYPOINT_BASESet = true
     WaypointBase_NULL_WAYPOINT_BASEValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsWaypointBase(this: WaypointBase) =
     this.connectedWaypointList = newBasicArrayListD()

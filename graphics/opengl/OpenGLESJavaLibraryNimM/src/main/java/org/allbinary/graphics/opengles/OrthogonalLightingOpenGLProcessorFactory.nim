@@ -39,6 +39,7 @@ proc instance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): Orthogona
         OrthogonalLightingOpenGLProcessorFactory_instanceValue = newOrthogonalLightingOpenGLProcessorFactory()
     OrthogonalLightingOpenGLProcessorFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOrthogonalLightingOpenGLProcessorFactory(this: OrthogonalLightingOpenGLProcessorFactory) =
     this.sceneLightingOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()

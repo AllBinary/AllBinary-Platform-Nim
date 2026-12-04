@@ -58,6 +58,7 @@ proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =
         ImageScaleUtil_instanceValue = newImageScaleUtil()
     ImageScaleUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageScaleUtil(this: ImageScaleUtil) =
     this.logUtil = LogUtil.getInstance()
@@ -90,7 +91,7 @@ method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage
         let height: int32 = originalImage.getHeight()
         let scaleX: float32 = scaleNominatorX / scaleDenominatorX
         let scaleY: float32 = scaleNominatorY / scaleDenominatorY
-        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(width)))), jToInt32(float64((scaleY * float32(height)))), mutable)
+        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(float32(width))))), jToInt32(float64((scaleY * float32(float32(height))))), mutable)
         return scaledImage
 
 method scale2*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.} =
@@ -99,6 +100,6 @@ method scale2*(this: ImageScaleUtil, originalImage: Image, originalImageArray: J
 method scale*(this: ImageScaleUtil, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32, mutable: bool) {.base.} =
         let width: int32 = originalImage.getWidth()
         let height: int32 = originalImage.getHeight()
-        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(width)))), jToInt32(float64((scaleY * float32(height)))), mutable)
+        let scaledImage: Image = this.imageCopyUtil.createImageWH(originalImage, jToInt32(float64((scaleX * float32(float32(width))))), jToInt32(float64((scaleY * float32(float32(height))))), mutable)
         originalImageArray[0] = scaledImage
 

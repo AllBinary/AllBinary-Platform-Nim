@@ -38,6 +38,7 @@ proc instance*(t: typedesc[FontDebugFactory]): FontDebugFactory =
         FontDebugFactory_instanceValue = newFontDebugFactory()
     FontDebugFactory_instanceValue
 
+
 proc initFontDebugFactory*(this: FontDebugFactory) =
     discard
 

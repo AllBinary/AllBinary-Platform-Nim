@@ -35,6 +35,7 @@ proc `total=`*(t: typedesc[PlayersSingletonFactory], value: int32) =
     PlayersSingletonFactory_totalSet = true
     PlayersSingletonFactory_totalValue = value
 
+
 proc initPlayersSingletonFactory*(this: PlayersSingletonFactory) =
     discard
 

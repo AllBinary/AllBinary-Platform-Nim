@@ -47,6 +47,7 @@ proc instance*(t: typedesc[FullScreenUtil]): FullScreenUtil =
         FullScreenUtil_instanceValue = newFullScreenUtil()
     FullScreenUtil_instanceValue
 
+
 proc initFullScreenUtil*(this: FullScreenUtil) =
     discard
 
@@ -67,6 +68,7 @@ method init*(this: FullScreenUtil, fullScreenInterface: Canvas) {.base.} =
         var features: Features = Features.getInstance()
         if features.isFeature(mainFeatureFactory.FULL_SCREEN):
             fullScreenInterface.setFullScreenMode(true)
+            discard
         else:
             fullScreenInterface.setFullScreenMode(false)
 

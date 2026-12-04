@@ -38,6 +38,7 @@ proc instanceC*(t: typedesc[CloseLoopRaceTrackGeographicMapCellTypeFactory]): Cl
         CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue = newCloseLoopRaceTrackGeographicMapCellTypeFactory()
     CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
+
 proc getInstance*(t: typedesc[CloseLoopRaceTrackGeographicMapCellTypeFactory]): CloseLoopRaceTrackGeographicMapCellTypeFactory {.discardable.} =
         return CloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC
 

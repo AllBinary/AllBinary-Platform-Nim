@@ -22,6 +22,7 @@ proc instance*(t: typedesc[PGUtil]): PGUtil =
         PGUtil_instanceValue = newPGUtil()
     PGUtil_instanceValue
 
+
 proc initPGUtil*(this: PGUtil) =
     discard
 
@@ -39,7 +40,7 @@ method flattenCubicBezier*(this: PGUtil, x0: int32, y0: int32, x1: int32, y1: in
             var i: int32 = 1
             while i <= steps:
                 defer: i = i +% 1
-                var jt: int32 = fixedPoint.`div`(fixedPoint.toFixed(float64(i)), fixedPoint.toFixed(steps))
+                var jt: int32 = fixedPoint.`div`(fixedPoint.toFixed(float64(i)), fixedPoint.toFixed(float32(steps)))
                 var mt: int32 = fixedPoint.ONE -% jt
                 var mt3: int32 = fixedPoint.mul(fixedPoint.mul(mt, mt), mt)
                 var mt2t3: int32 = 3 *% fixedPoint.mul(fixedPoint.mul(mt, mt), jt)

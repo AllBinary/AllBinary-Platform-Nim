@@ -30,6 +30,7 @@ proc instance*(t: typedesc[OpenGLTextureFactory]): OpenGLTextureFactory =
         OpenGLTextureFactory_instanceValue = newOpenGLTextureFactory()
     OpenGLTextureFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLTextureFactory(this: OpenGLTextureFactory) =
     this.gluUtils = OpenGLGLUUtils.getInstance()

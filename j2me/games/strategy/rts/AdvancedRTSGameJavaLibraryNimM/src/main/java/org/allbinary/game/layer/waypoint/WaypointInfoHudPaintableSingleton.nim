@@ -35,6 +35,7 @@ proc instance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoHudP
         WaypointInfoHudPaintableSingleton_instanceValue = newWaypointInfoHudPaintable()
     WaypointInfoHudPaintableSingleton_instanceValue
 
+
 proc initWaypointInfoHudPaintableSingleton*(this: WaypointInfoHudPaintableSingleton) =
     discard
 

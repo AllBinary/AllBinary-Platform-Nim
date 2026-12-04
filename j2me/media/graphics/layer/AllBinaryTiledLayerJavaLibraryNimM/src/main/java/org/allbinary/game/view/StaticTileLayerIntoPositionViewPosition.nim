@@ -49,6 +49,7 @@ proc tiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition]): Layer =
 proc `tiledLayer=`*(t: typedesc[StaticTileLayerIntoPositionViewPosition], value: Layer) =
     StaticTileLayerIntoPositionViewPosition_tiledLayerSet = true
     StaticTileLayerIntoPositionViewPosition_tiledLayerValue = value
+
 var StaticTileLayerIntoPositionViewPosition_layerValue: AllBinaryLayer
 var StaticTileLayerIntoPositionViewPosition_layerSet = false
 proc layer*(t: typedesc[StaticTileLayerIntoPositionViewPosition]): AllBinaryLayer =
@@ -60,6 +61,7 @@ proc `layer=`*(t: typedesc[StaticTileLayerIntoPositionViewPosition], value: AllB
     StaticTileLayerIntoPositionViewPosition_layerSet = true
     StaticTileLayerIntoPositionViewPosition_layerValue = value
 
+
 proc initStaticTileLayerIntoPositionViewPosition*(this: StaticTileLayerIntoPositionViewPosition) =
         initViewPosition(this, 0, 0, 0)
 
@@ -68,13 +70,13 @@ proc newStaticTileLayerIntoPositionViewPosition*(): StaticTileLayerIntoPositionV
     initStaticTileLayerIntoPositionViewPosition(result)
 
 method getX*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getX() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP()
+        return procCall ViewPosition(this).getX() -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP()
 
 method getY*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getY() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP()
+        return procCall ViewPosition(this).getY() -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP()
 
 method getZ*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getZ() - StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP()
+        return procCall ViewPosition(this).getZ() -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP()
 
 proc setTiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition], tiledLayer: AllBinaryTiledLayer) =
         StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer

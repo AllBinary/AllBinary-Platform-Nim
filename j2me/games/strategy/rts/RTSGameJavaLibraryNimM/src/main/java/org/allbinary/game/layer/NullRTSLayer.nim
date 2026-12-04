@@ -49,7 +49,10 @@ converter jAsRTSPlayerLayerInterface*(value: NullRTSLayer): RTSPlayerLayerInterf
 converter jAsGameNotificationHudCompositeInterface*(value: NullRTSLayer): GameNotificationHudCompositeInterface = cast[GameNotificationHudCompositeInterface](value)
 converter jAsBuildMenuCompositeInterface*(value: NullRTSLayer): BuildMenuCompositeInterface = cast[BuildMenuCompositeInterface](value)
 converter jAsPlayerGameInputCompositeInterface*(value: NullRTSLayer): PlayerGameInputCompositeInterface = cast[PlayerGameInputCompositeInterface](value)
+converter jAsGameInputInterface*(value: NullRTSLayer): GameInputInterface = cast[GameInputInterface](value)
+converter jAsNamedInterface*(value: NullRTSLayer): NamedInterface = cast[NamedInterface](value)
 converter jAsDestroyedEventListenerInterface*(value: NullRTSLayer): DestroyedEventListenerInterface = cast[DestroyedEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: NullRTSLayer): EventListenerInterface = cast[EventListenerInterface](value)
 converter jAsTickableInterface*(value: NullRTSLayer): TickableInterface = cast[TickableInterface](value)
 converter jAsPathFindingLayerInterface*(value: NullRTSLayer): PathFindingLayerInterface = cast[PathFindingLayerInterface](value)
 converter jAsWaypointLayerInterface*(value: NullRTSLayer): WaypointLayerInterface = cast[WaypointLayerInterface](value)
@@ -77,13 +80,14 @@ method implmentsArtificialIntelligenceCompositeInterface*(this: NullRTSLayer): b
 import org/allbinary/game/input/form/NullRTSFormInputFactory as NullRTSFormInputFactoryModule
 export NullRTSFormInputFactoryModule
 
-var NullRTSLayer_NULL_RTS_LAYERValue: NullRTSLayer
-var NullRTSLayer_NULL_RTS_LAYERSet = false
+var NullRTSLayer_NULL_RTS_LAYERStaticValue: NullRTSLayer
+var NullRTSLayer_NULL_RTS_LAYERStaticSet = false
 proc NULL_RTS_LAYERStatic*(t: typedesc[NullRTSLayer]): NullRTSLayer =
-    if not NullRTSLayer_NULL_RTS_LAYERSet:
-        NullRTSLayer_NULL_RTS_LAYERSet = true
-        NullRTSLayer_NULL_RTS_LAYERValue = newNullRTSLayer()
-    NullRTSLayer_NULL_RTS_LAYERValue
+    if not NullRTSLayer_NULL_RTS_LAYERStaticSet:
+        NullRTSLayer_NULL_RTS_LAYERStaticSet = true
+        NullRTSLayer_NULL_RTS_LAYERStaticValue = newNullRTSLayer()
+    NullRTSLayer_NULL_RTS_LAYERStaticValue
+
 
 proc initNullRTSLayer*(this: NullRTSLayer) =
     initNullPathFindingLayer(this)

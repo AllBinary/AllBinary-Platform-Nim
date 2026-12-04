@@ -30,6 +30,7 @@ proc instance*(t: typedesc[OpenGLGLUUtils]): OpenGLGLUUtils =
         OpenGLGLUUtils_instanceValue = newOpenGLGLUUtils()
     OpenGLGLUUtils_instanceValue
 
+
 proc initOpenGLGLUUtils*(this: OpenGLGLUUtils) =
     discard
 

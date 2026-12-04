@@ -42,6 +42,7 @@ import org/allbinary/media/audio/SecondaryPlayerQueueFactory as SecondaryPlayerQ
 export SecondaryPlayerQueueFactoryModule
 import org/allbinary/media/audio/SelectSound as SelectSoundModule
 export SelectSoundModule
+import org/allbinary/game/input/MapSelectionGameInputProcessor as MapSelectionGameInputProcessorOuterModule
 
 
 # Java field initializers run after the base initializer

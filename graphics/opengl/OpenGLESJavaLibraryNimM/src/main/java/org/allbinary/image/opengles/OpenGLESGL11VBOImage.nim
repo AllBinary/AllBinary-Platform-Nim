@@ -104,17 +104,17 @@ method drawRegion*(this: OpenGLESGL11VBOImage, gl: GL10, viewHeight: int32, x_sr
         this.regionRectangleFloatArray[0] = float32(x)
         this.regionRectangleFloatArray[7] = float32(viewHeight -% y)
         this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - height
-        this.regionRectangleFloatArray[3] = float32(x) + width
+        this.regionRectangleFloatArray[3] = float32(float32(x)) + width
         this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1]
         this.regionRectangleFloatArray[6] = float32(x)
         this.regionRectangleFloatArray[9] = this.regionRectangleFloatArray[3]
         this.regionRectangleFloatArray[10] = this.regionRectangleFloatArray[7]
-        this.regionTextureRectangleFloatArray[0] = x_src / this.getWidth()
-        this.regionTextureRectangleFloatArray[1] = (y_src + height) / this.getHeight()
-        this.regionTextureRectangleFloatArray[2] = (x_src + width) / this.getWidth()
+        this.regionTextureRectangleFloatArray[0] = x_src / float32(float32(this.getWidth()))
+        this.regionTextureRectangleFloatArray[1] = (y_src + height) / float32(float32(this.getHeight()))
+        this.regionTextureRectangleFloatArray[2] = (x_src + width) / float32(float32(this.getWidth()))
         this.regionTextureRectangleFloatArray[3] = this.regionTextureRectangleFloatArray[1]
         this.regionTextureRectangleFloatArray[4] = this.regionTextureRectangleFloatArray[0]
-        this.regionTextureRectangleFloatArray[5] = y_src / this.getHeight()
+        this.regionTextureRectangleFloatArray[5] = y_src / float32(float32(this.getHeight()))
         this.regionTextureRectangleFloatArray[6] = this.regionTextureRectangleFloatArray[2]
         this.regionTextureRectangleFloatArray[7] = this.regionTextureRectangleFloatArray[5]
         this.glUtil.position(this.regionRectangleVertexFloatBuffer, 0)
@@ -133,7 +133,7 @@ method drawRegion*(this: OpenGLESGL11VBOImage, gl: GL10, viewHeight: int32, x_sr
 method draw*(this: OpenGLESGL11VBOImage, gl: GL10, x: int32, y: int32, z: int32) =
         this.regionRectangleFloatArray[0] = float32(x)
         this.regionRectangleFloatArray[7] = float32((DisplayInfoSingleton.getInstance().getLastHeight() -% y))
-        this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - this.getHeight()
+        this.regionRectangleFloatArray[1] = this.regionRectangleFloatArray[7] - float32(float32(this.getHeight()))
         this.regionRectangleFloatArray[3] = float32((x +% this.getWidth()))
         this.regionRectangleFloatArray[4] = this.regionRectangleFloatArray[1]
         this.regionRectangleFloatArray[6] = float32(x)

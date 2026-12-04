@@ -173,6 +173,7 @@ method processAtPoint*(this: WaypointRTSFormInput, associatedRtsLayer: Collidabl
                 var y: int32 = point.getY() +% allBinaryTiledLayer.getYP()
                 let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(x, y)
                 this.processCellPosition(rtsPlayerLayerInterface, layerManager, geographicMapCellPosition)
+                discard
             else:
                 if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
                     GameNotificationEventHandler.getInstance().fireEvent(this.dragToSpotGameNotificationEvent)
@@ -184,6 +185,7 @@ method processCellPosition*(this: WaypointRTSFormInput, rtsPlayerLayerInterface:
         var itemIndex: int32 = this.getSelectedStickyItemIndex()
         if this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
             this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance(layerManager, this.getSelectedStickyItem(), geographicMapCellPosition)
+            discard
         else:
             let cellPoint: GPoint = geographicMapCellPosition.getPoint()
             let rtsLayer: RTSLayer = RTSLayer(JObject(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]))

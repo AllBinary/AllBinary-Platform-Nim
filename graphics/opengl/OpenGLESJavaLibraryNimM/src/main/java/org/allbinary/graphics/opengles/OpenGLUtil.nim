@@ -85,6 +85,7 @@ proc instance*(t: typedesc[OpenGLUtil]): OpenGLUtil =
         OpenGLUtil_instanceValue = newOpenGLUtil()
     OpenGLUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLUtil(this: OpenGLUtil) =
     this.logUtil = LogUtil.getInstance()

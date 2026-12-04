@@ -43,7 +43,10 @@ type
 
 converter jAsBuildMenuCompositeInterface*(value: RTSPlayerLayerInterface): BuildMenuCompositeInterface = cast[BuildMenuCompositeInterface](value)
 converter jAsPlayerGameInputCompositeInterface*(value: RTSPlayerLayerInterface): PlayerGameInputCompositeInterface = cast[PlayerGameInputCompositeInterface](value)
+converter jAsGameInputInterface*(value: RTSPlayerLayerInterface): GameInputInterface = cast[GameInputInterface](value)
+converter jAsNamedInterface*(value: RTSPlayerLayerInterface): NamedInterface = cast[NamedInterface](value)
 converter jAsDestroyedEventListenerInterface*(value: RTSPlayerLayerInterface): DestroyedEventListenerInterface = cast[DestroyedEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: RTSPlayerLayerInterface): EventListenerInterface = cast[EventListenerInterface](value)
 converter jAsTickableInterface*(value: RTSPlayerLayerInterface): TickableInterface = cast[TickableInterface](value)
 converter jAsPathFindingLayerInterface*(value: RTSPlayerLayerInterface): PathFindingLayerInterface = cast[PathFindingLayerInterface](value)
 converter jAsWaypointLayerInterface*(value: RTSPlayerLayerInterface): WaypointLayerInterface = cast[WaypointLayerInterface](value)

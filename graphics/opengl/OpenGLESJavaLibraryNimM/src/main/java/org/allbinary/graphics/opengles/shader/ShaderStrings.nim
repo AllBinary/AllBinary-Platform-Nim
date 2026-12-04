@@ -37,6 +37,7 @@ proc instance*(t: typedesc[ShaderStrings]): ShaderStrings =
         ShaderStrings_instanceValue = newShaderStrings()
     ShaderStrings_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsShaderStrings(this: ShaderStrings) =
     this.NO_PROGRAM_HANDLE = "No program handle"

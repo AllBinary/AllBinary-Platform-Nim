@@ -35,16 +35,15 @@ type
         tiledLayer*: AllBinaryTiledLayer
 
 converter jAsABCustomItemInterface*(value: TileLayerItem): ABCustomItemInterface = cast[ABCustomItemInterface](value)
-converter jAsCustomItemInterface*(value: TileLayerItem): CustomItemInterface = cast[CustomItemInterface](value)
 proc newTileLayerItem*(label: string, tiledLayer: AllBinaryTiledLayer, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): TileLayerItem
 proc initTileLayerItem*(this: TileLayerItem, label: string, tiledLayer: AllBinaryTiledLayer, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor)
 method setOwner*(this: TileLayerItem, owner: Screen)
 method getMinimumWidth*(this: TileLayerItem): int32 {.discardable.}
 method getMinimumHeight*(this: TileLayerItem): int32 {.discardable.}
-method getMinContentHeight*(this: TileLayerItem): int32 {.discardable.}
-method getMinContentWidth*(this: TileLayerItem): int32 {.discardable.}
-method getPrefContentHeight*(this: TileLayerItem, width: int32): int32 {.discardable.}
-method getPrefContentWidth*(this: TileLayerItem, height: int32): int32 {.discardable.}
+method getMinContentHeight*(this: TileLayerItem): int32 {.base, discardable.}
+method getMinContentWidth*(this: TileLayerItem): int32 {.base, discardable.}
+method getPrefContentHeight*(this: TileLayerItem, width: int32): int32 {.base, discardable.}
+method getPrefContentWidth*(this: TileLayerItem, height: int32): int32 {.base, discardable.}
 method paintXY*(this: TileLayerItem, graphics: Graphics, x: int32, y: int32)
 method paintUnselected*(this: TileLayerItem, graphics: Graphics, x: int32, y: int32)
 method getLabel*(this: TileLayerItem): string {.discardable.}
@@ -74,16 +73,16 @@ method getMinimumWidth*(this: TileLayerItem): int32 {.discardable.} =
 method getMinimumHeight*(this: TileLayerItem): int32 {.discardable.} =
         return this.tiledLayer.getHeight()
 
-method getMinContentHeight*(this: TileLayerItem): int32 {.discardable.} =
+method getMinContentHeight*(this: TileLayerItem): int32 {.base, discardable.} =
         return this.tiledLayer.getHeight()
 
-method getMinContentWidth*(this: TileLayerItem): int32 {.discardable.} =
+method getMinContentWidth*(this: TileLayerItem): int32 {.base, discardable.} =
         return this.tiledLayer.getWidth()
 
-method getPrefContentHeight*(this: TileLayerItem, width: int32): int32 {.discardable.} =
+method getPrefContentHeight*(this: TileLayerItem, width: int32): int32 {.base, discardable.} =
         return this.tiledLayer.getHeight()
 
-method getPrefContentWidth*(this: TileLayerItem, height: int32): int32 {.discardable.} =
+method getPrefContentWidth*(this: TileLayerItem, height: int32): int32 {.base, discardable.} =
         return this.tiledLayer.getWidth()
 
 method paintXY*(this: TileLayerItem, graphics: Graphics, x: int32, y: int32) =

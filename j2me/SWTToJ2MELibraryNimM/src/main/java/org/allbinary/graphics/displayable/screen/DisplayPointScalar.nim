@@ -39,6 +39,7 @@ proc instance*(t: typedesc[DisplayPointScalar]): DisplayPointScalar =
         DisplayPointScalar_instanceValue = newDisplayPointScalar()
     DisplayPointScalar_instanceValue
 
+
 proc getInstance*(t: typedesc[DisplayPointScalar]): DisplayPointScalar {.discardable.} =
         return DisplayPointScalar.instance
 

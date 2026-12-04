@@ -61,6 +61,7 @@ proc instance*(t: typedesc[RTSLayerLogHelper]): RTSLayerLogHelper =
         RTSLayerLogHelper_instanceValue = newRTSLayerLogHelper()
     RTSLayerLogHelper_instanceValue
 
+
 proc initRTSLayerLogHelper*(this: RTSLayerLogHelper) =
     discard
 

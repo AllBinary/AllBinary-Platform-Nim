@@ -43,6 +43,7 @@ proc instance*(t: typedesc[SpriteFactory]): SpriteFactory =
         SpriteFactory_instanceValue = newSpriteFactory()
     SpriteFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSpriteFactory(this: SpriteFactory) =
     this.logUtil = LogUtil.getInstance()

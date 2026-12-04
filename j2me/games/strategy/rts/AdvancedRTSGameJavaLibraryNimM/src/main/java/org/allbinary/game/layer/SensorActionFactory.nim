@@ -38,6 +38,7 @@ proc instance*(t: typedesc[SensorActionFactory]): SensorActionFactory =
         SensorActionFactory_instanceValue = newSensorActionFactory()
     SensorActionFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsSensorActionFactory(this: SensorActionFactory) =
     this.ATTACK = newSensorAction("Attack")

@@ -44,6 +44,7 @@ proc instance*(t: typedesc[ShaderUpdater]): ShaderUpdater =
         ShaderUpdater_instanceValue = newShaderUpdater()
     ShaderUpdater_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsShaderUpdater(this: ShaderUpdater) =
     this.commonStrings = CommonStrings.getInstance()

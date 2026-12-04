@@ -66,7 +66,7 @@ proc initBasicPlatormGeographicMapCellTypeFactory*(this: BasicPlatormGeographicM
         let commonStrings: CommonStrings = CommonStrings.getInstance()
         this.logUtil.putF(commonStrings.START, this, commonStrings.INIT)
         this.maxTileId = maxTileId
-        newGeographicMapCellType(0, 0)
+        discard newGeographicMapCellType(0, 0)
         var BLOCK_CELL_TYPE: BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.createType(1)
         var JUMP_THRU_CELL_TYPE: BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
         var LADDER_CELL_TYPE: BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
@@ -91,8 +91,8 @@ proc initBasicPlatormGeographicMapCellTypeFactory*(this: BasicPlatormGeographicM
         this.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
         this.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE
         this.LADDER_CELL_TYPE = LADDER_CELL_TYPE
-        newGeographicMapCellType(this.maxTileId -% 1, 0)
-        newGeographicMapCellType(this.maxTileId -% 2, 0)
+        discard newGeographicMapCellType(this.maxTileId -% 1, 0)
+        discard newGeographicMapCellType(this.maxTileId -% 2, 0)
 
 proc newBasicPlatormGeographicMapCellTypeFactory*(tileTypeToTileIdsMap: ABHashtable, maxTileId: int32): BasicPlatormGeographicMapCellTypeFactory =
     result = BasicPlatormGeographicMapCellTypeFactory()

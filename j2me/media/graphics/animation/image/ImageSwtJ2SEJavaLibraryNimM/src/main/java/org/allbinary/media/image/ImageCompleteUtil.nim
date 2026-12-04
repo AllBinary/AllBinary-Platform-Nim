@@ -36,6 +36,7 @@ proc instance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil =
         ImageCompleteUtil_instanceValue = newImageCompleteUtil()
     ImageCompleteUtil_instanceValue
 
+
 proc initImageCompleteUtil*(this: ImageCompleteUtil) =
     discard
 

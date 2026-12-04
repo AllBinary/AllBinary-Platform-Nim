@@ -50,6 +50,7 @@ proc instance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil =
         ChoiceGroupImageUtil_instanceValue = newChoiceGroupImageUtil()
     ChoiceGroupImageUtil_instanceValue
 
+
 proc initChoiceGroupImageUtil*(this: ChoiceGroupImageUtil) =
     discard
 

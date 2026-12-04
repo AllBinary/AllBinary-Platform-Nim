@@ -58,6 +58,7 @@ proc instanceC*(t: typedesc[CompositeShaderUpdater]): CompositeShaderUpdater =
         CompositeShaderUpdater_instanceCValue = newCompositeShaderUpdater(StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
     CompositeShaderUpdater_instanceCValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCompositeShaderUpdater(this: CompositeShaderUpdater) =
     this.commonSeps = CommonSeps.getInstance()

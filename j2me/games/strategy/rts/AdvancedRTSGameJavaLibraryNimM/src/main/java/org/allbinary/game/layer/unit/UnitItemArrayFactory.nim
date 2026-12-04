@@ -75,6 +75,7 @@ proc ITEMS*(t: typedesc[UnitItemArrayFactory]): JArray[ABCustomItem] =
         UnitItemArrayFactory_ITEMSValue = CustomItemUtil.getInstance().CUSTOM_ITEM_ARRAY
     UnitItemArrayFactory_ITEMSValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUnitItemArrayFactory(this: UnitItemArrayFactory) =
     this.commonSeps = CommonSeps.getInstance()

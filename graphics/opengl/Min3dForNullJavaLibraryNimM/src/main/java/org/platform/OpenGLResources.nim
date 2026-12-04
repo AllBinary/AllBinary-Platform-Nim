@@ -28,6 +28,7 @@ proc instance*(t: typedesc[OpenGLResources]): OpenGLResources =
         OpenGLResources_instanceValue = newOpenGLResources()
     OpenGLResources_instanceValue
 
+
 proc initOpenGLResources*(this: OpenGLResources) =
     discard
 

@@ -42,8 +42,10 @@ proc eventHandler*(t: typedesc[TechEventHandler]): TechEventHandler =
         TechEventHandler_eventHandlerValue = newTechEventHandler()
     TechEventHandler_eventHandlerValue
 
+
 proc initTechEventHandler*(this: TechEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newTechEventHandler*(): TechEventHandler =

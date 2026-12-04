@@ -154,12 +154,16 @@ method removeBuilding*(this: AdvancedPlayerOwnedRTSLayers, layerInterface: AllBi
         this.buildingList.add(layerInterface)
         if this.getBaseList().remove(layerInterface):
             this.rtsLayerList.remove(layerInterface)
+            discard
         elif this.getFactoryList().remove(layerInterface):
             this.rtsLayerList.remove(layerInterface)
+            discard
         elif this.getGarrisonList().remove(layerInterface):
             this.rtsLayerList.remove(layerInterface)
+            discard
         elif this.getLabList().remove(layerInterface):
             this.rtsLayerList.remove(layerInterface)
+            discard
         elif this.getHouseList().remove(layerInterface):
             this.rtsLayerList.remove(layerInterface)
 

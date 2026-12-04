@@ -39,6 +39,7 @@ proc ICON*(t: typedesc[FlagGameResources]): string =
         FlagGameResources_ICONSet = true
         FlagGameResources_ICONValue = "_icon"
     FlagGameResources_ICONValue
+
 var FlagGameResources_BUILDValue: string
 var FlagGameResources_BUILDSet = false
 proc BUILD*(t: typedesc[FlagGameResources]): string =
@@ -46,6 +47,7 @@ proc BUILD*(t: typedesc[FlagGameResources]): string =
         FlagGameResources_BUILDSet = true
         FlagGameResources_BUILDValue = "_build"
     FlagGameResources_BUILDValue
+
 var FlagGameResources_DESTROYValue: string
 var FlagGameResources_DESTROYSet = false
 proc DESTROY*(t: typedesc[FlagGameResources]): string =
@@ -53,6 +55,7 @@ proc DESTROY*(t: typedesc[FlagGameResources]): string =
         FlagGameResources_DESTROYSet = true
         FlagGameResources_DESTROYValue = "_destroy"
     FlagGameResources_DESTROYValue
+
 import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
 export GameGraphicsResourceUtilModule
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -60,11 +63,12 @@ export StringUtilModule
 
 var FlagGameResources_ICON_BUILDValue: string
 var FlagGameResources_ICON_BUILDSet = false
-proc ICON_BUILD*(t: typedesc[FlagGameResources]): string =
+proc ICON_BUILDPrivate*(t: typedesc[FlagGameResources]): string =
     if not FlagGameResources_ICON_BUILDSet:
         FlagGameResources_ICON_BUILDSet = true
         FlagGameResources_ICON_BUILDValue = jstr("_icon") & jstr(FlagGameResources.BUILD)
     FlagGameResources_ICON_BUILDValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsFlagGameResources(this: FlagGameResources) =
@@ -105,7 +109,7 @@ method append*(this: FlagGameResources, ROOT: string, sizeString: string) =
         this.RESOURCE_ICON = BasicGameResources.stringBuffer.toString()
         BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)
-        BasicGameResources.stringBuffer.append(FlagGameResources.ICON_BUILD)
+        BasicGameResources.stringBuffer.append(FlagGameResources.ICON_BUILDPrivate)
         BasicGameResources.stringBuffer.append(string)
         BasicGameResources.stringBuffer.append(this.ICON_SIZE)
         this.RESOURCE_ICON_BUILD = BasicGameResources.stringBuffer.toString()

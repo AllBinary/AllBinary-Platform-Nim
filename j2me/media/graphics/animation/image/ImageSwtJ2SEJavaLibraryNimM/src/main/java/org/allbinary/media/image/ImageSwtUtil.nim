@@ -33,6 +33,7 @@ proc instance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil =
         ImageSwtUtil_instanceValue = newImageSwtUtil()
     ImageSwtUtil_instanceValue
 
+
 proc initImageSwtUtil*(this: ImageSwtUtil) =
     discard
 

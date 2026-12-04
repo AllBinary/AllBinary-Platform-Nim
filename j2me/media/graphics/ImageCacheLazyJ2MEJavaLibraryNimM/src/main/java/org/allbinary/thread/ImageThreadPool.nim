@@ -27,7 +27,7 @@ export ThreadPoolModule
 #This is mainly for network communications.
 type
     ImageThreadPool* = ref object of ThreadPool
-        logUtil*: LogUtil
+        logUtilOfImageThreadPool*: LogUtil
 
 proc newImageThreadPool*(poolName: string, numThreads: int32, priority: int32): ImageThreadPool
 proc initImageThreadPool*(this: ImageThreadPool, poolName: string, numThreads: int32, priority: int32)
@@ -45,9 +45,10 @@ proc instance*(t: typedesc[ImageThreadPool]): ThreadPool =
         ImageThreadPool_instanceValue = newImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
     ImageThreadPool_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageThreadPool(this: ImageThreadPool) =
-    this.logUtil = LogUtil.getInstance()
+    this.logUtilOfImageThreadPool = LogUtil.getInstance()
     discard
 
 proc getInstance*(t: typedesc[ImageThreadPool]): ThreadPool {.discardable.} =

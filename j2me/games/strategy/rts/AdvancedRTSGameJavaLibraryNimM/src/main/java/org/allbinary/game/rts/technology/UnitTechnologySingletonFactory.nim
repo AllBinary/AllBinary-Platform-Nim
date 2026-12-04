@@ -50,6 +50,7 @@ proc instance*(t: typedesc[UnitTechnologySingletonFactory]): UnitTechnologySingl
         UnitTechnologySingletonFactory_instanceValue = newUnitTechnologySingletonFactory()
     UnitTechnologySingletonFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUnitTechnologySingletonFactory(this: UnitTechnologySingletonFactory) =
     this.damage = 0

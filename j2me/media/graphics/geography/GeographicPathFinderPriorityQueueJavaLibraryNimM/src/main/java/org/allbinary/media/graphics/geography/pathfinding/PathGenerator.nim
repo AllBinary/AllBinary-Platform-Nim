@@ -54,6 +54,7 @@ proc SINGLETON*(t: typedesc[PathGenerator]): PathGenerator =
         PathGenerator_SINGLETONValue = newPathGenerator()
     PathGenerator_SINGLETONValue
 
+
 proc getInstance*(t: typedesc[PathGenerator]): PathGenerator {.discardable.} =
         return PathGenerator.SINGLETON
 

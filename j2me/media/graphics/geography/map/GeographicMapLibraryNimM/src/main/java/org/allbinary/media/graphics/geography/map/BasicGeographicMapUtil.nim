@@ -49,6 +49,7 @@ proc instance*(t: typedesc[BasicGeographicMapUtil]): BasicGeographicMapUtil =
         BasicGeographicMapUtil_instanceValue = newBasicGeographicMapUtil()
     BasicGeographicMapUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBasicGeographicMapUtil(this: BasicGeographicMapUtil) =
     this.logUtil = LogUtil.getInstance()

@@ -49,6 +49,7 @@ method process*(this: HTMLEndProcessor) =
         if size == 0:
             let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
             progressCanvas.endIfPaintedSinceStart()
+            discard
         elif this.jouter.totalLoaded > size div 12:
             let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()
             progressCanvas.endIfPaintedSinceStart()

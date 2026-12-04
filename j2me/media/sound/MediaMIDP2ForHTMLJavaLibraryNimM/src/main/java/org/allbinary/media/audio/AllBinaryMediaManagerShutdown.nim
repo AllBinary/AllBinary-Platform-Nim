@@ -41,6 +41,7 @@ proc instance*(t: typedesc[AllBinaryMediaManagerShutdown]): AllBinaryMediaManage
         AllBinaryMediaManagerShutdown_instanceValue = newAllBinaryMediaManagerShutdown()
     AllBinaryMediaManagerShutdown_instanceValue
 
+
 proc initAllBinaryMediaManagerShutdown*(this: AllBinaryMediaManagerShutdown) =
     discard
 

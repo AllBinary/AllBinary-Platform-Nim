@@ -39,6 +39,7 @@ proc instance*(t: typedesc[ThreedObjResources]): ThreedObjResources =
         ThreedObjResources_instanceValue = newThreedObjResources()
     ThreedObjResources_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsThreedObjResources(this: ThreedObjResources) =
     this.hashtable = StdUtil.getInstance().createHashtable()

@@ -34,6 +34,7 @@ proc MINI_MAP*(t: typedesc[RaceTrackGameFeature]): GameFeature =
         RaceTrackGameFeature_MINI_MAPSet = true
         RaceTrackGameFeature_MINI_MAPValue = newRaceTrackGameFeature("Mini Map")
     RaceTrackGameFeature_MINI_MAPValue
+
 var RaceTrackGameFeature_AUTO_FINISH_AIValue: GameFeature
 var RaceTrackGameFeature_AUTO_FINISH_AISet = false
 proc AUTO_FINISH_AI*(t: typedesc[RaceTrackGameFeature]): GameFeature =
@@ -41,6 +42,7 @@ proc AUTO_FINISH_AI*(t: typedesc[RaceTrackGameFeature]): GameFeature =
         RaceTrackGameFeature_AUTO_FINISH_AISet = true
         RaceTrackGameFeature_AUTO_FINISH_AIValue = newRaceTrackGameFeature("Auto Finish AI")
     RaceTrackGameFeature_AUTO_FINISH_AIValue
+
 
 proc initRaceTrackGameFeature*(this: RaceTrackGameFeature, name: string) =
         initGameFeature(this, name)

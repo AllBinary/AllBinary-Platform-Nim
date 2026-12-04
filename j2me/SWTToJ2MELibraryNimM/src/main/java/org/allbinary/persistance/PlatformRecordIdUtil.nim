@@ -41,6 +41,7 @@ proc instance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil =
         PlatformRecordIdUtil_instanceValue = newPlatformRecordIdUtil()
     PlatformRecordIdUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPlatformRecordIdUtil(this: PlatformRecordIdUtil) =
     this.PLATFORM_SHORT_NAME = "AVN"

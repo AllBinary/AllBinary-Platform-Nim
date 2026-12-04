@@ -84,6 +84,7 @@ method up*(this: TopViewGameLayerBehavior, velocityProperties: VelocityPropertie
                 velocityProperties.getVelocityYBasicDecimalP().addint(acceleration2)
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity()
                 this.gravityActionIndex = this.gravityActionIndex +% 1
+                discard
             else:
                 discard
         else:
@@ -93,7 +94,7 @@ method up*(this: TopViewGameLayerBehavior, velocityProperties: VelocityPropertie
             this.isJumpAction = false
 
 method inputFrames*(this: TopViewGameLayerBehavior, velocityProperties: VelocityProperties) {.base.} =
-        if this.gravityActionIndex > 0 and velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0:
+        if this.gravityActionIndex > 0 and velocityProperties.getVelocityYBasicDecimalP().getUnscaled() > 0'i64:
             this.isJumpOver = true
 
 when declared(newTopViewGameLayerBehaviorHook1):

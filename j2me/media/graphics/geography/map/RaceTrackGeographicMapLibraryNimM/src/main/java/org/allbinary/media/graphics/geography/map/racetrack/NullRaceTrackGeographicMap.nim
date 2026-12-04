@@ -64,13 +64,14 @@ method getRaceTrackData*(this: NullRaceTrackGeographicMap): RaceTrackData {.disc
 method setRaceTrackData*(this: NullRaceTrackGeographicMap, raceTrackData: RaceTrackData)
 
 
-var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue: NullRaceTrackGeographicMap
-var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet = false
+var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticValue: NullRaceTrackGeographicMap
+var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticSet = false
 proc NULL_RACE_TRACK_GEOGRAPHIC_MAPStatic*(t: typedesc[NullRaceTrackGeographicMap]): NullRaceTrackGeographicMap =
-    if not NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet:
-        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPSet = true
-        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue = newNullRaceTrackGeographicMap()
-    NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPValue
+    if not NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticSet:
+        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticSet = true
+        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticValue = newNullRaceTrackGeographicMap()
+    NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticValue
+
 
 proc initNullRaceTrackGeographicMap*(this: NullRaceTrackGeographicMap) =
     discard

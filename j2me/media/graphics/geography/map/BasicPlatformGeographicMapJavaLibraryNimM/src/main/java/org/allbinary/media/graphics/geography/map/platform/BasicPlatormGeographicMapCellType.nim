@@ -63,7 +63,7 @@ proc initBasicPlatormGeographicMapCellType*(this: BasicPlatormGeographicMapCellT
                 defer: index = index +% 1
                 typeAsInteger = (jUnboxInteger(types.get(index)))
                 `type` = typeAsInteger.intValue()
-                newGeographicMapCellType(`type`, 0)
+                discard newGeographicMapCellType(`type`, 0)
                 typeArray[index] = `type`
         this.types = typeArray
 

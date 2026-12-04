@@ -40,6 +40,7 @@ proc `soundInterface=`*(t: typedesc[DowngradeSound], value: Sound) =
     DowngradeSound_soundInterfaceSet = true
     DowngradeSound_soundInterfaceValue = value
 
+
 proc initDowngradeSound*(this: DowngradeSound) =
         initCompositeSound(this, "resource:/wav/downgrade.wav")
 

@@ -25,6 +25,7 @@ proc instance*(t: typedesc[OpenGLGLU]): OpenGLGLU =
         OpenGLGLU_instanceValue = newOpenGLGLU()
     OpenGLGLU_instanceValue
 
+
 proc initOpenGLGLU*(this: OpenGLGLU) =
     discard
 

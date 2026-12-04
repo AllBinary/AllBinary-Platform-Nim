@@ -42,6 +42,7 @@ proc RESOURCES*(t: typedesc[GeologicalResourceInfoHudPaintable]): string =
         GeologicalResourceInfoHudPaintable_RESOURCESSet = true
         GeologicalResourceInfoHudPaintable_RESOURCESValue = "Resources: "
     GeologicalResourceInfoHudPaintable_RESOURCESValue
+
 import javax/microedition/lcdui/Font as FontModule
 export FontModule
 import org/allbinary/game/layer/RTSLayer as RTSLayerModule

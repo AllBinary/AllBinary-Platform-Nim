@@ -45,6 +45,7 @@ proc instance*(t: typedesc[GeographicMapCellTypeFactory]): GeographicMapCellType
         GeographicMapCellTypeFactory_instanceValue = newGeographicMapCellTypeFactory()
     GeographicMapCellTypeFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGeographicMapCellTypeFactory(this: GeographicMapCellTypeFactory) =
     this.logUtil = LogUtil.getInstance()

@@ -51,6 +51,7 @@ proc NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY*(t: typedesc[PathFindingNodeCost]):
         PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue = newJArrayOf[JArray[PathFindingNodeCost]](0, proc (): JArray[PathFindingNodeCost] = newJArray[PathFindingNodeCost](0, default(PathFindingNodeCost)))
     PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPathFindingNodeCost(this: PathFindingNodeCost) =
     this.commonSeps = CommonSeps.getInstance()

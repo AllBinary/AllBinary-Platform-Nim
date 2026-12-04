@@ -88,13 +88,14 @@ method isDestroyed*(this: NullPathFindingLayer): bool {.discardable.}
 method getSourceId*(this: NullPathFindingLayer): int32 {.discardable.}
 
 
-var NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue: NullPathFindingLayer
-var NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet = false
+var NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticValue: NullPathFindingLayer
+var NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticSet = false
 proc NULL_PATH_FINDING_LAYERStatic*(t: typedesc[NullPathFindingLayer]): NullPathFindingLayer =
-    if not NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet:
-        NullPathFindingLayer_NULL_PATH_FINDING_LAYERSet = true
-        NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue = newNullPathFindingLayer()
-    NullPathFindingLayer_NULL_PATH_FINDING_LAYERValue
+    if not NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticSet:
+        NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticSet = true
+        NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticValue = newNullPathFindingLayer()
+    NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticValue
+
 
 proc initNullPathFindingLayer*(this: NullPathFindingLayer) =
     discard

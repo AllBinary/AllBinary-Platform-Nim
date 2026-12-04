@@ -34,6 +34,7 @@ proc instance*(t: typedesc[BaseImageLoadingProcessor]): BaseImageLoadingProcesso
         BaseImageLoadingProcessor_instanceValue = newBaseImageLoadingProcessor()
     BaseImageLoadingProcessor_instanceValue
 
+
 proc initBaseImageLoadingProcessor*(this: BaseImageLoadingProcessor) =
     discard
 

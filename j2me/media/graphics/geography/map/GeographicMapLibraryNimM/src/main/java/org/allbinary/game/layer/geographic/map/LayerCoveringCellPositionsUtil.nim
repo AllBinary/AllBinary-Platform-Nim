@@ -46,6 +46,7 @@ proc instance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCellPo
         LayerCoveringCellPositionsUtil_instanceValue = newLayerCoveringCellPositionsUtil()
     LayerCoveringCellPositionsUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLayerCoveringCellPositionsUtil(this: LayerCoveringCellPositionsUtil) =
     this.cellPositionsUtil = CellPositionsUtil.getInstance()

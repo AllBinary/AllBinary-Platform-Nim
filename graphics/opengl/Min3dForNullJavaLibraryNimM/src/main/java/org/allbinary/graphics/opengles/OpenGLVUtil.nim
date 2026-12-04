@@ -35,6 +35,7 @@ proc instance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil =
         OpenGLVUtil_instanceValue = newOpenGLVUtil()
     OpenGLVUtil_instanceValue
 
+
 proc initOpenGLVUtil*(this: OpenGLVUtil) =
     initOpenGLVUtilBase(this)
 

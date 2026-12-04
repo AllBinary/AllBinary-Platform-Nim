@@ -45,6 +45,7 @@ proc `NULL_LAP_INFO=`*(t: typedesc[LapInfo], value: LapInfo) =
     LapInfo_NULL_LAP_INFOSet = true
     LapInfo_NULL_LAP_INFOValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLapInfo(this: LapInfo) =
     

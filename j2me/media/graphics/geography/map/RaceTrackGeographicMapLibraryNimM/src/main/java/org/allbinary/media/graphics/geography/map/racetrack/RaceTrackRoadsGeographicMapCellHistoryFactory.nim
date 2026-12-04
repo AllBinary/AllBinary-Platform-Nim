@@ -39,6 +39,7 @@ proc `geographicMapCellHistory=`*(t: typedesc[RaceTrackRoadsGeographicMapCellHis
     RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = true
     RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue = value
 
+
 proc initRaceTrackRoadsGeographicMapCellHistoryFactory*(this: RaceTrackRoadsGeographicMapCellHistoryFactory) =
         discard
         discard

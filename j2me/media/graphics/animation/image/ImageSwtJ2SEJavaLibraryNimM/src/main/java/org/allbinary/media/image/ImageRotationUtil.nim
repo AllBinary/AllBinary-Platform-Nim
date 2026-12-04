@@ -56,6 +56,7 @@ proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
         ImageRotationUtil_instanceValue = newImageRotationUtil()
     ImageRotationUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageRotationUtil(this: ImageRotationUtil) =
     this.imageSwtRotationUtil = ImageSwtRotationUtil.getInstance()
@@ -90,6 +91,7 @@ method rotateImage*(this: ImageRotationUtil, originalImage: Image, image: Image,
             copySwtImage = Image(JObject(swtImage.getImage()))
             gc = swtImage.getGc()
             this.imageSwtRotationUtil.rotateImage(originalSwtImage, copySwtImage, gc, totalAngle)
+            discard
         else:
             PreLogUtil.put(jstr("No rotation for: ") & jstr(image.toString()), this, "rotateImage")
 

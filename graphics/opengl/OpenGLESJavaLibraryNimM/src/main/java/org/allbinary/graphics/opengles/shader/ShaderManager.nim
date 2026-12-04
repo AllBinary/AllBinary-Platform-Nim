@@ -47,6 +47,7 @@ proc instance*(t: typedesc[ShaderManager]): ShaderManager =
         ShaderManager_instanceValue = newShaderManager(-1, -1)
     ShaderManager_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsShaderManager(this: ShaderManager) =
     this.commonStrings = CommonStrings.getInstance()

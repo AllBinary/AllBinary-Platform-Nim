@@ -65,6 +65,7 @@ method collide*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLaye
             discard
         elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
             jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface))
+            discard
         else:
             this.collideNone(ownerLayer, collidableInterfaceCompositeInterface)
 

@@ -38,6 +38,7 @@ proc instance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphicsC
         OpenGLESGraphicsCompositeFactory_instanceValue = newOpenGLESGraphicsCompositeFactory()
     OpenGLESGraphicsCompositeFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESGraphicsCompositeFactory(this: OpenGLESGraphicsCompositeFactory) =
     this.openGLESGraphicsFactory = newOpenGLESGraphicsFactory()

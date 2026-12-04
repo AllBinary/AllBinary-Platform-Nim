@@ -51,6 +51,7 @@ proc SINGLETON*(t: typedesc[WaypointCellPositionHistory]): WaypointCellPositionH
         WaypointCellPositionHistory_SINGLETONValue = newWaypointCellPositionHistory()
     WaypointCellPositionHistory_SINGLETONValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsWaypointCellPositionHistory(this: WaypointCellPositionHistory) =
     this.positionList = newBasicArrayListD()

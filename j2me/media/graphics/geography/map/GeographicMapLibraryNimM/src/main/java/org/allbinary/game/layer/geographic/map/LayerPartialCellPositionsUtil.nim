@@ -45,6 +45,7 @@ proc instance*(t: typedesc[LayerPartialCellPositionsUtil]): LayerPartialCellPosi
         LayerPartialCellPositionsUtil_instanceValue = newLayerPartialCellPositionsUtil()
     LayerPartialCellPositionsUtil_instanceValue
 
+
 proc initLayerPartialCellPositionsUtil*(this: LayerPartialCellPositionsUtil) =
     discard
 

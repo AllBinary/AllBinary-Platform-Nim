@@ -93,6 +93,7 @@ method gravity*(this: GeographicMapTopViewGameLayerBehavior2, velocityProperties
                 this.gravityUtil.process(velocityProperties, this.gravityUtil.GAME_GRAVITY_VELOCITY)
                 velocityProperties.limitXYToForwardAndReverseMaxVelocity()
                 this.gravity()
+                discard
             else:
                 discard
 
@@ -171,6 +172,7 @@ method moveAndLand*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapI
         if (not jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
             let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
             topViewCharacterInterface.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y)
+            discard
         else:
             discard
 
@@ -192,6 +194,7 @@ method left*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfac
                 if this.autoStepBlocks:
                     let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
                     topViewCharacterInterface.leftp()
+                    discard
                 else:
                     velocityProperties.getVelocityXBasicDecimalP().setint(0)
             else:
@@ -208,6 +211,7 @@ method right*(this: GeographicMapTopViewGameLayerBehavior2, geographicMapInterfa
                 if this.autoStepBlocks:
                     let topViewCharacterInterface: TopViewCharacterInterface = (TopViewCharacterInterface(JObject(layer)))
                     topViewCharacterInterface.rightp()
+                    discard
                 else:
                     velocityProperties.getVelocityXBasicDecimalP().setint(0)
             else:

@@ -44,6 +44,7 @@ proc NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY*(t: typedesc[GeographicMapCellType]): J
         GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet = true
         GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue = newJArray[GeographicMapCellType](0, default(GeographicMapCellType))
     GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue
+
 var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue: GeographicMapCellType
 var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet = false
 proc NULL_GEOGRAPHIC_MAP_CELL_TYPE*(t: typedesc[GeographicMapCellType]): GeographicMapCellType =
@@ -51,6 +52,7 @@ proc NULL_GEOGRAPHIC_MAP_CELL_TYPE*(t: typedesc[GeographicMapCellType]): Geograp
         GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet = true
         GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue = newGeographicMapCellType(Integer.MIN_VALUE, 0)
     GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsGeographicMapCellType(this: GeographicMapCellType) =
@@ -66,6 +68,7 @@ proc initGeographicMapCellType*(this: GeographicMapCellType, `type`: int32, rese
             let geographicMapCellTypeArray: JArray[GeographicMapCellType] = geographicMapCellTypeFactory.getGeographicMapCellTypeArray()
             if (jIsNil(geographicMapCellTypeArray[`type`])) or reset == 1:
                 geographicMapCellTypeArray[`type`] = this
+                discard
             else:
                 if reset != -1:
                     raise newJException("RuntimeException", "")

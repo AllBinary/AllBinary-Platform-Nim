@@ -42,6 +42,7 @@ proc instance*(t: typedesc[ScaleProperties]): ScaleProperties =
         ScaleProperties_instanceValue = newScaleProperties()
     ScaleProperties_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsScaleProperties(this: ScaleProperties) =
     this.scaleX = 0.0'f32

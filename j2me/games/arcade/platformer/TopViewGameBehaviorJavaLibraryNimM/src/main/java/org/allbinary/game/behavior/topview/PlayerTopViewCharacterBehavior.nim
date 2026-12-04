@@ -76,7 +76,7 @@ method moveIfOnScreen*(this: PlayerTopViewCharacterBehavior, layer: AllBinaryLay
         discard
 
 method isTiledLayerMoveable*(this: PlayerTopViewCharacterBehavior, terrainTiledLayer: AllBinaryTiledLayer, x: int32, y: int32): bool {.base, discardable.} =
-        return (terrainTiledLayer.getXP() + DisplayInfoSingleton.getInstance().getLastWidth() < terrainTiledLayer.getWidth() or x < 0) and (terrainTiledLayer.getXP() > 0 or x > 0)
+        return (terrainTiledLayer.getXP() +% DisplayInfoSingleton.getInstance().getLastWidth() < terrainTiledLayer.getWidth() or x < 0) and (terrainTiledLayer.getXP() > 0 or x > 0)
 
 when declared(newPlayerTopViewCharacterBehaviorHook0):
     newPlayerTopViewCharacterBehaviorHook0 = proc (): TopViewCharacterBehavior = newPlayerTopViewCharacterBehavior()

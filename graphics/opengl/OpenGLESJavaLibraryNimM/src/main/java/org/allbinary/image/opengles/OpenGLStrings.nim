@@ -21,6 +21,7 @@ proc instance*(t: typedesc[OpenGLStrings]): OpenGLStrings =
         OpenGLStrings_instanceValue = newOpenGLStrings()
     OpenGLStrings_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLStrings(this: OpenGLStrings) =
     this.GL_ERROR_LABEL = "GLError: "

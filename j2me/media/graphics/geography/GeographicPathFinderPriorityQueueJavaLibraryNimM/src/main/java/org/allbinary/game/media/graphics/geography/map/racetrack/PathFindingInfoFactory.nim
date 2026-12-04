@@ -53,6 +53,7 @@ proc MAX*(t: typedesc[PathFindingInfoFactory]): int32 =
 proc `MAX=`*(t: typedesc[PathFindingInfoFactory], value: int32) =
     PathFindingInfoFactory_MAXSet = true
     PathFindingInfoFactory_MAXValue = value
+
 import org/allbinary/game/layer/AllBinaryTiledLayer as AllBinaryTiledLayerModule
 export AllBinaryTiledLayerModule
 import org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory as BasicGeographicMapCellPositionFactoryModule
@@ -71,6 +72,7 @@ proc instance*(t: typedesc[PathFindingInfoFactory]): PathFindingInfoFactory =
         PathFindingInfoFactory_instanceSet = true
         PathFindingInfoFactory_instanceValue = newPathFindingInfoFactory()
     PathFindingInfoFactory_instanceValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsPathFindingInfoFactory(this: PathFindingInfoFactory) =

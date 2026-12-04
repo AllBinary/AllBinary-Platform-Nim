@@ -38,6 +38,7 @@ proc instance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFact
         FullScreenPaintableFactory_instanceValue = newFullScreenPaintableFactory()
     FullScreenPaintableFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsFullScreenPaintableFactory(this: FullScreenPaintableFactory) =
     this.paintable = FullScreenPaintable.getInstance()

@@ -35,6 +35,7 @@ proc instance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources =
         LayerCaptionResources_instanceValue = newLayerCaptionResources()
     LayerCaptionResources_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsLayerCaptionResources(this: LayerCaptionResources) =
     this.RESOURCE = "/unit_message_bubbled_box.png"

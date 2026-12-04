@@ -43,6 +43,7 @@ proc instance*(t: typedesc[NullRTSGameLayerPositionFinder]): NullRTSGameLayerPos
         NullRTSGameLayerPositionFinder_instanceValue = newNullRTSGameLayerPositionFinder()
     NullRTSGameLayerPositionFinder_instanceValue
 
+
 proc getInstance*(t: typedesc[NullRTSGameLayerPositionFinder]): NullRTSGameLayerPositionFinder {.discardable.} =
         return NullRTSGameLayerPositionFinder.instance
 

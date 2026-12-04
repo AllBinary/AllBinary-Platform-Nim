@@ -38,6 +38,7 @@ proc instanceC*(t: typedesc[NormalRaceTrackGeographicMapCellTypeFactory]): Norma
         NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue = newNormalRaceTrackGeographicMapCellTypeFactory()
     NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
+
 proc getInstance*(t: typedesc[NormalRaceTrackGeographicMapCellTypeFactory]): NormalRaceTrackGeographicMapCellTypeFactory {.discardable.} =
         return NormalRaceTrackGeographicMapCellTypeFactory.instanceC
 

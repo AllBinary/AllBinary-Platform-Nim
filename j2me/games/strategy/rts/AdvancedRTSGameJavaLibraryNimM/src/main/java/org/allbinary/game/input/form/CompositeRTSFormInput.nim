@@ -111,7 +111,7 @@ method processAtPoint*(this: CompositeRTSFormInput, associatedRtsLayer: Collidab
 
 method processGameSpecific*(this: CompositeRTSFormInput, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, index: int32) =
         let commonStrings: CommonStrings = CommonStrings.getInstance()
-        this.logUtil.putF(jstr(jstr(CommonLabels.getInstance().INDEX_LABEL +% index) & jstr(" > ")) & jstr(this.itemIndex[0]), this, commonStrings.PROCESS)
+        this.logUtil.putF(jstr(jstr(jstr(CommonLabels.getInstance().INDEX_LABEL) & jstr(index)) & jstr(" > ")) & jstr(this.itemIndex[0]), this, commonStrings.PROCESS)
         if this.isStickyItemSelected() and (jSame(associatedRtsLayer, CollidableDestroyableDamageableLayer.getNullInstance())):
             if this.getSelectedStickyItemIndex() <= this.itemIndex[0]:
                 this.rtsFormInputArray[0].processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)

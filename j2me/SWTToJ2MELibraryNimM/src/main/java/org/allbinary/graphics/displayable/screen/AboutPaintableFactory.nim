@@ -43,6 +43,7 @@ proc instance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory =
         AboutPaintableFactory_instanceValue = newAboutPaintableFactory()
     AboutPaintableFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAboutPaintableFactory(this: AboutPaintableFactory) =
     this.paintableArray = newJArrayFromRefs[Paintable](NullPaintable.getInstance())

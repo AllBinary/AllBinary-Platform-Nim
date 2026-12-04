@@ -34,6 +34,7 @@ proc instance*(t: typedesc[PathData]): PathData =
         PathData_instanceValue = newPathData()
     PathData_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPathData(this: PathData) =
     this.OFFSET = 400

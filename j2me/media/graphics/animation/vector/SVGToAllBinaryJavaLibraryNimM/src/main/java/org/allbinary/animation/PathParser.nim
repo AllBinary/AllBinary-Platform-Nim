@@ -48,17 +48,18 @@ proc tokenize*(t: typedesc[PathParser], d: string): JArray[string] {.discardable
                         tokens.add(sb.toString())
                         sb.setLength(0)
                     tokens.add(jstr(c))
+                    discard
                 else:
                     sb.append(c)
         if sb.length() > 0:
             tokens.add(sb.toString())
         let res: JArray[string] = newJArray[string](tokens.size(), default(string))
-        tokens.toArrayType(res)
+        jFillStrings(res, tokens.toArrayType(jObjectArrayOf(res)))
         return res
 
 proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: JArray[int32], maxPoints: int32): int32 {.discardable.} =
         var tokens: JArray[string] = PathParser.tokenize(d)
-        var count: JArray[int32] = newJArrayFrom[int32]([0])
+        var count: JArray[int32] = newJArrayFromInts[int32]([0])
         let fixedPoint: FixedPoint = FixedPoint.getInstance()
         var curX: int32 = 0
         var curY: int32 = 0
@@ -81,6 +82,7 @@ proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: J
                 outX[count[0]] = curX
                 outY[count[0]] = curY
                 count[0] = count[0] +% 1
+                discard
             elif cmd == uint16(ord('L')) or cmd == uint16(ord('l')):
                 var x: int32 = fixedPoint.toFixed(jParseDouble(tokens[jPostIncrement(idx)]))
                 var y: int32 = fixedPoint.toFixed(jParseDouble(tokens[jPostIncrement(idx)]))
@@ -92,6 +94,7 @@ proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: J
                 outX[count[0]] = curX
                 outY[count[0]] = curY
                 count[0] = count[0] +% 1
+                discard
             elif cmd == uint16(ord('V')) or cmd == uint16(ord('v')):
                 var y: int32 = fixedPoint.toFixed(jParseDouble(tokens[jPostIncrement(idx)]))
                 if cmd == uint16(ord('v')):
@@ -100,6 +103,7 @@ proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: J
                 outX[count[0]] = curX
                 outY[count[0]] = curY
                 count[0] = count[0] +% 1
+                discard
             elif cmd == uint16(ord('C')) or cmd == uint16(ord('c')):
                 var x1: int32 = fixedPoint.toFixed(jParseDouble(tokens[jPostIncrement(idx)]))
                 var y1: int32 = fixedPoint.toFixed(jParseDouble(tokens[jPostIncrement(idx)]))
@@ -117,6 +121,7 @@ proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: J
                 PGUtil.getInstance().flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
                 curX = x3
                 curY = y3
+                discard
             elif cmd == uint16(ord('Z')) or cmd == uint16(ord('z')):
                 curX = startX
                 curY = startY
@@ -135,6 +140,7 @@ proc parsePath*(t: typedesc[PathParser], d: string, outX: JArray[int32], outY: J
                     outX[count[0]] = curX
                     outY[count[0]] = curY
                     count[0] = count[0] +% 1
+                    discard
                 elif cmd == uint16(ord('V')) or cmd == uint16(ord('v')):
                     var y: int32 = fixedPoint.toFixed(jParseDouble(tokens[jPostIncrement(idx)]))
                     if cmd == uint16(ord('v')):

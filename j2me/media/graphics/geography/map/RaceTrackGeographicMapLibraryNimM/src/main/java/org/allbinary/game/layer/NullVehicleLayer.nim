@@ -78,13 +78,14 @@ method paint*(this: NullVehicleLayer, graphics: Graphics)
 method paintThreed*(this: NullVehicleLayer, graphics: Graphics)
 
 
-var NullVehicleLayer_NULL_VEHICLE_LAYERValue: NullVehicleLayer
-var NullVehicleLayer_NULL_VEHICLE_LAYERSet = false
+var NullVehicleLayer_NULL_VEHICLE_LAYERStaticValue: NullVehicleLayer
+var NullVehicleLayer_NULL_VEHICLE_LAYERStaticSet = false
 proc NULL_VEHICLE_LAYERStatic*(t: typedesc[NullVehicleLayer]): NullVehicleLayer =
-    if not NullVehicleLayer_NULL_VEHICLE_LAYERSet:
-        NullVehicleLayer_NULL_VEHICLE_LAYERSet = true
-        NullVehicleLayer_NULL_VEHICLE_LAYERValue = newNullVehicleLayer()
-    NullVehicleLayer_NULL_VEHICLE_LAYERValue
+    if not NullVehicleLayer_NULL_VEHICLE_LAYERStaticSet:
+        NullVehicleLayer_NULL_VEHICLE_LAYERStaticSet = true
+        NullVehicleLayer_NULL_VEHICLE_LAYERStaticValue = newNullVehicleLayer()
+    NullVehicleLayer_NULL_VEHICLE_LAYERStaticValue
+
 
 proc initNullVehicleLayer*(this: NullVehicleLayer) =
     discard

@@ -97,7 +97,7 @@ method steer*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer
         let unitLayer: UnitLayer = UnitLayer(JObject(collidableInterfaceCompositeInterface))
         let angleInfo2: AngleInfo = unitLayer.getRotationAnimationInterface().getAngleInfoP()
         let angleInfo: AngleInfo = ownerUnitLayer.getRotationAnimationInterface().getAngleInfoP()
-        let angle: int32 = angleInfo.getAngle() - angleInfo2.getAngle()
+        let angle: int32 = angleInfo.getAngle() -% angleInfo2.getAngle()
         if angle < 90 or angle > 270:
             return true
         elif angle >= 90 or angle <= 270:

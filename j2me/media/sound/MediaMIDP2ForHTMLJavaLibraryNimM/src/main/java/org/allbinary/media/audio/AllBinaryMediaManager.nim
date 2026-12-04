@@ -43,6 +43,7 @@ proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
         AllBinaryMediaManager_THISSet = true
         AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerHTML5"
     AllBinaryMediaManager_THISValue
+
 import javax/microedition/media/Manager as ManagerModule
 export ManagerModule
 import javax/microedition/media/MediaException as MediaExceptionModule

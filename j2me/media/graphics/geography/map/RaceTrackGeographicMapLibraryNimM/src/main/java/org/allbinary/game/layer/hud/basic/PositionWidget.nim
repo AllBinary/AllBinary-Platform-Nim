@@ -76,10 +76,13 @@ proc toString*(t: typedesc[PositionWidget], position: int32): string {.discardab
         stringBuffer.append(jstr(position))
         if position == 1:
             stringBuffer.append("st")
+            discard
         elif position == 2:
             stringBuffer.append("nd")
+            discard
         elif position == 3:
             stringBuffer.append("rd")
+            discard
         else:
             stringBuffer.append("th")
         return stringBuffer.toString()

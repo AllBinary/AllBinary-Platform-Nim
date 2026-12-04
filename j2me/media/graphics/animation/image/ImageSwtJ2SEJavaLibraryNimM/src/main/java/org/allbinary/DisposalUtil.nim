@@ -46,6 +46,7 @@ proc instance*(t: typedesc[DisposalUtil]): DisposalUtil =
         DisposalUtil_instanceValue = newDisposalUtil()
     DisposalUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsDisposalUtil(this: DisposalUtil) =
     this.commonStrings = CommonStrings.getInstance()
@@ -67,6 +68,7 @@ method disposeImage*(this: DisposalUtil, image: Image) {.base.} =
         if image.isMutable():
             let mutableImage: SwtMutableImage = SwtMutableImage(JObject(image))
             this.disposeResource(Resource(JObject(mutableImage.getImage())))
+            discard
         else:
             discard
 

@@ -39,6 +39,7 @@ proc instance*(t: typedesc[RendererStateFactory]): RendererStateFactory =
         RendererStateFactory_instanceValue = newRendererStateFactory()
     RendererStateFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRendererStateFactory(this: RendererStateFactory) =
     this.loaded = false

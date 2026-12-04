@@ -136,6 +136,7 @@ method scrollMiddleX*(this: ScrollMapPlayerGameInput) {.base.} =
         if terrainTiledLayer.getWidth() < displayInfo.getLastWidth():
             var diffX: int32 = (ashr((displayInfo.getLastWidth() -% terrainTiledLayer.getWidth()), 1))
             this.move(-diffX, 0)
+            discard
         else:
             var diffX: int32 = (ashr((terrainTiledLayer.getWidth() -% displayInfo.getLastWidth()), 1))
             this.move(diffX, 0)
@@ -145,14 +146,17 @@ method scrollY*(this: ScrollMapPlayerGameInput, anchor: int32) {.base.} =
         var displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
         if anchor == Graphics.TOP:
             this.logUtil.putF("Top", this, "scrollY")
+            discard
         elif anchor == Graphics.BOTTOM:
             this.logUtil.putF("Bottom", this, "scrollY")
             var diffY: int32 = (terrainTiledLayer.getHeight() -% displayInfo.getLastHeight())
             this.move(0, diffY)
+            discard
         elif anchor == Graphics.VCENTER:
             this.logUtil.putF("Center", this, "scrollY")
             var diffY: int32 = (terrainTiledLayer.getHeight() -% displayInfo.getLastHeight()) div 2
             this.move(0, diffY)
+            discard
         else:
             raise newJException("Exception", "No Such Anchor Supported")
 
@@ -199,6 +203,7 @@ method processInput*(this: ScrollMapPlayerGameInput, layerManager: AllBinaryLaye
                     this.processInputKey(key)
             if this.isSingleKeyProcessing:
                 this.clear()
+                discard
             else:
                 this.update()
         except CatchableError as jcaught:

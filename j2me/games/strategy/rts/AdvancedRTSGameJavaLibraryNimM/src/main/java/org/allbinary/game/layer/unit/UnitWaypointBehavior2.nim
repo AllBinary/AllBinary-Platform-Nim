@@ -110,6 +110,7 @@ proc TARGET_DISTANCE*(t: typedesc[UnitWaypointBehavior2]): string =
         UnitWaypointBehavior2_TARGET_DISTANCESet = true
         UnitWaypointBehavior2_TARGET_DISTANCEValue = "Target Distance"
     UnitWaypointBehavior2_TARGET_DISTANCEValue
+
 var UnitWaypointBehavior2_TARGET_LAYERValue: string
 var UnitWaypointBehavior2_TARGET_LAYERSet = false
 proc TARGET_LAYER*(t: typedesc[UnitWaypointBehavior2]): string =
@@ -117,6 +118,7 @@ proc TARGET_LAYER*(t: typedesc[UnitWaypointBehavior2]): string =
         UnitWaypointBehavior2_TARGET_LAYERSet = true
         UnitWaypointBehavior2_TARGET_LAYERValue = "Target Layer"
     UnitWaypointBehavior2_TARGET_LAYERValue
+
 import org/allbinary/J2MEUtil as J2MEUtilModule
 export J2MEUtilModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
@@ -157,6 +159,7 @@ proc runningWaypointPathList*(t: typedesc[UnitWaypointBehavior2]): BasicArrayLis
         UnitWaypointBehavior2_runningWaypointPathListSet = true
         UnitWaypointBehavior2_runningWaypointPathListValue = newBasicArrayListD()
     UnitWaypointBehavior2_runningWaypointPathListValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsUnitWaypointBehavior2(this: UnitWaypointBehavior2) =
@@ -211,8 +214,10 @@ method processTick*(this: UnitWaypointBehavior2, allBinaryLayerManager: AllBinar
                 this.waypointPathRunnable.setRunning(false)
                 if this.waitingOnTargetPath:
                     this.setTargetPath()
+                    discard
                 elif this.waitingOnWaypointPath:
                     this.setWaypointPath(AdvancedRTSGameLayer(JObject(this.waypointPathRunnable.getTargetLayer())))
+                    discard
                 else:
                     raise newJException("Exception", "Should not happen")
             else:
@@ -220,14 +225,17 @@ method processTick*(this: UnitWaypointBehavior2, allBinaryLayerManager: AllBinar
         this.processTargetList()
         if (not this.waypointPathRunnable.isRunning()):
             this.processWaypoint()
+            discard
         else:
             return
         if (not this.waypointPathRunnable.isRunning()):
             this.processTargeting()
+            discard
         else:
             return
         if (not this.waypointPathRunnable.isRunning()):
             this.teleportIfNoProgress()
+            discard
         else:
             return
 
@@ -235,6 +243,7 @@ method onEnemyMovement*(this: UnitWaypointBehavior2, layerInterface: AdvancedRTS
         let anotherTargetDistance: int32 = this.layerDistanceUtil.getDistance(this.associatedAdvancedRTSGameLayer, layerInterface)
         if (jSame(layerInterface, this.currentTargetLayerInterfaceP)):
             this.setCurrentTargetDistance(anotherTargetDistance)
+            discard
         else:
             this.processPossibleTarget(layerInterface, anotherTargetDistance)
 
@@ -245,6 +254,7 @@ method processPossibleTarget*(this: UnitWaypointBehavior2, layerInterface: Advan
         if this.isWaypointListEmptyOrOnlyTargets() and this.isInSensorRange(layerInterface, anotherTargetDistance) and (isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed):
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processSetTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance)
             this.setTarget(layerInterface, anotherTargetDistance)
+            discard
         elif this.isCloseRange(layerInterface, anotherTargetDistance) and (isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed):
             this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTargetCloser(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance)
             this.setTarget(layerInterface, anotherTargetDistance)
@@ -273,6 +283,7 @@ method setTarget*(this: UnitWaypointBehavior2, layerInterface: AdvancedRTSGameLa
             this.setWaypointPathsList(list)
             if (jIsNil(this.waypointPathsListP)):
                 this.targetWithoutCachedPathLayerInterface = this.currentTargetLayerInterfaceP
+                discard
             elif this.waypointPathsListP.size() != 0:
                 this.setTargetPath()
 
@@ -301,6 +312,7 @@ method processWaypoint*(this: UnitWaypointBehavior2) {.base.} =
             if targetLayer.isDestroyed():
                 this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStringsOfUnitWaypointBehavior2.WAYPOINT_DESTROYED_SHORT, this.basicColorFactory.YELLOW)
                 this.removeWaypoint(targetLayer, this.unitWaypointStringsOfUnitWaypointBehavior2.WAYPOINT_DESTROYED)
+                discard
             else:
                 let geographicMapCellPosition: GeographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
                 if this.isTrackingWaypoint():
@@ -342,18 +354,18 @@ method visitIfAtMidPoint*(this: UnitWaypointBehavior2, geographicMapCellPosition
             if geographicMapCellPosition.getColumn() == this.afterNextUnvisitedPathGeographicMapCellPosition.getColumn():
                 discard
             elif point.getX() < afterNextPoint.getX():
-                if unitLayer.getXP() + unitLayer.getHalfWidth() < point.getX():
+                if unitLayer.getXP() +% unitLayer.getHalfWidth() < point.getX():
                     beyondMidPoint = false
             else:
-                if unitLayer.getXP() + unitLayer.getHalfWidth() > point.getX():
+                if unitLayer.getXP() +% unitLayer.getHalfWidth() > point.getX():
                     beyondMidPoint = false
             if geographicMapCellPosition.getRow() == this.afterNextUnvisitedPathGeographicMapCellPosition.getRow():
                 discard
             elif point.getY() < afterNextPoint.getY():
-                if unitLayer.getYP() + unitLayer.getHalfHeight() < point.getY():
+                if unitLayer.getYP() +% unitLayer.getHalfHeight() < point.getY():
                     beyondMidPoint = false
             else:
-                if unitLayer.getYP() + unitLayer.getHalfHeight() > point.getY():
+                if unitLayer.getYP() +% unitLayer.getHalfHeight() > point.getY():
                     beyondMidPoint = false
             if beyondMidPoint:
                 return this.currentGeographicMapCellHistoryP.visit(geographicMapCellPosition)
@@ -368,6 +380,7 @@ method processTargetList*(this: UnitWaypointBehavior2) {.base.} =
                 let layerInterface: AdvancedRTSGameLayer = AdvancedRTSGameLayer(JObject(this.getPossibleTargetList().get(index)))
                 if layerInterface.isDestroyed():
                     this.getPossibleTargetList().remove(layerInterface)
+                    discard
                 else:
                     this.onEnemyMovement(layerInterface)
         if (not jSame(this.targetWithoutCachedPathLayerInterface, CollidableDestroyableDamageableLayer.getNullInstance())):
@@ -388,17 +401,20 @@ method processTargeting*(this: UnitWaypointBehavior2) {.base.} =
             if this.isTrackingWaypoint():
                 this.updateCurrentPathGeographicMapCellPosition()
                 let point: GPoint = this.nextUnvisitedPathGeographicMapCellPosition.getMidPoint()
-                dx = this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth() -% point.getX()
-                dy = this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight() - point.getY()
+                dx = this.associatedAdvancedRTSGameLayer.getXP() +% this.associatedAdvancedRTSGameLayer.getHalfWidth() -% point.getX()
+                dy = this.associatedAdvancedRTSGameLayer.getYP() +% this.associatedAdvancedRTSGameLayer.getHalfHeight() -% point.getY()
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy)
+                discard
             else:
                 this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy)
-                dx = (this.associatedAdvancedRTSGameLayer.getXP() + this.associatedAdvancedRTSGameLayer.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth())
-                dy = (this.associatedAdvancedRTSGameLayer.getYP() + this.associatedAdvancedRTSGameLayer.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight())
+                dx = (this.associatedAdvancedRTSGameLayer.getXP() +% this.associatedAdvancedRTSGameLayer.getHalfWidth()) -% (this.currentTargetLayerInterfaceP.getXP() +% this.currentTargetLayerInterfaceP.getHalfWidth())
+                dy = (this.associatedAdvancedRTSGameLayer.getYP() +% this.associatedAdvancedRTSGameLayer.getHalfHeight()) -% (this.currentTargetLayerInterfaceP.getYP() +% this.currentTargetLayerInterfaceP.getHalfHeight())
             this.associatedAdvancedRTSGameLayer.trackToDXY(dx, dy)
+            discard
         else:
             if this.associatedAdvancedRTSGameLayer.getParentLayer().isDestroyed():
                 this.wander()
+                discard
             else:
                 if this.associatedAdvancedRTSGameLayer.showMoreCaptionStates:
                     this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStringsOfUnitWaypointBehavior2.STOP, this.basicColorFactory.YELLOW)
@@ -418,6 +434,7 @@ method setWaypointPath*(this: UnitWaypointBehavior2, waypointLayer: AdvancedRTSG
             let MAX: int32 = Integer.MAX_VALUE
             this.setCurrentTargetDistance(MAX)
             this.setRandomGeographicMapCellHistory(this.waypointPathsListP)
+            discard
         else:
             waypointLayer.getWaypointBehavior().getWaypoint().visit(this.associatedAdvancedRTSGameLayer)
             this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStringsOfUnitWaypointBehavior2.ALREADY_THERE_SHORT, this.basicColorFactory.YELLOW)

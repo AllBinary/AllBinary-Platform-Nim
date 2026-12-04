@@ -32,6 +32,7 @@ proc newFirstRunnable*(jouter: MultipassWaypointPathRunnable, multipassWaypointP
 proc initFirstRunnable*(this: FirstRunnable, jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable)
 method run*(this: FirstRunnable)
 
+import org/allbinary/game/layer/MultipassWaypointPathRunnable as MultipassWaypointPathRunnableOuterModule
 
 
 # Java field initializers run after the base initializer

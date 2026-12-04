@@ -42,6 +42,7 @@ proc instance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil =
         OpenGLFeatureUtil_instanceValue = newOpenGLFeatureUtil()
     OpenGLFeatureUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLFeatureUtil(this: OpenGLFeatureUtil) =
     

@@ -58,6 +58,7 @@ proc instance*(t: typedesc[AssignWaypointsUtil]): AssignWaypointsUtil =
         AssignWaypointsUtil_instanceValue = newAssignWaypointsUtil()
     AssignWaypointsUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAssignWaypointsUtil(this: AssignWaypointsUtil) =
     this.logUtil = LogUtil.getInstance()

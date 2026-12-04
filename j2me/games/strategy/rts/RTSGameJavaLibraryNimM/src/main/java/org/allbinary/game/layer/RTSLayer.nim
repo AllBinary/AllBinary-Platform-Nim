@@ -140,6 +140,7 @@ type
         layerDistanceUtil*: LayerDistanceUtil
 
 converter jAsTickableInterface*(value: RTSLayer): TickableInterface = cast[TickableInterface](value)
+converter jAsNamedInterface*(value: RTSLayer): NamedInterface = cast[NamedInterface](value)
 converter jAsGameInputInterface*(value: RTSLayer): GameInputInterface = cast[GameInputInterface](value)
 converter jAsGameKeyEventSourceInterface*(value: RTSLayer): GameKeyEventSourceInterface = cast[GameKeyEventSourceInterface](value)
 converter jAsRTSInterface*(value: RTSLayer): RTSInterface = cast[RTSInterface](value)
@@ -238,6 +239,7 @@ proc id*(t: typedesc[RTSLayer]): int32 =
         RTSLayer_idSet = true
         RTSLayer_idValue = 0
     RTSLayer_idValue
+
 var RTSLayer_MAIN_INDEXValue: int32
 var RTSLayer_MAIN_INDEXSet = false
 proc MAIN_INDEX*(t: typedesc[RTSLayer]): int32 =
@@ -245,6 +247,7 @@ proc MAIN_INDEX*(t: typedesc[RTSLayer]): int32 =
         RTSLayer_MAIN_INDEXSet = true
         RTSLayer_MAIN_INDEXValue = 0
     RTSLayer_MAIN_INDEXValue
+
 var RTSLayer_SECONDARY_INDEXValue: int32
 var RTSLayer_SECONDARY_INDEXSet = false
 proc SECONDARY_INDEX*(t: typedesc[RTSLayer]): int32 =
@@ -252,6 +255,7 @@ proc SECONDARY_INDEX*(t: typedesc[RTSLayer]): int32 =
         RTSLayer_SECONDARY_INDEXSet = true
         RTSLayer_SECONDARY_INDEXValue = 1
     RTSLayer_SECONDARY_INDEXValue
+
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
 export NullAnimationFactoryModule
 import org/allbinary/animation/NullIndexedAnimationFactory as NullIndexedAnimationFactoryModule
@@ -406,6 +410,7 @@ method processTick*(this: RTSLayer, allBinaryLayerManager: AllBinaryLayerManager
         try:
             if this.isCompleted():
                 this.processBuiltTick(allBinaryLayerManager)
+                discard
             else:
                 this.build()
         except CatchableError as jcaught:

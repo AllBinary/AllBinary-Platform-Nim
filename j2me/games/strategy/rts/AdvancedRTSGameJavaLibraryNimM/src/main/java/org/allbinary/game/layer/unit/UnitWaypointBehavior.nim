@@ -186,6 +186,7 @@ method onWaypointEvent*(this: UnitWaypointBehavior, event: RTSLayerEvent) =
         this.associatedAdvancedRTSGameLayer.waypointLogHelperP.onWaypointEvent(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
         if this.associatedAdvancedRTSGameLayer.isSelected():
             this.addWaypointFromUser(advancedRTSGameLayer)
+            discard
         elif advancedRTSGameLayer.shouldAddWaypointFromBuilding():
             this.addWaypointFromBuilding(advancedRTSGameLayer)
 
@@ -217,6 +218,7 @@ method insertWaypoint*(this: UnitWaypointBehavior, index: int32, rtsLayer: Colli
 method move*(this: UnitWaypointBehavior) {.base.} =
         if this.isMoving():
             this.setMovingFromStopped(false)
+            discard
         else:
             this.setMovingFromStopped(true)
         this.setMoving(false)
@@ -281,7 +283,7 @@ method getMovementLogicAsString*(this: UnitWaypointBehavior): string {.discardab
             stringBuffer.append(" Target Range: ")
             stringBuffer.appendint(this.getCurrentTargetDistance())
             stringBuffer.append(" >= ")
-            stringBuffer.appendint(int32(this.longWeaponRange +% this.currentTargetLayerInterfaceP.getHalfHeight()))
+            stringBuffer.appendint(this.longWeaponRange +% this.currentTargetLayerInterfaceP.getHalfHeight())
         return stringBuffer.toString()
 
 method isMovingFromStopped*(this: UnitWaypointBehavior): bool {.base, discardable.} =

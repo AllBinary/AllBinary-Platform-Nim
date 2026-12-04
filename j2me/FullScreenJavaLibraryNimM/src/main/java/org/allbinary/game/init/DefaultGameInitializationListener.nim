@@ -38,8 +38,8 @@ type
 
 proc newDefaultGameInitializationListener*(): DefaultGameInitializationListener
 proc initDefaultGameInitializationListener*(this: DefaultGameInitializationListener)
-method onEvent*(this: DefaultGameInitializationListener, eventObject: AllBinaryEventObject) {.base.}
-method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializedEvent: GameInitializedEvent) {.base.}
+method onEvent*(this: DefaultGameInitializationListener, eventObject: AllBinaryEventObject)
+method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializedEvent: GameInitializedEvent)
 
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
@@ -70,10 +70,10 @@ proc newDefaultGameInitializationListener*(): DefaultGameInitializationListener 
     result = DefaultGameInitializationListener()
     initDefaultGameInitializationListener(result)
 
-method onEvent*(this: DefaultGameInitializationListener, eventObject: AllBinaryEventObject) {.base.} =
+method onEvent*(this: DefaultGameInitializationListener, eventObject: AllBinaryEventObject) =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
 
-method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializedEvent: GameInitializedEvent) {.base.} =
+method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializedEvent: GameInitializedEvent) =
         let ON_GAME_INITIALIZED: string = "onGameInitialized"
         let commonStrings: CommonStrings = CommonStrings.getInstance()
         try:
@@ -84,6 +84,7 @@ method onGameInitialized*(this: DefaultGameInitializationListener, gameInitializ
             FeatureResourceInitializationUtil.getInstance().init(gameInitializedEvent.getLevel())
             if this.firstTime:
                 this.firstTime = false
+                discard
             else:
                 this.swtJOGLProcessor.onSurfaceChanged()
         except CatchableError as jcaught:

@@ -42,6 +42,7 @@ proc instanceC*(t: typedesc[EmptyRaceRaceTrackGeographicMapCellTypeFactory]): Em
         EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
     EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
+
 proc getInstance*(t: typedesc[EmptyRaceRaceTrackGeographicMapCellTypeFactory]): EmptyRaceRaceTrackGeographicMapCellTypeFactory {.discardable.} =
         return EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
 

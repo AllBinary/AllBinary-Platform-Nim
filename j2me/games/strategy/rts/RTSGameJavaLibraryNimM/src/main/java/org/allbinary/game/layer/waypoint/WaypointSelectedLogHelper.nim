@@ -69,6 +69,7 @@ proc instanceC*(t: typedesc[WaypointSelectedLogHelper]): WaypointSelectedLogHelp
         WaypointSelectedLogHelper_instanceCValue = newWaypointSelectedLogHelper()
     WaypointSelectedLogHelper_instanceCValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsWaypointSelectedLogHelper(this: WaypointSelectedLogHelper) =
     this.logUtil = LogUtil.getInstance()

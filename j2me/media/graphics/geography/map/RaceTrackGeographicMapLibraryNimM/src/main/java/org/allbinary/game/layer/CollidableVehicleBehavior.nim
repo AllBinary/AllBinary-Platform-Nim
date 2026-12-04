@@ -76,8 +76,10 @@ method collide*(this: CollidableVehicleBehavior, ownerLayer: CollidableComposite
         if (jSame(collisionType, collisionTypeFactory.PICKUP)):
             let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer = (CollidableDestroyableDamageableLayer(JObject(ownerLayer)))
             collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(PickedUpLayerInterface(JObject(collidableInterfaceCompositeInterface)))
+            discard
         elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
             jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface))
+            discard
         else:
             this.collideVehicle(ownerLayer, VehiclePropertiesCompositeInterface(JObject(collidableInterfaceCompositeInterface)))
 
@@ -94,12 +96,14 @@ method collideVehicle*(this: CollidableVehicleBehavior, ownerLayer: CollidableCo
             this.halfImpactVelocityX = (ashr(impactVelocityX, 1))
             ownerVehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX)
             vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityX)
+            discard
         else:
             discard
         if impactVelocityY != 0'i64:
             this.halfImpactVelocityY = (ashr(impactVelocityY, 1))
             ownerVehicleProperties.getVelocityProperties().getVelocityYBasicDecimalP().addlong(this.halfImpactVelocityY)
             vehicleProperties.getVelocityProperties().getVelocityXBasicDecimalP().addlong(this.halfImpactVelocityY)
+            discard
         else:
             discard
         this.collideFriction(ownerVehicleLayerInterface)

@@ -91,8 +91,8 @@ method updateMeasurement*(this: VelocityWidget, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.updateMaxWidth = font.getSize() *% (5 +% MathUtil.getInstance().getTotalDigits(this.powerOfTenVelocity) +% 1)
         jSuperStatement(procCall BasicHud(this).updateMeasurement(graphics))
-        this.offset = MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2)
-        this.offset2 = this.offset -% MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2)
+        this.offset = MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) +% MyFontProcessor.defaultStringWidth(font, 2)
+        this.offset2 = this.offset -% MyFontProcessor.defaultStringWidth(font, this.totalDigits) -% MyFontProcessor.defaultStringWidth(font, 2)
 
 method get*(this: VelocityWidget): int32 {.base, discardable.} =
         return this.velocity
@@ -109,6 +109,7 @@ method set*(this: VelocityWidget, value: int32) {.base.} =
             this.string = this.primitiveLongUtil.getCharArray(this.velocity *% 18)
             if OpenGLFeatureUtil.getInstance().isAnyThreed():
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits() +% 1
+                discard
             else:
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits()
             this.myFontProcessor = this.updateMyFontProcessor

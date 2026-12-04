@@ -39,6 +39,7 @@ proc NULL_GEOGRAPHIC_MAP_CELL_POSITION*(t: typedesc[SimpleGeographicMapCellPosit
         SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue = newGeographicMapCellPosition(-1, -1, -1, -1, -1, -1)
     SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue
 
+
 proc initSimpleGeographicMapCellPositionFactory*(this: SimpleGeographicMapCellPositionFactory) =
     discard
 

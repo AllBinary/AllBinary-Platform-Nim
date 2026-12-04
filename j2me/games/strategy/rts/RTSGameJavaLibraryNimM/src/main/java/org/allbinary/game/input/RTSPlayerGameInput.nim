@@ -231,6 +231,7 @@ method processInput*(this: RTSPlayerGameInput, layerManager: AllBinaryLayerManag
                     this.removeInputProcessorArray[key].processEvent(layerManager, gameKeyEvent)
             if this.isIsSingleKeyProcessing():
                 this.clear()
+                discard
             else:
                 this.update()
         except CatchableError as jcaught:
@@ -253,10 +254,12 @@ method select*(this: RTSPlayerGameInput, motionGestureEvent: MotionGestureEvent)
             var layer: AllBinaryLayer = this.layerPositionFinderInterface.getLayerInterface(geographicMapCellPosition)
             if (jSame(layer, AllBinaryLayer.NULL_ALLBINARY_LAYER)):
                 layer = CollidableDestroyableDamageableLayer.getNullInstance()
+                discard
             else:
                 geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layer.getXP(), layer.getYP())
             let foundRTSLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(JObject(layer))
             this.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition)
+            discard
         else:
             let commonLabels: CommonLabels = CommonLabels.getInstance()
             this.logUtil.putF(newStringMaker().append("Off Of Map -").append(commonLabels.WIDTH_LABEL).appendint(allBinaryTiledLayer.getWidth()).append(commonLabels.HEIGHT_LABEL).appendint(allBinaryTiledLayer.getHeight()).toString(), this, "select")
@@ -281,7 +284,7 @@ method paint*(this: RTSPlayerGameInput, graphics: Graphics) {.base.} =
                     var rtsLayer: RTSLayer = RTSLayer(JObject(list.get(index)))
                     width = rtsLayer.getWidth()
                     height = rtsLayer.getHeight()
-                    graphics.drawRect(rtsLayer.getXP() - allBinaryTiledLayer.getXP(), rtsLayer.getYP() - allBinaryTiledLayer.getYP(), width, height)
+                    graphics.drawRect(rtsLayer.getXP() -% allBinaryTiledLayer.getXP(), rtsLayer.getYP() -% allBinaryTiledLayer.getYP(), width, height)
         elif (not jSame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
             var point: GPoint = geographicMapCellPosition.getPoint()
             width = allBinaryTiledLayer.getCellWidth()

@@ -38,6 +38,7 @@ proc instance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCostInf
         PathFindingNodeCostInfoData_instanceValue = newPathFindingNodeCostInfoData()
     PathFindingNodeCostInfoData_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPathFindingNodeCostInfoData(this: PathFindingNodeCostInfoData) =
     this.MAX_TOTAL_COST = Integer.MAX_VALUE

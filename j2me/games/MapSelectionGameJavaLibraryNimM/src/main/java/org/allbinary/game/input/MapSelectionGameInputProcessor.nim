@@ -57,6 +57,8 @@ type
 
 converter jAsGameInputProcessorInterface*(value: MapSelectionGameInputProcessor): GameInputProcessorInterface = cast[GameInputProcessorInterface](value)
 converter jAsPlayerGameInputCompositeInterface*(value: MapSelectionGameInputProcessor): PlayerGameInputCompositeInterface = cast[PlayerGameInputCompositeInterface](value)
+converter jAsGameInputInterface*(value: MapSelectionGameInputProcessor): GameInputInterface = cast[GameInputInterface](value)
+converter jAsNamedInterface*(value: MapSelectionGameInputProcessor): NamedInterface = cast[NamedInterface](value)
 proc newMapSelectionGameInputProcessor*(gameCanvas: AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable: PreGameSelectorPaintable, lockedIndex: int32): MapSelectionGameInputProcessor
 proc initMapSelectionGameInputProcessor*(this: MapSelectionGameInputProcessor, gameCanvas: AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable: PreGameSelectorPaintable, lockedIndex: int32)
 method process*(this: MapSelectionGameInputProcessor)

@@ -40,6 +40,7 @@ proc `soundInterface=`*(t: typedesc[WorkSound], value: Sound) =
     WorkSound_soundInterfaceSet = true
     WorkSound_soundInterfaceValue = value
 
+
 proc initWorkSound*(this: WorkSound) =
         initCompositeSound(this, "resource:/wav/work.wav")
 

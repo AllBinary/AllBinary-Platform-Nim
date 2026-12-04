@@ -121,9 +121,11 @@ method paintXY*(this: PathAnimation, graphics: Graphics, x: int32, y: int32) =
                             if index == start:
                                 this.setBasicColorP(this.startColor)
                                 this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
+                                discard
                             elif geographicMapCellHistory.isVisited(geographicMapCellPosition):
                                 this.setBasicColorP(this.endColor)
                                 this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
+                                discard
                             else:
                                 this.setBasicColorP(this.middleColor)
                                 this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())

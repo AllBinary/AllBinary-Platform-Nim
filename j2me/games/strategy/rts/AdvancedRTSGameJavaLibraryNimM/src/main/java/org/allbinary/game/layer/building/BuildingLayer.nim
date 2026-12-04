@@ -81,7 +81,9 @@ type
         timeDelayHelper*: TimeDelayHelper
 
 converter jAsRotationAnimationInterfaceCompositeInterface*(value: BuildingLayer): RotationAnimationInterfaceCompositeInterface = cast[RotationAnimationInterfaceCompositeInterface](value)
+converter jAsIndexedAnimationInterfaceCompositeInterface*(value: BuildingLayer): IndexedAnimationInterfaceCompositeInterface = cast[IndexedAnimationInterfaceCompositeInterface](value)
 converter jAsTrackingEventListenerInterface*(value: BuildingLayer): TrackingEventListenerInterface = cast[TrackingEventListenerInterface](value)
+converter jAsEventListenerInterface*(value: BuildingLayer): EventListenerInterface = cast[EventListenerInterface](value)
 proc newBuildingLayer*(remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): BuildingLayer
 proc initBuildingLayer*(this: BuildingLayer, remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32)
 proc createSimulated*(t: typedesc[BuildingLayer]): BuildingLayer {.discardable.}
@@ -218,6 +220,7 @@ method initVisibility*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLa
         if advancedRTSPlayerLayerInterface.isLocalPlayer():
             this.local = true
             this.addVisibility()
+            discard
         else:
             this.local = false
         jSuperStatement(procCall AdvancedRTSGameLayer(this).initVisibility(rtsPlayerLayerInterface))
@@ -382,9 +385,11 @@ method setDestroyed*(this: BuildingLayer, destroyed: bool) =
                     if damage < 100:
                         this.shakeListener.onSmallShakeEvent()
                         this.vibration.vibrate(this.duration, 0, 0)
+                        discard
                     elif damage < 1000:
                         this.shakeListener.onMediumShakeEvent()
                         this.vibration.vibrate(this.duration *% 2, 0, 0)
+                        discard
                     elif damage < 3000:
                         this.shakeListener.onLargeShakeEvent()
                         this.vibration.vibrate(this.duration *% 4, 0, 0)

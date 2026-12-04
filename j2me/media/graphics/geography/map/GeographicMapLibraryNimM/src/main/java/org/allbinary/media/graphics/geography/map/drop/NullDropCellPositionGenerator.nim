@@ -35,6 +35,7 @@ proc instance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPosition
         NullDropCellPositionGenerator_instanceValue = newNullDropCellPositionGenerator()
     NullDropCellPositionGenerator_instanceValue
 
+
 proc initNullDropCellPositionGenerator*(this: NullDropCellPositionGenerator) =
     initBaseDropCellPositionGenerator(this)
 

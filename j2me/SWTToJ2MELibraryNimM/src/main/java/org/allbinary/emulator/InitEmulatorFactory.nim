@@ -36,6 +36,7 @@ proc instance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory =
         InitEmulatorFactory_instanceValue = newInitEmulatorFactory()
     InitEmulatorFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsInitEmulatorFactory(this: InitEmulatorFactory) =
     this.initEmulator = false

@@ -62,6 +62,7 @@ method getInstance*(this: PathFindingNodeCostInfoFactory, goingToGeographicMapCe
             pathFindingNodeCostInfo = newPathFindingNodeCostInfo(costFromStart, costToEnd)
             pathFindingNodeCostInfo.setCalculatedTotalCost()
             this.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition.getId()][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo
+            discard
         else:
             pathFindingNodeCostInfo.setCostFromStart(costFromStart)
             pathFindingNodeCostInfo.setCostToEnd(costToEnd)

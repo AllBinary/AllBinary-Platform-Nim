@@ -142,6 +142,7 @@ proc NULL_IMAGE_CACHE*(t: typedesc[ImageCache]): ImageCache =
         ImageCache_NULL_IMAGE_CACHEValue = newImageCache()
     ImageCache_NULL_IMAGE_CACHEValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageCache(this: ImageCache) =
     this.tsUtil = TsUtil.getInstance()
@@ -180,6 +181,7 @@ method firstProcess*(this: ImageCache) {.base.} =
         if isHTML:
             this.processor = Processor.getInstance()
             this.endProcessor = newHTMLEndProcessor(this)
+            discard
         else:
             this.processor = newNotHTMLProcessor(this)
             this.endProcessor = newNotHTMLEndProcessor(this)
@@ -237,6 +239,7 @@ method loadImageForAnimation*(this: ImageCache) {.base.} =
             let isHTML: bool = J2MEUtil.isHTML()
             if this.loadNowList.isEmpty() and ((not isHTML) or this.firstTime):
                 progressCanvas.endFromInitialLazyLoadingComplete()
+                discard
             else:
                 if this.totalLoaded mod 10 == 0:
                     progressCanvas.addNormalPortion(1, this.LOAD_IMAGE_FOR_ANIMATION)

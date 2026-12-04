@@ -37,7 +37,7 @@ export OpenGLESImageModule
 #Many devices don't support this even though it is supposed to
 type
     OpenGLESGL11ExtImage* = ref object of OpenGLESImage
-        logUtil*: LogUtil
+        logUtilOfOpenGLESGL11ExtImage*: LogUtil
         a*: int32
         rectangle*: JArray[int32]
 
@@ -59,7 +59,7 @@ export OpenGLLogUtilModule
 
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLESGL11ExtImage(this: OpenGLESGL11ExtImage) =
-    this.logUtil = LogUtil.getInstance()
+    this.logUtilOfOpenGLESGL11ExtImage = LogUtil.getInstance()
     this.a = 0
     
     discard
@@ -76,11 +76,11 @@ proc newOpenGLESGL11ExtImage*(image: Image, bitmapFactory: PlatformBitmapBaseFac
 
 method onDisplayChangeEvent*(this: OpenGLESGL11ExtImage, displayChangeEvent: DisplayChangeEvent) {.base.} =
         try:
-            this.logUtil.putF(this.commonStrings.START, this, "onResize")
-            this.a = DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight()
+            this.logUtilOfOpenGLESGL11ExtImage.putF(this.commonStrings.START, this, "onResize")
+            this.a = DisplayInfoSingleton.getInstance().getLastHeight() -% this.getHeight()
         except CatchableError as jcaught:
             let e = jToException(jcaught)
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onResize", e)
+            this.logUtilOfOpenGLESGL11ExtImage.put(this.commonStrings.EXCEPTION, this, "onResize", e)
 
 method set*(this: OpenGLESGL11ExtImage, gl: GL) =
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)

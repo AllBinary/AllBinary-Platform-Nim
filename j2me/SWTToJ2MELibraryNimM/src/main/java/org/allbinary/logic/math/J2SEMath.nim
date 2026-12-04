@@ -36,6 +36,7 @@ proc instance*(t: typedesc[J2SEMath]): J2SEMath =
         J2SEMath_instanceValue = newJ2SEMath()
     J2SEMath_instanceValue
 
+
 proc initJ2SEMath*(this: J2SEMath) =
     discard
 

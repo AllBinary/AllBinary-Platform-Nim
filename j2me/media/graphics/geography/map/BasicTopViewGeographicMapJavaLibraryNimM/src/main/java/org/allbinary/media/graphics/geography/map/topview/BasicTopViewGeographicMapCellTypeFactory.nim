@@ -82,7 +82,8 @@ proc initBasicTopViewGeographicMapCellTypeFactory*(this: BasicTopViewGeographicM
         let geographicMapCellTypeArray: JArray[GeographicMapCellType] = geographicMapCellTypeFactory.getGeographicMapCellTypeArray()
         var `type`: int32 = 0
         if (jIsNil(geographicMapCellTypeArray[`type`])):
-            newRaceTrackGeographicMapCellType(CommonStrings.getInstance().UNKNOWN, `type`, 999, 0)
+            discard newRaceTrackGeographicMapCellType(CommonStrings.getInstance().UNKNOWN, `type`, 999, 0)
+            discard
         else:
             discard
         var BLOCK_CELL_TYPE: BasicTopViewGeographicMapCellType = BasicTopViewGeographicMapCellType.createType(basicTopViewGeographicMapStrings.DEFAULT, 1, 1)
@@ -106,21 +107,27 @@ proc initBasicTopViewGeographicMapCellTypeFactory*(this: BasicTopViewGeographicM
                 if (key == basicTopViewGeographicMapStrings.WALL):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.WALL, idsWithTypeList, 1000)
                     BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType
+                    discard
                 elif (key == basicTopViewGeographicMapStrings.OFF_MAP):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.OFF_MAP, idsWithTypeList, 1001)
                     OFF_MAP_CELL_TYPE = basicPlatormGeographicMapCellType
+                    discard
                 elif (key == basicTopViewGeographicMapStrings.FLOOR):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.FLOOR, idsWithTypeList, 1)
                     FLOOR_CELL_TYPE = basicPlatormGeographicMapCellType
+                    discard
                 elif (key == basicTopViewGeographicMapStrings.DOOR):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.DOOR, idsWithTypeList, 1)
                     DOOR_CELL_TYPE = basicPlatormGeographicMapCellType
+                    discard
                 elif (key == basicTopViewGeographicMapStrings.STAIRS_UP):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.STAIRS_UP, idsWithTypeList, 1)
                     STAIRS_UP_CELL_TYPE = basicPlatormGeographicMapCellType
+                    discard
                 elif (key == basicTopViewGeographicMapStrings.STAIRS_DOWN):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.STAIRS_DOWN, idsWithTypeList, 1)
                     STAIRS_DOWN_CELL_TYPE = basicPlatormGeographicMapCellType
+                    discard
                 elif (key == basicTopViewGeographicMapStrings.OTHER):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.OTHER, idsWithTypeList, 1)
                     OTHER_CELL_TYPE = basicPlatormGeographicMapCellType
@@ -133,12 +140,14 @@ proc initBasicTopViewGeographicMapCellTypeFactory*(this: BasicTopViewGeographicM
         this.OTHER_CELL_TYPE = OTHER_CELL_TYPE
         `type` = this.maxTileId -% 1
         if (jIsNil(geographicMapCellTypeArray[`type`])):
-            newRaceTrackGeographicMapCellType(commonStrings.START, `type`, 1, 0)
+            discard newRaceTrackGeographicMapCellType(commonStrings.START, `type`, 1, 0)
+            discard
         else:
             discard
         `type` = this.maxTileId -% 2
         if (jIsNil(geographicMapCellTypeArray[`type`])):
-            newRaceTrackGeographicMapCellType(commonStrings.START, `type`, 1, 0)
+            discard newRaceTrackGeographicMapCellType(commonStrings.START, `type`, 1, 0)
+            discard
         else:
             discard
 

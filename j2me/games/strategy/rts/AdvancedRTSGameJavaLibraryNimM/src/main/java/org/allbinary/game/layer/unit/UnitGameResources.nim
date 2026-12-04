@@ -40,6 +40,7 @@ proc ICON*(t: typedesc[UnitGameResources]): string =
         UnitGameResources_ICONSet = true
         UnitGameResources_ICONValue = "_icon"
     UnitGameResources_ICONValue
+
 var UnitGameResources_BUILDValue: string
 var UnitGameResources_BUILDSet = false
 proc BUILD*(t: typedesc[UnitGameResources]): string =
@@ -47,6 +48,7 @@ proc BUILD*(t: typedesc[UnitGameResources]): string =
         UnitGameResources_BUILDSet = true
         UnitGameResources_BUILDValue = "_build"
     UnitGameResources_BUILDValue
+
 var UnitGameResources_DESTROYValue: string
 var UnitGameResources_DESTROYSet = false
 proc DESTROY*(t: typedesc[UnitGameResources]): string =
@@ -54,6 +56,7 @@ proc DESTROY*(t: typedesc[UnitGameResources]): string =
         UnitGameResources_DESTROYSet = true
         UnitGameResources_DESTROYValue = "_destroy"
     UnitGameResources_DESTROYValue
+
 import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
 export GameGraphicsResourceUtilModule
 import org/allbinary/AndroidUtil as AndroidUtilModule
@@ -65,11 +68,12 @@ export StringUtilModule
 
 var UnitGameResources_ICON_BUILDValue: string
 var UnitGameResources_ICON_BUILDSet = false
-proc ICON_BUILD*(t: typedesc[UnitGameResources]): string =
+proc ICON_BUILDPrivate*(t: typedesc[UnitGameResources]): string =
     if not UnitGameResources_ICON_BUILDSet:
         UnitGameResources_ICON_BUILDSet = true
         UnitGameResources_ICON_BUILDValue = jstr("_icon") & jstr(UnitGameResources.BUILD)
     UnitGameResources_ICON_BUILDValue
+
 
 # Java field initializers run after the base initializer
 proc initFieldsUnitGameResources(this: UnitGameResources) =
@@ -110,7 +114,7 @@ method append*(this: UnitGameResources, ROOT: string, sizeString: string) =
         this.RESOURCE_ICON = BasicGameResources.stringBuffer.toString()
         BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)
-        BasicGameResources.stringBuffer.append(UnitGameResources.ICON_BUILD)
+        BasicGameResources.stringBuffer.append(UnitGameResources.ICON_BUILDPrivate)
         BasicGameResources.stringBuffer.append(string)
         BasicGameResources.stringBuffer.append(this.ICON_SIZE)
         this.RESOURCE_ICON_BUILD = BasicGameResources.stringBuffer.toString()

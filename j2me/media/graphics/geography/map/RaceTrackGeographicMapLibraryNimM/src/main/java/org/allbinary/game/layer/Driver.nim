@@ -48,6 +48,7 @@ proc NULL_DRIVER*(t: typedesc[Driver]): Driver =
         Driver_NULL_DRIVERValue = newDriver(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), newAggression(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)))
     Driver_NULL_DRIVERValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsDriver(this: Driver) =
     this.turnSpeed = SmallIntegerSingletonFactory.getInstance().getAt(0)

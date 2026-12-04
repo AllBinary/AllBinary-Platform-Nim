@@ -56,6 +56,7 @@ proc instanceC*(t: typedesc[SimulatedBuildingPropertiesFactory]): SimulatedBuild
         SimulatedBuildingPropertiesFactory_instanceCValue = newSimulatedBuildingPropertiesFactory()
     SimulatedBuildingPropertiesFactory_instanceCValue
 
+
 proc initSimulatedBuildingPropertiesFactory*(this: SimulatedBuildingPropertiesFactory) =
     initBuildingPropertiesFactory(this)
 

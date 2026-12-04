@@ -59,6 +59,7 @@ proc ID*(t: typedesc[WorkWaypoint]): int32 =
         WorkWaypoint_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(25)
     WorkWaypoint_IDValue
 
+
 proc initWorkWaypoint*(this: WorkWaypoint, ownerLayer: PathFindingLayerInterface) =
         initWaypoint(this, ownerLayer, WorkSound.getInstance())
 
@@ -95,6 +96,7 @@ method visit*(this: WorkWaypoint, unitLayer: UnitLayer) =
                     rtsLayer = RTSLayer(JObject(this.getConnectedWaypointList().get(0)))
                     if rtsLayer.isDestroyed():
                         this.getConnectedWaypointList().remove(rtsLayer)
+                        discard
                     else:
                         unitWaypointBehavior.insertWaypoint(0, rtsLayer)
                         break

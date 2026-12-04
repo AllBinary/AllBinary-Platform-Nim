@@ -44,6 +44,7 @@ proc instance*(t: typedesc[MidletExitProcessorFactory]): MidletExitProcessorFact
         MidletExitProcessorFactory_instanceValue = newMidletExitProcessorFactory()
     MidletExitProcessorFactory_instanceValue
 
+
 proc initMidletExitProcessorFactory*(this: MidletExitProcessorFactory) =
     discard
 

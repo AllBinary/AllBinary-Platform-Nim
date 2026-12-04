@@ -57,7 +57,7 @@ proc getInstance*(t: typedesc[RTSScrollSelectionFormFactory], formLabel: string,
         let basicColorFactory: BasicColorFactory = BasicColorFactory.getInstance()
         let touchButtonLocationHelper: TouchButtonLocationHelper = newTouchButtonLocationHelper()
         let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        let menuX: int32 = CommonButtons.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()
+        let menuX: int32 = CommonButtons.getInstance().STANDARD_BUTTON_SIZE +% touchButtonLocationHelper.getColumnsRemainderHalf()
         let width: int32 = displayInfo.getLastWidth() -% (menuX *% 2)
         let menuRectangle: Rectangle = newRectangle(PointFactory.getInstance().createXY(menuX, 16), width, CommonButtons.getInstance().STANDARD_BUTTON_SIZE)
         return MultipleScrollSelectionHorizontalForm.createForm(formLabel, items, menuRectangle, FormTypeFactory.getInstance().HORIZONTAL_FORM, 0, basicColorFactory.BLACK, basicColorFactory.WHITE)

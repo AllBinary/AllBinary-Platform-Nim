@@ -120,14 +120,14 @@ proc newSelectionHudPaintable*(): SelectionHudPaintable =
 method updateMeasurement*(this: SelectionHudPaintable, graphics: Graphics) =
         let commonButtons: CommonButtons = CommonButtons.getInstance()
         let font: Font = graphics.getFont()
-        this.setHeight(commonButtons.STANDARD_BUTTON_SIZE + font.getHeight())
+        this.setHeight(commonButtons.STANDARD_BUTTON_SIZE +% font.getHeight())
         this.myFontProcessor = MyFontProcessor.getInstance()
 
 method update*(this: SelectionHudPaintable) =
         let commonButtons: CommonButtons = CommonButtons.getInstance()
         let touchButtonLocationHelper: TouchButtonLocationHelper = newTouchButtonLocationHelper()
         let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-        this.x = commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf()
+        this.x = commonButtons.STANDARD_BUTTON_SIZE +% touchButtonLocationHelper.getColumnsRemainderHalf()
         this.textX = this.getX() +% 4
         this.width = displayInfoSingleton.getLastWidth() -% this.getX() *% 2
         this.imageX = this.getWidth() +% touchButtonLocationHelper.getColumnsRemainderHalf() -% 10

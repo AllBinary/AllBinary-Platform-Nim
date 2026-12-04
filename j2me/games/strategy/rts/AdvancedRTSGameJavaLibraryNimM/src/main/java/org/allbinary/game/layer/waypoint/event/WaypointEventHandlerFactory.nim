@@ -38,6 +38,7 @@ proc eventHandlerArray*(t: typedesc[WaypointEventHandlerFactory]): JArray[Waypoi
         WaypointEventHandlerFactory_eventHandlerArrayValue = newJArrayFromRefs[WaypointEventHandler](newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler())
     WaypointEventHandlerFactory_eventHandlerArrayValue
 
+
 proc initWaypointEventHandlerFactory*(this: WaypointEventHandlerFactory) =
     discard
 

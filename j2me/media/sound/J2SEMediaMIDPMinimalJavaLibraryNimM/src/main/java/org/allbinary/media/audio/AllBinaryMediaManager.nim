@@ -53,13 +53,15 @@ proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
         AllBinaryMediaManager_THISSet = true
         AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerPC"
     AllBinaryMediaManager_THISValue
+
 var AllBinaryMediaManager_CREATE_PLAYERValue: string
 var AllBinaryMediaManager_CREATE_PLAYERSet = false
-proc CREATE_PLAYER*(t: typedesc[AllBinaryMediaManager]): string =
+proc CREATE_PLAYERPrivate*(t: typedesc[AllBinaryMediaManager]): string =
     if not AllBinaryMediaManager_CREATE_PLAYERSet:
         AllBinaryMediaManager_CREATE_PLAYERSet = true
         AllBinaryMediaManager_CREATE_PLAYERValue = "createPlayer"
     AllBinaryMediaManager_CREATE_PLAYERValue
+
 import javax/microedition/media/Manager as ManagerModule
 export ManagerModule
 import javax/microedition/media/MediaException as MediaExceptionModule
@@ -131,7 +133,7 @@ proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player
                 let e = jToException(jcaught)
                 let logUtil: LogUtil = LogUtil.getInstance()
                 let commonString: CommonStrings = CommonStrings.getInstance()
-                logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e)
+                logUtil.put(commonString.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYERPrivate, e)
                 return NoPlayer.NO_PLAYERStatic
         else:
             return NoPlayer.NO_PLAYERStatic

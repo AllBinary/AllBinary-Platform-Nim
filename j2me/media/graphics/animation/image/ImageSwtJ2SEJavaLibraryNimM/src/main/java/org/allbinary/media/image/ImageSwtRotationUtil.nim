@@ -64,6 +64,7 @@ proc instance*(t: typedesc[ImageSwtRotationUtil]): ImageSwtRotationUtil =
         ImageSwtRotationUtil_instanceValue = newImageSwtRotationUtil()
     ImageSwtRotationUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageSwtRotationUtil(this: ImageSwtRotationUtil) =
     this.logUtil = LogUtil.getInstance()

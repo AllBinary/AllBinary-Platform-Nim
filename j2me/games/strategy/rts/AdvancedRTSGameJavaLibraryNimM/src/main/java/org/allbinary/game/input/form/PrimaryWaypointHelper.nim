@@ -43,6 +43,7 @@ proc instance*(t: typedesc[PrimaryWaypointHelper]): PrimaryWaypointHelper =
         PrimaryWaypointHelper_instanceValue = newPrimaryWaypointHelper()
     PrimaryWaypointHelper_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPrimaryWaypointHelper(this: PrimaryWaypointHelper) =
     this.waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic

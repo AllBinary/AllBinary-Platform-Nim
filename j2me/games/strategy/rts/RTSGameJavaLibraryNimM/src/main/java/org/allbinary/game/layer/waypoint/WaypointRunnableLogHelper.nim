@@ -37,6 +37,7 @@ proc instance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHelpe
         WaypointRunnableLogHelper_instanceValue = newWaypointRunnableLogHelper()
     WaypointRunnableLogHelper_instanceValue
 
+
 proc initWaypointRunnableLogHelper*(this: WaypointRunnableLogHelper) =
     discard
 

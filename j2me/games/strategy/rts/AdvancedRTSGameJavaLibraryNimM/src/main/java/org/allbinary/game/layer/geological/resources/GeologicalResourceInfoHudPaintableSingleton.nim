@@ -35,6 +35,7 @@ proc instance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): Geolog
         GeologicalResourceInfoHudPaintableSingleton_instanceValue = newGeologicalResourceInfoHudPaintable()
     GeologicalResourceInfoHudPaintableSingleton_instanceValue
 
+
 proc initGeologicalResourceInfoHudPaintableSingleton*(this: GeologicalResourceInfoHudPaintableSingleton) =
     discard
 

@@ -70,10 +70,12 @@ proc newRTSLayerCompositePaintable*(upgradableRTSLayerHudPaintable: UpgradableRT
 method update*(this: RTSLayerCompositePaintable, rtsLayer: RTSLayer) {.base.} =
         if rtsLayer.isUpgradeable():
             this.setUpgradeCost(newStringMaker().append(this.UPGRADE).appendint(int32(rtsLayer.getUpgradeCost())).toString())
+            discard
         else:
             this.setUpgradeCost(StringUtil.getInstance().EMPTY_STRING)
         if rtsLayer.isDowngradeable():
             this.setDownGradeCost(newStringMaker().append(this.DOWNGRADE).appendint(rtsLayer.getDowngradeCost()).toString())
+            discard
         else:
             this.setDownGradeCost(StringUtil.getInstance().EMPTY_STRING)
 

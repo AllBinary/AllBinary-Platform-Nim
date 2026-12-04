@@ -105,6 +105,7 @@ proc NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY*(t: typedesc[GeographicMapCellHistory]): 
         GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue = newJArray[GeographicMapCellHistory](0, default(GeographicMapCellHistory))
     GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsGeographicMapCellHistory(this: GeographicMapCellHistory) =
     this.logUtil = LogUtil.getInstance()
@@ -253,7 +254,7 @@ method isAllVisited2*(this: GeographicMapCellHistory): bool {.base, discardable.
 
 method isPortionVisited*(this: GeographicMapCellHistory, basicDecimal: BasicDecimal): bool {.base, discardable.} =
         let size: int32 = this.getSize()
-        let numberRequired: int32 = (size shl basicDecimal.getScaledFactor()) div int32(basicDecimal.getUnscaled())
+        let numberRequired: int32 = (size shl basicDecimal.getScaledFactor()) div jToInt32(basicDecimal.getUnscaled())
         let numberNotVisited: int32 = this.getSize() -% 1 -% this.totalVisited
         if size -% numberNotVisited > numberRequired:
             return true

@@ -199,6 +199,7 @@ method buildFromMotionInput*(this: BuildingRTSFormInput, rtsPlayerLayerInterface
                 if (not raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)):
                     if this.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance():
                         this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance(layerManager, item, geographicMapCellPosition)
+                        discard
                     else:
                         let positionedLayer: RTSLayer = RTSLayer(JObject(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]))
                         let cellPoint: GPoint = geographicMapCellPosition.getPoint()
@@ -206,6 +207,7 @@ method buildFromMotionInput*(this: BuildingRTSFormInput, rtsPlayerLayerInterface
                         positionedLayer.geographicMapCellPositionAreaBase.update(geographicMapInterface)
                     let rtsLayer: RTSLayer = RTSLayer(JObject(this.newUnconstructedRTSLayerInterfaceArray[itemIndex]))
                     this.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
+                    discard
                 else:
                     rtsPlayerLayerInterface.add(ErrorSound.getInstance())
                     if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
@@ -310,6 +312,7 @@ method isSurroundingCellsOffMap*(this: BuildingRTSFormInput, layerInterface: RTS
         var isSurroundOffMap: bool = false
         if occupySize == 1 and surroundSize != 8:
             isSurroundOffMap = true
+            discard
         elif occupySize == 4 and surroundSize != 12:
             isSurroundOffMap = true
         if occupySize == 0 or isSurroundOffMap:

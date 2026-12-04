@@ -117,6 +117,7 @@ proc instance*(t: typedesc[OpenGLCapabilities]): OpenGLCapabilities =
         OpenGLCapabilities_instanceValue = newOpenGLCapabilities()
     OpenGLCapabilities_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLCapabilities(this: OpenGLCapabilities) =
     this.logUtil = LogUtil.getInstance()
@@ -195,10 +196,12 @@ method initCapabilities*(this: OpenGLCapabilities, gl: GL10) {.base.} =
             this.glExtensions = gl.glGetString(GL10.GL_EXTENSIONS)
             if jIndexOf(this.glExtensions, this.GL_EXT_GPU_SHADER_100) >= 0:
                 this.glExtensionGPUShader100 = true
+                discard
             else:
                 this.glExtensionGPUShader100 = false
             if jIndexOf(this.glExtensions, this.GL_EXT_GPU_SHADER4) >= 0:
                 this.glExtensionGPUShader4 = true
+                discard
             else:
                 this.glExtensionGPUShader4 = false
             if (jIsNil(this.glRenderer)):
@@ -206,6 +209,7 @@ method initCapabilities*(this: OpenGLCapabilities, gl: GL10) {.base.} =
             if jIndexOf(jToLowerCase(this.glRenderer), "pixelflinger") >= 0:
                 this.acceleratedString = jstr("Probably Not for ") & jstr(this.glRenderer)
                 this.possiblyAccelerated = false
+                discard
             else:
                 this.acceleratedString = jstr("Probably for ") & jstr(this.glRenderer)
                 this.possiblyAccelerated = true
@@ -213,14 +217,18 @@ method initCapabilities*(this: OpenGLCapabilities, gl: GL10) {.base.} =
             if (jIsNil(this.glVersionString)):
                 this.glVersionString = this.stringUtil.EMPTY_STRING
                 this.glVersion = this.VERSION_UNK
+                discard
             elif jIndexOf(this.glVersionString, " 1.0") >= 0:
                 this.glVersion = this.VERSION_1_0
+                discard
             elif jIndexOf(this.glVersionString, " 1.1") >= 0:
                 this.glVersion = this.VERSION_1_1
+                discard
             else:
                 this.glVersion = this.VERSION_UNK
             if (gl of GL11):
                 this.glInstanceVersion = this.VERSION_1_1
+                discard
             elif (gl of GL10):
                 this.glInstanceVersion = this.VERSION_1_0
             if (jIsNil(this.glVendor)):
@@ -232,12 +240,14 @@ method initCapabilities*(this: OpenGLCapabilities, gl: GL10) {.base.} =
                 if (this.glInstanceVersion == this.VERSION_1_1 or this.isExtension(openGLFeatureFactory.OPENGL_VERTEX_BUFFER_OBJECT)):
                     if AndroidUtil.isAndroid():
                         PreLogUtil.put("VBO implementation was detected, but disabled by default for Android", this, METHOD_NAME)
+                        discard
                     else:
                         PreLogUtil.put("VBO implementation was detected, but disabled for now", this, METHOD_NAME)
             let stringUtil: StringUtil = StringUtil.getInstance()
             if features.isDefault(openGLFeatureFactory.OPENGL_AUTO_SELECT):
                 if this.vertexBufferObjectSupport:
                     openGLImageSpecificFactory.setImageFactory(newOpenGLESGL11VBOImageFactory())
+                    discard
                 else:
                     stringBuffer.append("OpenGL is on but ")
                     stringBuffer.append(stringUtil.toString(openGLFeatureFactory.OPENGL_DRAW_TEXTURE))

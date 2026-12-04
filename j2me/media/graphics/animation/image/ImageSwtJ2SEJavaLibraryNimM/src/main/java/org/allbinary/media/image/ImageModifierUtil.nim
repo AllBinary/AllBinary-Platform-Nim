@@ -72,6 +72,7 @@ proc instance*(t: typedesc[ImageModifierUtil]): ImageModifierUtil =
         ImageModifierUtil_instanceValue = newImageModifierUtil()
     ImageModifierUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageModifierUtil(this: ImageModifierUtil) =
     this.logUtil = LogUtil.getInstance()
@@ -97,6 +98,7 @@ method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Ima
         if image.isMutable():
             let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
             newBufferedImage = Image(JObject(swtImage.getImage()))
+            discard
         else:
             let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
             newBufferedImage = Image(JObject(swtImage.getImage()))
@@ -141,6 +143,7 @@ method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: 
         if image.isMutable():
             let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
             newBufferedImage = Image(JObject(swtImage.getImage()))
+            discard
         else:
             let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
             newBufferedImage = Image(JObject(swtImage.getImage()))
@@ -161,9 +164,9 @@ method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: 
                     rx = (imageData.data[index] and 0xFF) shl 16
                     gx = (imageData.data[index +% 1] and 0xFF) shl 8
                     bx = (imageData.data[index +% 2] and 0xFF)
-                    rx = jToInt32(float64(rx * r))
-                    gx = jToInt32(float64(gx * g))
-                    bx = jToInt32(float64(bx * b))
+                    rx = jToInt32(float64(float32(rx) * r))
+                    gx = jToInt32(float64(float32(gx) * g))
+                    bx = jToInt32(float64(float32(bx) * b))
                     imageData.data[index] = jToInt8(rx)
                     imageData.data[index +% 1] = jToInt8(gx)
                     imageData.data[index +% 2] = jToInt8(bx)
@@ -183,6 +186,7 @@ method setAlphaSWT*(this: ImageModifierUtil, image: Image, alphaInt: int32) {.ba
         if image.isMutable():
             let swtImage: SwtMutableImage = SwtMutableImage(JObject(image))
             newBufferedImage = Image(JObject(swtImage.getImage()))
+            discard
         else:
             let swtImage: SwtImmutableImage = SwtImmutableImage(JObject(image))
             newBufferedImage = Image(JObject(swtImage.getImage()))

@@ -89,6 +89,7 @@ type
         multiSelectPaintable*: MultiSelectPaintable
 
 converter jAsBaseMotionGestureEventListener*(value: HumanRTSPlayerGameInput): BaseMotionGestureEventListener = cast[BaseMotionGestureEventListener](value)
+converter jAsEventListenerInterface*(value: HumanRTSPlayerGameInput): EventListenerInterface = cast[EventListenerInterface](value)
 proc newHumanRTSPlayerGameInput*(gameCanvas: AllBinaryGameCanvas, inputList: BasicArrayList, playerInputId: int32, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerPositionFinderInterface: LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory: TouchButtonsBuilderFactory): HumanRTSPlayerGameInput
 proc initHumanRTSPlayerGameInput*(this: HumanRTSPlayerGameInput, gameCanvas: AllBinaryGameCanvas, inputList: BasicArrayList, playerInputId: int32, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerPositionFinderInterface: LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory: TouchButtonsBuilderFactory)
 method setAllBinaryGameLayerManager*(this: HumanRTSPlayerGameInput, allBinaryGameLayerManager: AllBinaryGameLayerManager)
@@ -205,12 +206,14 @@ method processDraggingMotionInput*(this: HumanRTSPlayerGameInput, layerManager: 
             let point: GPoint = motionGestureEvent.getCurrentPoint()
             if this.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point):
                 rtsFormInput.processAtPoint(this.getSelectedRtsLayer(), this.getRtsPlayerLayerInterface(), layerManager, point)
+                discard
             elif rtsFormInput.isStickyItemSelected():
                 let previousRtsFormInput: RTSFormInput = rtsFormInput
                 this.select(motionGestureEvent)
                 this.getSelectedBuildingPlayerGameInput().selectAllPreselected()
                 previousRtsFormInput.processAtPoint(this.getSelectedRtsLayer(), this.getRtsPlayerLayerInterface(), layerManager, point)
                 this.getSelectedBuildingPlayerGameInput().deselectAllPreselected()
+                discard
             else:
                 this.select(motionGestureEvent)
             rtsFormInput.setStickyItemSelected(false)
@@ -280,11 +283,13 @@ method processSelectionBoxMotionInput*(this: HumanRTSPlayerGameInput, layerManag
                 if (jSame(motionGestureInput, this.touchMotionGestureFactory.PRESSED)):
                     this.startPoint = point
                     this.endPoint = point
+                    discard
                 elif (jSame(motionGestureInput, this.touchMotionGestureFactory.RELEASED)):
                     this.endPoint = point
                     this.makeSelection()
                     this.startPoint = PointFactory.getInstance().ZERO_ZERO
                     this.endPoint = PointFactory.getInstance().ZERO_ZERO
+                    discard
                 else:
                     this.endPoint = point
 
@@ -309,6 +314,7 @@ method updateFormForLayer*(this: HumanRTSPlayerGameInput, rtsLayer: RTSLayer) {.
             this.updateForm(scrollSelectionForm, rtsLayer.getRTSFormInput())
             this.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
             this.setSelectedRtsLayer(rtsLayer)
+            discard
         else:
             this.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(this.getRtsPlayerLayerInterface().getBuildingScrollSelectionForm())
             this.setSelectedRtsFormInput(this.getRtsPlayerLayerInterface().getRTSFormInput())
@@ -332,6 +338,7 @@ method setSelectedRTSLayer*(this: HumanRTSPlayerGameInput, rtSLayer: CollidableD
             if gameCanvas.getGameState() == this.gameStateFactory.PLAYING_GAME_STATE:
                 if rtsLayer.isSelfUpgradeable():
                     gameCanvas.updateCurrentTouchInputFactory(newRTSTouchButtonsBuilder())
+                    discard
                 else:
                     gameCanvas.updateCurrentTouchInputFactory(newNoBuildingSelectedTouchButtonsBuilder())
             else:
@@ -346,6 +353,7 @@ method setSelectedRTSLayer*(this: HumanRTSPlayerGameInput, rtSLayer: CollidableD
             this.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer.getNullInstance())
             if gameCanvas.getGameState() == this.gameStateFactory.PLAYING_GAME_STATE:
                 gameCanvas.updateCurrentTouchInputFactory(newNoBuildingSelectedTouchButtonsBuilder())
+                discard
             else:
                 let endLevelNoBuildingSelectedTouchButtonsBuilder: EndLevelNoBuildingSelectedTouchButtonsBuilder = newEndLevelNoBuildingSelectedTouchButtonsBuilder()
                 if (not jIsNil(this.touchButtonsBuilderFactory)):
@@ -363,9 +371,11 @@ method updatePaintable*(this: HumanRTSPlayerGameInput) =
             this.multiSelectPaintable.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
             this.multiSelectPaintable.update(list)
             this.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(this.multiSelectPaintable)
+            discard
         elif list.size() == 1:
             var rtsLayer: RTSLayer = RTSLayer(JObject(list.get(0)))
             this.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(rtsLayer.createHudPaintable())
+            discard
         else:
             this.getRTSLayerInfoPaintable().updateRTSLayerInfoInit(NullInitUpdatePaintable.getInstance())
 

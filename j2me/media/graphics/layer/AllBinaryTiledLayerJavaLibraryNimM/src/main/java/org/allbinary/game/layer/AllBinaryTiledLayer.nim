@@ -151,7 +151,7 @@ method getY2*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
         return this.y +% this.getHeight()
 
 method getZ2*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
-        return int32((this.z + this.getDepth()))
+        return int32((this.z +% this.getDepth()))
 
 method getCellWidth*(this: AllBinaryTiledLayer): int32 {.base, discardable.} =
         return this.cellWidth

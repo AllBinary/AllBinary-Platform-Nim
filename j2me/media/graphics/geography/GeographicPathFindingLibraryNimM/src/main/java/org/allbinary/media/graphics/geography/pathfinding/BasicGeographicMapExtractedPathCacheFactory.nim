@@ -31,6 +31,7 @@ proc instance*(t: typedesc[BasicGeographicMapExtractedPathCacheFactory]): BasicG
         BasicGeographicMapExtractedPathCacheFactory_instanceValue = newBasicGeographicMapExtractedPathCacheFactory()
     BasicGeographicMapExtractedPathCacheFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBasicGeographicMapExtractedPathCacheFactory(this: BasicGeographicMapExtractedPathCacheFactory) =
     this.maxConcurrentPaths = 0

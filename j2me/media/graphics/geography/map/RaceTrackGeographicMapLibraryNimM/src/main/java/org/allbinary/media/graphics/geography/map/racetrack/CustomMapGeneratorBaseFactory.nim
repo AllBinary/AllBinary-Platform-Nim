@@ -39,6 +39,7 @@ proc instance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBa
         CustomMapGeneratorBaseFactory_instanceValue = newCustomMapGeneratorBaseFactory()
     CustomMapGeneratorBaseFactory_instanceValue
 
+
 proc getInstance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBaseFactory {.discardable.} =
         return CustomMapGeneratorBaseFactory.instance
 

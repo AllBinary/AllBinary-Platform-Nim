@@ -82,6 +82,7 @@ proc instance*(t: typedesc[RTSLayerUtil]): RTSLayerUtil =
         RTSLayerUtil_instanceValue = newRTSLayerUtil()
     RTSLayerUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRTSLayerUtil(this: RTSLayerUtil) =
     this.logUtil = LogUtil.getInstance()
@@ -103,6 +104,7 @@ method createWeaponProperties*(this: RTSLayerUtil, weaponProperties: WeaponPrope
         var reloadTime: int64 = weaponProperties.getReloadTime()
         if lastLevel > currentLevel:
             reloadTime = reloadTime +% 50'i64
+            discard
         elif lastLevel < currentLevel:
             reloadTime = reloadTime -% 50'i64
         let newWeaponProperties: WeaponProperties = newWeaponProperties(reloadTime, weaponProperties.getTargetingTime(), weaponProperties.getSpeed().getUnscaled(), weaponProperties.getDamage() div lastLevel *% currentLevel, weaponProperties.getDissipation())
@@ -136,7 +138,7 @@ method getCostExponential*(this: RTSLayerUtil, cost: int64): int64 {.base, disca
         return ((cost *% cost *% cost) div (cost *% 1000'i64))
 
 method getWeaponPropertiesCost*(this: RTSLayerUtil, weaponProperties: WeaponProperties): int32 {.base, discardable.} =
-        var cost: int64 = (weaponProperties.getDamage() + weaponProperties.getRange() + (ashr((this.MAX_RELOAD_TIME div weaponProperties.getReloadTime()), 1)))
+        var cost: int64 = (int64(weaponProperties.getDamage() +% weaponProperties.getRange()) +% (ashr((this.MAX_RELOAD_TIME div weaponProperties.getReloadTime()), 1)))
         cost = this.getCostExponential(cost)
         return jToInt32(cost)
 

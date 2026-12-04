@@ -36,6 +36,7 @@ proc instance*(t: typedesc[GeographicMapCellHistoryProgressBase]): GeographicMap
         GeographicMapCellHistoryProgressBase_instanceValue = newGeographicMapCellHistoryProgressBase()
     GeographicMapCellHistoryProgressBase_instanceValue
 
+
 proc getInstance*(t: typedesc[GeographicMapCellHistoryProgressBase]): GeographicMapCellHistoryProgressBase {.discardable.} =
         return GeographicMapCellHistoryProgressBase.instance
 

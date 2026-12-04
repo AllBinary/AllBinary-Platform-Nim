@@ -50,10 +50,11 @@ proc instance*(t: typedesc[CellPositionsUtil]): CellPositionsUtil =
         CellPositionsUtil_instanceValue = newCellPositionsUtil()
     CellPositionsUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsCellPositionsUtil(this: CellPositionsUtil) =
     this.reusableSingleThreadedSurroundingList = newBasicArrayListS(8)
-    this.surroundArray = newJArrayFrom[JArray[int32]]([newJArrayFrom[int32]([-1, -1]), newJArrayFrom[int32]([0, -1]), newJArrayFrom[int32]([1, -1]), newJArrayFrom[int32]([-1, 1]), newJArrayFrom[int32]([0, 1]), newJArrayFrom[int32]([1, 1]), newJArrayFrom[int32]([1, 0]), newJArrayFrom[int32]([-1, 0])])
+    this.surroundArray = newJArrayFrom[JArray[int32]]([newJArrayFromInts[int32]([-1, -1]), newJArrayFromInts[int32]([0, -1]), newJArrayFromInts[int32]([1, -1]), newJArrayFromInts[int32]([-1, 1]), newJArrayFromInts[int32]([0, 1]), newJArrayFromInts[int32]([1, 1]), newJArrayFromInts[int32]([1, 0]), newJArrayFromInts[int32]([-1, 0])])
     discard
 
 proc initCellPositionsUtil*(this: CellPositionsUtil) =
@@ -112,8 +113,8 @@ method getAllSurroundingAt*(this: CellPositionsUtil, geographicMapInterface: Bas
             var index: int32 = 0
             while index < 8:
                 defer: index = index +% 1
-                column = layerGeographicMapCellPosition.getColumn() + this.surroundArray[index][0]
-                row = layerGeographicMapCellPosition.getRow() + this.surroundArray[index][1]
+                column = layerGeographicMapCellPosition.getColumn() +% this.surroundArray[index][0]
+                row = layerGeographicMapCellPosition.getRow() +% this.surroundArray[index][1]
                 if tiledLayer.isOnTileLayer(column, row):
                     let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(column, row)
                     reusableSurroundingList.add(geographicMapCellPosition)

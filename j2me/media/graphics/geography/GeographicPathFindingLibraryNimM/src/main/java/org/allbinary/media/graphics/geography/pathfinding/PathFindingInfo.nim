@@ -56,6 +56,7 @@ proc NULL_PATH_FINDING_INFO*(t: typedesc[PathFindingInfo]): PathFindingInfo =
         PathFindingInfo_NULL_PATH_FINDING_INFOValue = newPathFindingInfo(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance())
     PathFindingInfo_NULL_PATH_FINDING_INFOValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsPathFindingInfo(this: PathFindingInfo) =
     this.pathFinder = GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE

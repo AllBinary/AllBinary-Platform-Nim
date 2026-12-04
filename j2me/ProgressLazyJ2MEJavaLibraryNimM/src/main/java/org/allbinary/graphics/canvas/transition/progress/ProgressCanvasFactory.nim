@@ -49,6 +49,7 @@ proc `PROGRESS_FORM_SCREEN=`*(t: typedesc[ProgressCanvasFactory], value: JObject
     ProgressCanvasFactory_PROGRESS_FORM_SCREENSet = true
     ProgressCanvasFactory_PROGRESS_FORM_SCREENValue = value
 
+
 proc initProgressCanvasFactory*(this: ProgressCanvasFactory) =
     discard
 

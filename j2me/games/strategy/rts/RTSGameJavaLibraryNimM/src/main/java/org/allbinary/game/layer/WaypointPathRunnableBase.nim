@@ -43,10 +43,10 @@ proc newWaypointPathRunnableBase*(): WaypointPathRunnableBase
 method isRunning*(this: WaypointPathRunnableBase): bool {.discardable.}
 method setRunning*(this: WaypointPathRunnableBase, isRunning: bool)
 method setThread*(this: WaypointPathRunnableBase, thread: JThread)
-method setTargetLayer*(this: WaypointPathRunnableBase, waypointLayer: PathFindingLayerInterface) {.base.}
-method setPriority*(this: WaypointPathRunnableBase) {.base.}
-method getTargetLayer*(this: WaypointPathRunnableBase): PathFindingLayerInterface {.base, discardable.}
-method setUnitLayer*(this: WaypointPathRunnableBase, unitLayer: PathFindingLayerInterface) {.base.}
+method setTargetLayer*(this: WaypointPathRunnableBase, waypointLayer: PathFindingLayerInterface)
+method setPriority*(this: WaypointPathRunnableBase)
+method getTargetLayer*(this: WaypointPathRunnableBase): PathFindingLayerInterface {.discardable.}
+method setUnitLayer*(this: WaypointPathRunnableBase, unitLayer: PathFindingLayerInterface)
 method getPriority*(this: WaypointPathRunnableBase): int32 {.discardable.}
 method isDone*(this: WaypointPathRunnableBase): bool {.discardable.}
 method run*(this: WaypointPathRunnableBase)
@@ -83,11 +83,11 @@ method setRunning*(this: WaypointPathRunnableBase, isRunning: bool) =
 method setThread*(this: WaypointPathRunnableBase, thread: JThread) =
         discard
 
-method setTargetLayer*(this: WaypointPathRunnableBase, waypointLayer: PathFindingLayerInterface) {.base.} =
+method setTargetLayer*(this: WaypointPathRunnableBase, waypointLayer: PathFindingLayerInterface) =
         this.targetPathFindingLayer = waypointLayer
         this.setPriority()
 
-method setPriority*(this: WaypointPathRunnableBase) {.base.} =
+method setPriority*(this: WaypointPathRunnableBase) =
         let pathFindingLayer: AllBinaryLayer = AllBinaryLayer(JObject(this.pathFindingLayer))
         let targetLayer: AllBinaryLayer = AllBinaryLayer(JObject(this.targetPathFindingLayer))
         if (not jIsNil(targetLayer)):
@@ -95,10 +95,10 @@ method setPriority*(this: WaypointPathRunnableBase) {.base.} =
             let distanceCategory: int32 = distance div 70
             this.priorityP = distanceCategory
 
-method getTargetLayer*(this: WaypointPathRunnableBase): PathFindingLayerInterface {.base, discardable.} =
+method getTargetLayer*(this: WaypointPathRunnableBase): PathFindingLayerInterface {.discardable.} =
         return this.targetPathFindingLayer
 
-method setUnitLayer*(this: WaypointPathRunnableBase, unitLayer: PathFindingLayerInterface) {.base.} =
+method setUnitLayer*(this: WaypointPathRunnableBase, unitLayer: PathFindingLayerInterface) =
         this.pathFindingLayer = unitLayer
 
 method getPriority*(this: WaypointPathRunnableBase): int32 {.discardable.} =

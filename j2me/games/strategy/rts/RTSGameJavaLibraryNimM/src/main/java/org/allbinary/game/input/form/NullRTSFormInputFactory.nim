@@ -37,6 +37,7 @@ proc SINGLETON*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput =
         NullRTSFormInputFactory_SINGLETONValue = newRTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY)
     NullRTSFormInputFactory_SINGLETONValue
 
+
 proc initNullRTSFormInputFactory*(this: NullRTSFormInputFactory) =
     discard
 

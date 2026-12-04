@@ -211,6 +211,7 @@ method visit*(this: Waypoint, unitLayer: PathFindingLayerInterface) =
                 let rtsLayer: CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(JObject(this.getConnectedWaypointList().get(0)))
                 if rtsLayer.isDestroyed():
                     this.getConnectedWaypointList().remove(rtsLayer)
+                    discard
                 else:
                     unitLayer.handleCost(this.ownerLayer)
                     unitWaypointBehavior.insertWaypoint(0, rtsLayer)

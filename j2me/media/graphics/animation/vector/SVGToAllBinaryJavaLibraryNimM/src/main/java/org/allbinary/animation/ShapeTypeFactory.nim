@@ -43,6 +43,7 @@ proc instance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory =
         ShapeTypeFactory_instanceValue = newShapeTypeFactory()
     ShapeTypeFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsShapeTypeFactory(this: ShapeTypeFactory) =
     this.KEY_LINE = "line"

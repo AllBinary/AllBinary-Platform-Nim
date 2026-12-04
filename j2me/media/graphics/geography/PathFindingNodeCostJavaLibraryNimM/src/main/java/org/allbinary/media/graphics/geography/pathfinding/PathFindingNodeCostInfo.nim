@@ -29,11 +29,11 @@ type
 
 proc newPathFindingNodeCostInfo*(costFromStart: int64, costToGoal: int64): PathFindingNodeCostInfo
 proc initPathFindingNodeCostInfo*(this: PathFindingNodeCostInfo, costFromStart: int64, costToGoal: int64)
-method setCostToEnd*(this: PathFindingNodeCostInfo, costToEnd: int64) {.base.}
-method setTotalCost*(this: PathFindingNodeCostInfo, totalCost: int64) {.base.}
-method setCalculatedTotalCost*(this: PathFindingNodeCostInfo) {.base.}
-method setCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) {.base.}
-method addCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) {.base.}
+method setCostToEnd*(this: PathFindingNodeCostInfo, costToEnd: int64)
+method setTotalCost*(this: PathFindingNodeCostInfo, totalCost: int64)
+method setCalculatedTotalCost*(this: PathFindingNodeCostInfo)
+method setCostFromStart*(this: PathFindingNodeCostInfo, cost: int64)
+method addCostFromStart*(this: PathFindingNodeCostInfo, cost: int64)
 method compareTo*(this: PathFindingNodeCostInfo, pathFindingNodeCostInfo: PathFindingNodeCostInfo): int32 {.discardable.}
 method toString*(this: PathFindingNodeCostInfo): string {.discardable.}
 
@@ -61,21 +61,21 @@ proc newPathFindingNodeCostInfo*(costFromStart: int64, costToGoal: int64): PathF
     result = PathFindingNodeCostInfo()
     initPathFindingNodeCostInfo(result, costFromStart, costToGoal)
 
-method setCostToEnd*(this: PathFindingNodeCostInfo, costToEnd: int64) {.base.} =
+method setCostToEnd*(this: PathFindingNodeCostInfo, costToEnd: int64) =
         this.costToEndP = costToEnd
 
-method setTotalCost*(this: PathFindingNodeCostInfo, totalCost: int64) {.base.} =
+method setTotalCost*(this: PathFindingNodeCostInfo, totalCost: int64) =
         this.totalCostP = totalCost
 
-method setCalculatedTotalCost*(this: PathFindingNodeCostInfo) {.base.} =
+method setCalculatedTotalCost*(this: PathFindingNodeCostInfo) =
         this.totalCostP = this.costFromStartP +% this.costToEndP
         if this.totalCostP > int64(this.pathFindingNodeCostInfoData.MAX_NODE_COST):
             raise newJException("Exception", "Max Cost Exceeded")
 
-method setCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) {.base.} =
+method setCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) =
         this.costFromStartP = cost
 
-method addCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) {.base.} =
+method addCostFromStart*(this: PathFindingNodeCostInfo, cost: int64) =
         this.costFromStartP = this.costFromStartP +% cost
 
 method compareTo*(this: PathFindingNodeCostInfo, pathFindingNodeCostInfo: PathFindingNodeCostInfo): int32 {.discardable.} =

@@ -38,6 +38,7 @@ proc capitalEventHandlerArray*(t: typedesc[CapitalEventHandlerFactory]): JArray[
         CapitalEventHandlerFactory_capitalEventHandlerArrayValue = newJArray[CapitalEventHandler](10, default(CapitalEventHandler))
     CapitalEventHandlerFactory_capitalEventHandlerArrayValue
 
+
 proc initCapitalEventHandlerFactory*(this: CapitalEventHandlerFactory) =
     discard
 
@@ -52,6 +53,8 @@ proc staticInitializerCapitalEventHandlerFactory() =
             while index >= 0:
                 defer: index = index -% 1
                 CapitalEventHandlerFactory.capitalEventHandlerArray[index] = newCapitalEventHandler()
+staticInitializerCapitalEventHandlerFactory()
+
 
 proc getInstance*(t: typedesc[CapitalEventHandlerFactory], groupInterface: Group): CapitalEventHandler {.discardable.} =
         let groupId: int32 = int32(groupInterface.getGroupId())

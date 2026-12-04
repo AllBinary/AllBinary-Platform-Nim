@@ -35,6 +35,7 @@ proc instance*(t: typedesc[LoadedShaderManager]): ShaderManager =
         LoadedShaderManager_instanceValue = newShaderManager(-1, -1)
     LoadedShaderManager_instanceValue
 
+
 proc initLoadedShaderManager*(this: LoadedShaderManager) =
     discard
 

@@ -21,6 +21,7 @@ proc instance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor =
         NullOpenGLProcessorFactory_instanceValue = newOpenGLProcessor()
     NullOpenGLProcessorFactory_instanceValue
 
+
 proc initNullOpenGLProcessorFactory*(this: NullOpenGLProcessorFactory) =
     discard
 

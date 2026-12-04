@@ -53,6 +53,7 @@ proc instance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings =
         UnitWaypointStrings_instanceValue = newUnitWaypointStrings()
     UnitWaypointStrings_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUnitWaypointStrings(this: UnitWaypointStrings) =
     this.PATHING = "Pathing"

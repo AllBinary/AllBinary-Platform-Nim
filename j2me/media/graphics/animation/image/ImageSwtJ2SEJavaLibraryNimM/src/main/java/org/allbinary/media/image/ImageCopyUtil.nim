@@ -88,6 +88,7 @@ proc instance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil =
         ImageCopyUtil_instanceValue = newImageCopyUtil()
     ImageCopyUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsImageCopyUtil(this: ImageCopyUtil) =
     this.logUtil = LogUtil.getInstance()
@@ -135,6 +136,7 @@ method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, di
         if originalImage2.isMutable():
             let originalMutableImage: SwtMutableImage = SwtMutableImage(JObject(originalImage2))
             image = newSwtMutableImage(SwtDeviceComponent.createImage(originalMutableImage.image.getImageData()))
+            discard
         else:
             let originalImmutableImage: SwtImmutableImage = SwtImmutableImage(JObject(originalImage2))
             image = newSwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage.image.getImageData()))
@@ -159,6 +161,7 @@ method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, h
                 let imageData2: ImageData = originalMutableImage.image.getImageData()
                 let imageData: ImageData = imageData2.scaledTo(width, height)
                 image = newSwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                discard
             else:
                 image = newSwtMutableImage(originalMutableImage.getName(), newPostLoadSwtMutableImageProcessor(originalMutableImage))
         else:
@@ -168,6 +171,7 @@ method createImageWH*(this: ImageCopyUtil, originalImage: Image, width: int32, h
                 if width > 0 and height > 0:
                     let imageData: ImageData = imageData2.scaledTo(width, height)
                     image = newSwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    discard
                 else:
                     this.logUtil.putF(this.UNABLE, this, this.commonStrings.CONSTRUCTOR)
                     image = newSwtImmutableImage(originalImmutableImage.getName(), newPostLoadSwtImmutableImageProcessor(originalImmutableImage))
@@ -189,38 +193,40 @@ method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, he
                 let openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
                 let openGLWidth: int32 = openGLESImage.openGLBitmap.getWidth()
                 let openGLHeight: int32 = openGLESImage.openGLBitmap.getHeight()
-                openGLESImageProperties.scaleX2 = ((float32(width)) / float32(openGLWidth))
+                openGLESImageProperties.scaleX2 = ((float32(width)) / float32(float32(openGLWidth)))
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = ((float32(height)) / float32(openGLHeight))
+                openGLESImageProperties.scaleY2 = ((float32(height)) / float32(float32(openGLHeight)))
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75'f32
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75'f32
                 if originalImage.getHeight() mod 2 != 0:
-                    openGLESImageProperties.scaleX2 = openGLESImageProperties.scaleX2 + 1.0'f32 / float32(openGLWidth)
-                    openGLESImageProperties.scaleY2 = openGLESImageProperties.scaleY2 + 1.0'f32 / float32(openGLHeight)
+                    openGLESImageProperties.scaleX2 = openGLESImageProperties.scaleX2 + 1.0'f32 / float32(float32(openGLWidth))
+                    openGLESImageProperties.scaleY2 = openGLESImageProperties.scaleY2 + 1.0'f32 / float32(float32(openGLHeight))
                 image = SwtOpenGLESImageBridge.asImage(openGLESImage)
+                discard
             else:
                 image = originalImage
                 let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(this.openGLUtil, image))
                 let openGLESImageProperties: OpenGLESImageProperties = openGLESImage.openGLESImageProperties
-                openGLESImageProperties.scaleX2 = ((float32(width)) / float32(openGLESImage.getWidth()))
+                openGLESImageProperties.scaleX2 = ((float32(width)) / float32(float32(openGLESImage.getWidth())))
                 openGLESImageProperties.scaleX = openGLESImageProperties.scaleX2
-                openGLESImageProperties.scaleY2 = ((float32(height)) / float32(openGLESImage.getHeight()))
+                openGLESImageProperties.scaleY2 = ((float32(height)) / float32(float32(openGLESImage.getHeight())))
                 openGLESImageProperties.scaleY = openGLESImageProperties.scaleY2
                 if image.getName().startsWith(this.INFORMATION):
                     openGLESImage.openGLESImageTranslate = newOpenGLESDeviceImageTranslate()
                     let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = OpenGLESDeviceImageTranslate(JObject(openGLESImage.openGLESImageTranslate))
-                    openGLESDeviceImageTranslate.translateX = displayInfoSingleton.getLastWidth() / 1.4'f32 / openGLESImageProperties.scaleX
-                    openGLESDeviceImageTranslate.translateY = displayInfoSingleton.getLastHeight() div 4 / openGLESImageProperties.scaleY
+                    openGLESDeviceImageTranslate.translateX = float32(float32(displayInfoSingleton.getLastWidth())) / 1.4'f32 / openGLESImageProperties.scaleX
+                    openGLESDeviceImageTranslate.translateY = float32(float32(displayInfoSingleton.getLastHeight() div 4)) / openGLESImageProperties.scaleY
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.25'f32
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.25'f32
+                    discard
                 else:
                     openGLESImageProperties.scaleX = openGLESImageProperties.scaleX * 0.75'f32
                     openGLESImageProperties.scaleY = openGLESImageProperties.scaleY * 0.75'f32
                     if image.getName().startsWith(this.LEADERBOARD):
                         openGLESImage.openGLESImageTranslate = newOpenGLESDeviceImageTranslate()
                         let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = OpenGLESDeviceImageTranslate(JObject(openGLESImage.openGLESImageTranslate))
-                        openGLESDeviceImageTranslate.translateX = -displayInfoSingleton.getLastWidth() div 40 / openGLESImageProperties.scaleX
+                        openGLESDeviceImageTranslate.translateX = float32(float32(-displayInfoSingleton.getLastWidth() div 40)) / openGLESImageProperties.scaleX
                     if image.getName().startsWith(this.LEADERBOARD):
                         discard
                     else:
@@ -234,6 +240,7 @@ method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, he
                     let imageData2: ImageData = originalMutableImage.image.getImageData()
                     let imageData: ImageData = imageData2.scaledTo(width, height)
                     image = newSwtMutableImage(SwtDeviceComponent.createImage(imageData))
+                    discard
                 else:
                     image = newSwtMutableImage(originalMutableImage.getName(), newPostLoadSwtMutableImageProcessor(originalMutableImage))
             else:
@@ -242,6 +249,7 @@ method createImage2*(this: ImageCopyUtil, originalImage: Image, width: int32, he
                     let imageData2: ImageData = originalImmutableImage.image.getImageData()
                     let imageData: ImageData = imageData2.scaledTo(width, height)
                     image = newSwtImmutableImage(originalImage.getName(), SwtDeviceComponent.createImage(imageData))
+                    discard
                 else:
                     image = newSwtImmutableImage(originalImmutableImage.getName(), newPostLoadSwtImmutableImageProcessor(originalImmutableImage))
             image = SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)
@@ -251,8 +259,8 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.putF(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR)
             return originalImage
-        var newWidth: int32 = jToInt32(float64((float32(originalImage.getWidth()) * canvasScale)))
-        var newHeight: int32 = jToInt32(float64((float32(originalImage.getHeight()) * canvasScale)))
+        var newWidth: int32 = jToInt32(float64((float32(float32(originalImage.getWidth())) * canvasScale)))
+        var newHeight: int32 = jToInt32(float64((float32(float32(originalImage.getHeight())) * canvasScale)))
         if resize:
             if newWidth < newHeight:
                 newWidth = newHeight

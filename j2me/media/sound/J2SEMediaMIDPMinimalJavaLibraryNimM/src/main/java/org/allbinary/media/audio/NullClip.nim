@@ -19,6 +19,24 @@
 import allbinary_java
 import java/io/IOException as IOExceptionModule
 export IOExceptionModule
+import javax/sound/sampled/AudioFormat as AudioFormatModule
+export AudioFormatModule
+import javax/sound/sampled/AudioInputStream as AudioInputStreamModule
+export AudioInputStreamModule
+import javax/sound/sampled/BooleanControl as BooleanControlModule
+export BooleanControlModule
+import javax/sound/sampled/Clip as ClipModule
+export ClipModule
+import javax/sound/sampled/SampledControl as SampledControlModule
+export SampledControlModule
+import javax/sound/sampled/SampledControl/Type as TypeModule
+export TypeModule
+import javax/sound/sampled/DataLine/Info as InfoModule
+export InfoModule
+import javax/sound/sampled/LineListener as LineListenerModule
+export LineListenerModule
+import javax/sound/sampled/LineUnavailableException as LineUnavailableExceptionModule
+export LineUnavailableExceptionModule
 import org/allbinary/media/audio/NullJ2SEControl as NullJ2SEControlModule
 export NullJ2SEControlModule
 
@@ -51,9 +69,9 @@ method getLineInfo*(this: NullClip): Info {.discardable.}
 method open*(this: NullClip)
 method close*(this: NullClip)
 method isOpen*(this: NullClip): bool {.discardable.}
-method getControls*(this: NullClip): JArray[Control] {.discardable.}
+method getControls*(this: NullClip): JArray[SampledControl] {.discardable.}
 method isControlSupported*(this: NullClip, control: Type): bool {.discardable.}
-method getControl*(this: NullClip, control: Type): Control {.discardable.}
+method getControl*(this: NullClip, control: Type): SampledControl {.discardable.}
 method addLineListener*(this: NullClip, listener: LineListener)
 method removeLineListener*(this: NullClip, listener: LineListener)
 
@@ -65,8 +83,9 @@ var NullClip_NULL_CONTROLSet = false
 proc NULL_CONTROL*(t: typedesc[NullClip]): NullJ2SEControl =
     if not NullClip_NULL_CONTROLSet:
         NullClip_NULL_CONTROLSet = true
-        NullClip_NULL_CONTROLValue = newNullJ2SEControl(BooleanControl.Type.MUTE)
+        NullClip_NULL_CONTROLValue = newNullJ2SEControl(BooleanControlType.MUTE)
     NullClip_NULL_CONTROLValue
+
 
 proc initNullClip*(this: NullClip) =
     discard
@@ -150,13 +169,13 @@ method close*(this: NullClip) =
 method isOpen*(this: NullClip): bool {.discardable.} =
         return false
 
-method getControls*(this: NullClip): JArray[Control] {.discardable.} =
-        return newJArray[Control](0, default(Control))
+method getControls*(this: NullClip): JArray[SampledControl] {.discardable.} =
+        return newJArray[SampledControl](0, default(SampledControl))
 
 method isControlSupported*(this: NullClip, control: Type): bool {.discardable.} =
         return false
 
-method getControl*(this: NullClip, control: Type): Control {.discardable.} =
+method getControl*(this: NullClip, control: Type): SampledControl {.discardable.} =
         return NullClip.NULL_CONTROL
 
 method addLineListener*(this: NullClip, listener: LineListener) =

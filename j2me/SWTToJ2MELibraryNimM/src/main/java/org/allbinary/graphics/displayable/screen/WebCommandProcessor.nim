@@ -57,6 +57,7 @@ proc instance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor =
         WebCommandProcessor_instanceValue = newWebCommandProcessor()
     WebCommandProcessor_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsWebCommandProcessor(this: WebCommandProcessor) =
     this.logUtil = LogUtil.getInstance()

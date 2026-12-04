@@ -67,6 +67,7 @@ proc instance*(t: typedesc[BuildingPropertiesFactory]): BuildingPropertiesFactor
         BuildingPropertiesFactory_instanceValue = newBuildingPropertiesFactory()
     BuildingPropertiesFactory_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsBuildingPropertiesFactory(this: BuildingPropertiesFactory) =
     this.damageFloatersPaintableInterface = NullPaintable.getInstance()
@@ -90,6 +91,7 @@ method getDamageFloaters*(this: BuildingPropertiesFactory, buildingLayer: Buildi
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().DAMAGE_FLOATERS):
             damageFloaters = newPtsDamageFloaters(buildingLayer)
             this.damageFloatersPaintableInterface = damageFloaters
+            discard
         else:
             damageFloaters = newDamageFloaters()
         return damageFloaters

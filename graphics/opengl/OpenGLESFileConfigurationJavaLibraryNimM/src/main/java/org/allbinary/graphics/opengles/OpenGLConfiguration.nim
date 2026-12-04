@@ -105,6 +105,7 @@ proc `instance=`*(t: typedesc[OpenGLConfiguration], value: JObject) =
     OpenGLConfiguration_instanceSet = true
     OpenGLConfiguration_instanceValue = value
 
+
 # Java field initializers run after the base initializer
 proc initFieldsOpenGLConfiguration(this: OpenGLConfiguration) =
     this.logUtil = LogUtil.getInstance()
@@ -128,6 +129,7 @@ proc initOpenGLConfiguration*(this: OpenGLConfiguration) =
         try:
             if FileFactory.getInstance().isFile(this.FILE):
                 this.read()
+                discard
             else:
                 this.write()
         except CatchableError as jcaught:
@@ -146,40 +148,52 @@ method read*(this: OpenGLConfiguration) {.base.} =
         let openGLValue: int32 = dataInputStream.readInt()
         if openGLValue == 0:
             this.setOpenGL(false)
+            discard
         elif openGLValue == 1:
             this.setOpenGL(true)
+            discard
         else:
             raise newJException("Exception", "Invalid OpenGL Setting")
         let version: string = dataInputStream.readUTF()
         if this.tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT.getName()) == 0:
             this.setVersionSelector(openGLFeatureFactory.OPENGL_AUTO_SELECT)
+            discard
         elif this.tsUtil.compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM.getName()) == 0:
             this.setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
+            discard
         else:
             raise newJException("Exception", jstr("OpenGLConfiguration: Error reading version selector: ") & jstr(version))
         let `type`: string = dataInputStream.readUTF()
         if this.tsUtil.compareTo(`type`, openGLFeatureFactory.OPENGL_AS_GAME_THREAD.getName()) == 0:
             this.setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
+            discard
         elif this.tsUtil.compareTo(`type`, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS.getName()) == 0:
             this.setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
+            discard
         else:
             raise newJException("Exception", "OpenGLConfiguration: Error reading image color")
         let imageColor: string = dataInputStream.readUTF()
         if this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0:
             this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+            discard
         elif this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0:
             this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+            discard
         elif this.tsUtil.compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444.getName()) == 0:
             this.setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
+            discard
         else:
             raise newJException("Exception", jstr("OpenGLConfiguration: Error reading image color: ") & jstr(imageColor))
         let color: string = dataInputStream.readUTF()
         if this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444.getName()) == 0:
             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
+            discard
         elif this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565.getName()) == 0:
             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
+            discard
         elif this.tsUtil.compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888.getName()) == 0:
             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
+            discard
         else:
             raise newJException("Exception", jstr("OpenGLConfiguration: Error reading color: ") & jstr(color))
         PreLogUtil.put(jstr("Read Configuration: ") & jstr(this.toString()), this, "read")
@@ -194,6 +208,7 @@ method write*(this: OpenGLConfiguration) {.base.} =
             closeable = dataOutputStream
             if this.isOpenGL():
                 dataOutputStream.writeInt(1)
+                discard
             else:
                 dataOutputStream.writeInt(0)
             dataOutputStream.writeUTF(this.getVersionSelector().getName())
@@ -258,8 +273,10 @@ method update*(this: OpenGLConfiguration, gameFeature: Feature, colorLocked: boo
                     if colorLocked:
                         if (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)):
                             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
+                            discard
                         elif (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_565)):
                             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
+                            discard
                         elif (jSame(gameFeature, openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888)):
                             this.setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
                     modified = true

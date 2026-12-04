@@ -31,7 +31,7 @@ export AllBinaryMidletModule
 #SWTForJ2ME
 type
     ProgressMidlet* = ref object of AllBinaryMidlet
-        logUtil*: LogUtil
+        logUtilOfProgressMidlet*: LogUtil
         abeClientInformation*: AbeClientInformationInterface
 
 proc newProgressMidlet*(clientInformationFactory: ClientInformationFactory): ProgressMidlet
@@ -53,7 +53,7 @@ export ExitRunnableModule
 
 # Java field initializers run after the base initializer
 proc initFieldsProgressMidlet(this: ProgressMidlet) =
-    this.logUtil = LogUtil.getInstance()
+    this.logUtilOfProgressMidlet = LogUtil.getInstance()
     
     discard
 
@@ -78,12 +78,12 @@ method exitProgress*(this: ProgressMidlet, isProgress: bool) {.base.} =
             primaryThreadPool.runTask(runnable)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e)
+            this.logUtilOfProgressMidlet.put(this.commonStrings.EXCEPTION, this, "exit", e)
             try:
                 processor.process()
             except CatchableError as jcaught:
                 let e2 = jToException(jcaught)
-                this.logUtil.put(this.commonStrings.EXCEPTION, this, "exit", e)
+                this.logUtilOfProgressMidlet.put(this.commonStrings.EXCEPTION, this, "exit", e)
 
 when declared(newProgressMidletHook1):
     newProgressMidletHook1 = proc (clientInformationFactory: ClientInformationFactory): AllBinaryMidlet = newProgressMidlet(clientInformationFactory)

@@ -48,8 +48,10 @@ proc `eventHandler=`*(t: typedesc[BuildingEventHandler], value: BuildingEventHan
     BuildingEventHandler_eventHandlerSet = true
     BuildingEventHandler_eventHandlerValue = value
 
+
 proc initBuildingEventHandler*(this: BuildingEventHandler) =
         initBasicEventHandler(this)
+        discard
         discard
 
 proc newBuildingEventHandler*(): BuildingEventHandler =

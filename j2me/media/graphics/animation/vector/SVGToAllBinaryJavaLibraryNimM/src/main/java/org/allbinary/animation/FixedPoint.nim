@@ -25,6 +25,7 @@ proc instance*(t: typedesc[FixedPoint]): FixedPoint =
         FixedPoint_instanceValue = newFixedPoint()
     FixedPoint_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsFixedPoint(this: FixedPoint) =
     this.ONE = 1'i32 shl 16

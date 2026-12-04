@@ -39,6 +39,7 @@ proc instance*(t: typedesc[TiledLayerUtil]): TiledLayerUtil =
         TiledLayerUtil_instanceValue = newTiledLayerUtil()
     TiledLayerUtil_instanceValue
 
+
 proc initTiledLayerUtil*(this: TiledLayerUtil) =
     discard
 

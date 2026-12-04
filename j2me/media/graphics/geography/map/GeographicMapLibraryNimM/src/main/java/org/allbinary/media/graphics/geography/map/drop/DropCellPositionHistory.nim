@@ -55,6 +55,7 @@ proc SINGLETON*(t: typedesc[DropCellPositionHistory]): DropCellPositionHistory =
         DropCellPositionHistory_SINGLETONValue = newDropCellPositionHistory()
     DropCellPositionHistory_SINGLETONValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsDropCellPositionHistory(this: DropCellPositionHistory) =
     this.cellPositionFactory = CellPositionFactory.getInstance()

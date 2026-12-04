@@ -85,6 +85,7 @@ proc instance*(t: typedesc[TrueTypeFontUtil]): TrueTypeFontUtil =
         TrueTypeFontUtil_instanceValue = newTrueTypeFontUtil()
     TrueTypeFontUtil_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsTrueTypeFontUtil(this: TrueTypeFontUtil) =
     this.preResourceImageUtil = PreResourceImageUtil.getInstance()
@@ -101,6 +102,7 @@ proc initTrueTypeFontUtil*(this: TrueTypeFontUtil) =
         this.initFieldsTrueTypeFontUtil()
         if AvianUtil.isAvian():
             this.widthFloatArray = newJArrayFrom[float32]([1504.0'f32, 967.0'f32, 527.0'f32, 961.0'f32, 957.0'f32, 1087.0'f32, 920.0'f32, 954.0'f32, 973.0'f32, 961.0'f32, 955.0'f32, 1296.0'f32, 1013.0'f32, 1106.0'f32, 1167.0'f32, 815.0'f32, 815.0'f32, 1216.0'f32, 1110.0'f32, 170.0'f32, 520.0'f32, 1056.0'f32, 815.0'f32, 1448.0'f32, 1142.0'f32, 1345.0'f32, 927.0'f32, 1345.0'f32, 1030.0'f32, 920.0'f32, 1096.0'f32, 1119.0'f32, 1219.0'f32, 1841.0'f32, 1166.0'f32, 1147.0'f32, 1005.0'f32, 879.0'f32, 965.0'f32, 792.0'f32, 964.0'f32, 927.0'f32, 753.0'f32, 1034.0'f32, 916.0'f32, 196.0'f32, 469.0'f32, 877.0'f32, 166.0'f32, 1563.0'f32, 916.0'f32, 1007.0'f32, 965.0'f32, 964.0'f32, 631.0'f32, 777.0'f32, 649.0'f32, 917.0'f32, 1026.0'f32, 1548.0'f32, 993.0'f32, 1028.0'f32, 795.0'f32, 241.0'f32, 798.0'f32, 241.0'f32, 905.0'f32, 1477.0'f32, 393.0'f32, 961.0'f32, 961.0'f32, 961.0'f32, 961.0'f32, 555.0'f32, 1029.0'f32, 1010.0'f32, 1378.0'f32, 952.0'f32, 952.0'f32, 952.0'f32, 952.0'f32, 463.0'f32, 463.0'f32, 926.0'f32, 961.0'f32, 491.0'f32, 930.0'f32, 457.0'f32, 457.0'f32, 644.0'f32, 643.0'f32, 326.0'f32, 186.0'f32, 1219.0'f32, 241.0'f32, 1599.0'f32, 961.0'f32, 302.0'f32, 711.0'f32, 961.0'f32, 961.0'f32, 710.0'f32, 141.0'f32, 1504.0'f32, 1504.0'f32, 1504.0'f32, 1504.0'f32, 1504.0'f32, 1504.0'f32, 1504.0'f32, 1504.0'f32])
+            discard
         else:
             this.widthFloatArray = newJArrayFrom[float32]([1504.0'f32, 967.0'f32, 527.0'f32, 961.0'f32, 957.0'f32, 1087.0'f32, 920.0'f32, 954.0'f32, 973.0'f32, 961.0'f32, 955.0'f32, 1296.0'f32, 1013.0'f32, 1106.0'f32, 1167.0'f32, 815.0'f32, 815.0'f32, 1216.0'f32, 1110.0'f32, 170.0'f32, 520.0'f32, 1056.0'f32, 815.0'f32, 1448.0'f32, 1142.0'f32, 1345.0'f32, 927.0'f32, 1345.0'f32, 1030.0'f32, 920.0'f32, 1096.0'f32, 1119.0'f32, 1219.0'f32, 1841.0'f32, 1166.0'f32, 1147.0'f32, 1005.0'f32, 879.0'f32, 965.0'f32, 792.0'f32, 964.0'f32, 927.0'f32, 753.0'f32, 1034.0'f32, 916.0'f32, 196.0'f32, 469.0'f32, 877.0'f32, 166.0'f32, 1563.0'f32, 916.0'f32, 1007.0'f32, 965.0'f32, 964.0'f32, 631.0'f32, 777.0'f32, 649.0'f32, 917.0'f32, 1026.0'f32, 1548.0'f32, 993.0'f32, 1028.0'f32, 795.0'f32, 241.0'f32, 798.0'f32, 241.0'f32, 905.0'f32, 1477.0'f32, 393.0'f32, 961.0'f32, 555.0'f32, 1029.0'f32, 1010.0'f32, 1378.0'f32, 952.0'f32, 463.0'f32, 463.0'f32, 926.0'f32, 961.0'f32, 491.0'f32, 930.0'f32, 457.0'f32, 457.0'f32, 644.0'f32, 643.0'f32, 326.0'f32, 186.0'f32, 1219.0'f32, 241.0'f32, 1599.0'f32, 961.0'f32, 302.0'f32, 711.0'f32, 961.0'f32, 961.0'f32, 710.0'f32, 141.0'f32, 1504.0'f32, 1504.0'f32])
         this.widthScale = (if (this.scale == 2): 1.2'f32 else: 1.0'f32)
@@ -119,11 +121,13 @@ method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cell
                     let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_1024))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = OpenGLESImage(JObject(this.preResourceImageUtil.encapsulate(image)))
+                    discard
                 elif openGLCapabilities.isTextureSizeValid(512):
                     let FONT_ATLAS_512: string = "/font_512.png"
                     let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
                     image.setName(canvasStrings.FONT_ATLAS)
                     this.fontImage = OpenGLESImage(JObject(this.preResourceImageUtil.encapsulate(image)))
+                    discard
                 else:
                     let FONT_ATLAS_512: string = "/font_512.png"
                     let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance().getResourceAsStream(FONT_ATLAS_512))
@@ -158,7 +162,7 @@ method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.} =
                 imageData.setPixels(0, row, width, pixels, row *% width)
         imageData.transparentPixel = imageData.getPixel(0, 0)
         imageLoader.data = newJArrayFromRefs[ImageData](imageData)
-        imageLoader.save(CommonSeps.getInstance().PERIOD + CanvasStrings.getInstance().FONT_ATLAS, SWT.IMAGE_PNG)
+        imageLoader.save(jstr(CommonSeps.getInstance().PERIOD) & jstr(CanvasStrings.getInstance().FONT_ATLAS), SWT.IMAGE_PNG)
 
 method getFontBitmap*(this: TrueTypeFontUtil, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.} =
         let cellsPerRow2: int32 = this.CELLS_PER_ROW *% 2
@@ -180,8 +184,8 @@ method getFontBitmap*(this: TrueTypeFontUtil, filename: string, cellSize: int32,
                 defer: index = index +% 1
                 this.characterArray[0] = this.pattern.charAt(index)
                 this.U_characterWidth[index] = bounds.getMaxX()
-                if bounds.getMaxY() - bounds.getPoint().getX() > biggestHeight:
-                    biggestHeight = bounds.getMaxY() - bounds.getPoint().getX()
+                if bounds.getMaxY() -% bounds.getPoint().getX() > biggestHeight:
+                    biggestHeight = bounds.getMaxY() -% bounds.getPoint().getX()
                 x = (index mod this.CELLS_PER_ROW) *% cellSize
                 x = x +% (ashr(cellSize, 1))
                 x = x -% (ashr(this.U_characterWidth[index], 1))
@@ -214,9 +218,10 @@ method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32)
                 this.characterArray[0] = this.pattern.charAt(index)
                 if this.characterArray[0] == uint16(ord(' ')):
                     this.U_characterWidth[index] = (fontSize div 4)
+                    discard
                 else:
                     let shortPatternIndex: int32 = this.shortPattern.indexOf(this.characterArray[0])
-                    let w: int32 = jToInt32(float64((this.widthFloatArray[shortPatternIndex] / 75'f32))) +% 19
+                    let w: int32 = jToInt32(float64((this.widthFloatArray[shortPatternIndex] / float32(75'f32)))) +% 19
                     this.U_characterWidth[index] = w
                     if this.characterArray[0] == uint16(ord('.')) or this.characterArray[0] == uint16(ord('1')):
                         this.U_characterWidth[index] = this.U_characterWidth[index] + 4

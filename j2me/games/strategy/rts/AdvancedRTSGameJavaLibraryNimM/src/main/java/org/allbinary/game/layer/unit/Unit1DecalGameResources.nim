@@ -49,6 +49,7 @@ proc `instance=`*(t: typedesc[Unit1DecalGameResources], value: JObject) =
     Unit1DecalGameResources_instanceSet = true
     Unit1DecalGameResources_instanceValue = value
 
+
 proc getInstance*(t: typedesc[Unit1DecalGameResources]): BasicGameResources {.discardable.} =
         if Unit1DecalGameResources.instance == NullUtil.getInstance().NULL_OBJECT:
             Unit1DecalGameResources.instance = newUnit1DecalGameResources()

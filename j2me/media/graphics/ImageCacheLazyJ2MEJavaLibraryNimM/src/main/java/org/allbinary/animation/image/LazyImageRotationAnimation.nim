@@ -33,12 +33,14 @@ import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/media/ScaleProperties as ScalePropertiesModule
 export ScalePropertiesModule
+import org/allbinary/animation/image/ActualRotationAnimation as ActualRotationAnimationModule
+export ActualRotationAnimationModule
 import org/allbinary/animation/image/BaseImageAnimationFactory as BaseImageAnimationFactoryModule
 export BaseImageAnimationFactoryModule
 
 type
     LazyImageRotationAnimation* = ref object of RotationAnimation
-        logUtil*: LogUtil
+        logUtilOfLazyImageRotationAnimation*: LogUtil
         layoutIndex*: int32
         instanceId*: int32
         animationInterfaceFactoryInterface*: BaseImageAnimationFactory
@@ -92,6 +94,7 @@ proc SET_REAL_ANIMATION*(t: typedesc[LazyImageRotationAnimation]): string =
         LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = true
         LazyImageRotationAnimation_SET_REAL_ANIMATIONValue = "setRealAnimation"
     LazyImageRotationAnimation_SET_REAL_ANIMATIONValue
+
 import javax/microedition/lcdui/Image as ImageModule
 export ImageModule
 import org/allbinary/animation/NullRotationAnimationFactory as NullRotationAnimationFactoryModule
@@ -114,7 +117,7 @@ export CircularIndexUtilModule
 
 # Java field initializers run after the base initializer
 proc initFieldsLazyImageRotationAnimation(this: LazyImageRotationAnimation) =
-    this.logUtil = LogUtil.getInstance()
+    this.logUtilOfLazyImageRotationAnimation = LogUtil.getInstance()
     
     
     
@@ -133,61 +136,7 @@ proc initLazyImageRotationAnimation*(this: LazyImageRotationAnimation, layoutInd
         imageCache.add(this)
         this.scaleProperties = scaleProperties
         this.NULL_INDEX_ANIMATION = IndexedAnimation(JObject(NullRotationAnimationFactory.getFactoryInstance().getInstance(0)))
-        #[ Java local class: move it to its own module
-type
-    ActualRotationAnimation* = ref object of RotationAnimation
-        lazyImageRotationAnimation*: LazyImageRotationAnimation
-        index*: int32
-
-proc newActualRotationAnimation*(lazyImageRotationAnimation: LazyImageRotationAnimation): ActualRotationAnimation
-proc initActualRotationAnimation*(this: ActualRotationAnimation, lazyImageRotationAnimation: LazyImageRotationAnimation)
-method setFrame*(this: ActualRotationAnimation, index: int32)
-method getFrame*(this: ActualRotationAnimation): int32 {.discardable.}
-method paintXY*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32)
-method paintThreedXYZ*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32)
-
-
-
-# Java field initializers run after the base initializer
-proc initFieldsActualRotationAnimation(this: ActualRotationAnimation) =
-            
-            this.index = 0
-    discard
-        
-proc initActualRotationAnimation*(this: ActualRotationAnimation, lazyImageRotationAnimation: LazyImageRotationAnimation) =
-                initRotationAnimation(this, AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), this.animationBehavior)
-                this.initFieldsActualRotationAnimation()
-                this.lazyImageRotationAnimation = lazyImageRotationAnimation
-
-proc newActualRotationAnimation*(lazyImageRotationAnimation: LazyImageRotationAnimation): ActualRotationAnimation =
-    result = ActualRotationAnimation()
-    initActualRotationAnimation(result, lazyImageRotationAnimation)
-        
-method setFrame*(this: ActualRotationAnimation, index: int32) =
-                this.index = index
-        
-method getFrame*(this: ActualRotationAnimation): int32 {.discardable.} =
-                return this.index
-        
-method paintXY*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32) =
-                try:
-                    ImageCacheFactory.getInstance().insertFirst(this)
-                    this.lazyImageRotationAnimation.animation = this.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
-                except CatchableError as jcaught:
-                    let e = jToException(jcaught)
-                    let logUtil: LogUtil = LogUtil.getInstance()
-                    logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
-        
-method paintThreedXYZ*(this: ActualRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32) =
-                try:
-                    ImageCacheFactory.getInstance().insertFirst(this)
-                    this.lazyImageRotationAnimation.animation = this.lazyImageRotationAnimation.NULL_INDEX_ANIMATION
-                except CatchableError as jcaught:
-                    let e = jToException(jcaught)
-                    let logUtil: LogUtil = LogUtil.getInstance()
-                    logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
-]#
-        this.animation = newActualRotationAnimation(this)
+        this.animation = newActualRotationAnimation(this, this, animationBehavior)
 
 proc newLazyImageRotationAnimation*(layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior): LazyImageRotationAnimation =
     result = LazyImageRotationAnimation()
@@ -201,7 +150,7 @@ method setRealAnimation*(this: LazyImageRotationAnimation) {.base.} =
             this.animation.setState(animation)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, LazyImageRotationAnimation.SET_REAL_ANIMATION, e)
+            this.logUtilOfLazyImageRotationAnimation.put(this.commonStrings.EXCEPTION, this, LazyImageRotationAnimation.SET_REAL_ANIMATION, e)
 
 method setScale*(this: LazyImageRotationAnimation, scaleX: float32, scaleY: float32) =
         this.animation.setScale(scaleX, scaleY)
@@ -310,14 +259,14 @@ method paintXY*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, 
             this.animation.paintXY(graphics, x, y)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+            this.logUtilOfLazyImageRotationAnimation.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
 
 method paintThreedXYZ*(this: LazyImageRotationAnimation, graphics: Graphics, x: int32, y: int32, z: int32) =
         try:
             this.animation.paintThreedXYZ(graphics, x, y, z)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
+            this.logUtilOfLazyImageRotationAnimation.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e)
 
 method toString*(this: LazyImageRotationAnimation): string {.discardable.} =
         let commonSeps: CommonSeps = CommonSeps.getInstance()

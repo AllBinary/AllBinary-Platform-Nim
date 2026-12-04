@@ -57,12 +57,14 @@ method add*(this: GeologicalResource, value: int32) {.base.} =
         let max: int32 = Integer.MAX_VALUE
         if this.getTotal() +% value > max:
             this.setTotal(max)
+            discard
         else:
             this.setTotal(this.getTotal() +% value)
 
 method remove*(this: GeologicalResource, value: int32) {.base.} =
         if this.getTotal() -% value < 0:
             this.setTotal(0)
+            discard
         else:
             this.setTotal(this.getTotal() -% value)
 

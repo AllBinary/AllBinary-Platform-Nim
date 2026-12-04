@@ -39,6 +39,7 @@ export CapitalEventModule
 proc initCapitalEventHandler*(this: CapitalEventHandler) =
         initBasicEventHandler(this)
         discard
+        discard
 
 proc newCapitalEventHandler*(): CapitalEventHandler =
     result = CapitalEventHandler()

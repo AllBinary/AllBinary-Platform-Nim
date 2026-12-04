@@ -34,6 +34,7 @@ proc instance*(t: typedesc[ModelViewProjection]): ModelViewProjection =
         ModelViewProjection_instanceValue = newModelViewProjection()
     ModelViewProjection_instanceValue
 
+
 proc initModelViewProjection*(this: ModelViewProjection) =
     discard
 

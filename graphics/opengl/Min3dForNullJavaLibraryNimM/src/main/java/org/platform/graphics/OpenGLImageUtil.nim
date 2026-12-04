@@ -21,6 +21,7 @@ proc instance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil =
         OpenGLImageUtil_instanceValue = newOpenGLImageUtil()
     OpenGLImageUtil_instanceValue
 
+
 proc initOpenGLImageUtil*(this: OpenGLImageUtil) =
     initOpenGLImageUtilBase(this)
 

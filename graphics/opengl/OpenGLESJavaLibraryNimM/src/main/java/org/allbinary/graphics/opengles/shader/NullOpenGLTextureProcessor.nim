@@ -35,6 +35,7 @@ proc instance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor
         NullOpenGLTextureProcessor_instanceValue = newOpenGLObject3dProcessor()
     NullOpenGLTextureProcessor_instanceValue
 
+
 proc initNullOpenGLTextureProcessor*(this: NullOpenGLTextureProcessor) =
     discard
 

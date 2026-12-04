@@ -40,6 +40,7 @@ proc instance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil =
         ImageJ2MEScaleUtil_instanceValue = newImageJ2MEScaleUtil()
     ImageJ2MEScaleUtil_instanceValue
 
+
 proc getInstance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil {.discardable.} =
         return ImageJ2MEScaleUtil.instance
 

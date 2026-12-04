@@ -211,11 +211,12 @@ proc getPartialpositionlist*(t: typedesc[UnitLayer]): BasicArrayList {.discardab
 
 var UnitLayer_SENSOR_RANGE_MULTIPLIERValue: int32
 var UnitLayer_SENSOR_RANGE_MULTIPLIERSet = false
-proc SENSOR_RANGE_MULTIPLIER*(t: typedesc[UnitLayer]): int32 =
+proc SENSOR_RANGE_MULTIPLIERPrivate*(t: typedesc[UnitLayer]): int32 =
     if not UnitLayer_SENSOR_RANGE_MULTIPLIERSet:
         UnitLayer_SENSOR_RANGE_MULTIPLIERSet = true
         UnitLayer_SENSOR_RANGE_MULTIPLIERValue = 6
     UnitLayer_SENSOR_RANGE_MULTIPLIERValue
+
 var UnitLayer_MOVEValue: string
 var UnitLayer_MOVESet = false
 proc MOVE*(t: typedesc[UnitLayer]): string =
@@ -223,6 +224,7 @@ proc MOVE*(t: typedesc[UnitLayer]): string =
         UnitLayer_MOVESet = true
         UnitLayer_MOVEValue = "Moving"
     UnitLayer_MOVEValue
+
 import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -368,6 +370,7 @@ proc partialPositionList*(t: typedesc[UnitLayer]): BasicArrayList =
         UnitLayer_partialPositionListValue = newBasicArrayListS(4)
     UnitLayer_partialPositionListValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsUnitLayer(this: UnitLayer) =
     this.basicColorFactory = BasicColorFactory.getInstance()
@@ -412,11 +415,13 @@ proc initUnitLayer*(this: UnitLayer, remoteInfo: RemoteInfo, parentLayer: PathFi
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().DAMAGE_FLOATERS):
             this.damageFloaters = newPtsDamageFloaters(this)
             this.damageFloatersPaintableInterface = this.damageFloaters
+            discard
         else:
             this.damageFloatersPaintableInterface = NullPaintable.getInstance()
             this.damageFloaters = newDamageFloaters()
         if Features.getInstance().isFeature(GameFeatureFactory.getInstance().HEALTH_BARS):
             this.healthBar = newHealthBar(this, this.getHealthInterface(), newHealthBarTwodAnimation(AllBinaryLayer(JObject(this)), BasicHudFactory.getInstance().BOTTOMLEFT), -1)
+            discard
         else:
             this.healthBar = NullPaintable.getInstance()
         this.decalAnimation = RotationAnimation(JObject(decalAnimationInterfaceFactoryInterface.getInstance(0)))
@@ -464,7 +469,7 @@ method updateSensorGeographicMapCellPositionList*(this: UnitLayer) {.base.} =
             let currentGeographicMapCellPosition: GeographicMapCellPosition = this.getCurrentGeographicMapCellPosition()
             this.sensorGeographicMapCellPositionList.clear()
             this.sensorGeographicMapCellPositionList.add(currentGeographicMapCellPosition)
-            let sensorRange: int32 = this.weaponRange *% UnitLayer.SENSOR_RANGE_MULTIPLIER
+            let sensorRange: int32 = this.weaponRange *% UnitLayer.SENSOR_RANGE_MULTIPLIERPrivate
             let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(this.allBinaryGameLayerManagerP))
             let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
             let tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
@@ -513,6 +518,7 @@ method setSelected*(this: UnitLayer, selected: bool) =
             if this.debug:
                 this.rtsLogHelper = RTSLayerSelectedLogHelper.getInstance()
             this.rtsLayer2LogHelper = RTSLayer2SelectedLogHelper.getInstance()
+            discard
         else:
             if this.debug:
                 this.rtsLogHelper = RTSLayerLogHelper.getInstance()
@@ -561,10 +567,10 @@ method initRangeHack*(this: UnitLayer) {.base.} =
         let weaponProperties: WeaponProperties = basicWeaponPart.getWeaponProperties()
         this.weaponRange = weaponProperties.getRange()
         this.initRangeAnimation = AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory.GREEN)
-        let sensorRange: int32 = this.weaponRange *% UnitLayer.SENSOR_RANGE_MULTIPLIER
+        let sensorRange: int32 = this.weaponRange *% UnitLayer.SENSOR_RANGE_MULTIPLIERPrivate
         this.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory.RED)
         this.getUnitWaypointBehavior().initRange(this.weaponRange)
-        this.fireTimeHelper.delay = (int32(weaponProperties.getReloadTime()))
+        this.fireTimeHelper.delay = (jToInt32(weaponProperties.getReloadTime()))
 
 method processBuiltTick*(this: UnitLayer, allBinaryLayerManager: AllBinaryLayerManager) =
         if (not this.getHealthInterface().isAlive()):
@@ -594,7 +600,7 @@ method teleportTo*(this: UnitLayer, geographicMapCellPosition: GeographicMapCell
 method getCurrentGeographicMapCellPosition*(this: UnitLayer): GeographicMapCellPosition {.discardable.} =
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(this.allBinaryGameLayerManagerP))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
-        let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(this.x + this.getHalfWidth(), this.y + this.getHalfHeight())
+        let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(this.x +% this.getHalfWidth(), this.y +% this.getHalfHeight())
         let raceTrackGeographicMap: RaceTrackGeographicMap = RaceTrackGeographicMap(JObject(geographicMapInterface))
         if (not raceTrackGeographicMap.isValid(geographicMapCellPosition)):
             raise newJException("Exception", jstr("Position is not really on the map: ") & jstr(geographicMapCellPosition))
@@ -603,6 +609,7 @@ method getCurrentGeographicMapCellPosition*(this: UnitLayer): GeographicMapCellP
 method fire*(this: UnitLayer, layerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =
         if this.fireTimeHelper.isTimeTNT():
             this.fireAll(layerManager)
+            discard
         else:
             this.reload()
 
@@ -654,8 +661,8 @@ method accelerate*(this: UnitLayer, accelerate: BasicDecimal) {.base.} =
 
 method fireAll*(this: UnitLayer, layerManager: AllBinaryLayerManager) {.base.} =
         let angleInfo: AngleInfo = this.rotationAnimationInterfaceP.getAngleInfoP()
-        let angle: int32 = int32((angleInfo.getAngle() + this.slightAngle))
-        this.hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(AngleFactory.getInstance().getAt(angle).getValue()))
+        let angle: int32 = int32((angleInfo.getAngle() +% this.slightAngle))
+        this.hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(int32(AngleFactory.getInstance().getAt(angle).getValue())))
         let salvoInterface: SalvoInterface = SalvoInterface(JObject(this.getPartInterfaceArray()[0]))
         salvoInterface.process(layerManager, jToInt16(angle), jToInt16(90))
 
@@ -675,8 +682,8 @@ method trackTo*(this: UnitLayer, reason: string) =
         let waypointBehaviorBase: WaypointBehaviorBase = WaypointBehaviorBase(JObject(this.waypointBehaviorBase))
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition()
         let point: GPoint = nextUnvisitedPathGeographicMapCellPosition.getMidPoint()
-        let dx: int32 = (this.getXP() + this.getHalfWidth()) -% point.getX()
-        let dy: int32 = (this.getYP() + this.getHalfHeight()) -% point.getY()
+        let dx: int32 = (this.getXP() +% this.getHalfWidth()) -% point.getX()
+        let dy: int32 = (this.getYP() +% this.getHalfHeight()) -% point.getY()
         this.rtsLogHelper.trackTo(this, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
         this.trackToDXY(dx, dy)
 
@@ -694,13 +701,13 @@ method turnTo*(this: UnitLayer, dx: int32, dy: int32, targetAngle: int32): bool 
             evading = true
             targetAngle = targetAngle +% 180
         let angleInfo: AngleInfo = this.rotationAnimationInterfaceP.getAngleInfoP()
-        let angle: int32 = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() -% 270)
+        let angle: int32 = FrameUtil.getInstance().adjustAngleToFrameAngle(int32(angleInfo.getAngle()) -% 270)
         this.rtsLogHelper.turnTo(this, dx, dy, angleInfo, angle, this.movementAngle, evading, targetAngle)
         let gameKeyEventFactory: GameKeyEventFactory = GameKeyEventFactory.getInstance()
         if dx == 0 and dy == 0:
             this.rtsLogHelper.doneMoving(this)
             return true
-        elif (this.movementAngle.getValue()) == angle:
+        elif (int32(this.movementAngle.getValue())) == angle:
             if dx > 0 and (jSame(this.movementAngle, this.angleFactory.LEFT)):
                 this.rtsLogHelper.movingLeft(this)
                 return false
@@ -716,6 +723,7 @@ method turnTo*(this: UnitLayer, dx: int32, dy: int32, targetAngle: int32): bool 
             this.rtsLogHelper.currentMoveEnded(this)
             if (jSame(this.movementAngle, this.angleFactory.LEFT)) or (jSame(this.movementAngle, this.angleFactory.RIGHT)):
                 this.handleDeltalY(dx, dy)
+                discard
             elif (jSame(this.movementAngle, this.angleFactory.UP)) or (jSame(this.movementAngle, this.angleFactory.DOWN)):
                 this.handleDeltalX(dx, dy)
             return true
@@ -724,14 +732,17 @@ method turnTo*(this: UnitLayer, dx: int32, dy: int32, targetAngle: int32): bool 
                 if this.steeringInsideGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition:
                     if abs(dx) > abs(dy) and dy != 0:
                         this.handleDeltalY(dx, dy)
+                        discard
                     elif dx != 0:
                         this.handleDeltalX(dx, dy)
+                        discard
                     else:
                         this.handleDeltalY(dx, dy)
                 var deltaAngle2: int32 = this.movementAngle.getValue() -% angle
                 if deltaAngle2 > 0:
                     this.rtsLogHelper.rotateRight(this)
                     this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT))
+                    discard
                 else:
                     this.rtsLogHelper.rotateLeft(this)
                     this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT))
@@ -746,6 +757,7 @@ method handleDeltalX*(this: UnitLayer, dx: int32, dy: int32) {.base.} =
         if dx > 0:
             this.movementAngle = this.angleFactory.LEFT
             this.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
+            discard
         else:
             this.movementAngle = this.angleFactory.RIGHT
             this.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
@@ -757,6 +769,7 @@ method handleDeltalY*(this: UnitLayer, dx: int32, dy: int32) {.base.} =
         if dy > 0:
             this.movementAngle = this.angleFactory.UP
             this.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
+            discard
         else:
             this.movementAngle = this.angleFactory.DOWN
             this.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
@@ -774,6 +787,7 @@ method trackToDXYTargetAngle*(this: UnitLayer, dx: int32, dy: int32, targetAngle
                     if (jIsNil(anyType)):
                         list.removeAt(index)
             this.fireOrMove()
+            discard
         elif (not this.turnTo(dx, dy, targetAngle)):
             this.fireOrMove()
 
@@ -784,6 +798,7 @@ method fireOrMove*(this: UnitLayer) {.base.} =
             if this.showMoreCaptionStates and (not this.captionAnimationHelper.isShowing()):
                 this.captionAnimationHelper.update(UnitLayer.MOVE, this.basicColorFactory.GREEN)
             this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.UP))
+            discard
         else:
             this.captionAnimationHelper.update(CommonPhoneStrings.getInstance().FIRE, this.basicColorFactory.RED)
             this.rtsLayer2LogHelper.steeringFireOrStop(this)
@@ -811,12 +826,14 @@ method move*(this: UnitLayer) =
                     x = tiledLayerUtil.keepOnMapX(tiledLayer, x, this.getWidth())
                     y = tiledLayerUtil.keepOnMapY(tiledLayer, y, this.getHeight())
                     this.setPosition(x, y, this.z)
+                    discard
                 else:
                     let allbinaryLayer: AllBinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(cellPosition)
                     this.getUnitWaypointBehavior().setMovingFromStopped(false)
                     this.getUnitWaypointBehavior().addBuildingChase(allbinaryLayer, cellPosition)
             if this.getUnitWaypointBehavior().isMoving():
                 TrackingEventHandler.getInstance().fireEvent(this.getTrackingEvent())
+                discard
             else:
                 this.getUnitWaypointBehavior().setMovingFromStopped(false)
             if this.getUnitWaypointBehavior().isMovingFromStopped() and this.isVisible():
@@ -875,9 +892,11 @@ method setDestroyed*(this: UnitLayer, destroyed: bool) =
                     if damage < 100:
                         this.shakeListener.onSmallShakeEvent()
                         this.vibration.vibrate(this.duration, 0, 0)
+                        discard
                     elif damage < 1000:
                         this.shakeListener.onMediumShakeEvent()
                         this.vibration.vibrate(this.duration *% 2, 0, 0)
+                        discard
                     elif damage < 3000:
                         this.shakeListener.onLargeShakeEvent()
                         this.vibration.vibrate(this.duration *% 4, 0, 0)
@@ -891,6 +910,7 @@ method clearResourceAnimation*(this: UnitLayer) {.base.} =
 method setLoad*(this: UnitLayer, resource: int32) =
         if resource > 0:
             this.resourceAnimation = this.initResourceAnimation
+            discard
         else:
             this.clearResourceAnimation()
         this.resourceLoad = resource

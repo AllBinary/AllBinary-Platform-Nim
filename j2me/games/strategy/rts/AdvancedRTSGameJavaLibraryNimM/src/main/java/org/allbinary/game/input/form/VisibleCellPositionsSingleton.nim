@@ -84,6 +84,7 @@ proc instance*(t: typedesc[VisibleCellPositionsSingleton]): VisibleCellPositions
         VisibleCellPositionsSingleton_instanceValue = newVisibleCellPositionsSingleton()
     VisibleCellPositionsSingleton_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsVisibleCellPositionsSingleton(this: VisibleCellPositionsSingleton) =
     this.stationaryVisibleCellPositions = NullUtil.getInstance().NULL_SHORT_ARRAY_ARRAY

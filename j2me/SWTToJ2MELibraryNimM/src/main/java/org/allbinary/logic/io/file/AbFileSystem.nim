@@ -56,6 +56,7 @@ proc instance*(t: typedesc[AbFileSystem]): AbFileSystem =
         AbFileSystem_instanceValue = newAbFileSystem()
     AbFileSystem_instanceValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsAbFileSystem(this: AbFileSystem) =
     this.logUtil = LogUtil.getInstance()

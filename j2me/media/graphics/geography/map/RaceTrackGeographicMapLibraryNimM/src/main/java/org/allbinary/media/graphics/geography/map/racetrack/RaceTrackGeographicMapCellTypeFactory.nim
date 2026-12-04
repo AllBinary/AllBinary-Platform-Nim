@@ -57,6 +57,7 @@ proc instanceC*(t: typedesc[RaceTrackGeographicMapCellTypeFactory]): RaceTrackGe
         RaceTrackGeographicMapCellTypeFactory_instanceCValue = newRaceTrackGeographicMapCellTypeFactory()
     RaceTrackGeographicMapCellTypeFactory_instanceCValue
 
+
 # Java field initializers run after the base initializer
 proc initFieldsRaceTrackGeographicMapCellTypeFactory(this: RaceTrackGeographicMapCellTypeFactory) =
     this.EMPTY_CELL_TYPE = newGeographicMapCellType(0, -1)
